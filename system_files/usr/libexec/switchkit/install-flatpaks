@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Installs a named set of apps from Flathub.
+set -euo pipefail
+case "${1:-}" in
+    hardware) apps=(io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x) ;;
+    onlyoffice) apps=(org.onlyoffice.desktopeditors) ;;
+    libreoffice) apps=(org.libreoffice.LibreOffice) ;;
+    windows-apps) apps=(com.usebottles.bottles) ;;
+    *) echo "Usage: install-flatpaks hardware|onlyoffice|libreoffice|windows-apps" >&2; exit 2 ;;
+esac
+flatpak install -y flathub "${apps[@]}"

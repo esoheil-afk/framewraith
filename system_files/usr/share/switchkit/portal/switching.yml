@@ -1,0 +1,61 @@
+  - title: "Switching to @DISTRO@"
+    description: "Set things up the way you had them on Windows or a Mac"
+    actions:
+      - id: "switchkit-style"
+        title: 'Pick your desktop style'
+        description: 'Windows 11, Windows 10 or Mac. You can switch any time.'
+        default: false
+        options:
+          - id: "windows"
+            label: 'Windows 11 style'
+            script: 'switchkit layout windows'
+          - id: "classic"
+            label: 'Windows 10 style'
+            script: 'switchkit layout classic'
+          - id: "mac"
+            label: 'Mac style'
+            script: 'switchkit layout mac'
+          - id: "undo"
+            label: 'Undo the last change'
+            script: 'switchkit layout undo'
+      - id: "switchkit-hardware"
+        title: 'Hardware monitoring'
+        description: 'Mission Center and CPU-X. The closest native match for HWiNFO and CPU-Z.'
+        default: false
+        script: 'ujust install-set hardware; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-office"
+        title: 'Office apps'
+        description: 'Both open Word, Excel and PowerPoint files. ONLYOFFICE looks more like Microsoft Office.'
+        default: false
+        options:
+          - id: "onlyoffice"
+            label: 'Install ONLYOFFICE'
+            script: 'ujust install-set onlyoffice; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+          - id: "libreoffice"
+            label: 'Install LibreOffice'
+            script: 'ujust install-set libreoffice; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-claude"
+        title: 'Claude Desktop'
+        description: 'Anthropic''s app, in beta on Linux.'
+        default: false
+        script: 'ujust install-claude; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-chatgpt"
+        title: 'ChatGPT Desktop'
+        description: 'OpenAI''s app, in preview on Linux.'
+        default: false
+        script: 'ujust install-chatgpt; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-exe"
+        title: 'Run Windows apps'
+        description: 'Bottles runs many Windows programs. It opens when you double-click an .exe.'
+        default: false
+        script: 'ujust install-set windows-apps; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-vms"
+        title: 'Virtual machines'
+        description: 'Turn on KVM so you can run Windows or another OS in a window.'
+        default: false
+        script: 'ujust setup-vms; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-winboat"
+        title: 'Windows apps from a Windows VM'
+        description: 'WinBoat, in beta. Needs a Windows license and 32 GB of disk. Not for games.'
+        default: false
+        script: 'ujust install-winboat; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'

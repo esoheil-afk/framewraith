@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Gives the current user access to KVM virtual machines.
+set -euo pipefail
+
+if [[ ! -e /dev/kvm ]]; then
+    echo "KVM isn't available. Turn on Intel VT-x or AMD SVM in your BIOS, then try again." >&2
+    echo "Inside VMware Workstation, turn on 'Virtualize Intel VT-x/EPT or AMD-V/RVI' for this VM." >&2
+    exit 1
+fi
+for group in libvirt kvm; do
+    # Groups shipped in the image live in /usr/lib/group. usermod only edits
+    # /etc/group, so copy the entry over first if it's missing.
+    if ! grep -q "^${group}:" /etc/group; then
+        getent group "$group" | sudo tee -a /etc/group > /dev/null
+    fi
+    sudo usermod -aG "$group" "$USER"
+done
+sudo systemctl enable --now libvirtd.socket
+sudo virsh net-autostart default || true
+sudo virsh net-start default 2> /dev/null || true
+echo "Done. Log out and back in, then open Virtual Machine Manager."

@@ -1,0 +1,24 @@
+// Mac style: menu bar on top, floating dock at the bottom.
+var bar = new Panel
+bar.location = "top"
+bar.height = 2 * Math.ceil(gridUnit * 1.5 / 2)
+bar.lengthMode = "fill"
+bar.floating = false
+bar.hiding = "none"
+bar.addWidget("org.kde.plasma.kickoff")
+bar.addWidget("org.kde.plasma.appmenu")
+bar.addWidget("org.kde.plasma.panelspacer")
+bar.addWidget("org.kde.plasma.systemtray")
+bar.addWidget("org.kde.plasma.digitalclock")
+
+var dock = new Panel
+dock.location = "bottom"
+dock.height = 2 * Math.ceil(gridUnit * 3.2 / 2)
+dock.alignment = "center"
+dock.lengthMode = "fit"
+dock.floating = true
+dock.hiding = "dodgewindows"
+var tasks = dock.addWidget("org.kde.plasma.icontasks")
+tasks.currentConfigGroup = ["General"]
+tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser", "applications:steam.desktop", "applications:io.github.kolunmi.Bazaar.desktop", "applications:systemsettings.desktop"])
+dock.addWidget("org.kde.plasma.trash")

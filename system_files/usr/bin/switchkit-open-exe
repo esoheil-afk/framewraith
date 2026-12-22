@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Opens Windows .exe and .msi files.
+
+If a native Linux version or close replacement is known, offer that first.
+Otherwise hand the file to Bottles, which runs it through Wine.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DB = Path(os.environ.get("SWITCHKIT_APPS", "/usr/share/switchkit/apps.json"))
+BOTTLES = "com.usebottles.bottles"
+
+
+def find(filename: str, apps: list[dict]) -> dict | None:
+    name = filename.lower()
+    return next((a for a in apps if any(re.search(p, name) for p in a["match"])), None)
+
+
+def dialog(*args: str) -> int:
+    return subprocess.run(["kdialog", "--title", "Windows app", *args]).returncode
+
+
+def terminal(*cmd: str) -> int:
+    """Run in a visible window so the person can see progress and errors."""
+    return subprocess.run(["konsole", "--hold", "-e", *cmd]).returncode
+
+
+def has_flatpak(app_id: str) -> bool:
+    return subprocess.run(["flatpak", "info", app_id], stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL).returncode == 0
+
+
+def install_native(app: dict) -> int:
+    if "installed" in app:
+        return subprocess.run([app["installed"]]).returncode
+    if "ujust" in app:
+        return terminal("ujust", app["ujust"])
+    if has_flatpak(app["flatpak"]):
+        return subprocess.run(["flatpak", "run", app["flatpak"]]).returncode
+    return terminal("flatpak", "install", "-y", "flathub", app["flatpak"])
+
+
+def run_in_bottles(path: Path) -> int:
+    if not has_flatpak(BOTTLES):
+        if dialog("--yesno", "Windows apps run through a free app called Bottles, "
+                  "which isn't installed yet.\n\nInstall it now?") != 0:
+            return 0
+        result = subprocess.run(["konsole", "-e", "flatpak", "install", "-y", "flathub", BOTTLES])
+        if result.returncode != 0 or not has_flatpak(BOTTLES):
+            dialog("--error", "Bottles didn't install. Check your internet connection and try again.")
+            return 1
+    return subprocess.run(["flatpak", "run", "--file-forwarding", BOTTLES,
+                           "@@", str(path), "@@"]).returncode
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 1:
+        print("Usage: switchkit-open-exe FILE", file=sys.stderr)
+        return 2
+    path = Path(argv[0]).resolve()
+    if not path.is_file():
+        dialog("--error", f"Can't find {path.name}.")
+        return 1
+
+    app = find(path.name, json.loads(DB.read_text(encoding="utf-8"))["apps"])
+    if app is None:
+        return run_in_bottles(path)
+
+    # kdialog returns 0 for Yes, 1 for No, 2 for Cancel or closing the window.
+    answer = dialog("--yesnocancel", f"{app['note']}\n\nUse {app['suggest']} instead?",
+                    "--yes-label", f"Use {app['suggest']}",
+                    "--no-label", "Run the Windows version anyway")
+    if answer == 0:
+        return install_native(app)
+    if answer == 1:
+        return run_in_bottles(path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

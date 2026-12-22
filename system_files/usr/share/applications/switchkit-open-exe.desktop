@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open Windows App
+Comment=Run a Windows program or find its Linux version
+Exec=switchkit-open-exe %f
+Icon=application-x-ms-dos-executable
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;
+NoDisplay=true
+Terminal=false

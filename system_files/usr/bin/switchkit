@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""switchkit: make the desktop feel like Windows or a Mac.
+
+  switchkit layout windows   Windows 11 style, centered taskbar
+  switchkit layout classic   Windows 10 style, Start on the left
+  switchkit layout mac       menu bar on top, dock at the bottom
+  switchkit layout undo      go back to the panels you had before
+  switchkit layout status    print the current layout
+"""
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+LAYOUT_DIR = Path(os.environ.get("SWITCHKIT_LAYOUTS", "/usr/share/switchkit/layouts"))
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+STATE = CONFIG / "switchkit"
+PANELS = CONFIG / "plasma-org.kde.plasma.desktop-appletsrc"
+
+# KWin button letters: X close, A maximize, I minimize, M app menu.
+BUTTONS = {
+    "windows": {"ButtonsOnLeft": "M", "ButtonsOnRight": "IAX"},
+    "classic": {"ButtonsOnLeft": "M", "ButtonsOnRight": "IAX"},
+    "mac": {"ButtonsOnLeft": "XIA", "ButtonsOnRight": ""},
+}
+
+REMOVE_PANELS = "panels().forEach(function (p) { p.remove(); });\n"
+
+
+def script_for(name: str) -> str:
+    """The full Plasma script for a layout: clear old panels, then build new ones."""
+    return REMOVE_PANELS + (LAYOUT_DIR / f"{name}.js").read_text(encoding="utf-8")
+
+
+def call(*args: str) -> None:
+    subprocess.run(["busctl", "--user", "call", *args], check=True, stdout=subprocess.DEVNULL)
+
+
+def set_buttons(name: str) -> None:
+    for key, value in BUTTONS[name].items():
+        subprocess.run(
+            ["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2",
+             "--key", key, value], check=True)
+    call("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
+
+
+def current() -> str:
+    try:
+        return (STATE / "layout").read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return "windows"
+
+
+def remember(name: str) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "layout").write_text(name + "\n", encoding="utf-8")
+
+
+def apply(name: str) -> None:
+    script = script_for(name)
+    STATE.mkdir(parents=True, exist_ok=True)
+    if PANELS.exists():
+        shutil.copy2(PANELS, STATE / "panels.backup")
+        (STATE / "previous").write_text(current() + "\n", encoding="utf-8")
+    call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
+         "evaluateScript", "s", script)
+    set_buttons(name)
+    remember(name)
+
+
+def undo() -> None:
+    backup = STATE / "panels.backup"
+    if not backup.exists():
+        sys.exit("Nothing to undo yet.")
+    previous = (STATE / "previous").read_text(encoding="utf-8").strip()
+    # Plasma writes its panel file on exit, so it has to be stopped first.
+    subprocess.run(["systemctl", "--user", "stop", "plasma-plasmashell.service"], check=True)
+    try:
+        shutil.copy2(backup, PANELS)
+    finally:
+        subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell.service"], check=True)
+    set_buttons(previous if previous in BUTTONS else "windows")
+    remember(previous)
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 2 or argv[0] != "layout":
+        print(__doc__)
+        return 0 if argv in ([], ["--help"], ["-h"]) else 2
+    choice = argv[1]
+    if choice == "status":
+        print(current())
+    elif choice == "undo":
+        undo()
+    elif choice in BUTTONS:
+        apply(choice)
+    else:
+        print(f"Unknown layout: {choice}\n{__doc__}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

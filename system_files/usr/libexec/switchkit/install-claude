@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Claude Desktop only ships for Ubuntu and Debian (beta), so it goes in an
+# Ubuntu container and its icon is added to the normal app menu.
+# Steps follow https://code.claude.com/docs/en/desktop-linux
+set -euo pipefail
+
+BOX="claude"
+if ! podman container exists "$BOX"; then
+    distrobox create --yes --name "$BOX" --image docker.io/library/ubuntu:24.04
+fi
+
+distrobox enter "$BOX" -- bash -s <<'INNER'
+set -euo pipefail
+KEY=/usr/share/keyrings/claude-desktop-archive-keyring.asc
+FINGERPRINT=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+REPO=https://downloads.claude.ai/claude-desktop/apt/stable
+
+sudo apt-get update
+sudo apt-get install -y curl gnupg
+sudo curl -fsSLo "$KEY" https://downloads.claude.ai/claude-desktop/key.asc
+if ! gpg --show-keys --with-colons "$KEY" | grep -q "^fpr:::::::::${FINGERPRINT}:"; then
+    echo "The signing key doesn't match Anthropic's published fingerprint. Stopping." >&2
+    sudo rm -f "$KEY"
+    exit 1
+fi
+echo "deb [arch=amd64,arm64 signed-by=$KEY] $REPO stable main" |
+    sudo tee /etc/apt/sources.list.d/claude-desktop.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y claude-desktop
+distrobox-export --app claude-desktop
+INNER
+echo "Done. Look for Claude in the app menu. To update it later, run: distrobox upgrade $BOX"

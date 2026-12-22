@@ -1,0 +1,5 @@
+[Default Applications]
+application/x-ms-dos-executable=switchkit-open-exe.desktop
+application/x-msdownload=switchkit-open-exe.desktop
+application/vnd.microsoft.portable-executable=switchkit-open-exe.desktop
+application/x-msi=switchkit-open-exe.desktop

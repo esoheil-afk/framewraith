@@ -1,0 +1,67 @@
+name: Build image
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  pull_request:
+  schedule:
+    - cron: "17 11 * * 2"  # weekly, to pick up Bazzite and Fedora updates
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck jq python3-yaml
+      - run: bash tests/run.sh
+
+  build:
+    needs: test
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - base: bazzite
+            suffix: ""
+          - base: bazzite-nvidia-open
+            suffix: "-nvidia"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Free up disk space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: Work out names
+        run: |
+          source distro.env
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          {
+            echo "OWNER=$owner"
+            echo "NAME=${DISTRO_SLUG}${{ matrix.suffix }}"
+            echo "REF=ghcr.io/$owner/${DISTRO_SLUG}${{ matrix.suffix }}"
+          } >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          podman build --pull=newer \
+            --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
+            --build-arg IMAGE_NAME="$NAME" \
+            --build-arg IMAGE_VENDOR="$OWNER" \
+            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+            --tag "$REF:latest" --tag "$REF:$(date -u +%Y%m%d)" .
+      - name: Push
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | podman login ghcr.io --username "${{ github.actor }}" --password-stdin
+          podman push "$REF:latest"
+          podman push "$REF:$(date -u +%Y%m%d)"

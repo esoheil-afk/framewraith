@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# WinBoat runs a real Windows VM in the background and shows its apps as
+# normal windows. Beta software. Needs a Windows license, 4 GB of RAM and 32 GB
+# of disk. No GPU acceleration as of version 0.9.2.
+set -euo pipefail
+
+if [[ ! -e /dev/kvm ]]; then
+    echo "KVM isn't available. Turn on virtualization in your BIOS first." >&2
+    exit 1
+fi
+url="$(curl -fsSL https://api.github.com/repos/winboat-org/winboat/releases/latest |
+    jq -r '[.assets[].browser_download_url | select(test("x86_64\\.AppImage$"))][0] // empty')"
+[[ -n "$url" ]] || { echo "Couldn't find a WinBoat download." >&2; exit 1; }
+
+mkdir -p "$HOME/Applications" "$HOME/.local/share/applications"
+app="$HOME/Applications/WinBoat.AppImage"
+curl -fL --progress-bar -o "$app.part" "$url"
+mv "$app.part" "$app"
+chmod +x "$app"
+cat > "$HOME/.local/share/applications/winboat.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=WinBoat
+Comment=Run Windows apps in a hidden Windows VM
+Exec="$app"
+Icon=application-x-ms-dos-executable
+Categories=System;
+DESKTOP
+echo "Done. Open WinBoat from the app menu and choose Podman when it asks."

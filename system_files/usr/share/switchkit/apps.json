@@ -1,0 +1,18 @@
+{
+  "_comment": "What to suggest when someone double-clicks a Windows installer. 'match' is a list of regular expressions tried against the lowercase file name. 'flatpak' is an app ID on Flathub.",
+  "apps": [
+    {"name": "HWiNFO", "match": ["^hwinfo", "^hwi[_-]?\\d"], "flatpak": "io.missioncenter.MissionCenter", "suggest": "Mission Center", "note": "HWiNFO reads sensors through a Windows driver, so it can't see this PC's hardware from here. Mission Center shows usage, fans and power natively."},
+    {"name": "CPU-Z", "match": ["^cpu-?z"], "flatpak": "io.github.thetumultuousunicornofdarkness.cpu-x", "suggest": "CPU-X", "note": "CPU-Z needs a Windows driver. CPU-X shows the same kind of details natively."},
+    {"name": "Steam", "match": ["^steamsetup"], "installed": "steam", "suggest": "Steam", "note": "Steam is already installed."},
+    {"name": "Epic Games or GOG", "match": ["^epicinstaller", "^epicgameslauncher", "^gog_galaxy", "^setup_galaxy"], "flatpak": "com.heroicgameslauncher.hgl", "suggest": "Heroic Games Launcher", "note": "Heroic signs in to your Epic and GOG libraries."},
+    {"name": "Google Chrome", "match": ["^chromesetup", "^googlechrome"], "flatpak": "com.google.Chrome", "suggest": "Google Chrome", "note": "There is a Linux version."},
+    {"name": "Discord", "match": ["^discordsetup"], "flatpak": "com.discordapp.Discord", "suggest": "Discord", "note": "There is a Linux version."},
+    {"name": "Spotify", "match": ["^spotify(full)?setup"], "flatpak": "com.spotify.Client", "suggest": "Spotify", "note": "There is a Linux version."},
+    {"name": "VLC", "match": ["^vlc-\\d"], "flatpak": "org.videolan.VLC", "suggest": "VLC", "note": "There is a Linux version."},
+    {"name": "OBS Studio", "match": ["^obs-studio"], "flatpak": "com.obsproject.Studio", "suggest": "OBS Studio", "note": "There is a Linux version."},
+    {"name": "Visual Studio Code", "match": ["^vscode(user)?setup"], "flatpak": "com.visualstudio.code", "suggest": "Visual Studio Code", "note": "There is a Linux version."},
+    {"name": "Microsoft Office", "match": ["^officesetup", "^setup.*(office|o365)"], "flatpak": "org.onlyoffice.desktopeditors", "suggest": "ONLYOFFICE", "note": "ONLYOFFICE opens Word, Excel and PowerPoint files. For real Microsoft Office, use a Windows VM."},
+    {"name": "ChatGPT", "match": ["^chatgpt"], "ujust": "install-chatgpt", "suggest": "ChatGPT for Linux", "note": "OpenAI has a Linux version in preview."},
+    {"name": "Claude", "match": ["^claude"], "ujust": "install-claude", "suggest": "Claude for Linux", "note": "Anthropic has a Linux version in beta."}
+  ]
+}
