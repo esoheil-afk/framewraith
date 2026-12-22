@@ -52,6 +52,23 @@ class OpenExe(unittest.TestCase):
                 self.assertRegex(recipes, rf"(?m)^{app['ujust']}\b")
 
 
+class How(unittest.TestCase):
+    how = load("how", SYS / "usr/bin/how")
+    entries = json.loads((SYS / "usr/share/switchkit/commands.json").read_text())
+
+    def test_plain_questions(self):
+        for question, expected in {
+            "how do I copy files to another computer": "scp ", "what is my ip address": "ip ",
+            "flush dns": "resolvectl", "undo an update": "brh", "how much memory is free": "free",
+            "which graphics card do I have": "lspci", "extract a zip": "unzip",
+        }.items():
+            with self.subTest(question):
+                self.assertTrue(self.how.search(question, self.entries)[0]["cmd"].startswith(expected))
+
+    def test_nonsense_finds_nothing(self):
+        self.assertEqual(self.how.search("purple elephants", self.entries), [])
+
+
 class Layouts(unittest.TestCase):
     def test_every_layout_clears_panels_first(self):
         for name in switchkit.BUTTONS:
@@ -67,7 +84,7 @@ class Portal(unittest.TestCase):
         once = portal.patch(self.upstream, self.ours, "Testo")
         data = yaml.safe_load(once)
         self.assertEqual(data["title"], "Testo Welcome")
-        self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Welcome!"])
+        self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Privacy and Security", "Welcome!"])
         self.assertEqual(portal.patch(once, self.ours, "Testo"), once)
 
     def test_fails_loudly_if_upstream_changes(self):
@@ -92,12 +109,13 @@ class Branding(unittest.TestCase):
             shutil.copy(ROOT / "distro.env", root / "distro.env")
             subprocess.run(["bash", str(ROOT / "build_files/branding.sh")], check=True, capture_output=True,
                            env={**os.environ, "ROOT": tmp, "ENV_FILE": f"{tmp}/distro.env",
-                                "IMAGE_NAME": "paddock-os", "IMAGE_VENDOR": "someone"})
+                                "IMAGE_NAME": "umbrapex", "IMAGE_VENDOR": "someone"})
             text = (root / "usr/lib/os-release").read_text()
             self.assertIn("ID=bazzite\n", text)
             self.assertNotIn('NAME="Bazzite"', text)
             data = json.loads(info.read_text())
-            self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/paddock-os")
+            self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/umbrapex")
+            self.assertEqual(data["image-name"], "umbrapex-nvidia")
             self.assertEqual(data["base-image-name"], "kinoite")
 
 

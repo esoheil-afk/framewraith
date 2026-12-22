@@ -11,8 +11,7 @@ OUT="${1:?Usage: prepare.sh OUTPUT_DIR}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=/dev/null
 source "$ROOT/distro.env"
-OWNER="${GITHUB_REPOSITORY_OWNER:-esoheil-afk}"
-SUPPORT_URL="https://github.com/${OWNER}/${DISTRO_SLUG}/issues"
+SUPPORT_URL="https://github.com/${GITHUB_REPOSITORY:-esoheil-afk/${DISTRO_SLUG}}/issues"
 
 git init -q "$OUT/src"
 git -C "$OUT/src" fetch -q --depth 1 https://github.com/ublue-os/bazzite.git "$BAZZITE_COMMIT"
@@ -32,6 +31,19 @@ for f in "${lookups[@]}"; do
     grep -q "'bazzite\*'" "$IN/$f" || { echo "No image lookup in $f. Upstream changed." >&2; exit 1; }
     sed -i -e "s/'bazzite\*'/'${DISTRO_SLUG}*'/g" -e "s/\"\*bazzite\*\"/\"*${DISTRO_SLUG}*\"/g" "$IN/$f"
 done
+
+# Our image carries every driver, but its name doesn't say "nvidia", which is
+# how these scripts decide. Turn on their Nvidia handling for every ISO.
+HOOK="$IN/titanoboa_hook_postrootfs.sh"
+LOGIN="$IN/system_files/shared/usr/bin/on_gui_login.sh"
+if ! grep -q 'imageref == \*-nvidia\*' "$HOOK" || ! grep -q '\*-nvidia-open\*' "$LOGIN"; then
+    echo "Nvidia checks not found. Upstream changed." >&2
+    exit 1
+fi
+# shellcheck disable=SC2016
+sed -i 's/\[\[ $imageref == \*-nvidia\* \]\]/true/' "$HOOK"
+sed -i -e "s/\*-nvidia-open\*/*${DISTRO_SLUG}*/" \
+    -e "s/^\( *recommend_wrong_image\)=\"Pick .*/\1=\"GTX 10-series and older cards need an Nvidia driver that isn't included yet. Games won't run properly.\"/" "$LOGIN"
 
 # The disc label can't have spaces. The kernel finds the live system by it.
 sed -i "s/Bazzite-Live/${DISTRO_SLUG}-live/g" "$IN/iso.yaml"

@@ -25,7 +25,17 @@ setup-vms:
 install-winboat:
     @/usr/libexec/switchkit/install-winboat
 
-# Install a set of apps. Options: hardware | onlyoffice | libreoffice | windows-apps
+# Install a set of apps. Run without a valid name to see the list
 [group("switching")]
-install-set NAME:
+install-set NAME="":
     @/usr/libexec/switchkit/install-flatpaks {{ NAME }}
+
+# Hide this PC better on networks. Options: on | off | status
+[group("switching")]
+privacy STATE="status":
+    @/usr/libexec/switchkit/privacy {{ STATE }}
+
+# Install Kali Linux security tools in a container
+[group("switching")]
+install-security-lab:
+    @/usr/libexec/switchkit/install-security-lab

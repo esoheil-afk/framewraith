@@ -2,7 +2,7 @@ name: Build image
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
   schedule:
     - cron: "17 11 * * 2"  # weekly, to pick up Bazzite and Fedora updates
@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: sudo apt-get update && sudo apt-get install -y shellcheck jq python3-yaml
       - run: bash tests/run.sh
+      - run: bash tests/flathub.sh
 
   build:
     needs: test
@@ -32,10 +33,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - base: bazzite
-            suffix: ""
+          # What people install: AMD, Intel and Nvidia drivers in one image.
           - base: bazzite-nvidia-open
-            suffix: "-nvidia-open"
+            suffix: ""
+            both: "yes"
+          # Only used as the live session on the ISO.
+          - base: bazzite
+            suffix: "-live"
+            both: "no"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Free up disk space
@@ -55,6 +60,8 @@ jobs:
             --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
             --build-arg IMAGE_NAME="$NAME" \
             --build-arg IMAGE_VENDOR="$OWNER" \
+            --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
+            --build-arg BOTH_DRIVERS="${{ matrix.both }}" \
             --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
             --tag "$REF:latest" --tag "$REF:$(date -u +%Y%m%d)" .
       - name: Push

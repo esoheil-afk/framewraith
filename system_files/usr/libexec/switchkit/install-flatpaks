@@ -1,11 +1,28 @@
 #!/usr/bin/env bash
-# Installs a named set of apps from Flathub.
+# Installs a named set of apps from Flathub. tests/flathub.sh checks every ID.
 set -euo pipefail
-case "${1:-}" in
-    hardware) apps=(io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x) ;;
-    onlyoffice) apps=(org.onlyoffice.desktopeditors) ;;
-    libreoffice) apps=(org.libreoffice.LibreOffice) ;;
-    windows-apps) apps=(com.usebottles.bottles) ;;
-    *) echo "Usage: install-flatpaks hardware|onlyoffice|libreoffice|windows-apps" >&2; exit 2 ;;
-esac
+declare -A sets=(
+    [hardware]="io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x"
+    [benchmarks]="com.geeks3d.furmark com.unigine.Superposition"
+    [onlyoffice]="org.onlyoffice.desktopeditors"
+    [libreoffice]="org.libreoffice.LibreOffice"
+    [windows-apps]="com.usebottles.bottles"
+    [brave]="com.brave.Browser"
+    [librewolf]="io.gitlab.librewolf-community"
+    [mullvad-browser]="net.mullvad.MullvadBrowser"
+    [tor-browser]="org.torproject.torbrowser-launcher"
+    [vpn]="com.protonvpn.www"
+    [antivirus]="com.gitlab.davem.ClamTk"
+    [privacy-tools]="org.keepassxc.KeePassXC org.signal.Signal org.onionshare.OnionShare fr.romainvigier.MetadataCleaner"
+    [file-transfer]="org.filezillaproject.Filezilla"
+)
+if [[ "${1:-}" == --list ]]; then
+    printf '%s\n' "${sets[@]}" | tr ' ' '\n'
+    exit 0
+fi
+if [[ -z "${1:-}" || -z "${sets[$1]:-}" ]]; then
+    echo "Choose one: ${!sets[*]}" >&2
+    exit 2
+fi
+read -ra apps <<< "${sets[$1]}"
 flatpak install -y flathub "${apps[@]}"

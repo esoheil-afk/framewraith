@@ -59,3 +59,64 @@
         description: 'WinBoat, in beta. Needs a Windows license and 32 GB of disk. Not for games.'
         default: false
         script: 'ujust install-winboat; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-benchmarks"
+        title: 'Benchmarks'
+        description: 'FurMark and Unigine Superposition. A frame rate and temperature overlay, MangoHud, is already built in.'
+        default: false
+        script: 'ujust install-set benchmarks; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-files"
+        title: 'File transfer'
+        description: 'FileZilla, for copying files over SFTP and FTP. The scp command is already built in.'
+        default: false
+        script: 'ujust install-set file-transfer; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+  - title: "Privacy and Security"
+    description: "All optional, all free"
+    actions:
+      - id: "switchkit-privacy-mode"
+        title: 'Privacy mode'
+        description: 'Encrypted DNS, a random hardware address on each Wi-Fi network, and no PC name sent to the router.'
+        default: false
+        options:
+          - id: "on"
+            label: 'Turn on'
+            script: 'ujust privacy on; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+          - id: "off"
+            label: 'Turn off'
+            script: 'ujust privacy off; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-vpn"
+        title: 'Free VPN'
+        description: 'Proton VPN. The free plan needs an account.'
+        default: false
+        script: 'ujust install-set vpn; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-browsers"
+        title: 'Private browsers'
+        description: 'Firefox is already installed. Tor Browser hides your address but is slower.'
+        default: false
+        options:
+          - id: "brave"
+            label: 'Install Brave'
+            script: 'ujust install-set brave; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+          - id: "librewolf"
+            label: 'Install LibreWolf'
+            script: 'ujust install-set librewolf; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+          - id: "mullvad"
+            label: 'Install Mullvad Browser'
+            script: 'ujust install-set mullvad-browser; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+          - id: "tor"
+            label: 'Install Tor Browser'
+            script: 'ujust install-set tor-browser; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-privacy-tools"
+        title: 'Private messages and passwords'
+        description: 'KeePassXC, Signal, OnionShare and Metadata Cleaner.'
+        default: false
+        script: 'ujust install-set privacy-tools; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-antivirus"
+        title: 'Antivirus scanner'
+        description: 'ClamTk scans files and drives when you ask it to. Handy for checking files before you share them with Windows PCs.'
+        default: false
+        script: 'ujust install-set antivirus; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - id: "switchkit-security-lab"
+        title: 'Security lab'
+        description: 'Kali Linux tools like nmap and hashcat, in a container away from your main system.'
+        default: false
+        script: 'ujust install-security-lab; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'

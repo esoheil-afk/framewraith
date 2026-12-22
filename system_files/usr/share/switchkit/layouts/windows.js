@@ -7,7 +7,9 @@ panel.floating = false
 panel.hiding = "none"
 
 panel.addWidget("org.kde.plasma.panelspacer")
-panel.addWidget("org.kde.plasma.kickoff")
+var start = panel.addWidget("org.kde.plasma.kickoff")
+start.currentConfigGroup = ["General"]
+start.writeConfig("icon", "/usr/share/switchkit/art/logo.svg")
 var tasks = panel.addWidget("org.kde.plasma.icontasks")
 tasks.currentConfigGroup = ["General"]
 tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser", "applications:steam.desktop", "applications:io.github.kolunmi.Bazaar.desktop"])

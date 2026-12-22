@@ -2,6 +2,8 @@
 # Renames the user-visible parts of the OS.
 #
 # ID stays "bazzite" on purpose: third-party repos and scripts key off it.
+# "image-name" gets an -nvidia ending because Bazzite's scripts look for it to
+# turn on Nvidia fixes. The ones that matter also check for a real Nvidia card.
 # image-info.json is what the update tools and hardware setup scripts read, so
 # only the name, vendor and ref change there.
 set -xeuo pipefail
@@ -14,7 +16,7 @@ source "$ENV_FILE"
 
 OS_RELEASE="$ROOT/usr/lib/os-release"
 INFO="$ROOT/usr/share/ublue-os/image-info.json"
-HOME_URL="https://github.com/${IMAGE_VENDOR}/${DISTRO_SLUG}"
+HOME_URL="${PROJECT_URL:-https://github.com/${IMAGE_VENDOR}/${DISTRO_SLUG}}"
 
 set_field() {
     local key="$1" value="$2"
@@ -37,7 +39,7 @@ set_field VARIANT_ID "$IMAGE_NAME"
 
 tmp="$(mktemp)"
 jq --arg name "$IMAGE_NAME" --arg vendor "$IMAGE_VENDOR" \
-    '."image-name" = $name
+    '."image-name" = $name + "-nvidia"
      | ."image-vendor" = $vendor
      | ."image-ref" = "ostree-unverified-registry:ghcr.io/\($vendor)/\($name)"
      | ."image-tag" = "latest"' "$INFO" > "$tmp"

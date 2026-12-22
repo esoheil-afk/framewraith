@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Kali Linux tools in a container, kept apart from the main system.
+# Only test systems you own or have permission to test.
+set -euo pipefail
+BOX="security-lab"
+if ! podman container exists "$BOX"; then
+    distrobox create --yes --name "$BOX" --image docker.io/kalilinux/kali-rolling
+fi
+distrobox enter "$BOX" -- bash -s <<'INNER'
+set -euo pipefail
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    nmap nikto sqlmap hydra john hashcat gobuster whois dnsutils tcpdump
+INNER
+echo "Done. Open it with: distrobox enter $BOX"

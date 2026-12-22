@@ -2,19 +2,43 @@ name: Build installer ISO
 # Run by hand after "Build image" has succeeded. Makes a live ISO: it boots to
 # the desktop, and the installer runs from there. Steps follow Bazzite's own.
 on:
+  schedule:
+    - cron: "0 9 1 * *"  # the 1st of every month
   workflow_dispatch:
     inputs:
-      graphics:
-        description: "Which graphics card is this ISO for?"
-        type: choice
-        options: [amd-intel, nvidia]
-        default: amd-intel
+      publish:
+        description: "Also put it on the Releases page (never expires)"
+        type: boolean
+        default: false
 
 jobs:
-  iso:
+  settings:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      build: ${{ steps.read.outputs.build }}
+      publish: ${{ steps.read.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: read
+        env:
+          EVENT: ${{ github.event_name }}
+          ASKED: ${{ inputs.publish }}
+        run: |
+          source distro.env
+          build=yes; publish=no
+          if [[ "$EVENT" == schedule ]]; then build="$AUTO_RELEASE"; publish="$AUTO_RELEASE"; fi
+          if [[ "$ASKED" == true ]]; then publish=yes; fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+  iso:
+    needs: settings
+    if: needs.settings.outputs.build == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Free up disk space
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
@@ -34,17 +58,15 @@ jobs:
           sudo systemctl start podman.service
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Work out names
-        env:
-          GRAPHICS: ${{ inputs.graphics }}
         run: |
           source distro.env
-          registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
-          name="$DISTRO_SLUG"
-          if [[ "$GRAPHICS" == nvidia ]]; then name="$name-nvidia-open"; fi
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$DISTRO_SLUG"
           {
-            echo "LIVE_IMAGE=$registry/$DISTRO_SLUG:latest"
-            echo "INSTALL_IMAGE=$registry/$name:latest"
-            echo "ISO=$name-$DISTRO_VERSION-live.iso"
+            echo "LIVE_IMAGE=$image-live:latest"
+            echo "INSTALL_IMAGE=$image:latest"
+            echo "ISO=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso"
+            echo "TITLE=$DISTRO_NAME $DISTRO_VERSION ($(date -u +%Y.%m.%d))"
+            echo "TAG=v$DISTRO_VERSION-$(date -u +%Y.%m.%d)"
           } >> "$GITHUB_ENV"
       - name: Get the installer
         run: bash installer/prepare.sh "$RUNNER_TEMP/bazzite"
@@ -76,5 +98,30 @@ jobs:
           name: ${{ env.ISO }}
           path: upload
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
           compression-level: 0
+      - name: Publish on the Releases page
+        if: needs.settings.outputs.publish == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd upload
+          # GitHub allows 2 GB per file, so the ISO goes up in parts.
+          split --bytes=1900M --numeric-suffixes=1 --suffix-length=1 "$ISO" "$ISO.part"
+          rm "$ISO"
+          parts=("$ISO".part*)
+          joined=$(IFS=+; echo "${parts[*]}")
+          cat > ../notes.md <<NOTES
+          Under construction: try it in a virtual machine or on a spare PC first.
+
+          **Put the ISO back together**
+
+          Download every \`.part\` file into one folder, open a terminal there and run:
+
+          - Windows (Command Prompt): \`copy /b $joined $ISO\`
+          - Linux or Mac: \`cat $ISO.part* > $ISO\`
+
+          Then check it against the \`.sha256\` file. In Windows: \`certutil -hashfile $ISO SHA256\`
+          NOTES
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "$TITLE" --notes-file ../notes.md "$ISO".part* "$ISO.sha256"

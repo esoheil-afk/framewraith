@@ -7,7 +7,10 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Keep `ID=bazzite` in os-release. Third-party repos and upstream scripts depend on it.
 - Prefer Flatpak or a distrobox over adding RPMs. Every RPM can block a Fedora upgrade.
 - The welcome page is inserted into upstream's `yafti.yml` at build time. Don't copy the whole file here.
-- The ISO reuses Bazzite's live installer at a pinned commit, renamed by `installer/prepare.sh`. The Nvidia image must end in `-nvidia-open` or their graphics card check gives false warnings.
+- The ISO reuses Bazzite's live installer at a pinned commit, renamed by `installer/prepare.sh`. It also turns on their Nvidia handling, because our one image has every driver.
+- `umbrapex` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `umbrapex-live` is only the live session on the ISO.
+- The owner's Claude usage is limited. Don't poll builds. Schedule one check about 45 minutes later.
+- `paddock-os` is the old repo name. Another distro already uses it, so don't bring it back.
 - Run `bash tests/run.sh` before every push.
 
 ## Not verified yet
@@ -20,7 +23,4 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Next
 
-1. VMware boot and install test
-2. Own wallpaper, logo, boot splash and login screen
-3. Signed images (cosign), before anyone else installs it
-4. Windows 11 VM wizard, and importing files and bookmarks from a Windows partition
+See ROADMAP.md.

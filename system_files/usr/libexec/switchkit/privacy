@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Privacy mode: hides this PC a little better on every network it joins.
+#   privacy on | off | status
+# It does not hide your IP address. Use a VPN or Tor Browser for that.
+set -euo pipefail
+NM=/etc/NetworkManager/conf.d/90-switchkit-privacy.conf
+DNS=/etc/systemd/resolved.conf.d/90-switchkit-privacy.conf
+
+case "${1:-status}" in
+    on)
+        sudo mkdir -p "$(dirname "$NM")" "$(dirname "$DNS")"
+        # A made-up hardware address per Wi-Fi network, and no PC name sent to the router.
+        sudo tee "$NM" > /dev/null <<'CONF'
+[device-switchkit]
+wifi.scan-rand-mac-address=yes
+
+[connection-switchkit]
+wifi.cloned-mac-address=stable-ssid
+ethernet.cloned-mac-address=stable
+ipv4.dhcp-send-hostname=0
+ipv6.dhcp-send-hostname=0
+CONF
+        # Encrypted DNS through Quad9, which also blocks known malware sites.
+        # "opportunistic" keeps hotel and airport login pages working.
+        sudo tee "$DNS" > /dev/null <<'CONF'
+[Resolve]
+DNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net
+Domains=~.
+DNSOverTLS=opportunistic
+CONF
+        sudo systemctl restart systemd-resolved
+        sudo systemctl restart NetworkManager
+        echo "Privacy mode is on. Turn it off any time with: ujust privacy off"
+        ;;
+    off)
+        sudo rm -f "$NM" "$DNS"
+        sudo systemctl restart systemd-resolved
+        sudo systemctl restart NetworkManager
+        echo "Privacy mode is off."
+        ;;
+    status) if [[ -f "$NM" ]]; then echo on; else echo off; fi ;;
+    *) echo "Usage: privacy on|off|status" >&2; exit 2 ;;
+esac

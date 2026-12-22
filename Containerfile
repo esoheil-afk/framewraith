@@ -1,7 +1,6 @@
-# Which Bazzite image to build on. The workflow builds one image per value:
-#   bazzite              AMD and Intel graphics
-#   bazzite-nvidia-open  Nvidia RTX and GTX 16-series
-ARG BASE_IMAGE="ghcr.io/ublue-os/bazzite:stable"
+# bazzite-nvidia-open carries Nvidia's driver next to the normal AMD and Intel
+# ones, so one image fits all three. Nvidia support starts at RTX and GTX 16.
+ARG BASE_IMAGE="ghcr.io/ublue-os/bazzite-nvidia-open:stable"
 
 FROM scratch AS ctx
 COPY build_files /build_files
@@ -9,14 +8,17 @@ COPY system_files /system_files
 COPY distro.env /distro.env
 
 FROM ${BASE_IMAGE}
-ARG IMAGE_NAME="paddock-os"
+ARG IMAGE_NAME="umbrapex"
 ARG IMAGE_VENDOR="local"
+ARG PROJECT_URL=""
+ARG BOTH_DRIVERS="yes"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
     IMAGE_NAME="${IMAGE_NAME}" IMAGE_VENDOR="${IMAGE_VENDOR}" \
+    PROJECT_URL="${PROJECT_URL}" BOTH_DRIVERS="${BOTH_DRIVERS}" \
     bash /ctx/build_files/build.sh
 
 RUN bootc container lint

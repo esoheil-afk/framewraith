@@ -5,7 +5,9 @@ bar.height = 2 * Math.ceil(gridUnit * 1.5 / 2)
 bar.lengthMode = "fill"
 bar.floating = false
 bar.hiding = "none"
-bar.addWidget("org.kde.plasma.kickoff")
+var start = bar.addWidget("org.kde.plasma.kickoff")
+start.currentConfigGroup = ["General"]
+start.writeConfig("icon", "/usr/share/switchkit/art/logo.svg")
 bar.addWidget("org.kde.plasma.appmenu")
 bar.addWidget("org.kde.plasma.panelspacer")
 bar.addWidget("org.kde.plasma.systemtray")

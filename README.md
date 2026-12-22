@@ -1,49 +1,127 @@
-# Paddock OS
+# Umbrapex OS: a gaming desktop for people leaving Windows
 
-A gaming desktop for people leaving Windows or macOS. Built on [Bazzite](https://bazzite.gg), which is Fedora with KDE Plasma, Steam and graphics drivers already set up.
+[![Build image](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**Status: 0.1, never booted.** The images build. The ISO has not been installed or booted yet.
+![Umbrapex OS desktop](docs/screenshots/windows.jpg)
 
-## What it adds to Bazzite
+> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. There is no public download so far. Items marked *planned* below don't exist yet.
 
-- **Three desktop styles**, switchable any time: Windows 11, Windows 10 and Mac (`switchkit layout windows|classic|mac|undo`)
-- **Double-click an .exe** and it offers the Linux version if there is one, or opens it in Bottles (`system_files/usr/share/switchkit/apps.json`)
-- **KVM built in**, with Virtual Machine Manager, UEFI and TPM support for Windows 11 VMs
-- **A welcome page** to set up office apps, hardware monitoring, Claude, ChatGPT and VMs
-- **Windows shortcuts**: Win+Shift+S, Win+I, Ctrl+Shift+Esc
+**Umbrapex OS is a free Linux system for gaming and everyday use that feels familiar from the first minute.** Pick a Windows or Mac style desktop, install your games, and keep your privacy, without having to learn Linux first.
+
+No ads, no account needed, and no paid version.
+
+- **AMD, Intel and Nvidia in one download.** Swap your graphics card and the right driver is already there.
+- **Looks the way you're used to.** Windows 11, Windows 10 or Mac style, and you can switch any time.
+- **Ready for games.** Steam and Proton are built in, along with a frame rate and temperature overlay.
+- **Helps with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
+- **Privacy tools one click away.** Encrypted DNS, a free VPN, private browsers and a virus scanner.
+- **Updates itself.** If an update breaks something, go back to the previous version.
+
+## Why this one
+
+There are good gaming systems and good privacy systems. This one brings both together for people who have never used Linux.
+
+1. **One image for every modern graphics card.** Many gaming systems make you choose an AMD or Nvidia download. Here both drivers are inside, and the system uses the one that fits your card.
+2. **Ask for a command in plain English.** Type `how` and say what you want to do. It works offline and never runs anything by itself.
+3. **Honest about Windows programs.** If something has a good Linux version, you get that. If it needs real Windows, there are built-in virtual machines.
+4. **Privacy without giving up speed.** You choose what to turn on. Your games aren't pushed through a slow network.
+5. **Hard to break.** The core system is read-only and updated as a whole, so a half-finished update can't leave it broken.
+
+```
+$ how do I copy a file to another computer
+
+  scp FILE USER@COMPUTER:/path/
+  Copies FILE over an encrypted connection. Swap the two sides to download.
+```
+
+## What's inside
+
+| Job | What you get |
+|---|---|
+| Games | Steam, Proton, Lutris, MangoHud overlay; Heroic for Epic and GOG games |
+| Graphics | AMD, Intel and Nvidia drivers together |
+| Windows programs | Bottles (Wine), an `.exe` helper, WinBoat for apps that need real Windows |
+| Virtual machines | KVM with Virtual Machine Manager, UEFI and TPM, so Windows 11 can run in a window |
+| Office | ONLYOFFICE or LibreOffice, both open Word, Excel and PowerPoint files |
+| AI | Claude and ChatGPT desktop apps, set up in one click |
+| Hardware and benchmarks | Mission Center, CPU-X, sensors, FurMark, Unigine Superposition |
+| Privacy | Privacy mode, Proton VPN, Tor Browser, Mullvad Browser, LibreWolf, Brave, KeePassXC, Signal, OnionShare |
+| Security | ClamAV scanner, Kali Linux tools in a separate container |
+| File transfer | `scp`, `ssh` and FileZilla |
+
+The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
+
+### Familiar jobs, free tools
+
+| On Windows you used | Here you use |
+|---|---|
+| Task Manager | **Mission Center** or System Monitor (Ctrl+Shift+Esc) |
+| HWiNFO, HWMonitor | **Mission Center**, `sensors` |
+| CPU-Z | **CPU-X** |
+| MSI Afterburner overlay | **MangoHud** |
+| Microsoft Office | **ONLYOFFICE** or **LibreOffice** |
+| Epic Games Launcher, GOG Galaxy | **Heroic** |
+| WinSCP | **FileZilla**, `scp` |
+| Hyper-V, VMware Workstation | **Virtual Machine Manager** |
+| Snipping Tool (Win+Shift+S) | **Spectacle** (Win+Shift+S) |
+| Event Viewer | `journalctl` (ask `how`) |
+
+## Privacy mode
+
+Turn it on from the welcome page or with `ujust privacy on`. It:
+
+- encrypts the lookups that show which sites you visit, using Quad9, which also blocks known malware sites
+- uses a different made-up hardware address on each Wi-Fi network
+- stops sending your PC's name to the router
+
+It doesn't hide your IP address. For that, use the VPN or Tor Browser.
+
+## Screenshots
+
+| Windows 11 style | Windows 10 style | Mac style |
+|---|---|---|
+| ![Windows 11 style](docs/screenshots/windows.jpg) | ![Windows 10 style](docs/screenshots/classic.jpg) | ![Mac style](docs/screenshots/mac.jpg) |
+
+These were taken in a test setup, not on an installed system.
+
+## How updates work
+
+- GitHub rebuilds the system every week with the newest kernel, drivers and security fixes.
+- Your PC downloads the new version in the background and switches to it the next time you restart.
+- The previous version stays on the disk. Pick it in the boot menu, or run `brh rollback`.
+- *Planned:* a fresh installer ISO on the 1st of every month, on the Releases page.
+
+## Compared with other systems
+
+| | Windows 11 | Bazzite | Linux Kodachi | Umbrapex OS |
+|---|---|---|---|---|
+| Made for | Everything | Gaming | Privacy | Gaming and privacy, for people new to Linux |
+| AMD and Nvidia | Install the driver yourself | Separate downloads | Not its focus | One download |
+| Desktop styles | One | KDE or GNOME | Its own | Windows 11, Windows 10 or Mac |
+| Privacy tools | Few | Install them yourself | VPN and Tor for all traffic | Optional, one click each |
+| Undo an update | Limited | Yes | No | Yes |
+
+[Bazzite](https://bazzite.gg) is the base this project builds on, and it does most of the hard work. If you already know Linux, use it directly. If staying anonymous matters more to you than games, [Kodachi](https://www.kodachi.cloud) is the better choice.
 
 ## What it can't do
 
-- Run games whose anti-cheat blocks Linux, such as Valorant, Fortnite, Call of Duty and Battlefield 6
-- Run HWiNFO against real hardware, because it needs a Windows driver
-- Use Windows-only hardware drivers or RGB and fan software
+- **Some online games.** Valorant, Fortnite, Call of Duty and Battlefield 6 block Linux. No Linux system can fix that. [Check your games here](https://areweanticheatyet.com).
+- **Older Nvidia cards.** You need an RTX or GTX 16-series card or newer.
+- **Windows-only drivers**, such as some RGB and fan control programs.
 
-## Build it
+## Requirements
 
-1. Put these files on the `main` branch of a GitHub repo. **Build image** starts by itself.
-2. Check that the finished package (Packages, on your profile) is public. Installed PCs need that to get updates.
-3. Run **Build installer ISO** from the Actions tab and pick your graphics card.
-4. Download the ISO from the finished run.
+A 64-bit Intel or AMD PC with UEFI, 8 GB of RAM (16 GB for games) and 64 GB of disk space.
 
-## Try it in VMware Workstation
+## Roadmap
 
-Guest type Fedora 64-bit, UEFI firmware, Secure Boot off, 4 or more cores, 12 GB of RAM, 80 GB of disk, 3D acceleration on. To test KVM inside it, also turn on "Virtualize Intel VT-x/EPT or AMD-V/RVI".
+See [ROADMAP.md](ROADMAP.md) for what's coming and in which version.
 
-A VM shows whether it installs, boots and looks right. It tells you nothing useful about game performance.
+## Help and credits
 
-## Dual boot with Windows 11
+Found a problem or have an idea? [Open an issue](https://github.com/esoheil-afk/paddock-os/issues).
 
-Do this only after it has worked in a VM.
+Built on [Bazzite](https://bazzite.gg), [Universal Blue](https://universal-blue.org), [Fedora](https://fedoraproject.org) and [KDE Plasma](https://kde.org). Umbrapex OS is an independent project and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia.
 
-1. Back up Windows and save your BitLocker recovery key. Changing Secure Boot or the boot order can make Windows ask for it.
-2. Use a second drive if you can. It keeps the two systems' boot files apart.
-3. Turn off Fast Startup in Windows.
-4. The installer adds the Universal Blue Secure Boot key. On the first restart choose "Enroll MOK" and enter `universalblue`: https://docs.bazzite.gg/sb
-
-## Rename it
-
-Change `distro.env`. Check the new name for trademark conflicts before publishing, and don't use "Windows" or "Mac" in it.
-
-## Tests
-
-`bash tests/run.sh`
+From the same author: [Rescue USB](https://github.com/esoheil-afk/rescue-usb), a Linux stick that repairs Windows and Linux PCs.
