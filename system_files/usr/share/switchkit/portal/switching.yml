@@ -61,7 +61,7 @@
         script: 'ujust install-winboat; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-benchmarks"
         title: 'Benchmarks'
-        description: 'FurMark and Unigine Superposition. A frame rate and temperature overlay, MangoHud, is already built in.'
+        description: 'FurMark, a graphics card stress test. A frame rate and temperature overlay, MangoHud, is already built in.'
         default: false
         script: 'ujust install-set benchmarks; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-files"

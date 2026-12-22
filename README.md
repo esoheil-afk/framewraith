@@ -45,7 +45,7 @@ $ how do I copy a file to another computer
 | Virtual machines | KVM with Virtual Machine Manager, UEFI and TPM, so Windows 11 can run in a window |
 | Office | ONLYOFFICE or LibreOffice, both open Word, Excel and PowerPoint files |
 | AI | Claude and ChatGPT desktop apps, set up in one click |
-| Hardware and benchmarks | Mission Center, CPU-X, sensors, FurMark, Unigine Superposition |
+| Hardware and benchmarks | Mission Center, CPU-X, sensors, FurMark |
 | Privacy | Privacy mode, Proton VPN, Tor Browser, Mullvad Browser, LibreWolf, Brave, KeePassXC, Signal, OnionShare |
 | Security | ClamAV scanner, Kali Linux tools in a separate container |
 | File transfer | `scp`, `ssh` and FileZilla |

@@ -34,7 +34,7 @@
  {"ask":"public ip vpn working check","cmd":"curl https://ifconfig.co","why":"Shows the address websites see. It should change when the VPN is on."},
  {"ask":"wifi networks list scan","cmd":"nmcli device wifi list","why":"Networks in range and their signal."},
  {"ask":"scan for viruses malware antivirus","cmd":"ujust install-set antivirus","why":"Installs ClamTk, which scans files you choose."},
- {"ask":"benchmark test speed performance","cmd":"ujust install-set benchmarks","why":"Installs graphics benchmarks."},
+ {"ask":"benchmark test speed performance","cmd":"ujust install-set benchmarks","why":"Installs FurMark, a graphics card stress test."},
  {"ask":"restart computer reboot","cmd":"systemctl reboot","why":"Restarts right away."},
  {"ask":"boot into windows dual boot","cmd":"boot-windows","why":"Restarts into Windows if it is installed."}
 ]

@@ -3,7 +3,7 @@
 set -euo pipefail
 declare -A sets=(
     [hardware]="io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x"
-    [benchmarks]="com.geeks3d.furmark com.unigine.Superposition"
+    [benchmarks]="com.geeks3d.furmark"
     [onlyoffice]="org.onlyoffice.desktopeditors"
     [libreoffice]="org.libreoffice.LibreOffice"
     [windows-apps]="com.usebottles.bottles"
