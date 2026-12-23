@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framewraith: a gaming Linux desktop for people leaving Windows</title>
+<meta name="description" content="A free gaming desktop that feels like Windows or a Mac. AMD, Intel and Nvidia drivers in one download, with privacy tools built in.">
+<meta property="og:title" content="Framewraith">
+<meta property="og:description" content="Leave Windows. Keep your games. A free gaming Linux desktop.">
+<meta property="og:image" content="https://framewraith.com/img/share.jpg">
+<meta property="og:url" content="https://framewraith.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav><a href="#look">Desktop</a><a href="#inside">What's inside</a><a href="#limits">Limits</a><a href="https://github.com/esoheil-afk/paddock-os">GitHub</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Leave Windows.<br>Keep your games.</h1>
+    <p>Framewraith is a free Linux desktop for gaming and everyday use. It looks the way you're used to, and it's built to stay out of your way.</p>
+    <p class="actions"><a class="button" href="https://github.com/esoheil-afk/paddock-os/releases">Get the test build</a><a class="quiet" href="#limits">What it can't do yet</a></p>
+    <p class="status">Under construction. Try it in a virtual machine or on a spare PC first.</p>
+  </div>
+</section>
+
+<section class="facts" aria-label="At a glance">
+  <div><h2>One download, any modern card</h2><p>AMD, Intel and Nvidia drivers are all inside. Swap cards and the right one is already there.</p></div>
+  <div><h2>Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in.</p></div>
+  <div><h2>Undo a bad update</h2><p>The last version stays on your disk. Restart into it if something breaks.</p></div>
+</section>
+
+<section id="look" class="look">
+  <div class="section-head"><h2>Pick the desktop you already know</h2><p>Switch any time. Your files, apps and wallpaper stay put.</p></div>
+  <div class="tabs" role="tablist" aria-label="Desktop styles">
+    <button role="tab" id="t-windows" aria-controls="shot" aria-selected="true" data-shot="windows" data-alt="Desktop with a centered taskbar">Windows 11 style</button>
+    <button role="tab" id="t-classic" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="classic" data-alt="Desktop with the start button on the left">Windows 10 style</button>
+    <button role="tab" id="t-mac" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="mac" data-alt="Desktop with a menu bar on top and a dock at the bottom">Mac style</button>
+  </div>
+  <div id="shot" class="bracket" role="tabpanel" aria-labelledby="t-windows"><img id="shot-img" src="img/windows.jpg" width="1600" height="900" alt="Desktop with a centered taskbar" loading="lazy"></div>
+</section>
+
+<section class="ask">
+  <div class="section-head"><h2>Never used Linux? Just ask.</h2><p>Type <code>how</code> and say what you want to do. It gives you the command and explains it. It works offline and never runs anything by itself.</p></div>
+  <div class="term">
+    <div class="chips" aria-label="Try a question">
+      <button data-q="0" aria-pressed="true">copy a file to another computer</button><button data-q="1" aria-pressed="false">undo an update</button><button data-q="2" aria-pressed="false">find out which graphics card I have</button><button data-q="3" aria-pressed="false">see how much memory is free</button>
+    </div>
+    <pre aria-live="polite"><span class="dim">$</span> how do I <span id="q">copy a file to another computer</span>
+
+  <b id="cmd">scp FILE USER@COMPUTER:/path/</b>
+  <span id="why">Copies FILE over an encrypted connection.</span></pre>
+  </div>
+</section>
+
+<section id="inside" class="inside">
+  <div class="section-head"><h2>What's inside</h2><p>The welcome page installs only what you choose, so the system stays small.</p></div>
+  <dl>
+    <div><dt>Windows programs</dt><dd>Double-click an <code>.exe</code>. It offers the Linux version, or runs the program with Wine.</dd></div>
+    <div><dt>Privacy</dt><dd>Encrypted DNS, Proton VPN's free plan, Tor Browser, Brave, LibreWolf and Mullvad Browser.</dd></div>
+    <div><dt>Virtual machines</dt><dd>KVM is built in, with everything a Windows 11 virtual machine needs.</dd></div>
+    <div><dt>Office</dt><dd>ONLYOFFICE or LibreOffice. Both open Word, Excel and PowerPoint files.</dd></div>
+    <div><dt>AI apps</dt><dd>One-click setup for the Claude and ChatGPT desktop apps.</dd></div>
+    <div><dt>Security</dt><dd>A virus scanner, plus Kali Linux tools kept in their own container.</dd></div>
+    <div><dt>Hardware</dt><dd>Mission Center, CPU-X, temperature sensors and FurMark.</dd></div>
+    <div><dt>File transfer</dt><dd><code>scp</code>, <code>ssh</code> and FileZilla.</dd></div>
+  </dl>
+</section>
+
+<section id="limits" class="limits">
+  <div class="section-head"><h2>Check this before you switch</h2></div>
+  <ul>
+    <li><strong>Some online games won't run.</strong> Valorant, Fortnite, Call of Duty and Battlefield 6 block Linux. <a href="https://areweanticheatyet.com">Look up your games</a>.</li>
+    <li><strong>Nvidia cards need to be recent.</strong> RTX or GTX 16-series and newer.</li>
+    <li><strong>Some Windows drivers have no Linux version,</strong> mostly RGB lighting and fan control software.</li>
+    <li><strong>It hasn't been proven on real PCs yet.</strong> If you test it, <a href="https://github.com/esoheil-afk/paddock-os/issues">tell us what happened</a>.</li>
+  </ul>
+  <p class="need"><strong>You need:</strong> a 64-bit Intel or AMD PC with UEFI, 8 GB of RAM (16 GB for games) and 64 GB of disk space.</p>
+</section>
+
+<section class="end">
+  <img src="img/logo.svg" alt="" width="88" height="88">
+  <h2>Fast, and hard to track.</h2>
+  <p>Free. No ads, no account.</p>
+  <p class="actions"><a class="button" href="https://github.com/esoheil-afk/paddock-os/releases">Get the test build</a><a class="quiet" href="https://github.com/esoheil-afk/paddock-os/blob/main/ROADMAP.md">See the roadmap</a></p>
+</section>
+</main>
+
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+<script src="site.js"></script>
+</body>
+</html>

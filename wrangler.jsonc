@@ -1,0 +1,7 @@
+{
+  // Publishes the site/ folder to framewraith.com through Cloudflare Workers.
+  "name": "framewraith",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "framewraith.com", "custom_domain": true }]
+}

@@ -11,6 +11,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - `framewraith` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `framewraith-live` is only the live session on the ISO.
 - The owner's Claude usage is limited. Don't poll builds. Schedule one check about 45 minutes later.
 - The project is Framewraith. Paddock OS and Umbrapex were earlier names: Paddock OS belongs to another distro, so never bring it back. The repo itself may still be called `paddock-os` until the owner renames it.
+- `site/` is the plain HTML website for framewraith.com. Cloudflare publishes it from `main` using `wrangler.jsonc`. Change it, push, and it updates.
 - Run `bash tests/run.sh` before every push.
 
 ## Not verified yet
