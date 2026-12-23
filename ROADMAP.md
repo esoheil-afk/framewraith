@@ -29,6 +29,7 @@ People pick one on the welcome page and can switch at any time.
 - [ ] **Privacy Tools** folder on the desktop
 - [ ] **Better car wallpaper:** a clean badge in place of the blur, a much darker building without the orange trim, and the car moved left to make room for the panels
 - [ ] A plain dark wallpaper without the car
+- [ ] **Keep Windows too:** a welcome page section with one button that adds Windows to the startup menu, and a plain guide for a second drive or a shared one
 
 ## 0.4: ready for other people
 
@@ -41,13 +42,35 @@ People pick one on the welcome page and can switch at any time.
 
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
 - [ ] VPN kill switch
+- [ ] **"Am I leaking?"** one click checks your IP address, DNS and browser, and explains the result in plain words
+- [ ] **"What's on my Wi-Fi?"** a friendly network scanner built on Nmap: every device by name, with anything unusual pointed out
+- [ ] Privacy score, with one fix at a time
+- [ ] Ask before an app goes online for the first time, using OpenSnitch
+- [ ] Clean hidden details (location, camera, author) from photos and files with a right click
+- [ ] Quick lock: one shortcut cuts the network, locks the screen and clears the clipboard. It never deletes files
+- [ ] A menu for the security lab, so its tools (Nmap, hashcat and others) open without typing. Also works from the USB stick, for checking a PC that runs Windows
 - [ ] Choose which apps go through the VPN, so games stay fast
 
 ## 0.6: moving from Windows
 
+- [ ] **"Can I switch?"** a small Windows program to run before installing anything. It reads your games, programs and hardware, then says what works, what needs a different app and what won't run
+- [ ] **Install from Windows without a USB stick,** next to Windows. Work with an existing open source project such as iGloo or hop, instead of starting over
 - [ ] Copy files, bookmarks and wallpaper from a Windows drive
+- [ ] Recognize hundreds of Windows installers and offer the right app (a few dozen today)
+- [ ] Turn a website into an app, for Microsoft 365, Teams and similar
+- [ ] OneDrive and Google Drive in the file manager
+- [ ] First week guide: short tips that show where the Windows things went
+- [ ] **"Fix it" button** for sound, Wi-Fi, Bluetooth, display and slow games. It says what it will change, and can undo it
 - [ ] Windows 11 virtual machine in one click
 - [ ] Older Nvidia cards (GTX 10-series and earlier)
+
+## 0.7: the gamer's control center
+
+- [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
+- [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet
+- [ ] Game mode: pauses updates and background work while you play
+- [ ] Benchmark before and after a change, with the results saved side by side
+- [ ] Swap an AMD card for an Nvidia one, or back, tested on real PCs
 
 ## 1.0 and later
 
@@ -55,3 +78,17 @@ People pick one on the welcome page and can switch at any time.
 - [ ] More of the small Windows tools people miss, rebuilt as native apps
 - [ ] **Join a Windows domain** and follow its group policies, using Samba and SSSD
 - [ ] **A small-office server edition** that hosts the domain itself, using Samba
+
+## Ideas we learned from
+
+We build on other people's work and say so. Licenses get checked before any code is reused.
+
+| Project | What it does well |
+|---|---|
+| [Linux Kodachi](https://www.kodachi.cloud) | Live status on the desktop, one place for privacy tools |
+| [Zorin OS](https://zorin.com/os/) | Suggesting the right app when you open a Windows installer |
+| [iGloo](https://github.com/gillesduif/igloo), [hop](https://github.com/Arjun-Ingole/hop) | Installing Linux from inside Windows, without a USB stick |
+| [Operese](https://codeberg.org/faketri/operese) | Moving files, settings and programs from Windows |
+| [LACT](https://github.com/ilya-zlobintsev/LACT) | Graphics card tuning for AMD, Nvidia and Intel |
+
+Something missing? [Tell us what keeps you on Windows](https://github.com/esoheil-afk/framewraith/issues).
