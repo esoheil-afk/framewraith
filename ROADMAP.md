@@ -17,10 +17,14 @@
 - [ ] First public release, then a new ISO every month
 - [ ] Signed system images
 - [ ] Own boot screen and login screen
-- [ ] Mirror for the ISO, so it downloads as one file
+- [ ] One ISO file to download, hosted on Cloudflare R2 (the workflow is ready, the account setup isn't)
 
 ## 0.4: privacy dashboard
 
+- [ ] **Live info on the wallpaper, like Kodachi:** public and local IP address, location, VPN and Tor status, DNS, processor, graphics card, memory, temperatures and network speed
+  - Sits on the right side, clear of the car, in the headlight green. The taskbar and start menu stay as they are
+  - One click hides the IP address and location, for people who stream or share their screen
+  - Public IP and location need an outside lookup, so the welcome page asks first
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
 - [ ] VPN kill switch
 - [ ] Choose which apps go through the VPN, so games stay fast

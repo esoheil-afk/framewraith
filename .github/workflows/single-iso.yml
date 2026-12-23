@@ -1,0 +1,37 @@
+name: Publish single ISO
+# Joins the newest release's parts and puts one ISO on Cloudflare R2.
+# Runs after every ISO build, or by hand. Does nothing until the three
+# R2 secrets exist. Keeps only the newest ISO, to stay in the free 10 GB.
+on:
+  workflow_run:
+    workflows: ["Build installer ISO"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_ENDPOINT_URL: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Join, check and upload
+        run: |
+          if [[ -z "$AWS_ACCESS_KEY_ID" ]]; then echo "R2 isn't set up yet. Nothing to do."; exit 0; fi
+          tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName --jq '.[0].tagName')
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY"
+          iso=$(basename ./*.sha256 .sha256)
+          for part in "$iso".part*; do cat "$part" >> "$iso"; rm "$part"; done
+          sha256sum --check "$iso.sha256"
+          aws configure set default.s3.multipart_chunksize 64MB
+          aws s3 cp "$iso" s3://framewraith/framewraith.iso --no-progress \
+            --content-type application/x-iso9660-image \
+            --content-disposition "attachment; filename=\"$iso\""
+          aws s3 cp "$iso.sha256" s3://framewraith/framewraith.iso.sha256 --content-type text/plain
