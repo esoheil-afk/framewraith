@@ -2,7 +2,7 @@
 (async () => {
   const box = document.getElementById('files');
   try {
-    const reply = await fetch('https://api.github.com/repos/esoheil-afk/paddock-os/releases?per_page=1');
+    const reply = await fetch('https://api.github.com/repos/esoheil-afk/framewraith/releases?per_page=1');
     const [release] = await reply.json();
     if (!release) {
       document.getElementById('files-note').textContent = 'The first build is on its way. Check back soon.';

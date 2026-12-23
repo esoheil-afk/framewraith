@@ -2,13 +2,13 @@
 
 # Framewraith: a gaming Linux desktop for people leaving Windows
 
-[![Build image](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml)
+[![Build image](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Latest build](https://img.shields.io/github/v/release/esoheil-afk/paddock-os?include_prereleases&label=download)](https://github.com/esoheil-afk/paddock-os/releases)
+[![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=download)](https://github.com/esoheil-afk/framewraith/releases)
 
 ![Framewraith desktop](docs/screenshots/windows.jpg)
 
-> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. Early test builds are on the [Releases page](https://github.com/esoheil-afk/paddock-os/releases). Items marked *planned* below don't exist yet.
+> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. Early test builds are on the [Releases page](https://github.com/esoheil-afk/framewraith/releases). Items marked *planned* below don't exist yet.
 
 **Framewraith is a free Linux system for gaming and everyday use that feels familiar from the first minute.** Pick a Windows or Mac style desktop, install your games, and keep your privacy, without having to learn Linux first.
 
@@ -92,7 +92,7 @@ These were taken in a test setup, not on an installed system.
 
 ## Quick start
 
-1. **Download** every file of the newest build from [Releases](https://github.com/esoheil-afk/paddock-os/releases). GitHub limits file sizes, so the ISO comes in parts.
+1. **Download** every file of the newest build from [Releases](https://github.com/esoheil-afk/framewraith/releases). GitHub limits file sizes, so the ISO comes in parts.
 2. **Join the parts** with the command in the release notes, then compare the result with the `.sha256` file.
 3. **Put it on a USB stick** (16 GB or more) with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or [Ventoy](https://www.ventoy.net). Or open the ISO in a virtual machine with UEFI, 4 cores, 12 GB of RAM and an 80 GB disk.
 4. **Start the PC from the stick** (usually F12, F11, F8 or Esc at power-on). You get a live desktop, so you can look around before installing.
@@ -145,7 +145,7 @@ See [ROADMAP.md](ROADMAP.md) for what's coming and in which version.
 
 ## Help and credits
 
-Found a problem or have an idea? [Open an issue](https://github.com/esoheil-afk/paddock-os/issues).
+Found a problem or have an idea? [Open an issue](https://github.com/esoheil-afk/framewraith/issues).
 
 Built on [Bazzite](https://bazzite.gg), [Universal Blue](https://universal-blue.org), [Fedora](https://fedoraproject.org) and [KDE Plasma](https://kde.org). Framewraith is an independent project and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia.
 
