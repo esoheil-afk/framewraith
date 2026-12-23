@@ -146,6 +146,16 @@ These are all good. Pick the one that fits you:
 
 A 64-bit Intel or AMD PC with UEFI, 8 GB of RAM (16 GB for games) and 64 GB of disk space.
 
+## Who makes this
+
+I'm Sam. I've worked in IT infrastructure since 2003, mostly servers, storage and virtualization, and I started Framewraith because I want people to have a real way off Windows.
+
+I decide what goes in, how it looks and what gets released, and I'm responsible for it. That's my car on the wallpaper, too.
+
+**I use AI, and I'd rather say so.** Claude writes much of the code and text here from my direction. The base isn't AI: it's Bazzite, Fedora and KDE, built by people over many years. Every line of Framewraith is public, automatic tests run before each build, and nothing gets called final until I've run it on real hardware.
+
+Prefer to check for yourself? Good. Read the code, and [tell me what's wrong](https://github.com/esoheil-afk/framewraith/issues). Help from people is very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for what's coming and in which version.
