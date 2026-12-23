@@ -29,6 +29,10 @@ People pick one on the welcome page and can switch at any time.
 - [ ] **Privacy Tools** folder on the desktop
 - [ ] **Better car wallpaper:** a clean badge in place of the blur, a much darker building without the orange trim, and the car moved left to make room for the panels
 - [ ] A plain dark wallpaper without the car
+- [ ] **No AI unless you ask for it**
+  - Firefox's own AI features off from the start. People can turn them back on in its settings
+  - Claude and ChatGPT move to an "Optional AI apps" folder: double-click to install, or use one command. Nothing from it is installed, running or suggested otherwise
+  - An automatic check that stops a build if an AI app gets in by default, including from the systems we build on
 - [ ] **Keep Windows too:** a welcome page section with one button that adds Windows to the startup menu, and a plain guide for a second drive or a shared one
 
 ## 0.4: ready for other people

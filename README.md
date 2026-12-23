@@ -21,6 +21,7 @@ No ads, no account needed, and no paid version.
 - **Ready for games.** Steam and Proton are built in, along with a frame rate and temperature overlay.
 - **Helps with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
 - **Privacy tools one click away.** Encrypted DNS, a free VPN, private browsers and a virus scanner.
+- **No AI pushed on you.** There's no built-in assistant, and nothing nags you to try one.
 - **Updates itself.** If an update breaks something, go back to the previous version.
 
 ## Why this one
@@ -53,7 +54,6 @@ $ how do I copy a file to another computer
 | Privacy | Privacy mode, Proton VPN, Tor Browser, Mullvad Browser, LibreWolf, Brave, KeePassXC, Signal, OnionShare |
 | Security | ClamAV scanner, Kali Linux tools in a separate container |
 | File transfer | `scp`, `ssh` and FileZilla |
-| AI apps | Optional. Claude and ChatGPT are only installed if you ask for them |
 
 The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
 
@@ -71,6 +71,19 @@ The bigger apps aren't preinstalled. The welcome page installs the ones you pick
 | Hyper-V, VMware Workstation | **Virtual Machine Manager** |
 | Snipping Tool (Win+Shift+S) | **Spectacle** (Win+Shift+S) |
 | Event Viewer | `journalctl` (ask `how`) |
+
+## No AI unless you ask for it
+
+Windows keeps adding Copilot and AI to more places. Framewraith doesn't come with an AI assistant, and it won't suggest one. The `how` command isn't AI either: it's a plain list of commands that works offline.
+
+If you do want one, it's your choice to install it:
+
+```
+ujust install-claude
+ujust install-chatgpt
+```
+
+Both are on the welcome page too, switched off until you pick them. *Planned for the next build:* Firefox's own AI features turned off from the start. For now, you can block them in Firefox's settings.
 
 ## Privacy mode
 
