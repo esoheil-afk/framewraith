@@ -38,6 +38,13 @@ systemctl enable libvirtd.socket
 systemctl enable vmtoolsd.service
 systemctl cat vmtoolsd.service | grep ConditionVirtualization=vmware
 
+# Nothing reports in. Fedora counts its installs once a week, without names. It
+# is harmless, but "we don't collect anything" should be true without a footnote.
+for unit in rpm-ostree-countme.timer rpm-ostree-countme.service; do
+    if systemctl cat "$unit" > /dev/null 2>&1; then systemctl mask "$unit"; fi
+done
+sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
+
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*

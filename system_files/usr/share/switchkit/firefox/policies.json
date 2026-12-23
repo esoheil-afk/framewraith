@@ -3,6 +3,8 @@
     "AIControls": {
       "Default": { "Value": "blocked", "Locked": false }
     },
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
     "FirefoxHome": {
       "SponsoredTopSites": false,
       "SponsoredStories": false,

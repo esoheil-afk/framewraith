@@ -15,7 +15,7 @@
         finish: { from: 95, to: 99,  text: "Finishing up" },
     };
     const SLIDES = [
-        ["Free, and it stays free", NAME + " costs nothing. No account, no subscription, no ads."],
+        ["Free, and it stays free", NAME + " costs nothing. No ads, no bloatware, no subscription. You sign in with a name and password that stay on this PC."],
         ["Your Windows habits still work", "Start menu, taskbar, Ctrl+Shift+Esc for the task manager, Windows+Shift+S for a screenshot."],
         ["Games", "Steam comes installed and runs many Windows games through Proton. Some online games block Linux with their anti-cheat, so check yours at areweanticheatyet.com."],
         ["One app for your RGB lights", "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards. No separate app for every brand. Install it from the welcome window."],
