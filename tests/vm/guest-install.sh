@@ -17,6 +17,7 @@ ignoredisk --only-use=nvme0n1
 clearpart --all --initlabel --drives=nvme0n1
 autopart
 rootpw --lock
+xconfig --startxonboot
 user --name=tester --password=tester1 --plaintext --groups=wheel
 KS
 setenforce 0

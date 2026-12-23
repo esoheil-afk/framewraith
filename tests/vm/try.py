@@ -51,7 +51,7 @@ class Machine:
             args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
                      "-device", "ide-cd,drive=cd0,bootindex=1"]
         args += credential("systemd.extra-unit.sktest.service", UNIT % script)
-        args += credential("systemd.unit-dropin.graphical.target", "[Unit]\nWants=sktest.service\n")
+        args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
         self.process = subprocess.Popen(args)
         time.sleep(3)
         self.qmp = socket.socket(socket.AF_UNIX)
