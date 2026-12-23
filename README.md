@@ -92,8 +92,8 @@ These were taken in a test setup, not on an installed system.
 
 ## Quick start
 
-1. **Download** every file of the newest build from [Releases](https://github.com/esoheil-afk/framewraith/releases). GitHub limits file sizes, so the ISO comes in parts.
-2. **Join the parts** with the command in the release notes, then compare the result with the `.sha256` file.
+1. **Download** the ISO from [framewraith.com/download](https://framewraith.com/download). It's one file.
+2. **Check it** against the [checksum](https://dl.framewraith.com/framewraith.iso.sha256) if you want to be sure it arrived complete. The same ISO is on [Releases](https://github.com/esoheil-afk/framewraith/releases) in parts, as a backup.
 3. **Put it on a USB stick** (16 GB or more) with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or [Ventoy](https://www.ventoy.net). Or open the ISO in a virtual machine with UEFI, 4 cores, 12 GB of RAM and an 80 GB disk.
 4. **Start the PC from the stick** (usually F12, F11, F8 or Esc at power-on). You get a live desktop, so you can look around before installing.
 5. **Install** from the icon on the desktop. With Secure Boot on, the first restart shows a blue screen: choose **Enroll MOK** and type `universalblue`.

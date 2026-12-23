@@ -17,7 +17,7 @@
 - [ ] First public release, then a new ISO every month
 - [ ] Signed system images
 - [ ] Own boot screen and login screen
-- [ ] One ISO file to download, hosted on Cloudflare R2 (the workflow is ready, the account setup isn't)
+- [x] One ISO file to download, hosted on Cloudflare R2
 
 ## 0.4: privacy dashboard
 

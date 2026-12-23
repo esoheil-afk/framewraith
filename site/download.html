@@ -24,14 +24,17 @@
 <section>
   <h1>Download</h1>
   <p class="lead">This is an early test build. It hasn't been proven on real PCs, so use a virtual machine or a spare PC, and don't put it on a computer with files you can't lose.</p>
-  <div class="bracket files" id="files"><p id="files-note">Loading the newest build. If nothing shows up, <a href="https://github.com/esoheil-afk/framewraith/releases">get it from GitHub</a>.</p></div>
+  <div class="bracket files">
+    <h2 id="build">Framewraith</h2>
+    <p>One ISO file, for AMD, Intel and Nvidia graphics.</p>
+    <p class="actions"><a class="button" href="https://dl.framewraith.com/framewraith.iso">Download the ISO<span id="size"></span></a></p>
+  </div>
 </section>
 <section>
-  <h2>1. Join the parts</h2>
-  <p>GitHub limits file sizes, so the ISO comes in pieces. Download every <code>.part</code> file into one empty folder, open a terminal there, and run the line for your system.</p>
-  <h3>Windows (Command Prompt)</h3><pre id="join-win">copy /b file.part1+file.part2 framewraith.iso</pre>
-  <h3>Linux or Mac</h3><pre id="join-nix">cat file.part* &gt; framewraith.iso</pre>
-  <h3>Check it</h3><p>The result should match the text inside the <code>.sha256</code> file.</p><pre id="check">certutil -hashfile framewraith.iso SHA256</pre>
+  <h2>1. Check the download</h2>
+  <p>Optional, but it tells you the file arrived complete. In Windows, open Command Prompt in your Downloads folder and run this. The result should match <a href="https://dl.framewraith.com/framewraith.iso.sha256">this checksum</a>.</p>
+  <pre id="check">certutil -hashfile framewraith.iso SHA256</pre>
+  <p>If the download link doesn't work, the same ISO is on <a href="https://github.com/esoheil-afk/framewraith/releases">GitHub</a>, split into parts.</p>
 </section>
 <section>
   <h2>2. Try it in a virtual machine</h2>
