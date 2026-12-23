@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Virtual machine clipboard
+Exec=/usr/libexec/switchkit/vm-clipboard
+Terminal=false
+NoDisplay=true

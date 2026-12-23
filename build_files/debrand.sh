@@ -44,9 +44,15 @@ about="$ROOT/etc/xdg/kcm-about-distrorc"
 if [[ -f "$about" ]]; then
     sed -i 's|^LogoPath=.*|LogoPath=/usr/share/switchkit/art/logo.svg|' "$about"
 fi
-find "$ROOT/usr/share/ublue-os/motd" -name '*.md' -exec sed -i \
-    -e "s/Welcome to Bazzite/Welcome to $DISTRO_NAME/" \
-    -e "s|https://issues.bazzite.gg/|${PROJECT_URL:-https://github.com/esoheil-afk/framewraith}/issues|" {} + 2> /dev/null || true
+# The message in a new terminal window: our commands and links.
+url="${PROJECT_URL:-https://github.com/esoheil-afk/framewraith}"
+motd="$ROOT/usr/share/ublue-os/motd"
+if [[ -d "$motd" ]]; then
+    sed -e "s/@DISTRO@/$DISTRO_NAME/g" -e "s|@URL@|$url|g" "$BRAND/motd.md" |
+        tee "$motd/template.md" > "$motd/template.sv.md"
+    # shellcheck disable=SC2016
+    echo 'export MOTD_FORCE_THEME="${MOTD_FORCE_THEME:-green}"' >> "$motd/env.sh"
+fi
 
 # Steam opened by itself at the first login, before people had seen anything.
 rm -f "$ROOT/etc/skel/.config/autostart/steam.desktop"

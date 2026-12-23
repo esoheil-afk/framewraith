@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Copy and paste out of a VMware virtual machine. VMware's tools only see the
+# older X11 clipboard, and new Linux apps use the Wayland one. This hands text
+# from one to the other. It does nothing on a real PC.
+set -uo pipefail
+[[ "$(systemd-detect-virt --vm)" == vmware && -n "${WAYLAND_DISPLAY:-}" ]] || exit 0
+
+if [[ "${1:-}" == --copy ]]; then
+    text="$(cat; printf x)"; text="${text%x}"
+    # Passwords from password managers stay inside the virtual machine.
+    [[ "${CLIPBOARD_STATE:-}" != sensitive && -n "$text" ]] || exit 0
+    old="$(timeout 2 xclip -selection clipboard -out 2> /dev/null; printf x)"
+    [[ "${old%x}" == "$text" ]] || printf %s "$text" | xclip -selection clipboard -in
+    exit 0
+fi
+exec wl-paste --type text --watch "$0" --copy

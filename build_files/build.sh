@@ -22,11 +22,21 @@ dnf5 install -y \
     openssh-clients \
     inxi \
     conky \
+    wl-clipboard \
+    xclip \
+    open-vm-tools-desktop \
+    qemu-guest-agent \
+    spice-vdagent \
     lm_sensors \
     smartmontools
 
 # Socket activation: libvirt uses no resources until someone opens a VM.
 systemctl enable libvirtd.socket
+
+# Tools for running inside VMware or KVM come along on every PC, but only start
+# when the system finds itself in a virtual machine.
+systemctl enable vmtoolsd.service
+systemctl cat vmtoolsd.service | grep ConditionVirtualization=vmware
 
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
@@ -87,10 +97,19 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
     kver="$(rpm -q --qf '%{evr}.%{arch}' kernel)"
     cp /usr/lib/os-release /tmp/os-release
     sed -Ei '/^((OSTREE_)?(IMAGE_)?VERSION|PRETTY_NAME|BUILD_ID|BOOTLOADER_NAME|IMAGE_ID)=/d' /usr/lib/os-release
+    # The startup file held every Nvidia driver and its firmware, which is the
+    # largest part and loads just as well from the disk a moment later. The PC
+    # has to read and unpack all of this file before anything shows on screen.
+    ls -l "/usr/lib/modules/$kver/initramfs.img"
+    cat /usr/lib/dracut/dracut.conf.d/99-nvidia.conf || true
+    echo 'omit_drivers+=" nvidia nvidia_drm nvidia_modeset nvidia_uvm nvidia_peermem nouveau nova_core "' \
+        > /usr/lib/dracut/dracut.conf.d/99-nvidia.conf
     DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$kver" --reproducible \
         --add fido2 -f "/usr/lib/modules/$kver/initramfs.img"
     cat /tmp/os-release > /usr/lib/os-release
     chmod 0600 "/usr/lib/modules/$kver/initramfs.img"
+    ls -l "/usr/lib/modules/$kver/initramfs.img"
+    lsinitrd "/usr/lib/modules/$kver/initramfs.img" | sort -rnk5 | sed -n 1,40p  # the largest files in it
     # Without this a system can't find its own files and never starts.
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
 fi
