@@ -25,7 +25,8 @@ People pick one on the welcome page and can switch at any time.
   - No blank icons on the desktop or taskbar
 - [ ] **A faster install,** the top priority. Copying the system took more than 30 minutes in a virtual machine on the first try
   - Time every step on a virtual machine and on a real PC, and write the results in the test log
-  - Try putting the system on the ISO ready to copy, instead of unpacking and filing 258 layers one by one
+  - Try putting the system on the ISO ready to copy, instead of unpacking and filing 258 layers one by one. A [Bazzite prototype](https://github.com/ublue-os/bazzite/issues/6460) does this. Its ISO is bigger: 12.58 GiB instead of 8.61 GiB
+  - Watch a [change in bootc](https://github.com/bootc-dev/bootc/pull/2763) that stops forcing some files to disk one by one during installs
   - Stop the desktop from using the processor while the install runs
 - [ ] **An install screen people can trust**
   - A real progress bar from the number of layers finished: "Copying Framewraith to your disk. Part 88 of 258. About 16 minutes left"

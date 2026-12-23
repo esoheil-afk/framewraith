@@ -46,3 +46,5 @@ Tested by Sam. Host: Windows 11 laptop, Intel Core i5-12500H. Virtual machine: 4
 | 2 | Both off | About 0.36 GB a minute in the first 5 minutes | Running |
 
 Both settings changed at once, so we don't know how much each one helped.
+
+The laptop had Windows' Memory Integrity on, so VMware ran on top of the Windows hypervisor (`Monitor Mode: ULM` in `vmware.log`). That mode is known to be slow. Expect a different time on a real PC.
