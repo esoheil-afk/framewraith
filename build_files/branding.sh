@@ -47,6 +47,14 @@ jq --arg name "$IMAGE_NAME" --arg vendor "$IMAGE_VENDOR" --arg tag "$IMAGE_TAG" 
 cat "$tmp" > "$INFO"
 rm -f "$tmp"
 
+# The PC's own startup list (the F12 menu) takes its name from this file.
+RELEASE="$ROOT/etc/system-release"
+if [[ -f "$RELEASE" ]]; then
+    text="$(sed "s/^.* release /$DISTRO_NAME release /" "$RELEASE")"
+    rm -f "$RELEASE"
+    echo "$text" > "$RELEASE"
+fi
+
 ABOUT="$ROOT/etc/xdg/kcm-about-distrorc"
 if [[ -f "$ABOUT" ]]; then
     sed -i -e "s|^Name=.*|Name=${DISTRO_NAME}|" -e "s|^Website=.*|Website=${HOME_URL}|" "$ABOUT"

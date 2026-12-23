@@ -14,8 +14,8 @@ Tested by Sam. Host: Windows 11 laptop, Intel Core i5-12500H. Virtual machine: 4
 | Reaches the desktop | Yes, about 3 minutes after the start menu |
 | Wallpaper and taskbar | Show up. Some icons are blank |
 | Sees the virtual disk | Yes, 80 GB |
-| Installs and restarts | Second install running, see below |
-| Welcome page after login | Not tested yet on an installed system |
+| Installs and restarts | Yes, after about an hour and a half |
+| Welcome page after login | Yes. All three desktop styles work. It still said "Bazzite Portal" |
 | No AI by default | Not tested yet on an installed system. The welcome page lists the Claude and ChatGPT installers |
 
 ### What we found
@@ -43,8 +43,23 @@ Tested by Sam. Host: Windows 11 laptop, Intel Core i5-12500H. Virtual machine: 4
 | Try | Settings | Copy speed | Result |
 |---|---|---|---|
 | 1 | 3D on, side channel mitigations on | About 0.25 GB a minute | Stopped by hand after about 40 minutes, still copying |
-| 2 | Both off | About 0.36 GB a minute in the first 5 minutes | Running |
+| 2 | Both off | About 0.36 GB a minute in the first 5 minutes | Finished in about 1 hour 30 minutes. The copy alone took 45 |
 
 Both settings changed at once, so we don't know how much each one helped.
 
 The laptop had Windows' Memory Integrity on, so VMware ran on top of the Windows hypervisor (`Monitor Mode: ULM` in `vmware.log`). That mode is known to be slow. Expect a different time on a real PC.
+
+### Startup
+
+The installed 0.2 took about 4 minutes from restart to the login screen, about 2 of them on a black screen with nothing but "Booting". The first start also prepared the system a second time and restarted by itself, to add one Bluetooth setting.
+
+## 0.3 test build 1, automatic test on GitHub, December 23, 2026
+
+No person has tried this one. GitHub installed it in its own virtual machine, which is faster than the laptop above, so the times can't be compared directly.
+
+| Check | Result |
+|---|---|
+| Starts from the ISO | Yes. The first window was up within 48 seconds |
+| Installs | Yes, in 4 minutes 12 seconds |
+| ISO size | 8.4 GB (0.2 was 8.9 GB) |
+| Starts after the install | It started, but only to a text login. The test installs without a window, and that makes the installer pick text mode. Being tested again |

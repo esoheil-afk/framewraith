@@ -4,7 +4,17 @@
     --brand-default: #0b7d50;
     --brand-default-dark: #086040;
 }
-#anaconda-header-title h1::after {
+/* The bar on top: dark, with one green line. */
+#anaconda-header-bar { background: #0e1216 !important; border-bottom: 2px solid #2fe39b; }
+.anaconda, .pf-v6-theme-dark {
+    --pf-t--global--color--brand--default: #2fe39b;
+    --pf-t--global--color--brand--hover: #6df0ba;
+    --pf-t--global--color--brand--clicked: #6df0ba;
+    --pf-t--global--text--color--on-brand--default: #06140e;
+    --pf-t--global--text--color--on-brand--hover: #06140e;
+    --pf-t--global--text--color--on-brand--clicked: #06140e;
+}
+h1#anaconda-header-title::after, #anaconda-header-title h1::after {
     content: "@VERSION@";
     display: block;
     font-size: 0.8rem;

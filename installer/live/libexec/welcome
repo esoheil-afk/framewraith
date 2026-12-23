@@ -1,19 +1,83 @@
-#!/usr/bin/env bash
-# The first window on the live desktop.
-# shellcheck source=/dev/null
-source /etc/os-release
-yad --center --on-top --no-escape --undecorated --borders=28 --width=560 \
-    --image=/usr/share/switchkit/art/logo-f.svg --title="$NAME" \
-    --buttons-layout=center --button="Try it first:0" --button="Repair the startup menu:20" \
-    --button="Install $NAME:10" \
-    --text="<span size='x-large' weight='bold'>Welcome to $NAME</span>
+#!/usr/bin/env python3
+"""The first window on the live desktop: install it, or look around first."""
+import os
+import subprocess
 
-$NAME is <b>not installed yet</b>. It is running from the ISO, and your disk hasn't been touched.
+import gi
 
-<b>Install</b> puts it on this PC. You choose the disk and confirm before anything is erased.
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 
-<b>Try it first</b> closes this window so you can look around. Games and speed are better once it is installed. The install icon stays on the desktop."
-case $? in
-    10) liveinst & disown ;;
-    20) /usr/bin/bootloader_restore & disown ;;
-esac
+CSS = b"""
+window { background: #0b1013; color: #d5dfe5; border-radius: 14px; border: 1px solid #26313a; }
+.title { font-size: 27px; font-weight: 800; color: #eef3f5; }
+.text { font-size: 16px; color: #b6c4cc; }
+.note { font-size: 16px; color: #eef3f5; background: #123227; border-radius: 8px; padding: 11px 15px; }
+button { border-radius: 8px; padding: 12px 18px; font-size: 16px; font-weight: 700; background: #1c2a30; color: #eef3f5; }
+button:hover { background: #26383f; }
+button.main { background: #2fe39b; color: #06140e; }
+button.main:hover { background: #6df0ba; }
+button.quiet { background: transparent; color: #8fa1ab; font-weight: 400; font-size: 14px; padding: 6px; }
+button.quiet:hover { color: #eef3f5; }
+"""
+LOGO = os.environ.get("SWITCHKIT_LOGO", "/usr/share/switchkit/art/logo-f.svg")
+
+
+def name():
+    with open("/etc/os-release", encoding="utf-8") as f:
+        pairs = dict(line.strip().split("=", 1) for line in f if "=" in line)
+    return os.environ.get("SWITCHKIT_NAME") or pairs.get("NAME", "Linux").strip('"')
+
+
+def label(text, css):
+    out = Gtk.Label(label=text, wrap=True, xalign=0, max_width_chars=52)
+    out.add_css_class(css)
+    return out
+
+
+class First(Adw.Application):
+    def do_activate(self):
+        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        distro = name()
+        window = Gtk.ApplicationWindow(application=self, title=f"Welcome to {distro}", resizable=False, decorated=False)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
+                      margin_top=30, margin_bottom=22, margin_start=34, margin_end=34)
+        logo = Gtk.Image.new_from_file(LOGO)
+        logo.set_pixel_size(76)
+        logo.set_halign(Gtk.Align.START)
+        box.append(logo)
+        box.append(label(f"Welcome to {distro}", "title"))
+        box.append(label("It's running from the ISO. Nothing has been installed, and your disk hasn't been touched.", "note"))
+        box.append(label("Installing lets you choose the disk, and you confirm before anything is erased. "
+                         "Games and speed are better once it's installed.", "text"))
+
+        def button(text, css, command):
+            out = Gtk.Button(label=text)
+            if css:
+                out.add_css_class(css)
+
+            def clicked(_button):
+                if command:
+                    subprocess.Popen(command, start_new_session=True)
+                self.quit()
+            out.connect("clicked", clicked)
+            return out
+
+        row = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
+        install = button(f"Install {distro}", "main", ["liveinst"])
+        row.append(install)
+        row.append(button("Try it first", None, None))
+        box.append(row)
+        box.append(button("Repair the startup menu of an installed system", "quiet", ["/usr/bin/bootloader_restore"]))
+        window.set_child(box)
+        window.set_default_widget(install)
+        window.present()
+        install.grab_focus()
+
+
+First(application_id="io.github.switchkit.First").run(None)

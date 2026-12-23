@@ -7,6 +7,7 @@ source "$here/names"   # DISTRO_NAME, VERSION_TEXT, SUPPORT_URL
 
 # --- Fast install ------------------------------------------------------------
 install -d /usr/libexec/switchkit-live
+python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'  # the first window needs these
 install -m 0755 "$here"/libexec/* "$here/fastcopy" /usr/libexec/switchkit-live/
 task="$(python3 -c 'import pyanaconda.modules.payloads.payload.rpm_ostree as m; print(m.__path__[0])')/installation.py"
 python3 "$here/patch-anaconda.py" "$task"
@@ -52,7 +53,7 @@ done
 # Steam and the app store aren't on the ISO's desktop, which left blank icons.
 layout=/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
 grep -q '^tasks.writeConfig("launchers"' "$layout"
-sed -i 's|^tasks.writeConfig("launchers".*|tasks.writeConfig("launchers", ["applications:liveinst.desktop", "preferred://filemanager", "preferred://browser", "applications:org.kde.konsole.desktop"])|' "$layout"
+sed -i 's|^tasks.writeConfig("launchers".*|tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser", "applications:org.kde.konsole.desktop"])|' "$layout"
 
 # Loading screen, for the ISO only. The initramfs was built earlier, so this
 # has to happen before it: see prepare.sh, which copies the picture in place.
