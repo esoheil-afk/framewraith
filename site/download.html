@@ -62,13 +62,23 @@
     <li><strong>Disk file:</strong> don't change anything, click <strong>Next</strong>.</li>
     <li><strong>Ready to create:</strong> click <strong>Finish</strong>.</li>
   </ol>
-  <h3>Two settings before you start it</h3>
-  <p>Select the new virtual machine, then open <strong>VM</strong>, <strong>Settings</strong>.</p>
+  <h3>Before you start it: switch it to UEFI</h3>
+  <p><strong>Don't skip this one.</strong> VMware picks BIOS by default, and Framewraith only starts with UEFI.</p>
   <ol>
-    <li><strong>Hardware</strong> tab, <strong>Display</strong>: tick <strong>Accelerate 3D graphics</strong>.</li>
-    <li><strong>Options</strong> tab, <strong>Advanced</strong>: set the firmware type to <strong>UEFI</strong> and leave <strong>Secure Boot</strong> unticked.</li>
+    <li>Select the new virtual machine. It has to be powered off.</li>
+    <li>Open <strong>VM</strong>, <strong>Settings</strong>, and click the <strong>Options</strong> tab at the top.</li>
+    <li>Click <strong>Advanced</strong>, the last item in the list.</li>
+    <li>Under <strong>Firmware type</strong>, choose <strong>UEFI</strong>. Leave <strong>Enable secure boot</strong> unticked. The warning there is about systems that are already installed, so you can ignore it.</li>
+    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and check that <strong>Accelerate 3D graphics</strong> is ticked. A note about graphics memory is normal.</li>
+    <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
-  <p>Click <strong>OK</strong>, then start it.</p>
+  <h3>Messages you may see</h3>
+  <ul>
+    <li><strong>"Side channel mitigations":</strong> not an error. Tick <strong>Do not show this hint again</strong> and click <strong>OK</strong>.</li>
+    <li><strong>"Removable Devices":</strong> VMware is listing things like your webcam. You don't need them. Tick the same box and click <strong>OK</strong>.</li>
+    <li><strong>"Install Fedora 64-bit" in a yellow bar:</strong> normal, because you picked Fedora in the list. Click <strong>I Finished Installing</strong> once Framewraith is installed.</li>
+    <li><strong>"Network boot" or "PXE":</strong> it didn't start from the ISO file. Power it off and check that the firmware type is <strong>UEFI</strong>. Then, on the <strong>Hardware</strong> tab under <strong>CD/DVD</strong>, check that the Framewraith file is selected and <strong>Connect at power on</strong> is ticked.</li>
+  </ul>
   <p>It shows you the desktop and the apps. It won't show how games perform, because it can't use your real graphics card.</p>
   <p><strong>Like it?</strong> When the final version is out, a second drive lets you keep Windows and use both.</p>
 </section>
