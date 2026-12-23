@@ -37,6 +37,9 @@ People pick one on the welcome page and can switch at any time.
 - [ ] **Clock:** seconds, plus 12-hour time and US dates for people in the US
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
   - Live panels down the right side of the wallpaper, in the headlight green
+  - Same layout as the info panel on [Rescue USB](https://github.com/esoheil-afk/rescue-usb): dark see-through box, colored section titles with a line, usage bars. It replaces the plain text list on the live desktop
+  - Processor details: model, code name, year, chip process, stepping, cores and threads, from a small list that works offline
+  - Measured before it ships: a hard limit on memory and processor use, and nothing hidden behind it when a game runs
   - Network: public and local IP address, location, VPN and Tor status, DNS, hardware (MAC) address, speed
   - PC: processor, graphics card, memory, temperatures
   - A dock with the privacy and security tools, grouped by job. The Windows-style taskbar and start menu stay
@@ -59,6 +62,7 @@ People pick one on the welcome page and can switch at any time.
   - Remote help: AnyDesk, TeamViewer and RustDesk
   - Google Chrome, Steam, Spotify and OBS
   - VLC and a 7-Zip style archive tool come preinstalled, so they are ready from the start
+- [ ] **First install on real hardware,** next to Windows on a gaming laptop with an Nvidia card: graphics driver, Wi-Fi, sound, sleep, Steam, and one real game
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
