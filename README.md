@@ -1,4 +1,4 @@
-<img src="system_files/usr/share/switchkit/art/logo.svg" alt="Framewraith logo" width="96">
+<img src="docs/logo.svg" alt="Framewraith logo" width="96">
 
 # Framewraith: a gaming Linux desktop for people leaving Windows
 
@@ -15,6 +15,8 @@
 The name: **frame** as in frame rate, **wraith** as in a ghost. Fast, and hard to track.
 
 No ads, no account needed, and no paid version.
+
+**Also by Sam:** [Rescue USB](https://github.com/esoheil-afk/rescue-usb), a free stick that scans and repairs PCs that won't start.
 
 - **AMD, Intel and Nvidia drivers built in.** Swap your graphics card and the right driver is already there.
 - **Looks the way you're used to.** Windows 11, Windows 10 or Mac style, and you can switch any time.
