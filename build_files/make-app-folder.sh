@@ -22,6 +22,7 @@ app "Slack" slack system-software-install
 app "Signal" signal system-software-install
 app "AnyDesk" anydesk system-software-install
 app "RustDesk" rustdesk system-software-install
+app "Brave" brave system-software-install
 app "Google Chrome" chrome system-software-install
 app "Spotify" spotify system-software-install
 app "OBS Studio" obs system-software-install

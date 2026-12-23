@@ -40,7 +40,7 @@ sed -i -e 's/#0047ab/#2fe39b/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/brandi
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
 # These belong on an installed system. Here they hide the install window.
-rm -f /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
+rm -f /etc/xdg/autostart/switchkit-welcome.desktop /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
 rm -rf "/etc/skel/Desktop/Get your Windows apps"
 icon=/usr/share/switchkit/art/logo-f.svg
 for f in /usr/share/applications/liveinst.desktop /usr/share/applications/anaconda.desktop; do

@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""The welcome window. Its text and buttons live in welcome/pages.json.
+
+  switchkit-welcome           open it
+  switchkit-welcome --login   open it, unless the person turned that off
+"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gtk  # noqa: E402
+
+SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "switchkit"
+OFF = CONFIG / "welcome-off"
+
+CSS = b"""
+window { background: #0b1013; color: #d5dfe5; }
+.side { background: #070b0d; padding: 22px 12px 16px; }
+.brand { font-size: 20px; font-weight: 800; color: #eef3f5; }
+.version, .hint { color: #8fa1ab; font-size: 13px; }
+.side list { background: transparent; }
+.side row { border-radius: 8px; padding: 10px 14px; margin-bottom: 3px; font-size: 16px; }
+.side row:hover { background: #141c20; }
+.side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
+.page { padding: 34px 38px; }
+.title { font-size: 29px; font-weight: 800; color: #eef3f5; }
+.lead { font-size: 16px; color: #a9bac3; }
+.section { font-size: 17px; font-weight: 700; color: #eef3f5; margin-top: 10px; }
+.card { background: #121a1e; border-radius: 10px; padding: 15px 18px; }
+.card-title { font-size: 17px; font-weight: 700; color: #eef3f5; }
+.card-text { font-size: 15px; color: #a9bac3; }
+button.go { background: #1c2a30; color: #eef3f5; border-radius: 7px; padding: 7px 16px; font-weight: 600; }
+button.go:hover, button.go:focus-visible { background: #2fe39b; color: #07130e; }
+button.tile { background: #121a1e; border-radius: 10px; padding: 10px; border: 2px solid transparent; }
+button.tile:hover, button.tile:focus-visible { border-color: #2fe39b; }
+.tile-label { font-size: 15px; color: #d5dfe5; margin-top: 6px; }
+switch:checked { background: #1fae76; }
+"""
+
+
+def pages():
+    return json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8"))["pages"]
+
+
+def command(item):
+    if item.get("install"):
+        return f"/usr/libexec/switchkit/install-window ujust install-set {item['install']}"
+    return item.get("run", "")
+
+
+def start(item):
+    subprocess.Popen(["bash", "-c", command(item)], start_new_session=True)
+
+
+def label(text, css, wrap=True):
+    out = Gtk.Label(label=text, xalign=0, wrap=wrap)
+    out.add_css_class(css)
+    return out
+
+
+def names():
+    try:
+        pairs = dict(line.split("=", 1) for line in Path("/etc/os-release").read_text().splitlines() if "=" in line)
+    except OSError:
+        pairs = {}
+    name = os.environ.get("SWITCHKIT_NAME") or pairs.get("NAME", "Linux").strip('"')
+    pretty = os.environ.get("SWITCHKIT_PRETTY") or pairs.get("PRETTY_NAME", "").strip('"')
+    return name, pretty.replace(name, "Version").strip()
+
+
+def card(item):
+    box = Gtk.Box(spacing=18)
+    box.add_css_class("card")
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, hexpand=True, valign=Gtk.Align.CENTER)
+    words.append(label(item["title"], "card-title"))
+    words.append(label(item["text"], "card-text"))
+    box.append(words)
+    text = item.get("button", "Install")
+    if text:
+        button = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
+        button.add_css_class("go")
+        button.connect("clicked", lambda _b: start(item))
+        button.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
+        box.append(button)
+    return box
+
+
+def tile(item):
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome" / item["image"]))
+    picture.set_size_request(200, 112)
+    box.append(picture)
+    text = label(item["label"], "tile-label")
+    text.set_xalign(0.5)
+    text.set_justify(Gtk.Justification.CENTER)
+    box.append(text)
+    button = Gtk.Button(child=box, valign=Gtk.Align.START)
+    button.add_css_class("tile")
+    button.connect("clicked", lambda _b: start(item))
+    return button
+
+
+def build_page(data):
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    box.add_css_class("page")
+    box.append(label(data["title"], "title"))
+    box.append(label(data["text"], "lead"))
+    for section in data.get("sections", []):
+        box.append(label(section["title"], "section"))
+        row = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
+                          column_spacing=12, row_spacing=12, homogeneous=True)
+        for item in section["tiles"]:
+            row.append(tile(item))
+        box.append(row)
+    for item in data.get("cards", []):
+        box.append(card(item))
+    return Gtk.ScrolledWindow(child=box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+
+
+class Welcome(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id="io.github.switchkit.Welcome")
+
+    def do_activate(self):
+        if self.props.active_window:
+            self.props.active_window.present()
+            return
+        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        name, version = names()
+        window = Gtk.ApplicationWindow(application=self, title=f"{name} Welcome",
+                                       default_width=1020, default_height=720)
+        stack = Gtk.Stack(hexpand=True, vexpand=True)
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        side.add_css_class("side")
+        side.set_size_request(220, -1)
+        logo = Gtk.Image.new_from_file(str(SHARE / "art/logo-f.svg"))
+        logo.set_pixel_size(64)
+        logo.set_halign(Gtk.Align.START)
+        logo.set_margin_start(12)
+        side.append(logo)
+        for text, css in ((name, "brand"), (version, "version")):
+            line = label(text, css)
+            line.set_margin_start(14)
+            side.append(line)
+        menu = Gtk.ListBox(margin_top=18, vexpand=True)
+        for data in pages():
+            stack.add_named(build_page(data), data["name"])
+            row = Gtk.ListBoxRow(child=Gtk.Label(label=data["name"], xalign=0))
+            row.page = data["name"]
+            menu.append(row)
+        menu.connect("row-selected", lambda _m, row: row and stack.set_visible_child_name(row.page))
+        menu.select_row(menu.get_row_at_index(0))
+        side.append(menu)
+
+        again = Gtk.Box(spacing=10, margin_start=14)
+        show = Gtk.Switch(active=not OFF.exists(), valign=Gtk.Align.CENTER)
+        show.connect("notify::active", self.remember)
+        again.append(show)
+        again.append(label("Show at login", "hint"))
+        side.append(again)
+
+        body = Gtk.Box()
+        body.append(side)
+        body.append(stack)
+        window.set_child(body)
+        window.present()
+        first = os.environ.get("SWITCHKIT_PAGE")
+        if first:
+            menu.select_row(menu.get_row_at_index([p["name"] for p in pages()].index(first)))
+
+    @staticmethod
+    def remember(switch, _property):
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        if switch.get_active():
+            OFF.unlink(missing_ok=True)
+        else:
+            OFF.touch()
+
+
+if __name__ == "__main__":
+    if "--login" in sys.argv and OFF.exists():
+        sys.exit(0)
+    sys.exit(Welcome().run([sys.argv[0]]))

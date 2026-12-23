@@ -48,9 +48,9 @@ fi
 page="$(command -v yafti_gtk.py || true)"
 if [[ -z "$ROOT" ]]; then
     grep -q "Bazzite Portal" "$page" || echo "The welcome page's title moved. Check it in the test pictures." >&2
-    sed -i "s/Bazzite Portal/$DISTRO_NAME Welcome/g" "$page"
+    sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g" "$page"
     find /usr/share/yafti /usr/share/metainfo /usr/lib/python3*/site-packages -type f \( -name '*.yml' -o -name '*.py' -o -name '*.xml' \) \
-        -exec grep -lZ "Bazzite Portal" {} + 2> /dev/null | xargs -0r sed -i "s/Bazzite Portal/$DISTRO_NAME Welcome/g"
+        -exec grep -lZ "Bazzite Portal" {} + 2> /dev/null | xargs -0r sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g"
     while IFS= read -r -d '' old; do
         case "$old" in
             *.svg) swap "$ART/logo-f.svg" "$old" ;;

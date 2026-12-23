@@ -121,6 +121,26 @@ class Branding(unittest.TestCase):
             self.assertEqual(data["base-image-name"], "kinoite")
 
 
+class WelcomeWindow(unittest.TestCase):
+    def test_every_button_does_something_real(self):
+        share = SYS / "usr/share/switchkit/welcome"
+        sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub"
+        for page in json.loads((share / "pages.json").read_text())["pages"]:
+            tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
+            for item in tiles:
+                self.assertTrue((share / item["image"]).exists(), item["image"])
+            for item in tiles + page.get("cards", []):
+                if "install" in item:
+                    self.assertIn(f"[{item['install']}]=", sets)
+                elif item.get("button") != "":
+                    self.assertTrue(item["run"])
+                for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):
+                    self.assertRegex(recipes, rf"(?m)^{name}\b")
+                for path in re.findall(r"/usr/libexec/\S+", item.get("run", "")):
+                    self.assertTrue((SYS / path.lstrip("/")).exists(), path)
+
+
 class Debrand(unittest.TestCase):
     def run_in(self, root):
         return subprocess.run(["bash", str(ROOT / "build_files/debrand.sh")], capture_output=True, text=True,

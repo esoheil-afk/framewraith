@@ -40,7 +40,7 @@ systemctl cat vmtoolsd.service | grep ConditionVirtualization=vmware
 
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
-chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
+chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
@@ -77,11 +77,13 @@ kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key AccentColor 47,22
 python3 /ctx/build_files/patch-portal.py \
     /usr/share/yafti/yafti.yml /usr/share/switchkit/portal/switching.yml "$DISTRO_NAME"
 
-# The welcome page still opens at login, under our name. Bazzite's announcement
-# popups are about Bazzite, so they don't.
-rm -f /etc/xdg/autostart/bazzite-announcement.desktop
-grep -rlZ "Bazzite Portal" /etc/skel/.config/autostart /usr/share/applications |
-    xargs -0r sed -i "s/Bazzite Portal/$DISTRO_NAME Welcome/g"
+# Our own welcome window opens at login. Bazzite's portal stays in the menu, and
+# our window opens it under "All tools". Bazzite's announcements are about
+# Bazzite, so they don't pop up.
+rm -f /etc/xdg/autostart/bazzite-announcement.desktop /etc/skel/.config/autostart/bazzite-portal.desktop
+python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'
+{ grep -rlZ "Bazzite Portal" /usr/share/applications || true; } |
+    xargs -0r sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g"
 
 bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows apps"
 
