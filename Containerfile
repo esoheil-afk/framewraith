@@ -8,7 +8,7 @@ COPY system_files /system_files
 COPY distro.env /distro.env
 
 FROM ${BASE_IMAGE}
-ARG IMAGE_NAME="umbrapex"
+ARG IMAGE_NAME="framewraith"
 ARG IMAGE_VENDOR="local"
 ARG PROJECT_URL=""
 ARG BOTH_DRIVERS="yes"

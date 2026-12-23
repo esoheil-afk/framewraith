@@ -1,13 +1,18 @@
-# Umbrapex OS: a gaming desktop for people leaving Windows
+<img src="system_files/usr/share/switchkit/art/logo.svg" alt="Framewraith logo" width="96">
+
+# Framewraith: a gaming Linux desktop for people leaving Windows
 
 [![Build image](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/paddock-os/actions/workflows/build.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Latest build](https://img.shields.io/github/v/release/esoheil-afk/paddock-os?include_prereleases&label=download)](https://github.com/esoheil-afk/paddock-os/releases)
 
-![Umbrapex OS desktop](docs/screenshots/windows.jpg)
+![Framewraith desktop](docs/screenshots/windows.jpg)
 
-> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. There is no public download so far. Items marked *planned* below don't exist yet.
+> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. Early test builds are on the [Releases page](https://github.com/esoheil-afk/paddock-os/releases). Items marked *planned* below don't exist yet.
 
-**Umbrapex OS is a free Linux system for gaming and everyday use that feels familiar from the first minute.** Pick a Windows or Mac style desktop, install your games, and keep your privacy, without having to learn Linux first.
+**Framewraith is a free Linux system for gaming and everyday use that feels familiar from the first minute.** Pick a Windows or Mac style desktop, install your games, and keep your privacy, without having to learn Linux first.
+
+The name: **frame** as in frame rate, **wraith** as in a ghost. Fast, and hard to track.
 
 No ads, no account needed, and no paid version.
 
@@ -85,6 +90,17 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
+## Quick start
+
+1. **Download** every file of the newest build from [Releases](https://github.com/esoheil-afk/paddock-os/releases). GitHub limits file sizes, so the ISO comes in parts.
+2. **Join the parts** with the command in the release notes, then compare the result with the `.sha256` file.
+3. **Put it on a USB stick** (16 GB or more) with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or [Ventoy](https://www.ventoy.net). Or open the ISO in a virtual machine with UEFI, 4 cores, 12 GB of RAM and an 80 GB disk.
+4. **Start the PC from the stick** (usually F12, F11, F8 or Esc at power-on). You get a live desktop, so you can look around before installing.
+5. **Install** from the icon on the desktop. With Secure Boot on, the first restart shows a blue screen: choose **Enroll MOK** and type `universalblue`.
+6. The **welcome page** opens on the first login. Pick your desktop style and apps there.
+
+**Keeping Windows next to it?** Back up first and save your BitLocker recovery key. A second drive is the safest place for Framewraith. *Dual boot hasn't been tested yet.*
+
 ## How updates work
 
 - GitHub rebuilds the system every week with the newest kernel, drivers and security fixes.
@@ -94,7 +110,7 @@ These were taken in a test setup, not on an installed system.
 
 ## Compared with other systems
 
-| | Windows 11 | Bazzite | Linux Kodachi | Umbrapex OS |
+| | Windows 11 | Bazzite | Linux Kodachi | Framewraith |
 |---|---|---|---|---|
 | Made for | Everything | Gaming | Privacy | Gaming and privacy, for people new to Linux |
 | AMD and Nvidia | Install the driver yourself | Separate downloads | Not its focus | One download |
@@ -102,7 +118,16 @@ These were taken in a test setup, not on an installed system.
 | Privacy tools | Few | Install them yourself | VPN and Tor for all traffic | Optional, one click each |
 | Undo an update | Limited | Yes | No | Yes |
 
-[Bazzite](https://bazzite.gg) is the base this project builds on, and it does most of the hard work. If you already know Linux, use it directly. If staying anonymous matters more to you than games, [Kodachi](https://www.kodachi.cloud) is the better choice.
+## Similar projects
+
+These are all good. Pick the one that fits you:
+
+| Project | Best at | Pick it when |
+|---|---|---|
+| [Bazzite](https://bazzite.gg) | Gaming on PCs and handhelds | You already know Linux, or you have a handheld. It's the base Framewraith is built on and does most of the hard work |
+| [Zorin OS](https://zorin.com/os/) | A polished, Windows-like desktop | You mostly need a simple everyday PC |
+| [Linux Kodachi](https://www.kodachi.cloud) | Staying anonymous | Privacy matters more to you than games |
+| [Nobara](https://nobaraproject.org) | Fedora tuned for gaming | You want a traditional system you can change freely |
 
 ## What it can't do
 
@@ -122,6 +147,6 @@ See [ROADMAP.md](ROADMAP.md) for what's coming and in which version.
 
 Found a problem or have an idea? [Open an issue](https://github.com/esoheil-afk/paddock-os/issues).
 
-Built on [Bazzite](https://bazzite.gg), [Universal Blue](https://universal-blue.org), [Fedora](https://fedoraproject.org) and [KDE Plasma](https://kde.org). Umbrapex OS is an independent project and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia.
+Built on [Bazzite](https://bazzite.gg), [Universal Blue](https://universal-blue.org), [Fedora](https://fedoraproject.org) and [KDE Plasma](https://kde.org). Framewraith is an independent project and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia.
 
 From the same author: [Rescue USB](https://github.com/esoheil-afk/rescue-usb), a Linux stick that repairs Windows and Linux PCs.

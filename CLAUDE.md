@@ -8,9 +8,9 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Prefer Flatpak or a distrobox over adding RPMs. Every RPM can block a Fedora upgrade.
 - The welcome page is inserted into upstream's `yafti.yml` at build time. Don't copy the whole file here.
 - The ISO reuses Bazzite's live installer at a pinned commit, renamed by `installer/prepare.sh`. It also turns on their Nvidia handling, because our one image has every driver.
-- `umbrapex` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `umbrapex-live` is only the live session on the ISO.
+- `framewraith` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `framewraith-live` is only the live session on the ISO.
 - The owner's Claude usage is limited. Don't poll builds. Schedule one check about 45 minutes later.
-- `paddock-os` is the old repo name. Another distro already uses it, so don't bring it back.
+- The project is Framewraith. Paddock OS and Umbrapex were earlier names: Paddock OS belongs to another distro, so never bring it back. The repo itself may still be called `paddock-os` until the owner renames it.
 - Run `bash tests/run.sh` before every push.
 
 ## Not verified yet

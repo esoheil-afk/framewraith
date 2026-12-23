@@ -109,13 +109,13 @@ class Branding(unittest.TestCase):
             shutil.copy(ROOT / "distro.env", root / "distro.env")
             subprocess.run(["bash", str(ROOT / "build_files/branding.sh")], check=True, capture_output=True,
                            env={**os.environ, "ROOT": tmp, "ENV_FILE": f"{tmp}/distro.env",
-                                "IMAGE_NAME": "umbrapex", "IMAGE_VENDOR": "someone"})
+                                "IMAGE_NAME": "framewraith", "IMAGE_VENDOR": "someone"})
             text = (root / "usr/lib/os-release").read_text()
             self.assertIn("ID=bazzite\n", text)
             self.assertNotIn('NAME="Bazzite"', text)
             data = json.loads(info.read_text())
-            self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/umbrapex")
-            self.assertEqual(data["image-name"], "umbrapex-nvidia")
+            self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/framewraith")
+            self.assertEqual(data["image-name"], "framewraith-nvidia")
             self.assertEqual(data["base-image-name"], "kinoite")
 
 
