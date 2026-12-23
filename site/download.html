@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Framewraith</title>
+<meta name="description" content="A free gaming desktop that feels like Windows or a Mac. AMD, Intel and Nvidia drivers in one download, with privacy tools built in.">
+<meta property="og:title" content="Framewraith">
+<meta property="og:description" content="Leave Windows. Keep your games. A free gaming Linux desktop.">
+<meta property="og:image" content="https://framewraith.com/img/share.jpg">
+<meta property="og:url" content="https://framewraith.com/download">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav><a href="/#look">Desktop</a><a href="/#inside">What's inside</a><a href="/#limits">Limits</a><a href="https://github.com/esoheil-afk/paddock-os">GitHub</a></nav>
+</header>
+
+<main class="doc">
+<section>
+  <h1>Download</h1>
+  <p class="lead">This is an early test build. It hasn't been proven on real PCs, so use a virtual machine or a spare PC, and don't put it on a computer with files you can't lose.</p>
+  <div class="bracket files" id="files"><p id="files-note">Loading the newest build. If nothing shows up, <a href="https://github.com/esoheil-afk/paddock-os/releases">get it from GitHub</a>.</p></div>
+</section>
+<section>
+  <h2>1. Join the parts</h2>
+  <p>GitHub limits file sizes, so the ISO comes in pieces. Download every <code>.part</code> file into one empty folder, open a terminal there, and run the line for your system.</p>
+  <h3>Windows (Command Prompt)</h3><pre id="join-win">copy /b file.part1+file.part2 framewraith.iso</pre>
+  <h3>Linux or Mac</h3><pre id="join-nix">cat file.part* &gt; framewraith.iso</pre>
+  <h3>Check it</h3><p>The result should match the text inside the <code>.sha256</code> file.</p><pre id="check">certutil -hashfile framewraith.iso SHA256</pre>
+</section>
+<section>
+  <h2>2. Try it in a virtual machine</h2>
+  <p>In VMware Workstation, create a virtual machine with these settings:</p>
+  <ul><li>Linux, Fedora 64-bit</li><li>UEFI firmware, with Secure Boot off</li><li>4 or more processor cores and 12 GB of memory</li><li>An 80 GB disk</li><li>3D acceleration on</li></ul>
+  <p>It starts to a live desktop, and you install from the icon there. A virtual machine shows you how it looks and works. It doesn't show how games will perform.</p>
+</section>
+<section>
+  <h2>3. Or put it on a USB stick</h2>
+  <ol><li>Use a stick of 16 GB or more. Everything on it will be erased.</li><li>Write the ISO with Fedora Media Writer, or copy it onto a Ventoy stick.</li><li>Start the PC from the stick, usually with F12, F11, F8 or Esc at power-on.</li><li>With Secure Boot on, the first restart after installing shows a blue screen. Choose <strong>Enroll MOK</strong> and type <code>universalblue</code>.</li></ol>
+  <p><strong>Keeping Windows on the same PC?</strong> Back up first and save your BitLocker recovery key. Dual boot hasn't been tested yet.</p>
+</section>
+<section>
+  <h2>Tell us how it went</h2>
+  <p>Good or bad, <a href="https://github.com/esoheil-afk/paddock-os/issues">open an issue</a> with your graphics card and what happened.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+<script src="download.js"></script>
+</body>
+</html>
