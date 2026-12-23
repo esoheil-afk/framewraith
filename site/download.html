@@ -30,6 +30,17 @@
   </div>
 </section>
 <section>
+  <h2>Check the download first</h2>
+  <p>Do this before you install. It takes about a minute and tells you the file arrived complete and unchanged.</p>
+  <h3>Windows</h3>
+  <p>Open the folder with the ISO, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste this:</p>
+  <pre>(Get-FileHash .\framewraith-*.iso).Hash -eq (irm https://dl.framewraith.com/framewraith.iso.sha256).Split(' ')[0]</pre>
+  <p><strong>True</strong> means it's good. <strong>False</strong> means delete it and download it again.</p>
+  <h3>Linux</h3>
+  <pre>curl -s https://dl.framewraith.com/framewraith.iso.sha256 | sha256sum -c</pre>
+  <p>It should end with <strong>OK</strong>.</p>
+</section>
+<section>
   <h2>Try the beta without changing your PC</h2>
   <p>You can run it in a window on Windows. Your files and your Windows stay as they are, and you delete it when you're done.</p>
   <p>VMware Workstation Pro does this, and you don't have to pay for it. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
