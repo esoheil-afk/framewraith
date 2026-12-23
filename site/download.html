@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download Framewraith</title>
+<title>Framewraith beta: under development</title>
 <meta name="description" content="A free gaming desktop that feels like Windows or a Mac. AMD, Intel and Nvidia drivers in one download, with privacy tools built in.">
 <meta property="og:title" content="Framewraith">
 <meta property="og:description" content="Leave Windows. Keep your games. A free gaming Linux desktop.">
@@ -22,34 +22,16 @@
 
 <main class="doc">
 <section>
-  <h1>Download</h1>
-  <p class="lead">This is an early test build. It hasn't been proven on real PCs, so use a virtual machine or a spare PC, and don't put it on a computer with files you can't lose.</p>
+  <h1>Under development</h1>
+  <p class="lead">The final version of Framewraith is planned for February 1, 2027. Until then, there's only a beta. It's for testing, it isn't finished, and it shouldn't go on a PC you rely on.</p>
   <div class="bracket files">
     <h2 id="build">Framewraith</h2>
-    <p>One ISO file, for AMD, Intel and Nvidia graphics.</p>
-    <p class="actions"><a class="button" href="https://dl.framewraith.com/framewraith.iso">Download the ISO<span id="size"></span></a></p>
+    <p>Beta, for testing only. <a href="https://dl.framewraith.com/framewraith.iso">ISO file<span id="size"></span></a> and <a href="https://dl.framewraith.com/framewraith.iso.sha256">checksum</a>.</p>
   </div>
 </section>
 <section>
-  <h2>1. Check the download</h2>
-  <p>Optional, but it tells you the file arrived complete. In Windows, open Command Prompt in your Downloads folder and run this. The result should match <a href="https://dl.framewraith.com/framewraith.iso.sha256">this checksum</a>.</p>
-  <pre id="check">certutil -hashfile framewraith.iso SHA256</pre>
-  <p>If the download link doesn't work, the same ISO is on <a href="https://github.com/esoheil-afk/framewraith/releases">GitHub</a>, split into parts.</p>
-</section>
-<section>
-  <h2>2. Try it in a virtual machine</h2>
-  <p>In VMware Workstation, create a virtual machine with these settings:</p>
-  <ul><li>Linux, Fedora 64-bit</li><li>UEFI firmware, with Secure Boot off</li><li>4 or more processor cores and 12 GB of memory</li><li>An 80 GB disk</li><li>3D acceleration on</li></ul>
-  <p>It starts to a live desktop, and you install from the icon there. A virtual machine shows you how it looks and works. It doesn't show how games will perform.</p>
-</section>
-<section>
-  <h2>3. Or put it on a USB stick</h2>
-  <ol><li>Use a stick of 16 GB or more. Everything on it will be erased.</li><li>Write the ISO with Fedora Media Writer, or copy it onto a Ventoy stick.</li><li>Start the PC from the stick, usually with F12, F11, F8 or Esc at power-on.</li><li>With Secure Boot on, the first restart after installing shows a blue screen. Choose <strong>Enroll MOK</strong> and type <code>universalblue</code>.</li></ol>
-  <p><strong>Keeping Windows on the same PC?</strong> Back up first and save your BitLocker recovery key. Dual boot hasn't been tested yet.</p>
-</section>
-<section>
-  <h2>Tell us how it went</h2>
-  <p>Good or bad, <a href="https://github.com/esoheil-afk/framewraith/issues">open an issue</a> with your graphics card and what happened.</p>
+  <h2>What's coming</h2>
+  <p>See the <a href="https://github.com/esoheil-afk/framewraith/blob/main/ROADMAP.md">roadmap</a> for what's done and what's next. Found a problem in the beta? <a href="https://github.com/esoheil-afk/framewraith/issues">Open an issue</a>.</p>
 </section>
 </main>
 <footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>

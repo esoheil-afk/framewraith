@@ -1,7 +1,10 @@
 name: Publish single ISO
 # Joins the newest release's parts and puts one ISO on Cloudflare R2.
 # Runs after every ISO build, or by hand. Stops early if one of the
-# three R2 secrets is missing. Keeps only the newest ISO, to stay in the free 10 GB.
+# three R2 secrets is missing. 
+# Storage stays inside the free 10 GB: one ISO at a time, the old one is
+# removed before the new one goes up, and an ISO over 9.9 GB is refused.
+# Test builds never come here. Only builds published on the Releases page do.
 on:
   workflow_run:
     workflows: ["Build installer ISO"]
@@ -40,10 +43,20 @@ jobs:
       - name: Join, check and upload
         run: |
           tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName --jq '.[0].tagName')
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY"
+          mkdir work && cd work
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.sha256'
+          if aws s3 cp s3://framewraith/framewraith.iso.sha256 ../online --quiet && cmp -s ../online ./*.sha256; then
+            echo "This version is already online. Nothing to do."; exit 0
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.part*'
           iso=$(basename ./*.sha256 .sha256)
           for part in "$iso".part*; do cat "$part" >> "$iso"; rm "$part"; done
           sha256sum --check "$iso.sha256"
+          if (( $(stat -c %s "$iso") > 9900000000 )); then
+            echo "::error::The ISO is over 9.9 GB and wouldn't fit in the free storage. Nothing was changed."; exit 1
+          fi
+          aws s3 rm s3://framewraith/framewraith.iso.sha256
+          aws s3 rm s3://framewraith/framewraith.iso
           aws configure set default.s3.multipart_chunksize 64MB
           aws s3 cp "$iso" s3://framewraith/framewraith.iso --no-progress \
             --content-type application/x-iso9660-image \

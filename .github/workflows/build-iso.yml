@@ -112,7 +112,7 @@ jobs:
           parts=("$ISO".part*)
           joined=$(IFS=+; echo "${parts[*]}")
           cat > ../notes.md <<NOTES
-          Under construction: try it in a virtual machine or on a spare PC first.
+          Beta, for testing only. Framewraith is under development. The final version is planned for February 1, 2027.
 
           **Put the ISO back together**
 

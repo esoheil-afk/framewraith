@@ -4,11 +4,11 @@
 
 [![Build image](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=download)](https://github.com/esoheil-afk/framewraith/releases)
+[![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
 ![Framewraith desktop](docs/screenshots/windows.jpg)
 
-> **Under construction.** The system builds, but it hasn't been tested on real hardware yet. Early test builds are on the [Releases page](https://github.com/esoheil-afk/framewraith/releases). Items marked *planned* below don't exist yet.
+> **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
 **Framewraith is a free Linux system for gaming and everyday use that feels familiar from the first minute.** Pick a Windows or Mac style desktop, install your games, and keep your privacy, without having to learn Linux first.
 
@@ -16,7 +16,7 @@ The name: **frame** as in frame rate, **wraith** as in a ghost. Fast, and hard t
 
 No ads, no account needed, and no paid version.
 
-- **AMD, Intel and Nvidia in one download.** Swap your graphics card and the right driver is already there.
+- **AMD, Intel and Nvidia drivers built in.** Swap your graphics card and the right driver is already there.
 - **Looks the way you're used to.** Windows 11, Windows 10 or Mac style, and you can switch any time.
 - **Ready for games.** Steam and Proton are built in, along with a frame rate and temperature overlay.
 - **Helps with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
@@ -90,23 +90,20 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
-## Quick start
+## Status
 
-1. **Download** the ISO from [framewraith.com/download](https://framewraith.com/download). It's one file.
-2. **Check it** against the [checksum](https://dl.framewraith.com/framewraith.iso.sha256) if you want to be sure it arrived complete. The same ISO is on [Releases](https://github.com/esoheil-afk/framewraith/releases) in parts, as a backup.
-3. **Put it on a USB stick** (16 GB or more) with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or [Ventoy](https://www.ventoy.net). Or open the ISO in a virtual machine with UEFI, 4 cores, 12 GB of RAM and an 80 GB disk.
-4. **Start the PC from the stick** (usually F12, F11, F8 or Esc at power-on). You get a live desktop, so you can look around before installing.
-5. **Install** from the icon on the desktop. With Secure Boot on, the first restart shows a blue screen: choose **Enroll MOK** and type `universalblue`.
-6. The **welcome page** opens on the first login. Pick your desktop style and apps there.
-
-**Keeping Windows next to it?** Back up first and save your BitLocker recovery key. A second drive is the safest place for Framewraith. *Dual boot hasn't been tested yet.*
+| | |
+|---|---|
+| Final version | Planned for February 1, 2027 |
+| Current version | Beta, for testing only. Don't put it on a PC you rely on |
+| Beta files | [Releases](https://github.com/esoheil-afk/framewraith/releases) |
 
 ## How updates work
 
 - GitHub rebuilds the system every week with the newest kernel, drivers and security fixes.
 - Your PC downloads the new version in the background and switches to it the next time you restart.
 - The previous version stays on the disk. Pick it in the boot menu, or run `brh rollback`.
-- *Planned:* a fresh installer ISO on the 1st of every month, on the Releases page.
+- *Planned:* after the final version, a fresh installer ISO on the 1st of every month.
 
 ## Compared with other systems
 

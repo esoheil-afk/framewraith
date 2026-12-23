@@ -32,7 +32,7 @@ People pick one on the welcome page and can switch at any time.
 
 ## 0.4: ready for other people
 
-- [ ] First public release, then a new ISO every month
+- [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
 - [ ] Own boot screen and login screen
 - [x] One ISO file to download, hosted on Cloudflare R2
