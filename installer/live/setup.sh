@@ -3,7 +3,7 @@
 set -exo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=/dev/null
-source "$here/names"   # DISTRO_NAME, VERSION_TEXT
+source "$here/names"   # DISTRO_NAME, VERSION_TEXT, SUPPORT_URL
 
 # --- Fast install ------------------------------------------------------------
 install -d /usr/libexec/switchkit-live
@@ -26,6 +26,14 @@ sed -i -e "s/@DISTRO@/$DISTRO_NAME/g" -e "s/@VERSION@/$VERSION_TEXT/g" "$web"/sw
 if [[ -f "$web/index.html.gz" ]]; then gunzip "$web/index.html.gz"; fi
 sed -i 's|</head>|<link rel="stylesheet" href="switchkit.css"><script src="switchkit.js" defer></script></head>|' "$web/index.html"
 grep -q switchkit.js "$web/index.html"
+# The last page asks for feedback with a QR code to Fedora's forum. Problems with
+# our installer are ours, so it goes to our own issues page.
+fedora=https://discussion.fedoraproject.org/tag/anaconda
+if [[ -f "$web/index.js.gz" ]]; then gunzip "$web/index.js.gz"; fi
+grep -q "$fedora" "$web/index.js"
+sed -i "s|$fedora|$SUPPORT_URL|g" "$web/index.js"
+[[ -f "$web/qr-code-feedback.svg" ]]
+qrencode -t SVG -m 1 -o "$web/qr-code-feedback.svg" "$SUPPORT_URL"
 install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
 sed -i -e 's/#0047ab/#2fe39b/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
 
