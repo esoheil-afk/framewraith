@@ -16,6 +16,14 @@
 
 People pick one on the welcome page and can switch at any time.
 
+**0.3 doesn't go up for download until all of this is true,** in VMware on the same laptop that needed about an hour and a half for 0.2:
+
+- [ ] Installs in 15 minutes or less
+- [ ] First start reaches the login screen in 3 minutes or less, without restarting itself
+- [ ] Never more than 10 seconds of a screen that says nothing
+- [ ] No Bazzite logo or name where people would think they installed the wrong thing (the credits stay)
+- [ ] Installed and used by the owner, not only by the automatic test
+
 - [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
   - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
   - No silent black screen. After "Booting Framewraith" an installed system shows nothing for a minute or more in a virtual machine. The ISO says "Loading" there from 0.3. Installed systems need it too
