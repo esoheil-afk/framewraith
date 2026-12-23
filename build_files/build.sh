@@ -55,6 +55,12 @@ desktops().forEach(function (d) {
 JS
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image "file://$WALLPAPER"
+# The login screen. Bazzite points it at this shared default picture.
+login=/usr/lib/plasmalogin/defaults.conf
+grep -q /usr/share/backgrounds/default.jxl "$login"
+sed -i "s#/usr/share/backgrounds/default.jxl#$WALLPAPER#" "$login"
+kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
+    --group org.kde.image --group General --key PreviewImage "file://$WALLPAPER"
 kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key AccentColor 47,227,155
 
 # Put our "coming from Windows or Mac" page first in the welcome portal.
