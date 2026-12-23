@@ -1,0 +1,37 @@
+name: Try a test ISO
+# Runs only the install test again, on an ISO that was already built. Saves an
+# hour when just the test itself changed. tests/vm/iso.env says which ISO.
+on:
+  push:
+    branches: [next]
+    paths: ["tests/vm/**", ".github/workflows/try-iso.yml"]
+
+jobs:
+  try:
+    if: "!contains(github.event.head_commit.message, '[iso]')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf genisoimage imagemagick
+          sudo chmod 666 /dev/kvm
+          sudo mkdir -p /mnt/try && sudo chown "$USER" /mnt/try
+      - name: Get the ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source tests/vm/iso.env
+          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "$ISO" --dir /mnt/try
+      - name: Install it and start it
+        timeout-minutes: 75
+        run: python3 tests/vm/try.py /mnt/try/*.iso /mnt/try/disk.qcow2 results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: install-test
+          path: results
+          retention-days: 30

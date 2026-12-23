@@ -102,6 +102,24 @@ class Machine:
         return off
 
 
+def show_pictures(results, label):
+    """Prints a small overview in the log, where it can be read without a download."""
+    pictures = sorted(results.glob(f"{label}-*.png"))
+    if not pictures:
+        return
+    step = max(1, -(-len(pictures) // 12))
+    chosen = pictures[::step]
+    if pictures[-1] not in chosen:
+        chosen.append(pictures[-1])
+    sheet = results / f"overview-{label}.jpg"
+    subprocess.run(["montage", "-label", "%t", *map(str, chosen), "-resize", "640x360", "-tile", "3x",
+                    "-geometry", "+4+4", "-quality", "50", str(sheet)], check=False)
+    if sheet.exists():
+        print(f"PICTURES {label} BEGIN")
+        print(base64.encodebytes(sheet.read_bytes()).decode())
+        print(f"PICTURES {label} END", flush=True)
+
+
 def main(iso, disk, results):
     results = Path(results)
     results.mkdir(parents=True, exist_ok=True)
@@ -116,6 +134,7 @@ def main(iso, disk, results):
 
     machine = Machine("install", "guest-install.sh", iso, disk, results, tools)
     machine.watch(45 * 60)
+    show_pictures(results, "install")
     log = machine.log()
     print(log[-15000:])
     end = re.search(r"TEST install-end status=(\d+) seconds=(\d+)", log)
@@ -125,6 +144,7 @@ def main(iso, disk, results):
 
     machine = Machine("installed", "guest-check.sh", None, disk, results, tools)
     machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n")})
+    show_pictures(results, "installed")
     log = machine.log()
     print(log[-15000:])
     if "TEST installed-system-up" not in log:

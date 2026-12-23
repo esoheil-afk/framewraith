@@ -23,6 +23,13 @@ setenforce 0
 mkdir -p /run/anaconda
 start=$SECONDS
 echo "TEST install-start"
+# The live installer ignores prepared answers. Only here, let it read them.
+startup="$(python3 -c 'import pyanaconda.startup_utils as m; print(m.__file__)')"
+grep -q 'if options.ksfile and not options.liveinst:' "$startup"
+sed -i 's/if options.ksfile and not options.liveinst:/if options.ksfile:/' "$startup"
+# It also expects to be started from someone's desktop.
+uid="$(id -u liveuser)"
+export PKEXEC_UID="$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus"
 anaconda --liveinst --cmdline --kickstart=/tmp/test.ks > /tmp/anaconda-console.log 2>&1 &
 pid=$!
 while kill -0 $pid 2> /dev/null; do
@@ -38,6 +45,6 @@ fi
 tail -n 25 /tmp/anacoda_custom_logs/*.log
 echo "TEST installer-window"
 systemd-run --quiet --machine=liveuser@.host --user liveinst
-sleep 60
+sleep 75
 echo "TEST done"
 systemctl poweroff
