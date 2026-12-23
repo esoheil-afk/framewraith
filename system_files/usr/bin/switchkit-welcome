@@ -83,7 +83,13 @@ def card(item):
     words.append(label(item["text"], "card-text"))
     box.append(words)
     text = item.get("button", "Install")
-    if text:
+    if "toggle" in item:
+        switch = Gtk.Switch(active=(CONFIG.parent / item["state"]).exists(), valign=Gtk.Align.CENTER)
+        switch.update_property([Gtk.AccessibleProperty.LABEL], [item["title"]])
+        switch.connect("notify::active", lambda s, _p: start(
+            {"run": f"{item['toggle']} {'on' if s.get_active() else 'off'}"}))
+        box.append(switch)
+    elif text:
         button = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
         button.add_css_class("go")
         button.connect("clicked", lambda _b: start(item))

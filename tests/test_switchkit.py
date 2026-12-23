@@ -121,6 +121,20 @@ class Branding(unittest.TestCase):
             self.assertEqual(data["base-image-name"], "kinoite")
 
 
+class Steam(unittest.TestCase):
+    def test_turns_on_and_off(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, switchkit.CONFIG = switchkit.CONFIG, Path(tmp)
+            try:
+                entry = Path(tmp) / "autostart/steam.desktop"
+                switchkit.main(["steam", "on"])
+                self.assertIn("Exec=steam -silent", entry.read_text())
+                switchkit.main(["steam", "off"])
+                self.assertFalse(entry.exists())
+            finally:
+                switchkit.CONFIG = old
+
+
 class WelcomeWindow(unittest.TestCase):
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
@@ -131,7 +145,9 @@ class WelcomeWindow(unittest.TestCase):
             for item in tiles:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
             for item in tiles + page.get("cards", []):
-                if "install" in item:
+                if "toggle" in item:
+                    self.assertIn("switchkit steam on|off", switchkit.__doc__)
+                elif "install" in item:
                     self.assertIn(f"[{item['install']}]=", sets)
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])

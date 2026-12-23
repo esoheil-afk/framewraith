@@ -10,6 +10,7 @@
   switchkit desktop command  car wallpaper with the live info panel
   switchkit desktop clean    plain dark wallpaper, nothing else
   switchkit panel on|off     show or hide the info panel
+  switchkit steam on|off     start Steam with the PC, or only when you open it
 """
 import os
 import shutil
@@ -121,6 +122,17 @@ def panel(choice: str) -> None:
         panel_start()
 
 
+def steam(choice: str) -> None:
+    entry = CONFIG / "autostart/steam.desktop"
+    if choice == "off":
+        entry.unlink(missing_ok=True)
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    # -silent: it signs in and waits in the tray, without opening a window.
+    entry.write_text("[Desktop Entry]\nType=Application\nName=Steam\nIcon=steam\n"
+                     "Exec=steam -silent\nTerminal=false\n", encoding="utf-8")
+
+
 def desktop(choice: str) -> None:
     picture = "wallpaper-night.jpg" if choice == "command" else "wallpaper-plain.jpg"
     subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
@@ -130,6 +142,9 @@ def desktop(choice: str) -> None:
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "panel" and argv[1] in ("on", "off", "start"):
         panel(argv[1])
+        return 0
+    if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
+        steam(argv[1])
         return 0
     if len(argv) == 2 and argv[0] == "desktop" and argv[1] in ("command", "clean"):
         desktop(argv[1])

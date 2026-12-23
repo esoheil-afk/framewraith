@@ -27,6 +27,7 @@
     {"name": "Games", "title": "Ready to play", "text": "Steam is already installed.",
      "cards": [
       {"title": "Open Steam", "text": "To play Windows games, just install them in Steam. It takes care of the rest for most of them.", "button": "Open", "run": "steam"},
+      {"title": "Start Steam with the PC", "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.", "toggle": "switchkit steam", "state": "autostart/steam.desktop"},
       {"title": "Will my game work?", "text": "ProtonDB shows how Windows games run on Linux, from people who play them.", "button": "Look it up", "run": "xdg-open https://www.protondb.com"},
       {"title": "Online games and anti-cheat", "text": "Some online games don't allow Linux. Check yours before you switch.", "button": "Look it up", "run": "xdg-open https://areweanticheatyet.com"},
       {"title": "Frame rate on screen", "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.", "button": "", "run": ""}]},
