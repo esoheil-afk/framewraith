@@ -10,7 +10,9 @@ import sys
 
 # Left out of upstream's page: AI apps (ours are opt-in, in their own folder) and
 # Bazzite's support channels, which can't help with things we changed.
-UNWANTED = ("antigravity-linux", "lm-studio", "bazzite-discord", "bazzite-discourse", "reddit")
+UNWANTED = ("antigravity-linux", "lm-studio", "bazzite-discord", "bazzite-discourse", "reddit",
+            # These move the PC to Bazzite's own images, which aren't ours.
+            "rebase-bazzite-stable", "rebase-bazzite-testing", "verify-image")
 AI_WORDS = re.compile(r"\bAI\b|\bLLMs?\b|ChatGPT|Copilot|Claude|Gemini|Ollama", re.I)
 
 

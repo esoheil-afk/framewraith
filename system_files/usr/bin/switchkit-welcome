@@ -6,6 +6,8 @@
 """
 import json
 import os
+import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +19,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+TOOLS = Path(os.environ.get("SWITCHKIT_TOOLS", "/usr/share/yafti/yafti.yml"))
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "switchkit"
 OFF = CONFIG / "welcome-off"
 
@@ -26,7 +29,7 @@ window { background: #0b1013; color: #d5dfe5; }
 .brand { font-size: 20px; font-weight: 800; color: #eef3f5; }
 .version, .hint { color: #8fa1ab; font-size: 13px; }
 .side list { background: transparent; }
-.side row { border-radius: 8px; padding: 10px 14px; margin-bottom: 3px; font-size: 16px; }
+.side row { border-radius: 8px; padding: 8px 14px; margin-bottom: 3px; font-size: 16px; }
 .side row:hover { background: #141c20; }
 .side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
 .page { padding: 34px 38px; }
@@ -38,6 +41,10 @@ window { background: #0b1013; color: #d5dfe5; }
 .card-text { font-size: 15px; color: #a9bac3; }
 button.go { background: #1c2a30; color: #eef3f5; border-radius: 7px; padding: 7px 16px; font-weight: 600; }
 button.go:hover, button.go:focus-visible { background: #2fe39b; color: #07130e; }
+menubutton.pick > button { background: #1c2a30; color: #eef3f5; border-radius: 7px; padding: 7px 12px; font-weight: 600; }
+menubutton.pick > button:hover { background: #2fe39b; color: #07130e; }
+popover contents { background: #121a1e; padding: 10px; }
+.group { color: #8fa1ab; font-size: 13px; margin-top: 12px; }
 button.tile { background: #121a1e; border-radius: 10px; padding: 10px; border: 2px solid transparent; }
 button.tile:hover, button.tile:focus-visible { border-color: #2fe39b; }
 .tile-label { font-size: 15px; color: #d5dfe5; margin-top: 6px; }
@@ -49,6 +56,51 @@ def pages():
     return json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8"))["pages"]
 
 
+# Bazzite's tools, shown in our window: their tab, our name for it, our words.
+TOOL_PAGES = {
+    "Install Applications": ("More apps", "Extras for gamers and builders", "Lights, fans, controllers, streaming and more."),
+    "Get Media Apps": ("Streaming", "Movies, music and TV", "Each one gets its own icon in the start menu."),
+    "Manage": ("Manage", "Manage {name}", "Remote access, startup menu and system versions."),
+    "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change. Everything here has an off switch or can be set up again."),
+    "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
+}
+WAIT = re.compile(r'; status=\$\?; echo; echo "Press Enter to close\.\.\."; read -r _; exit \$status\s*$')
+
+
+def tool_pages(name, text=None):
+    """Reads the tools from the file the system keeps up to date, so new ones show up here too."""
+    try:
+        import yaml
+        screens = yaml.safe_load(TOOLS.read_text(encoding="utf-8") if text is None else text)["screens"]
+    except (ImportError, OSError, KeyError, TypeError, ValueError):
+        return []
+    out = []
+    for screen in screens:
+        key = next((k for k in TOOL_PAGES if screen["title"].startswith(k)), None)
+        if not key:
+            continue
+        short, title, lead = TOOL_PAGES[key]
+        cards = []
+        for action in screen.get("actions") or []:
+            def ours(words):
+                return str(words or "").replace("Bazzite", name)
+            entry = {"title": ours(action.get("title")), "text": ours(action.get("description"))}
+            if action.get("options"):
+                entry["button"] = "Choose"
+                entry["options"] = [{"label": ours(o["label"]), "tool": WAIT.sub("", o["script"])}
+                                    for o in action["options"]]
+            else:
+                entry["button"] = "Install" if key == "Install Applications" or key == "Get Media Apps" else "Run"
+                entry["tool"] = WAIT.sub("", action.get("script", ""))
+                if entry["button"] == "Run":
+                    # Some of these restart the PC, so one stray click shouldn't be enough.
+                    entry["tool"] = (f"echo {shlex.quote(entry['title'])}; echo {shlex.quote(entry['text'])}; echo; "
+                                     f"read -rp 'Press Enter to go ahead, or close this window to stop. ' _; {entry['tool']}")
+            cards.append(entry)
+        out.append({"name": short, "title": title.format(name=name), "text": lead.format(name=name), "cards": cards})
+    return out
+
+
 def command(item):
     if item.get("install"):
         return f"/usr/libexec/switchkit/install-window ujust install-set {item['install']}"
@@ -56,6 +108,10 @@ def command(item):
 
 
 def start(item):
+    if item.get("tool"):
+        subprocess.Popen(["/usr/libexec/switchkit/install-window", "bash", "-c", item["tool"]],
+                         start_new_session=True)
+        return
     subprocess.Popen(["bash", "-c", command(item)], start_new_session=True)
 
 
@@ -89,6 +145,17 @@ def card(item):
         switch.connect("notify::active", lambda s, _p: start(
             {"run": f"{item['toggle']} {'on' if s.get_active() else 'off'}"}))
         box.append(switch)
+    elif item.get("options"):
+        choices = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        popover = Gtk.Popover(child=choices)
+        for option in item["options"]:
+            pick = Gtk.Button(label=option["label"])
+            pick.add_css_class("go")
+            pick.connect("clicked", lambda _b, o=option: (popover.popdown(), start(o)))
+            choices.append(pick)
+        menu = Gtk.MenuButton(label=text, popover=popover, valign=Gtk.Align.CENTER)
+        menu.add_css_class("pick")
+        box.append(menu)
     elif text:
         button = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
         button.add_css_class("go")
@@ -160,14 +227,33 @@ class Welcome(Adw.Application):
             line.set_margin_start(14)
             side.append(line)
         menu = Gtk.ListBox(margin_top=18, vexpand=True)
-        for data in pages():
-            stack.add_named(build_page(data), data["name"])
+        everything = {data["name"]: data for data in pages()}
+        tools = {data["name"]: data for data in tool_pages(name)}
+        for data in list(everything.values()) + list(tools.values()):
             row = Gtk.ListBoxRow(child=Gtk.Label(label=data["name"], xalign=0))
             row.page = data["name"]
             menu.append(row)
-        menu.connect("row-selected", lambda _m, row: row and stack.set_visible_child_name(row.page))
+        everything.update(tools)
+        first_tool = next(iter(tools), None)
+
+        def heading(row, _before):
+            text = label("All tools", "group") if row.page == first_tool else None
+            if text:
+                text.set_margin_start(14)
+            row.set_header(text)
+
+        def show_page(_menu, row):
+            if row is None:
+                return
+            # Built on first use, so the window opens quickly.
+            if stack.get_child_by_name(row.page) is None:
+                stack.add_named(build_page(everything[row.page]), row.page)
+            stack.set_visible_child_name(row.page)
+
+        menu.set_header_func(heading)
+        menu.connect("row-selected", show_page)
         menu.select_row(menu.get_row_at_index(0))
-        side.append(menu)
+        side.append(Gtk.ScrolledWindow(child=menu, vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER))
 
         again = Gtk.Box(spacing=10, margin_start=14)
         show = Gtk.Switch(active=not OFF.exists(), valign=Gtk.Align.CENTER)
@@ -183,7 +269,7 @@ class Welcome(Adw.Application):
         window.present()
         first = os.environ.get("SWITCHKIT_PAGE")
         if first:
-            menu.select_row(menu.get_row_at_index([p["name"] for p in pages()].index(first)))
+            menu.select_row(menu.get_row_at_index(list(everything).index(first)))
 
     @staticmethod
     def remember(switch, _property):

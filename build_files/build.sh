@@ -77,13 +77,13 @@ kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key AccentColor 47,22
 python3 /ctx/build_files/patch-portal.py \
     /usr/share/yafti/yafti.yml /usr/share/switchkit/portal/switching.yml "$DISTRO_NAME"
 
-# Our own welcome window opens at login. Bazzite's portal stays in the menu, and
-# our window opens it under "All tools". Bazzite's announcements are about
+# Our own welcome window opens at login and shows Bazzite's tools too, so their
+# separate window leaves the start menu. Bazzite's announcements are about
 # Bazzite, so they don't pop up.
 rm -f /etc/xdg/autostart/bazzite-announcement.desktop /etc/skel/.config/autostart/bazzite-portal.desktop
 python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'
 { grep -rlZ "Bazzite Portal" /usr/share/applications || true; } |
-    xargs -0r sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g"
+    xargs -0r sed -i -e "s/Bazzite Portal/All $DISTRO_NAME Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 
 bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows apps"
 
@@ -140,3 +140,5 @@ if grep -rliE 'claude|chatgpt|copilot|ollama|gemini' /usr/share/applications /et
     exit 1
 fi
 ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"
+ujust --show openrgb > /dev/null
+python3 -c "import yaml"  # the welcome window reads the tools with it

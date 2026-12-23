@@ -5,8 +5,11 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import types
 import unittest
+import unittest.mock
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
@@ -136,10 +139,33 @@ class Steam(unittest.TestCase):
 
 
 class WelcomeWindow(unittest.TestCase):
+    def test_tools_show_under_our_name(self):
+        fake = types.ModuleType("gi")
+        fake.require_version = lambda *_: None
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gtk=None)
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window", SYS / "usr/bin/switchkit-welcome")
+        found = window.tool_pages("Testo", """
+screens:
+  - title: "Switching to Testo"
+    actions: []
+  - title: "Manage Testo"
+    actions:
+      - title: "Update Bazzite"
+        script: 'do-it; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+      - title: "SSH"
+        options: [{label: "Enable", script: "ssh on"}]
+""")
+        self.assertEqual([p["title"] for p in found], ["Manage Testo"])
+        self.assertEqual(found[0]["cards"][0]["title"], "Update Testo")
+        self.assertTrue(found[0]["cards"][0]["tool"].endswith("to stop. ' _; do-it"))
+        self.assertEqual(found[0]["cards"][1]["options"][0]["tool"], "ssh on")
+        self.assertEqual(window.tool_pages("Testo", "nonsense"), [])
+
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub"
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb"
         for page in json.loads((share / "pages.json").read_text())["pages"]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:

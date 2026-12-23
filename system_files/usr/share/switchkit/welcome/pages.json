@@ -1,47 +1,209 @@
 {
-  "_comment": "The welcome window. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress.",
-  "pages": [
-    {"name": "Look", "title": "Make it look the way you like", "text": "Click one to try it. You can change your mind any time.",
-     "sections": [
-      {"title": "Taskbar and menus", "tiles": [
-        {"label": "Windows 11 style", "image": "style-windows.svg", "run": "switchkit layout windows"},
-        {"label": "Windows 10 style", "image": "style-classic.svg", "run": "switchkit layout classic"},
-        {"label": "Mac style", "image": "style-mac.svg", "run": "switchkit layout mac"}]},
-      {"title": "Desktop", "tiles": [
-        {"label": "Command Center, with live PC details", "image": "desktop-command.svg", "run": "switchkit desktop command"},
-        {"label": "Clean, nothing extra", "image": "desktop-clean.svg", "run": "switchkit desktop clean"}]}]},
-    {"name": "Browsers", "title": "Pick your browser", "text": "Firefox is already here. You can have more than one.",
-     "cards": [
-      {"title": "Block ads in Firefox", "text": "uBlock Origin, a free ad and tracker blocker. Firefox opens on its page: click Add to Firefox.", "button": "Open", "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/"},
-      {"title": "Brave", "text": "The private pick if you like Chrome. It looks and works like Chrome, runs Chrome extensions and blocks ads and trackers by itself.", "install": "brave"},
-      {"title": "Google Chrome", "text": "The same Chrome as on Windows. Sign in to get your bookmarks and passwords. Google collects more data than the others here.", "install": "chrome"},
-      {"title": "Tor Browser", "text": "Hides your address from websites. Slower than the others.", "install": "tor-browser"},
-      {"title": "Mullvad Browser", "text": "Makes every visitor look the same, so sites have a hard time following you. No accounts or sync.", "install": "mullvad-browser"}]},
-    {"name": "Apps", "title": "Get your apps back", "text": "Each one installs with a click, from Flathub.",
-     "cards": [
-      {"title": "Apps you had on Windows", "text": "Discord, Zoom, Telegram, Spotify, VLC and more, in a folder on your desktop.", "button": "Open the folder", "run": "xdg-open \"$HOME/Desktop/Get your Windows apps\""},
-      {"title": "ONLYOFFICE", "text": "Opens Word, Excel and PowerPoint files, and looks a lot like Microsoft Office.", "install": "onlyoffice"},
-      {"title": "Run a Windows program", "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.", "install": "windows-apps"},
-      {"title": "Hardware monitor", "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.", "install": "hardware"},
-      {"title": "Copy files to a server", "text": "FileZilla, for SFTP and FTP.", "install": "file-transfer"}]},
-    {"name": "Games", "title": "Ready to play", "text": "Steam is already installed.",
-     "cards": [
-      {"title": "Open Steam", "text": "To play Windows games, just install them in Steam. It takes care of the rest for most of them.", "button": "Open", "run": "steam"},
-      {"title": "Start Steam with the PC", "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.", "toggle": "switchkit steam", "state": "autostart/steam.desktop"},
-      {"title": "Will my game work?", "text": "ProtonDB shows how Windows games run on Linux, from people who play them.", "button": "Look it up", "run": "xdg-open https://www.protondb.com"},
-      {"title": "Online games and anti-cheat", "text": "Some online games don't allow Linux. Check yours before you switch.", "button": "Look it up", "run": "xdg-open https://areweanticheatyet.com"},
-      {"title": "Frame rate on screen", "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.", "button": "", "run": ""}]},
-    {"name": "Privacy", "title": "Stay private", "text": "All free, all your choice. Nothing here is on until you turn it on.",
-     "cards": [
-      {"title": "Privacy mode", "text": "Encrypts the site lookups your PC makes, and stops Wi-Fi networks from recognizing it.", "button": "Turn on", "run": "/usr/libexec/switchkit/install-window ujust privacy on"},
-      {"title": "Free VPN", "text": "Proton VPN hides your address from websites. The free plan needs an account.", "install": "vpn"},
-      {"title": "Private messages and passwords", "text": "Signal, KeePassXC, OnionShare and Metadata Cleaner.", "install": "privacy-tools"},
-      {"title": "Virus scanner", "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.", "install": "antivirus"}]},
-    {"name": "Your PC", "title": "Take care of your PC", "text": "Updates also install by themselves in the background.",
-     "cards": [
-      {"title": "Updates", "text": "Get the newest version now, or go back to the one before it.", "button": "Open", "run": "/usr/libexec/switchkit/update"},
-      {"title": "Keep Windows too", "text": "Adds Windows to the startup menu, if it is still on this PC.", "button": "Add Windows", "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub"},
-      {"title": "Virtual machines", "text": "Run Windows or another system in a window.", "button": "Set up", "run": "/usr/libexec/switchkit/install-window ujust setup-vms"},
-      {"title": "All tools", "text": "The full list from Bazzite, the project we are built on: tweaks, drivers, repairs and more.", "button": "Open", "run": "yafti_gtk.py /usr/share/yafti/yafti.yml"}]}
-  ]
+ "_comment": "The welcome window. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress.",
+ "pages": [
+  {
+   "name": "Look",
+   "title": "Make it look the way you like",
+   "text": "Click one to try it. You can change your mind any time.",
+   "sections": [
+    {
+     "title": "Taskbar and menus",
+     "tiles": [
+      {
+       "label": "Windows 11 style",
+       "image": "style-windows.svg",
+       "run": "switchkit layout windows"
+      },
+      {
+       "label": "Windows 10 style",
+       "image": "style-classic.svg",
+       "run": "switchkit layout classic"
+      },
+      {
+       "label": "Mac style",
+       "image": "style-mac.svg",
+       "run": "switchkit layout mac"
+      }
+     ]
+    },
+    {
+     "title": "Desktop",
+     "tiles": [
+      {
+       "label": "Command Center, with live PC details",
+       "image": "desktop-command.svg",
+       "run": "switchkit desktop command"
+      },
+      {
+       "label": "Clean, nothing extra",
+       "image": "desktop-clean.svg",
+       "run": "switchkit desktop clean"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Browsers",
+   "title": "Pick your browser",
+   "text": "Firefox is already here. You can have more than one.",
+   "cards": [
+    {
+     "title": "Block ads in Firefox",
+     "text": "uBlock Origin, a free ad and tracker blocker. Firefox opens on its page: click Add to Firefox.",
+     "button": "Open",
+     "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/"
+    },
+    {
+     "title": "Brave",
+     "text": "The private pick if you like Chrome. It looks and works like Chrome, runs Chrome extensions and blocks ads and trackers by itself.",
+     "install": "brave"
+    },
+    {
+     "title": "Google Chrome",
+     "text": "The same Chrome as on Windows. Sign in to get your bookmarks and passwords. Google collects more data than the others here.",
+     "install": "chrome"
+    },
+    {
+     "title": "Tor Browser",
+     "text": "Hides your address from websites. Slower than the others.",
+     "install": "tor-browser"
+    },
+    {
+     "title": "Mullvad Browser",
+     "text": "Makes every visitor look the same, so sites have a hard time following you. No accounts or sync.",
+     "install": "mullvad-browser"
+    }
+   ]
+  },
+  {
+   "name": "Apps",
+   "title": "Get your apps back",
+   "text": "Each one installs with a click, from Flathub.",
+   "cards": [
+    {
+     "title": "Apps you had on Windows",
+     "text": "Discord, Zoom, Telegram, Spotify, VLC and more, in a folder on your desktop.",
+     "button": "Open the folder",
+     "run": "xdg-open \"$HOME/Desktop/Get your Windows apps\""
+    },
+    {
+     "title": "ONLYOFFICE",
+     "text": "Opens Word, Excel and PowerPoint files, and looks a lot like Microsoft Office.",
+     "install": "onlyoffice"
+    },
+    {
+     "title": "Run a Windows program",
+     "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
+     "install": "windows-apps"
+    },
+    {
+     "title": "Hardware monitor",
+     "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
+     "install": "hardware"
+    },
+    {
+     "title": "Copy files to a server",
+     "text": "FileZilla, for SFTP and FTP.",
+     "install": "file-transfer"
+    }
+   ]
+  },
+  {
+   "name": "Games",
+   "title": "Ready to play",
+   "text": "Steam is already installed.",
+   "cards": [
+    {
+     "title": "Open Steam",
+     "text": "To play Windows games, just install them in Steam. It takes care of the rest for most of them.",
+     "button": "Open",
+     "run": "steam"
+    },
+    {
+     "title": "Start Steam with the PC",
+     "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.",
+     "toggle": "switchkit steam",
+     "state": "autostart/steam.desktop"
+    },
+    {
+     "title": "RGB lights",
+     "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Check openrgb.org for yours.",
+     "button": "Install",
+     "run": "/usr/libexec/switchkit/install-window ujust openrgb install"
+    },
+    {
+     "title": "Will my game work?",
+     "text": "ProtonDB shows how Windows games run on Linux, from people who play them.",
+     "button": "Look it up",
+     "run": "xdg-open https://www.protondb.com"
+    },
+    {
+     "title": "Online games and anti-cheat",
+     "text": "Some online games don't allow Linux. Check yours before you switch.",
+     "button": "Look it up",
+     "run": "xdg-open https://areweanticheatyet.com"
+    },
+    {
+     "title": "Frame rate on screen",
+     "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.",
+     "button": "",
+     "run": ""
+    }
+   ]
+  },
+  {
+   "name": "Privacy",
+   "title": "Stay private",
+   "text": "All free, all your choice. Nothing here is on until you turn it on.",
+   "cards": [
+    {
+     "title": "Privacy mode",
+     "text": "Encrypts the site lookups your PC makes, and stops Wi-Fi networks from recognizing it.",
+     "button": "Turn on",
+     "run": "/usr/libexec/switchkit/install-window ujust privacy on"
+    },
+    {
+     "title": "Free VPN",
+     "text": "Proton VPN hides your address from websites. The free plan needs an account.",
+     "install": "vpn"
+    },
+    {
+     "title": "Private messages and passwords",
+     "text": "Signal, KeePassXC, OnionShare and Metadata Cleaner.",
+     "install": "privacy-tools"
+    },
+    {
+     "title": "Virus scanner",
+     "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
+     "install": "antivirus"
+    }
+   ]
+  },
+  {
+   "name": "Your PC",
+   "title": "Take care of your PC",
+   "text": "Updates also install by themselves in the background.",
+   "cards": [
+    {
+     "title": "Updates",
+     "text": "Get the newest version now, or go back to the one before it.",
+     "button": "Open",
+     "run": "/usr/libexec/switchkit/update"
+    },
+    {
+     "title": "Keep Windows too",
+     "text": "Adds Windows to the startup menu, if it is still on this PC.",
+     "button": "Add Windows",
+     "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub"
+    },
+    {
+     "title": "Virtual machines",
+     "text": "Run Windows or another system in a window.",
+     "button": "Set up",
+     "run": "/usr/libexec/switchkit/install-window ujust setup-vms"
+    }
+   ]
+  }
+ ]
 }
