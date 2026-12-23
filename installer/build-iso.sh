@@ -43,6 +43,10 @@ set menu_color_highlight=black/light-green
 CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
+        # Loading takes a while and GRUB shows nothing by itself. It looks broken.
+        echo "  echo"
+        echo "  echo '  Loading. The screen can stay like this for a few minutes.'"
+        echo "  echo '  Still here after 10 minutes? Restart and pick the basic graphics choice.'"
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"
         if [[ "$initrd" != null ]]; then echo "  initrd $initrd"; fi

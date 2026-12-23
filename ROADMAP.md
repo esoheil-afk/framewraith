@@ -18,6 +18,7 @@ People pick one on the welcome page and can switch at any time.
 
 - [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
   - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
+  - No silent black screen. After "Booting Framewraith" an installed system shows nothing for a minute or more in a virtual machine. The ISO says "Loading" there from 0.3. Installed systems need it too
   - The start menu stays up for 10 seconds, with our colors and plain names such as "Start Framewraith"
   - From the ISO, one window comes first: **Install Framewraith** or **Try it first**, with a clear "not installed yet" note
   - The welcome page and announcements only open after Framewraith is installed
