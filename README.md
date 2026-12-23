@@ -117,7 +117,7 @@ Run it in a virtual machine on Windows. Your files and your Windows stay as they
 
 VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom made it free](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html) for personal, school and business use, with no license key. **[Download it from Broadcom](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)** (needs a free Broadcom account).
 
-Settings: Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 cores, 12 GB of memory, an 80 GB disk and 3D acceleration on. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
+Settings: Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 processors with 1 core each; 12 GB (12288 MB) of memory; an 80 GB disk; and 3D acceleration on. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
 
 **Like it?** When the final version is out, a second drive lets you keep Windows and use both.
 
