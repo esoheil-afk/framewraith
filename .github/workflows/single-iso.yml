@@ -1,7 +1,7 @@
 name: Publish single ISO
 # Joins the newest release's parts and puts one ISO on Cloudflare R2.
-# Runs after every ISO build, or by hand. Does nothing until the three
-# R2 secrets exist. Keeps only the newest ISO, to stay in the free 10 GB.
+# Runs after every ISO build, or by hand. Stops early if one of the
+# three R2 secrets is missing. Keeps only the newest ISO, to stay in the free 10 GB.
 on:
   workflow_run:
     workflows: ["Build installer ISO"]
@@ -22,9 +22,23 @@ jobs:
       AWS_ENDPOINT_URL: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Check the keys
+        env:
+          ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          bad=0
+          check() { # name, value, expected length. Never prints the value.
+            if [[ -z "$2" ]]; then echo "::error::$1 is missing"; bad=1
+            elif [[ ! "$2" =~ ^[0-9a-f]+$ || ${#2} -ne $3 ]]; then echo "::error::$1 is saved but doesn't look right (should be $3 letters and numbers)"; bad=1
+            else echo "$1 looks good"; fi
+          }
+          check R2_ACCESS_KEY_ID "$AWS_ACCESS_KEY_ID" 32
+          check R2_SECRET_ACCESS_KEY "$AWS_SECRET_ACCESS_KEY" 64
+          check R2_ACCOUNT_ID "$ACCOUNT_ID" 32
+          [[ $bad == 0 ]] || exit 1
+          aws s3 ls s3://framewraith && echo "Cloudflare accepted the key"
       - name: Join, check and upload
         run: |
-          if [[ -z "$AWS_ACCESS_KEY_ID" ]]; then echo "R2 isn't set up yet. Nothing to do."; exit 0; fi
           tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName --jq '.[0].tagName')
           gh release download "$tag" --repo "$GITHUB_REPOSITORY"
           iso=$(basename ./*.sha256 .sha256)
