@@ -44,7 +44,31 @@
   <h2>Try the beta without changing your PC</h2>
   <p>You can run it in a window on Windows. Your files and your Windows stay as they are, and you delete it when you're done.</p>
   <p>VMware Workstation Pro does this, and you don't have to pay for it. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
-  <ul><li>Guest system: Linux, Fedora 64-bit</li><li>UEFI, with Secure Boot off</li><li>Number of processors: 4</li><li>Number of cores per processor: 1 (4 cores in total)</li><li>Memory: 12 GB (type 12288 in the MB box)</li><li>Network type: Use network address translation (NAT)</li><li>Disk: 80 GB</li><li>3D acceleration on</li><li>On any page not listed here, keep the choice VMware recommends</li></ul>
+  <h3>Create the virtual machine</h3>
+  <p>In VMware Workstation, choose <strong>File</strong>, then <strong>New Virtual Machine</strong>. These are the pages you'll see, in order. If a page isn't listed here, leave it as it is and click <strong>Next</strong>.</p>
+  <ol>
+    <li><strong>Type of configuration:</strong> choose <strong>Custom (advanced)</strong>, not the recommended one. It shows you every setting below.</li>
+    <li><strong>Hardware compatibility:</strong> don't change anything.</li>
+    <li><strong>Guest operating system installation:</strong> choose <strong>Installer disc image file (iso)</strong> and browse to the Framewraith file. VMware says it could not detect the operating system. That's normal.</li>
+    <li><strong>Select a guest operating system:</strong> Linux, then <strong>Fedora 64-bit</strong>.</li>
+    <li><strong>Name and location:</strong> any name you like. If the location has <strong>OneDrive</strong> in it, change it to a normal folder such as <code>C:\VMs\Framewraith</code>, so OneDrive doesn't try to upload the whole virtual machine.</li>
+    <li><strong>Processors:</strong> number of processors <strong>4</strong>, number of cores per processor <strong>1</strong> (4 cores in total).</li>
+    <li><strong>Memory:</strong> 12 GB. Type <strong>12288</strong> in the MB box.</li>
+    <li><strong>Network type:</strong> Use network address translation (<strong>NAT</strong>).</li>
+    <li><strong>I/O controller type:</strong> leave it on <strong>LSI Logic (Recommended)</strong>. The disk type below doesn't use it.</li>
+    <li><strong>Disk type:</strong> leave it on <strong>NVMe (Recommended)</strong>. This is a virtual disk, so it's the right choice whether your PC has an NVMe drive, another kind of SSD or a hard drive.</li>
+    <li><strong>Select a disk:</strong> Create a new virtual disk. Don't choose a physical disk.</li>
+    <li><strong>Disk capacity:</strong> type <strong>80</strong>. Leave <strong>Allocate all disk space now</strong> unticked, so it only takes up space as it fills. Choose <strong>Store virtual disk as a single file</strong>.</li>
+    <li><strong>Disk file:</strong> don't change anything, click <strong>Next</strong>.</li>
+    <li><strong>Ready to create:</strong> click <strong>Finish</strong>.</li>
+  </ol>
+  <h3>Two settings before you start it</h3>
+  <p>Select the new virtual machine, then open <strong>VM</strong>, <strong>Settings</strong>.</p>
+  <ol>
+    <li><strong>Hardware</strong> tab, <strong>Display</strong>: tick <strong>Accelerate 3D graphics</strong>.</li>
+    <li><strong>Options</strong> tab, <strong>Advanced</strong>: set the firmware type to <strong>UEFI</strong> and leave <strong>Secure Boot</strong> unticked.</li>
+  </ol>
+  <p>Click <strong>OK</strong>, then start it.</p>
   <p>It shows you the desktop and the apps. It won't show how games perform, because it can't use your real graphics card.</p>
   <p><strong>Like it?</strong> When the final version is out, a second drive lets you keep Windows and use both.</p>
 </section>

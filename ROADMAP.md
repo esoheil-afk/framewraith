@@ -34,12 +34,20 @@ People pick one on the welcome page and can switch at any time.
   - Claude and ChatGPT move to an "Optional AI apps" folder: double-click to install, or use one command. Nothing from it is installed, running or suggested otherwise
   - An automatic check that stops a build if an AI app gets in by default, including from the systems we build on
 - [ ] **Keep Windows too:** a welcome page section with one button that adds Windows to the startup menu, and a plain guide for a second drive or a shared one
+- [ ] **Updates with one click,** like Windows Update: a window that shows what's new, an Update button, and a "go back to the last version" button. No commands. Until then, updates install in the background
+- [ ] **"Get your Windows apps" folder:** double-click to install
+  - Chat and meetings: Discord, Telegram, Zoom, Slack, Signal, with web versions of Teams and WhatsApp
+  - Remote help: AnyDesk, TeamViewer and RustDesk
+  - Google Chrome, Steam, Spotify and OBS
+  - VLC and a 7-Zip style archive tool come preinstalled, so they are ready from the start
+- [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand
+- [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
 ## 0.4: ready for other people
 
+- [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
-- [ ] **Updates with one click,** like Windows Update: a window that shows what's new, an Update button, and a "go back to the last version" button. No commands. Until then, updates install in the background
 - [ ] Runs itself: weekly system builds and a monthly ISO without anyone touching them. GitHub pauses scheduled builds after 60 days without a change to the project, so this needs a safeguard and an alert when a build fails
 - [ ] Own boot screen and login screen
 - [ ] **Browser page:** pick any of them in one place, with a line on what each is good for. Brave, LibreWolf, Mullvad Browser and Tor Browser are one-click installs today, next to Firefox. To add: Firefox with stricter privacy settings, and a way to set the default
