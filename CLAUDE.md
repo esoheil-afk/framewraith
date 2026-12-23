@@ -17,6 +17,16 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Commits: author is the owner, `Sam <368064158+esoheil-afk@users.noreply.github.com>`, and every commit Claude helped with ends with `Assisted-by: Claude` (Fedora's convention). Never drop that line, never rewrite old history, and never claim testing that hasn't happened.
 - Run `bash tests/run.sh` before every push.
 
+## Status, end of 2026-12-22
+
+- 0.2 beta (2026.12.23) is online as one ISO at dl.framewraith.com/framewraith.iso. Nobody has booted it yet.
+- Next: the owner tests it in VMware Workstation on 2026-12-23. Fix what breaks first.
+- If it passes: build 0.3 from ROADMAP.md, make a test ISO with publish off, let the owner test it, then publish. Publishing replaces the ISO on Cloudflare by itself. The code that removes the old one first hasn't run for real yet, so watch the first time.
+- `AUTO_RELEASE` in `distro.env` stays "no" until the owner has approved an install. Then "yes" turns on the monthly ISO.
+- The Cloudflare R2 key was shown in a chat. The owner needs to replace it before sharing the download link (secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`).
+- Wanted from the owner: specs of his AMD desktop.
+- Website changes, issues and code are fine from a Claude session. Editing releases, repo settings and secrets isn't: ask the owner.
+
 ## Not verified yet
 
 - Install, boot, update and rollback

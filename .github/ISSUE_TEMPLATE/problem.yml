@@ -1,0 +1,27 @@
+name: Report a problem
+description: Something broke, or didn't work the way you expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you were doing and what you expected. A photo or screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: The date in the ISO's file name, such as 2026.12.23
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options: [Virtual machine, Real PC, Real PC next to Windows]
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Graphics card and processor

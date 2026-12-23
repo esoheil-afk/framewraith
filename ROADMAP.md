@@ -35,6 +35,8 @@ People pick one on the welcome page and can switch at any time.
 
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
+- [ ] **Updates with one click,** like Windows Update: a window that shows what's new, an Update button, and a "go back to the last version" button. No commands. Until then, updates install in the background
+- [ ] Runs itself: weekly system builds and a monthly ISO without anyone touching them. GitHub pauses scheduled builds after 60 days without a change to the project, so this needs a safeguard and an alert when a build fails
 - [ ] Own boot screen and login screen
 - [ ] **Browser page:** pick any of them in one place, with a line on what each is good for. Brave, LibreWolf, Mullvad Browser and Tor Browser are one-click installs today, next to Firefox. To add: Firefox with stricter privacy settings, and a way to set the default
 - [ ] **Everyday tools from [Rescue USB](https://github.com/esoheil-afk/rescue-usb):**
@@ -75,6 +77,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] Recognize hundreds of Windows installers and offer the right app (13 today)
 - [ ] Turn a website into an app, for Microsoft 365, Teams and similar
 - [ ] OneDrive and Google Drive in the file manager
+- [ ] Friendly touches worth learning from Linux Mint: a welcome checklist, a simple update manager, one place for drivers, and sending files between PCs on the same network
 - [ ] First week guide: short tips that show where the Windows things went
 - [ ] **"Fix it" button** for sound, Wi-Fi, Bluetooth, display and slow games. It says what it will change, and can undo it
 - [ ] Windows 11 virtual machine in one click

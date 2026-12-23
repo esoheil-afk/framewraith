@@ -156,6 +156,10 @@ I decide what goes in, how it looks and what gets released, and I'm responsible 
 
 Prefer to check for yourself? Good. Read the code, and [tell me what's wrong](https://github.com/esoheil-afk/framewraith/issues). Help from people is very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Have an idea, or found a problem?
+
+**[Tell me here](https://github.com/esoheil-afk/framewraith/issues/new/choose).** Ask for a feature, ask to remove one, or report something that broke. I can't test every PC and every game myself, so this is how it gets better. You need a free GitHub account, but you don't need to know Linux or write code.
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for what's coming and in which version.

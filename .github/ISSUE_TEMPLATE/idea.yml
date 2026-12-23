@@ -1,0 +1,16 @@
+name: Suggest something
+description: A feature to add, change or remove
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Plain words are fine. You don't need to know Linux.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you do?
+      description: If you use something on Windows for this today, name it.
