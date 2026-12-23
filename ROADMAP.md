@@ -16,6 +16,13 @@
 
 People pick one on the welcome page and can switch at any time.
 
+- [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
+  - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
+  - The start menu stays up longer than 3 seconds
+  - From the ISO, one window comes first: **Install Framewraith** or **Try it first**, with a clear "not installed yet" note
+  - The welcome page and announcements only open after Framewraith is installed
+  - Our name in place of Bazzite's in the welcome page, while the credits stay
+  - No blank icons on the desktop or taskbar
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
   - Live panels down the right side of the wallpaper, in the headlight green
   - Network: public and local IP address, location, VPN and Tor status, DNS, hardware (MAC) address, speed

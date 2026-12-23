@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- First real test of 0.2: it starts and reaches the desktop in VMware. See the [test log](docs/test-log.md)
+- Website: every VMware setup page explained, a clear UEFI step, and what VMware's messages mean
+
 ## 0.2 (December 2026)
 
 - New name: **Framewraith**
