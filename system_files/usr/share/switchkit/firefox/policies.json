@@ -2,6 +2,11 @@
   "policies": {
     "AIControls": {
       "Default": { "Value": "blocked", "Locked": false }
+    },
+    "FirefoxHome": {
+      "SponsoredTopSites": false,
+      "SponsoredStories": false,
+      "Locked": false
     }
   }
 }

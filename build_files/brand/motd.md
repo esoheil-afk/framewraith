@@ -7,6 +7,8 @@
 | `fastfetch` | See what is inside this PC |
 | `ujust toggle-user-motd` | Hide this message |
 
+In this window, copy is Ctrl+Shift+C and paste is Ctrl+Shift+V.
+
 - [Report a problem](@URL@/issues)
 - [Help and documentation](@URL@)
 
