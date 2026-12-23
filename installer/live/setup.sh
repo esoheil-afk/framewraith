@@ -36,7 +36,7 @@ sed -i "s|$fedora|$SUPPORT_URL|g" "$web/index.js"
 [[ -f "$web/qr-code-feedback.svg" ]]
 qrencode -t SVG -m 1 -o "$web/qr-code-feedback.svg" "$SUPPORT_URL"
 install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
-sed -i -e 's/#0047ab/#2fe39b/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
+sed -i -e 's/#0047ab/#0e1216/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version

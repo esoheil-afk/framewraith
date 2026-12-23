@@ -63,3 +63,19 @@ No person has tried this one. GitHub installed it in its own virtual machine, wh
 | Installs | Yes, in 4 minutes 12 seconds |
 | ISO size | 8.4 GB (0.2 was 8.9 GB) |
 | Starts after the install | It started, but only to a text login. The test installs without a window, and that makes the installer pick text mode. Being tested again |
+
+The repeat of that test, started the way a person's PC starts, reached the login screen and the desktop. It installed in 4 minutes 11 seconds.
+
+## 0.3 test build 2, automatic test on GitHub, December 23, 2026
+
+Still no person. The test skips the installer's own pages, so clicking through them is not tested.
+
+| Check | Result |
+|---|---|
+| Installs | Yes, in 5 minutes 42 seconds |
+| ISO size | 8.9 GB (8.3 GB the way Windows counts it) |
+| Starts after the install | Yes, in about 30 seconds, without restarting by itself |
+| Login screen | Our picture and logo, no Bazzite |
+| Welcome window, app folder, live PC panel | All show up |
+| AI apps installed | None |
+| Small things to fix | The Welcome window has a generic icon on the taskbar. The installer's top bar is green instead of dark. The Nvidia container service fails when there is no Nvidia card, which is harmless. The black "Booting" screen has no message yet |

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Exec=switchkit-welcome
+Icon=/usr/share/switchkit/art/logo-f.svg
+Terminal=false
+NoDisplay=true
