@@ -1,0 +1,11 @@
+name: Ask a question, or offer to help
+description: Anything that isn't a problem or a feature idea
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What's on your mind?
+      description: Plain words are fine. You don't need to know Linux. Everyone can read this, so leave out anything private.
+    validations:
+      required: true
