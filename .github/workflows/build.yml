@@ -1,7 +1,7 @@
 name: Build image
 on:
   push:
-    branches: [main]
+    branches: [main, next]
     paths-ignore: ["**.md", "docs/**", "site/**", "wrangler.jsonc"]
   pull_request:
   schedule:
@@ -49,8 +49,14 @@ jobs:
         run: |
           source distro.env
           owner="${GITHUB_REPOSITORY_OWNER,,}"
+          # Installed PCs update from "latest", which only main can change.
+          # The "next" branch makes "test", for builds nobody has tried yet.
+          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; dated=""; else tag=test; dated="test-"; fi
+          dated="$dated$(date -u +%Y%m%d)"
           {
             echo "OWNER=$owner"
+            echo "TAG=$tag"
+            echo "DATED=$dated"
             echo "NAME=${DISTRO_SLUG}${{ matrix.suffix }}"
             echo "REF=ghcr.io/$owner/${DISTRO_SLUG}${{ matrix.suffix }}"
           } >> "$GITHUB_ENV"
@@ -60,15 +66,29 @@ jobs:
             --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
             --build-arg IMAGE_NAME="$NAME" \
             --build-arg IMAGE_VENDOR="$OWNER" \
+            --build-arg IMAGE_TAG="$TAG" \
             --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
             --build-arg BOTH_DRIVERS="${{ matrix.both }}" \
             --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
-            --tag "$REF:latest" --tag "$REF:$(date -u +%Y%m%d)" .
+            --tag "$REF:$TAG" --tag "$REF:$DATED" .
       - name: Push
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | podman login ghcr.io --username "${{ github.actor }}" --password-stdin
-          podman push "$REF:latest"
-          podman push "$REF:$(date -u +%Y%m%d)"
+          podman push "$REF:$TAG"
+          podman push "$REF:$DATED"
+
+  # On the "next" branch, a commit with [iso] in its message also makes a test
+  # ISO once the images are ready. It stays on GitHub and is never published.
+  test-iso:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/next' && contains(github.event.head_commit.message, '[iso]')
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-iso.yml --repo "$GITHUB_REPOSITORY" --ref next -f publish=false

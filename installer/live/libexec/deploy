@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Puts the system on the disk. Called by the installer in place of
+# "ostree container image deploy". Usage: deploy TARGET_ROOT STATEROOT
+#
+# The normal way unpacks every layer of the system image and files its contents
+# one by one, which took 45 minutes in a virtual machine. The ISO build has
+# already done that work, so this copies the finished result.
+set -euo pipefail
+root="$1" stateroot="$2"
+payload=/switchkit-payload
+here=/usr/libexec/switchkit-live
+progress=/usr/share/cockpit/anaconda-webui/switchkit-progress.json
+
+# shellcheck source=/dev/null
+source "$payload/info"   # IMAGE, COMMIT, SYSTEM_BYTES, APPS_BYTES
+[[ "$COMMIT" =~ ^[0-9a-f]{64}$ ]]
+
+"$here/fastcopy" "$payload/repo/objects" "$root/ostree/repo/objects" "$SYSTEM_BYTES" "$progress" copy
+"$here/fastcopy" "$payload/repo/refs" "$root/ostree/repo/refs"
+
+"$here/phase" deploy
+origin="$(mktemp)"
+trap 'rm -f "$origin"' EXIT
+printf '[origin]\ncontainer-image-reference=ostree-unverified-registry:%s\n' "$IMAGE" > "$origin"
+ostree admin --sysroot="$root" deploy --os="$stateroot" --origin-file="$origin" "$COMMIT"
+bootc internals bootc-install-completion "$root" "$stateroot"
+"$here/phase" setup

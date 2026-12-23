@@ -8,11 +8,13 @@ panel.hiding = "none"
 
 var start = panel.addWidget("org.kde.plasma.kickoff")
 start.currentConfigGroup = ["General"]
-start.writeConfig("icon", "/usr/share/switchkit/art/logo.svg")
+start.writeConfig("icon", "/usr/share/switchkit/art/logo-f.svg")
 var tasks = panel.addWidget("org.kde.plasma.taskmanager")
 tasks.currentConfigGroup = ["General"]
 tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser", "applications:steam.desktop", "applications:io.github.kolunmi.Bazaar.desktop"])
 panel.addWidget("org.kde.plasma.marginsseparator")
 panel.addWidget("org.kde.plasma.systemtray")
-panel.addWidget("org.kde.plasma.digitalclock")
+var clock = panel.addWidget("org.kde.plasma.digitalclock")
+clock.currentConfigGroup = ["Appearance"]
+clock.writeConfig("showSeconds", 2)
 panel.addWidget("org.kde.plasma.showdesktop")

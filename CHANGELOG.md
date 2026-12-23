@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3 (in testing, nobody has tried it yet)
+
+- Install rebuilt: the ISO carries the system ready to copy, instead of unpacking 258 layers one by one
+- Install screen with a real progress bar, time left, a details box and slides
+- First window says Framewraith isn't installed yet and offers to install it. The welcome page waits until after the install
+- New F logo, our colors in the installer, our loading screen
+- Two desktops: Command Center with a live info panel, and Clean
+- "Get your Windows apps" folder: double-click to install Discord, Zoom, Chrome and more
+- No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
+- Updates window with a "go back" choice, and a button that adds Windows to the startup menu
+- Clock with seconds
+- Every ISO now gets installed and started in a virtual machine automatically before anyone downloads it
+
 ## Unreleased
 
 - First real test of 0.2: it starts and reaches the desktop in VMware. See the [test log](docs/test-log.md)

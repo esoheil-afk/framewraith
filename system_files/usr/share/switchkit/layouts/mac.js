@@ -7,11 +7,13 @@ bar.floating = false
 bar.hiding = "none"
 var start = bar.addWidget("org.kde.plasma.kickoff")
 start.currentConfigGroup = ["General"]
-start.writeConfig("icon", "/usr/share/switchkit/art/logo.svg")
+start.writeConfig("icon", "/usr/share/switchkit/art/logo-f.svg")
 bar.addWidget("org.kde.plasma.appmenu")
 bar.addWidget("org.kde.plasma.panelspacer")
 bar.addWidget("org.kde.plasma.systemtray")
-bar.addWidget("org.kde.plasma.digitalclock")
+var clock = bar.addWidget("org.kde.plasma.digitalclock")
+clock.currentConfigGroup = ["Appearance"]
+clock.writeConfig("showSeconds", 2)
 
 var dock = new Panel
 dock.location = "bottom"

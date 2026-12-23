@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Copies the preinstalled apps (Flatpaks) to the new system.
+set -euo pipefail
+here=/usr/libexec/switchkit-live
+# shellcheck source=/dev/null
+source /switchkit-payload/info
+"$here/fastcopy" /var/lib/flatpak /mnt/sysroot/var/lib/flatpak "$APPS_BYTES" \
+    /usr/share/cockpit/anaconda-webui/switchkit-progress.json apps
+"$here/phase" finish

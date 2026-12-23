@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs an install in a terminal window that stays open, so people can read
+# what happened. Used by the icons in "Get your Windows apps".
+set -euo pipefail
+# shellcheck disable=SC2016
+exec konsole -e bash -c '"$@"; status=$?; echo
+if [ $status = 0 ]; then echo "Finished. Look for it in the start menu."
+else echo "That did not work. The lines above say why."; fi
+read -rp "Press Enter to close this window."' install "$@"

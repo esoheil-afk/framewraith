@@ -12,6 +12,7 @@ ENV_FILE="${ENV_FILE:-/ctx/distro.env}"
 ROOT="${ROOT:-}"
 # shellcheck source=/dev/null
 source "$ENV_FILE"
+IMAGE_TAG="${IMAGE_TAG:-latest}"
 : "${IMAGE_NAME:?}" "${IMAGE_VENDOR:?}"
 
 OS_RELEASE="$ROOT/usr/lib/os-release"
@@ -38,11 +39,11 @@ set_field BUG_REPORT_URL "$HOME_URL/issues"
 set_field VARIANT_ID "$IMAGE_NAME"
 
 tmp="$(mktemp)"
-jq --arg name "$IMAGE_NAME" --arg vendor "$IMAGE_VENDOR" \
+jq --arg name "$IMAGE_NAME" --arg vendor "$IMAGE_VENDOR" --arg tag "$IMAGE_TAG" \
     '."image-name" = $name + "-nvidia"
      | ."image-vendor" = $vendor
      | ."image-ref" = "ostree-unverified-registry:ghcr.io/\($vendor)/\($name)"
-     | ."image-tag" = "latest"' "$INFO" > "$tmp"
+     | ."image-tag" = $tag' "$INFO" > "$tmp"
 cat "$tmp" > "$INFO"
 rm -f "$tmp"
 

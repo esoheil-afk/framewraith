@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Tells the install screen which step is running. Usage: phase NAME
+printf '%-200s\n' "{\"phase\":\"$1\"}" 1<> /usr/share/cockpit/anaconda-webui/switchkit-progress.json

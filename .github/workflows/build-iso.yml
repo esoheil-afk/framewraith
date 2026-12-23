@@ -35,6 +35,8 @@ jobs:
 
   iso:
     needs: settings
+    outputs:
+      iso: ${{ steps.names.outputs.iso }}
     if: needs.settings.outputs.build == 'yes'
     runs-on: ubuntu-latest
     permissions:
@@ -58,16 +60,20 @@ jobs:
           sudo systemctl start podman.service
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Work out names
+        id: names
         run: |
           source distro.env
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$DISTRO_SLUG"
+          # main makes ISOs that update from "latest". Everything else is a test.
+          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; else tag=test; fi
           {
-            echo "LIVE_IMAGE=$image-live:latest"
-            echo "INSTALL_IMAGE=$image:latest"
+            echo "LIVE_IMAGE=$image-live:$tag"
+            echo "INSTALL_IMAGE=$image:$tag"
             echo "ISO=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso"
             echo "TITLE=$DISTRO_NAME $DISTRO_VERSION ($(date -u +%Y.%m.%d))"
             echo "TAG=v$DISTRO_VERSION-$(date -u +%Y.%m.%d)"
           } >> "$GITHUB_ENV"
+          echo "iso=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso" >> "$GITHUB_OUTPUT"
       - name: Get the installer
         run: bash installer/prepare.sh "$RUNNER_TEMP/bazzite"
       - name: Build the live system
@@ -79,18 +85,28 @@ jobs:
             --build-arg INSTALL_IMAGE_PAYLOAD="$INSTALL_IMAGE" \
             --build-arg FLATPAK_DIR_SHORTNAME=kde_flatpaks \
             -t localhost/payload:latest "$RUNNER_TEMP/bazzite/src/installer"
+      - name: Prepare the system to install
+        run: |
+          sudo mkdir -p /mnt/podman-storage/payload
+          sudo podman run --rm --privileged --security-opt label=disable \
+            -v "$RUNNER_TEMP/bazzite/src/installer/switchkit:/tools:ro" \
+            -v /mnt/podman-storage/payload:/payload \
+            --entrypoint /usr/bin/bash localhost/payload:latest \
+            /tools/make-payload.sh "$INSTALL_IMAGE" /payload /tools/fastcopy
       - name: Build the ISO
-        id: build
-        uses: ublue-os/titanoboa@cb43b4bd9a015fa70dd12a92668fb8d928128416
-        with:
-          image-ref: localhost/payload:latest
-          iso-dest: ${{ env.ISO }}
-      - name: Checksum
-        env:
-          BUILT: ${{ steps.build.outputs.iso-dest }}
         run: |
           mkdir -p upload
-          sudo mv "$BUILT" "upload/$ISO"
+          sudo podman run --rm --privileged --security-opt label=disable \
+            -v "$PWD/installer/build-iso.sh:/build-iso.sh:ro" \
+            -v /mnt/podman-storage/payload:/payload:ro \
+            -v /mnt/podman-storage/tmp:/work \
+            -v "$PWD/upload:/output" \
+            --mount type=image,source=localhost/payload:latest,dst=/rootfs \
+            quay.io/fedora/fedora:latest bash /build-iso.sh
+          sudo rm -rf /mnt/podman-storage/tmp/*
+      - name: Checksum
+        run: |
+          sudo mv upload/live.iso "upload/$ISO"
           sudo chown -R "$USER" upload
           cd upload && sha256sum "$ISO" | tee "$ISO.sha256" && ls -lh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -125,3 +141,33 @@ jobs:
           NOTES
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease \
             --title "$TITLE" --notes-file ../notes.md "$ISO".part* "$ISO.sha256"
+
+  # Installs the ISO in a virtual machine, starts the result, and keeps
+  # pictures of every step. It says how long the install took. It doesn't
+  # replace a person trying it: nobody is looking at the sound or a game here.
+  try:
+    needs: iso
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf genisoimage imagemagick
+          sudo chmod 666 /dev/kvm
+          sudo mkdir -p /mnt/try && sudo chown "$USER" /mnt/try
+      - name: Get the ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "${{ needs.iso.outputs.iso }}" --dir /mnt/try
+      - name: Install it and start it
+        timeout-minutes: 75
+        run: python3 tests/vm/try.py /mnt/try/*.iso /mnt/try/disk.qcow2 results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: install-test
+          path: results
+          retention-days: 30

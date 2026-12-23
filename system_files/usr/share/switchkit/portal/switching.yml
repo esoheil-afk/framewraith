@@ -18,6 +18,32 @@
           - id: "undo"
             label: 'Undo the last change'
             script: 'switchkit layout undo'
+      - id: "switchkit-desktop"
+        title: 'Pick your desktop'
+        description: 'Command Center shows live PC details on the right. Clean is a plain dark desktop.'
+        default: false
+        options:
+          - id: "command"
+            label: 'Command Center'
+            script: 'switchkit desktop command'
+          - id: "clean"
+            label: 'Clean'
+            script: 'switchkit desktop clean'
+      - id: "switchkit-windows-apps"
+        title: 'Get the apps you had on Windows'
+        description: 'Discord, Zoom, Chrome, Spotify, VLC and more. Double-click one to install it.'
+        default: false
+        script: 'xdg-open "$HOME/Desktop/Get your Windows apps"'
+      - id: "switchkit-update"
+        title: 'Updates'
+        description: 'Get the newest version, or go back to the one before it.'
+        default: false
+        script: '/usr/libexec/switchkit/update'
+      - id: "switchkit-keep-windows"
+        title: 'Keep Windows too'
+        description: 'Adds Windows to the startup menu. For PCs where Windows is still installed.'
+        default: false
+        script: 'ujust regenerate-grub; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-hardware"
         title: 'Hardware monitoring'
         description: 'Mission Center and CPU-X. The closest native match for HWiNFO and CPU-Z.'
@@ -34,16 +60,6 @@
           - id: "libreoffice"
             label: 'Install LibreOffice'
             script: 'ujust install-set libreoffice; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
-      - id: "switchkit-claude"
-        title: 'Claude Desktop'
-        description: 'Anthropic''s app, in beta on Linux.'
-        default: false
-        script: 'ujust install-claude; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
-      - id: "switchkit-chatgpt"
-        title: 'ChatGPT Desktop'
-        description: 'OpenAI''s app, in preview on Linux.'
-        default: false
-        script: 'ujust install-chatgpt; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-exe"
         title: 'Run Windows apps'
         description: 'Bottles runs many Windows programs. It opens when you double-click an .exe.'

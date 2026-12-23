@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Info panel
+Comment=Shows PC details on the desktop
+Exec=switchkit panel start
+Icon=/usr/share/switchkit/art/logo-f.svg
+Terminal=false

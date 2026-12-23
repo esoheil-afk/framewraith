@@ -1,0 +1,35 @@
+/* Our colors for the installer, and the progress screen from switchkit.js. */
+.anaconda {
+    --brand-default-light: #2fe39b;
+    --brand-default: #0b7d50;
+    --brand-default-dark: #086040;
+}
+#anaconda-header-title h1::after {
+    content: "@VERSION@";
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #8fa1ab;
+}
+/* A spinner that turns all through the install keeps the processor busy. */
+#anaconda-screen-progress * , .anaconda-screen-progress-status * { animation: none !important; }
+
+#sk { position: fixed; inset: 0; z-index: 9999; overflow: auto; background: #0b1013; color: #d5dfe5;
+      font: 16px/1.5 "Red Hat Text", "Noto Sans", sans-serif; }
+#sk .in { max-width: 860px; margin: 0 auto; padding: 5vh 24px 24px; }
+#sk .top { display: flex; align-items: center; gap: 16px; margin-bottom: 5vh; }
+#sk .top img { width: 56px; height: 56px; }
+#sk .top b { display: block; font-size: 24px; line-height: 1.2; color: #eef3f5; }
+#sk .top span { color: #8fa1ab; font-size: 14px; }
+#sk .slide { min-height: 190px; }
+#sk .slide h2 { font-size: 30px; font-weight: 700; color: #2fe39b; margin: 0 0 12px; }
+#sk .slide p { font-size: 19px; margin: 0; max-width: 40em; }
+#sk .row { display: flex; justify-content: space-between; margin: 0 0 8px; }
+#sk .row strong { color: #eef3f5; }
+#sk .bar { height: 14px; border-radius: 7px; background: #1c262c; overflow: hidden; }
+#sk .bar i { display: block; height: 100%; width: 0; background: #2fe39b; }
+#sk .note { color: #8fa1ab; font-size: 14px; margin: 10px 0 20px; }
+#sk button { background: none; border: 1px solid #33424b; border-radius: 6px; color: #d5dfe5; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+#sk button:hover, #sk button:focus-visible { border-color: #2fe39b; }
+#sk pre { margin: 12px 0 0; padding: 12px; height: 170px; overflow: auto; background: #060a0c; border-radius: 6px;
+          color: #a9bac3; font: 13px/1.5 "DejaVu Sans Mono", monospace; white-space: pre-wrap; }

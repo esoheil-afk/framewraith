@@ -18,19 +18,54 @@ git -C "$OUT/src" fetch -q --depth 1 https://github.com/ublue-os/bazzite.git "$B
 git -C "$OUT/src" checkout -q FETCH_HEAD
 IN="$OUT/src/installer"
 
-# These find the image to install by name. Missing one would break the
-# installer in a way that only shows up at install time.
-lookups=(
-    titanoboa_hook_preinitramfs.sh
-    titanoboa_hook_postrootfs.sh
-    system_files/shared/usr/bin/on_gui_login.sh
-    system_files/shared/usr/share/conky/conky.conf
-    system_files/overrides/usr/libexec/ublue-motd
-)
-for f in "${lookups[@]}"; do
-    grep -q "'bazzite\*'" "$IN/$f" || { echo "No image lookup in $f. Upstream changed." >&2; exit 1; }
-    sed -i -e "s/'bazzite\*'/'${DISTRO_SLUG}*'/g" -e "s/\"\*bazzite\*\"/\"*${DISTRO_SLUG}*\"/g" "$IN/$f"
-done
+# The system to install is prepared ahead of time (see live/make-payload.sh), so
+# there is no image inside the live system to look up. These scripts get its
+# name directly. Missing one would only show up at install time, so check.
+replace() { # file, exact line pattern (sed), new text
+    grep -q "$2" "$IN/$1" || { echo "Not found in $1: $2. Upstream changed." >&2; exit 1; }
+    sed -i "s@^\( *\)$2.*@\1$3@" "$IN/$1"
+}
+# shellcheck disable=SC2016
+{
+    replace titanoboa_hook_preinitramfs.sh 'imageref="$(podman images' 'imageref="$INSTALL_IMAGE_PAYLOAD"'
+    replace titanoboa_hook_postrootfs.sh 'imageref="$(podman images' 'imageref="$INSTALL_IMAGE_PAYLOAD"'
+    replace titanoboa_hook_postrootfs.sh 'imagetag="$(podman images' 'imagetag="${INSTALL_IMAGE_PAYLOAD##*:}"'
+    replace titanoboa_hook_postrootfs.sh 'bootc --source-imgref=containers-storage' \
+        'ostreecontainer --url=$imageref:$imagetag --transport=containers-storage --no-signature-verification'
+    # That kernel option is added by the installer itself on this path.
+    replace titanoboa_hook_postrootfs.sh '%include /usr/share/anaconda/post-scripts/set-vconsole-keymap.ks' ''
+}
+# shellcheck disable=SC2016
+replace system_files/shared/usr/bin/on_gui_login.sh 'image_name=$(timeout' "image_name=${DISTRO_SLUG}"
+replace system_files/shared/usr/bin/on_gui_login.sh 'conky -c' ''
+# Our own first window, in place of theirs.
+sed -i 's@^    welcome_dialog$@    /usr/libexec/switchkit-live/welcome@' "$IN/system_files/shared/usr/bin/on_gui_login.sh"
+grep -q '^    /usr/libexec/switchkit-live/welcome$' "$IN/system_files/shared/usr/bin/on_gui_login.sh"
+# Replaced by the same info panel as on an installed system.
+rm "$IN/system_files/shared/usr/share/conky/conky.conf"
+# shellcheck disable=SC2016
+replace system_files/overrides/usr/libexec/ublue-motd 'IMAGE_NAME=$(sudo podman' "IMAGE_NAME=${DISTRO_SLUG}"
+
+# Skip loading the image into the live system.
+BUILD="$IN/build.sh"
+python3 - "$BUILD" <<'PY'
+import sys
+path = sys.argv[1]
+text = open(path).read()
+start, end = "# Pull the container image to be installed\n", "# Determine desktop environment\n"
+first, last = "# Run the preinitramfs hook\n", "# Clean up dnf cache to save space\n"
+for mark in (start, end, first, last):
+    if text.count(mark) != 1:
+        sys.exit(f"Not found in build.sh: {mark!r}. Upstream changed.")
+text = text[:text.index(start)] + text[text.index(end):]
+# The loading picture has to be there before the initramfs is built.
+text = text.replace(first, "install -m 0644 /src/switchkit/art/boot-logo.png /usr/share/plymouth/themes/spinner/watermark.png\n" + first)
+text = text.replace(last, "bash /src/switchkit/setup.sh\n\n" + last)
+open(path, "w").write(text)
+PY
+cp -a "$ROOT/installer/live" "$IN/switchkit"
+gcc -O2 -Wall -Wextra -Werror -static -pthread "$IN/switchkit/fastcopy.c" -o "$IN/switchkit/fastcopy"
+printf 'DISTRO_NAME=%q\nVERSION_TEXT=%q\n' "$DISTRO_NAME" "Version $DISTRO_VERSION ($(date -u +%Y.%m.%d))" > "$IN/switchkit/names"
 
 # Our image carries every driver, but its name doesn't say "nvidia", which is
 # how these scripts decide. Turn on their Nvidia handling for every ISO.
@@ -48,6 +83,11 @@ sed -i -e "s/\*-nvidia-open\*/*${DISTRO_SLUG}*/" \
 # The disc label can't have spaces. The kernel finds the live system by it.
 sed -i "s/Bazzite-Live/${DISTRO_SLUG}-live/g" "$IN/iso.yaml"
 
+# The start menu stays up long enough to read.
+sed -i -e 's/^\( *timeout:\) .*/\1 10/' -e 's/"Launch Bazzite Installer"/"Start Bazzite"/' \
+    -e 's/"Launch Bazzite Installer (Basic Graphics Mode)"/"Start Bazzite with basic graphics (if the screen stays black)"/' "$IN/iso.yaml"
+sed -i 's/Memory Test (memtest86+) (Turn off Secure Boot in BIOS\/UEFI Firmware Settings)/Test the memory (needs Secure Boot off)/' "$BUILD"
+
 # Names and support links people see. Our users shouldn't be sent to Bazzite's
 # Discord for problems we caused.
 sed -i -e "s|https://discord.bazzite.gg|${SUPPORT_URL}|g" \
@@ -59,7 +99,7 @@ sed -i "s/Bazzite/${DISTRO_NAME}/g" \
     "$IN/system_files/shared/usr/bin/bootloader_restore"
 sed -i "s/^echo \"Bazzite release/echo \"${DISTRO_NAME} release/" "$IN/titanoboa_hook_postrootfs.sh"
 
-if grep -rn "'bazzite\*'" "$IN"; then
+if grep -rnE "podman images?.*bazzite" "$IN"; then
     echo "An image lookup still points at Bazzite." >&2
     exit 1
 fi

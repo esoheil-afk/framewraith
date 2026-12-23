@@ -21,6 +21,7 @@ dnf5 install -y \
     freerdp \
     openssh-clients \
     inxi \
+    conky \
     lm_sensors \
     smartmontools
 
@@ -29,7 +30,7 @@ systemctl enable libvirtd.socket
 
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
-chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
+chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
@@ -60,13 +61,37 @@ kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key AccentColor 47,22
 python3 /ctx/build_files/patch-portal.py \
     /usr/share/yafti/yafti.yml /usr/share/switchkit/portal/switching.yml "$DISTRO_NAME"
 
+# The welcome page still opens at login, under our name. Bazzite's announcement
+# popups are about Bazzite, so they don't.
+rm -f /etc/xdg/autostart/bazzite-announcement.desktop
+grep -rlZ "Bazzite Portal" /etc/skel/.config/autostart /usr/share/applications |
+    xargs -0r sed -i "s/Bazzite Portal/$DISTRO_NAME Welcome/g"
+
+bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows apps"
+
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh
+
+# Loading screen. It lives in the initramfs, which has to be built again.
+# Same options as Bazzite's build-initramfs.sh. The live image skips this: the
+# ISO build makes its own.
+install -m 0644 /usr/share/switchkit/art/boot-logo.png /usr/share/plymouth/themes/spinner/watermark.png
+if [[ "$BOTH_DRIVERS" == yes ]]; then
+    kver="$(rpm -q --qf '%{evr}.%{arch}' kernel)"
+    cp /usr/lib/os-release /tmp/os-release
+    sed -Ei '/^((OSTREE_)?(IMAGE_)?VERSION|PRETTY_NAME|BUILD_ID|BOOTLOADER_NAME|IMAGE_ID)=/d' /usr/lib/os-release
+    DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$kver" --reproducible \
+        --add fido2 -f "/usr/lib/modules/$kver/initramfs.img"
+    cat /tmp/os-release > /usr/lib/os-release
+    chmod 0600 "/usr/lib/modules/$kver/initramfs.img"
+    # Without this a system can't find its own files and never starts.
+    lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
+fi
 
 update-desktop-database /usr/share/applications || true
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi brh; do
+for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then
@@ -76,4 +101,14 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
     find /usr/lib/modules -name 'nvidia.ko*' | grep .
     find /usr/lib/modules -name 'amdgpu.ko*' | grep .
 fi
-ujust --list > /dev/null
+# No AI unless someone asks for it. Our own opt-in installers are scripts and
+# icons that download when clicked, so nothing here should match.
+if rpm -qa --qf '%{NAME}\n' | grep -Ei 'claude|chatgpt|copilot|ollama|lm-?studio|alpaca|antigravity|gemini'; then
+    echo "An AI app is installed by default. Stopping." >&2
+    exit 1
+fi
+if grep -rliE 'claude|chatgpt|copilot|ollama|gemini' /usr/share/applications /etc/xdg/autostart /etc/skel/.config/autostart; then
+    echo "An AI app shows in the menu or starts by itself. Stopping." >&2
+    exit 1
+fi
+ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"

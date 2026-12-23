@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Update window: get the newest version, or go back to the one before it.
+set -uo pipefail
+if [[ "${1:-}" != --here ]]; then exec konsole -e "$0" --here; fi
+
+# shellcheck source=/dev/null
+source /etc/os-release
+echo "You have $PRETTY_NAME."
+echo
+echo "Updates also install by themselves in the background and start with the next restart."
+echo
+PS3="Type a number and press Enter: "
+select _ in "Look for updates and install them" "Go back to the version before this one" "Close"; do
+    case "$REPLY" in
+        1) ujust update && echo && echo "Done. Restart when it suits you." ;;
+        2) sudo bootc rollback && echo && echo "Done. Restart to go back. Your files stay as they are." ;;
+        3) exit 0 ;;
+        *) continue ;;
+    esac
+    break
+done
+read -rp "Press Enter to close this window."

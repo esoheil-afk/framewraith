@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Text blocks for the desktop info panel. Offline: nothing here contacts a server.
+
+  switchkit-info name | version | system | cpu | temp | gpu | net | disks
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CPUS = Path(os.environ.get("SWITCHKIT_CPUS", "/usr/share/switchkit/panel/cpus.json"))
+WIDTH = 44
+
+
+def read(path, default=""):
+    try:
+        return Path(path).read_text(errors="replace").strip()
+    except OSError:
+        return default
+
+
+def run(*args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def os_release():
+    pairs = (line.split("=", 1) for line in read("/etc/os-release").splitlines() if "=" in line)
+    return {k: v.strip('"') for k, v in pairs}
+
+
+def name():
+    return [os_release().get("NAME", "Linux").upper()]
+
+
+def version():
+    info = os_release()
+    # The live ISO writes its own version file, installed systems use os-release.
+    return [read("/etc/switchkit-iso-version") or info.get("PRETTY_NAME", "").replace(info.get("NAME", ""), "").strip()]
+
+
+def system():
+    dmi = "/sys/class/dmi/id/"
+    model = f"{read(dmi + 'sys_vendor')} {read(dmi + 'product_name')}".strip() or "unknown"
+    boot = "Legacy BIOS"
+    if os.path.isdir("/sys/firmware/efi"):
+        boot = "UEFI, Secure Boot "
+        try:
+            var = Path("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c").read_bytes()
+            boot += "on" if var[4] == 1 else "off"
+        except (OSError, IndexError):
+            boot += "off"
+    return [f"Model    {model}", f"Boot     {boot}", f"Kernel   {os.uname().release}"]
+
+
+def cpu(cpuinfo=None, table=None):
+    cpuinfo = read("/proc/cpuinfo") if cpuinfo is None else cpuinfo
+    table = json.loads(CPUS.read_text()) if table is None else table
+    first = {}
+    for line in cpuinfo.split("\n\n")[0].splitlines():
+        key, _, value = line.partition(":")
+        first[key.strip()] = value.strip()
+    model = re.sub(r"\((R|TM|tm)\)| CPU|\s+@.*|\d+(st|nd|rd|th) Gen |\s+\d+-Core Processor| Processor", "",
+                   first.get("model name", "unknown"))
+    lines = [re.sub(r"\s+", " ", model).strip()]
+    vendor = {"GenuineIntel": "intel", "AuthenticAMD": "amd"}.get(first.get("vendor_id"), "other")
+    key = f"{vendor}-{first.get('cpu family')}-{first.get('model')}"
+    found = table.get(f"{key}-s{first.get('stepping')}") or table.get(key)
+    if found:
+        lines += [f"Design   {found[0]}", f"Made     {found[1]}, {found[2]}"]
+    lines.append(f"Stepping {first.get('stepping', '?')}")
+    # Counts every socket: a virtual machine often has one core per socket.
+    cores = set(re.findall(r"^physical id\s*:\s*(\d+)(?:.*\n)+?core id\s*:\s*(\d+)", cpuinfo, flags=re.M))
+    threads = len(re.findall(r"^processor\s*:", cpuinfo, flags=re.M))
+    lines.append(f"Cores    {len(cores) or threads}, threads {threads}")
+    return lines
+
+
+def temp():
+    best = None
+    for hwmon in Path("/sys/class/hwmon").glob("*"):
+        if read(hwmon / "name") in ("coretemp", "k10temp", "zenpower"):
+            value = read(hwmon / "temp1_input")
+            if value.isdigit():
+                best = int(value) // 1000
+    return [f"Heat     {best} C" if best is not None else "Heat     no sensor found"]
+
+
+def gpu():
+    out = []
+    for line in run("lspci").splitlines():
+        if re.search(r"VGA|3D controller|Display controller", line):
+            text = line.split(": ", 1)[1]
+            maker = next((m for k, m in (("NVIDIA", "Nvidia"), ("AMD", "AMD"), ("Intel", "Intel"),
+                                         ("VMware", "VMware")) if k in text), "")
+            product = re.findall(r"\[([^\]]+)\](?!.*\[)", text)
+            short = product[-1] if product else re.sub(r"\(rev.*", "", text).replace("Corporation", "").replace("Inc.", "")
+            out.append(f"{maker} {short}".strip() if maker and maker not in short else short)
+    return out or ["No graphics card found"]
+
+
+def net():
+    out = []
+    for nic in sorted(Path("/sys/class/net").glob("*")):
+        if nic.name == "lo" or not (nic / "device").exists():
+            continue
+        kind = "Wi-Fi" if (nic / "wireless").is_dir() else "Cable"
+        found = re.search(r"inet (\S+?)/", run("ip", "-4", "-o", "addr", "show", nic.name))
+        out.append(f"{kind:<8} {found.group(1) if found else 'not connected'}")
+        out.append(f"MAC      {read(nic / 'address')}")
+    return out or ["No network card found"]
+
+
+def disks():
+    out = []
+    data = json.loads(run("lsblk", "-dJo", "NAME,SIZE,TYPE,MODEL,TRAN") or '{"blockdevices": []}')
+    for disk in data["blockdevices"]:
+        if disk["type"] == "disk" and not disk["name"].startswith("zram"):
+            label = disk["model"] or disk["tran"] or ""
+            out.append(f"{disk['name']:<8} {disk['size']:>7}  {label.strip()}")
+    return out or ["No disks found"]
+
+
+BLOCKS = {f.__name__: f for f in (name, version, system, cpu, temp, gpu, net, disks)}
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1] not in BLOCKS:
+        sys.exit(__doc__)
+    print("\n".join(line[:WIDTH] for line in BLOCKS[sys.argv[1]]()))

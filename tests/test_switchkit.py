@@ -93,7 +93,8 @@ class Portal(unittest.TestCase):
 
     def test_portal_only_calls_recipes_that_exist(self):
         recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text()
-        for name in re.findall(r"ujust ([a-z-]+)", self.ours):
+        # Bazzite's own command. build.sh checks that it is still there.
+        for name in set(re.findall(r"ujust ([a-z-]+)", self.ours)) - {"regenerate-grub"}:
             self.assertRegex(recipes, rf"(?m)^{name}\b")
 
 
@@ -117,6 +118,52 @@ class Branding(unittest.TestCase):
             self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/framewraith")
             self.assertEqual(data["image-name"], "framewraith-nvidia")
             self.assertEqual(data["base-image-name"], "kinoite")
+
+
+class Welcome(unittest.TestCase):
+    def test_no_ai_and_no_upstream_support_links(self):
+        upstream = (
+            'title: Bazzite Portal\nscreens:\n  - title: "Welcome!"\n    description: "Get to know Bazzite"\n    actions:\n'
+            '      - id: "bazzite-discord"\n        title: "Discord"\n'
+            '      - id: "keep-me"\n        title: "Says explain and available"\n'
+            '      - id: "new-thing"\n        title: "Helper"\n        description: "Your AI friend"\n'
+            '  - title: "Next"\n    actions: []\n')
+        data = yaml.safe_load(portal.patch(upstream, Portal.ours, "Testo"))
+        self.assertEqual([a["id"] for a in data["screens"][2]["actions"]], ["keep-me"])
+        self.assertEqual(data["screens"][3]["title"], "Next")
+        self.assertIsNone(portal.AI_WORDS.search(Portal.ours))
+
+
+class InfoPanel(unittest.TestCase):
+    info = load("info", SYS / "usr/bin/switchkit-info")
+    table = json.loads((SYS / "usr/share/switchkit/panel/cpus.json").read_text())
+
+    def cpu(self, **fields):
+        one = "\n".join(f"{k.replace('_', ' ') if k != 'vendor_id' else k}\t: {v}" for k, v in fields.items())
+        return self.info.cpu("\n\n".join(f"processor\t: {n}\n{one}" for n in range(4)), self.table)
+
+    def test_known_processor(self):
+        lines = self.cpu(vendor_id="GenuineIntel", cpu_family=6, model=154, stepping=3,
+                         model_name="12th Gen Intel(R) Core(TM) i5-12500H", physical_id=0, core_id=0)
+        self.assertEqual(lines[:3], ["Intel Core i5-12500H", "Design   Alder Lake", "Made     2022, Intel 7"])
+
+    def test_unknown_processor_gets_no_guess(self):
+        lines = self.cpu(vendor_id="AuthenticAMD", cpu_family=99, model=1, stepping=0, model_name="AMD Ryzen 9 X 8-Core Processor")
+        self.assertEqual(lines, ["AMD Ryzen 9 X", "Stepping 0", "Cores    4, threads 4"])
+
+
+class AppFolder(unittest.TestCase):
+    def test_every_icon_installs_a_real_set(self):
+        sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["bash", str(ROOT / "build_files/make-app-folder.sh"), tmp], check=True)
+            icons = list(Path(tmp).rglob("*.desktop"))
+            self.assertGreater(len(icons), 10)
+            for icon in icons:
+                for name in re.findall(r"install-set (\S+)", icon.read_text()):
+                    self.assertIn(f"[{name}]=", sets)
+            top = "".join(i.read_text() for i in Path(tmp).glob("*.desktop"))
+            self.assertNotRegex(top, "(?i)claude|chatgpt")
 
 
 if __name__ == "__main__":

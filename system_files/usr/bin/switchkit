@@ -6,6 +6,10 @@
   switchkit layout mac       menu bar on top, dock at the bottom
   switchkit layout undo      go back to the panels you had before
   switchkit layout status    print the current layout
+
+  switchkit desktop command  car wallpaper with the live info panel
+  switchkit desktop clean    plain dark wallpaper, nothing else
+  switchkit panel on|off     show or hide the info panel
 """
 import os
 import shutil
@@ -16,6 +20,8 @@ from pathlib import Path
 LAYOUT_DIR = Path(os.environ.get("SWITCHKIT_LAYOUTS", "/usr/share/switchkit/layouts"))
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
 STATE = CONFIG / "switchkit"
+ART = Path("/usr/share/switchkit/art")
+PANEL_CONF = "/usr/share/switchkit/panel/panel.conf"
 PANELS = CONFIG / "plasma-org.kde.plasma.desktop-appletsrc"
 
 # KWin button letters: X close, A maximize, I minimize, M app menu.
@@ -84,7 +90,50 @@ def undo() -> None:
     remember(previous)
 
 
+def panel_wanted() -> bool:
+    return not (STATE / "panel-off").exists()
+
+
+def panel_stop() -> None:
+    subprocess.run(["systemctl", "--user", "stop", "switchkit-panel.service"],
+                   check=False, stderr=subprocess.DEVNULL)
+
+
+def panel_start() -> None:
+    """Runs the panel with a hard limit, so it can never slow down a game."""
+    panel_stop()
+    subprocess.run(
+        ["systemd-run", "--user", "--quiet", "--collect", "--unit=switchkit-panel",
+         "--property=MemoryMax=200M", "--property=CPUQuota=10%", "--property=Nice=15",
+         "conky", "-c", PANEL_CONF], check=True)
+
+
+def panel(choice: str) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    flag = STATE / "panel-off"
+    if choice == "off":
+        flag.touch()
+        panel_stop()
+    elif choice == "on":
+        flag.unlink(missing_ok=True)
+        panel_start()
+    elif panel_wanted():  # "start", at login
+        panel_start()
+
+
+def desktop(choice: str) -> None:
+    picture = "wallpaper-night.jpg" if choice == "command" else "wallpaper-plain.jpg"
+    subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
+    panel("on" if choice == "command" else "off")
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 2 and argv[0] == "panel" and argv[1] in ("on", "off", "start"):
+        panel(argv[1])
+        return 0
+    if len(argv) == 2 and argv[0] == "desktop" and argv[1] in ("command", "clean"):
+        desktop(argv[1])
+        return 0
     if len(argv) != 2 or argv[0] != "layout":
         print(__doc__)
         return 0 if argv in ([], ["--help"], ["-h"]) else 2

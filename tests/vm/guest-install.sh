@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Runs as root inside the live ISO during the automatic test. Installs without
+# anyone clicking, using the same steps as the install window.
+exec > /dev/ttyS0 2>&1
+echo "TEST live-ready"
+sleep 100   # time for the desktop and the first window to appear in pictures
+# shellcheck source=/dev/null
+source /switchkit-payload/info
+cat /switchkit-payload/info
+progress=/usr/share/cockpit/anaconda-webui/switchkit-progress.json
+
+cat /usr/share/anaconda/interactive-defaults.ks - > /tmp/test.ks <<'KS'
+lang en_US.UTF-8
+keyboard --vckeymap=us
+timezone America/New_York --utc
+ignoredisk --only-use=nvme0n1
+clearpart --all --initlabel --drives=nvme0n1
+autopart
+rootpw --lock
+user --name=tester --password=tester1 --plaintext --groups=wheel
+KS
+setenforce 0
+mkdir -p /run/anaconda
+start=$SECONDS
+echo "TEST install-start"
+anaconda --liveinst --cmdline --kickstart=/tmp/test.ks > /tmp/anaconda-console.log 2>&1 &
+pid=$!
+while kill -0 $pid 2> /dev/null; do
+    echo "TEST progress $((SECONDS - start))s $(tr -s ' ' < $progress)"
+    sleep 10
+done
+wait $pid; status=$?
+echo "TEST install-end status=$status seconds=$((SECONDS - start))"
+if [[ $status != 0 ]]; then
+    tail -n 60 /tmp/anaconda-console.log
+    grep -iE "error|fail|traceback" -A15 /tmp/anaconda.log | tail -n 150
+fi
+tail -n 25 /tmp/anacoda_custom_logs/*.log
+echo "TEST installer-window"
+systemd-run --quiet --machine=liveuser@.host --user liveinst
+sleep 60
+echo "TEST done"
+systemctl poweroff

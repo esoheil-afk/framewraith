@@ -14,6 +14,18 @@ declare -A sets=(
     [vpn]="com.protonvpn.www"
     [antivirus]="com.gitlab.davem.ClamTk"
     [privacy-tools]="org.keepassxc.KeePassXC org.signal.Signal org.onionshare.OnionShare fr.romainvigier.MetadataCleaner"
+    [discord]="com.discordapp.Discord"
+    [telegram]="org.telegram.desktop"
+    [zoom]="us.zoom.Zoom"
+    [slack]="com.slack.Slack"
+    [signal]="org.signal.Signal"
+    [anydesk]="com.anydesk.Anydesk"
+    [teamviewer]="com.teamviewer.TeamViewer"
+    [rustdesk]="com.rustdesk.RustDesk"
+    [chrome]="com.google.Chrome"
+    [spotify]="com.spotify.Client"
+    [obs]="com.obsproject.Studio"
+    [vlc]="org.videolan.VLC"
     [file-transfer]="org.filezillaproject.Filezilla"
 )
 if [[ "${1:-}" == --list ]]; then

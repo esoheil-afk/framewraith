@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Runs inside the live system while the ISO is built, after Bazzite's own steps.
+set -exo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=/dev/null
+source "$here/names"   # DISTRO_NAME, VERSION_TEXT
+
+# --- Fast install ------------------------------------------------------------
+install -d /usr/libexec/switchkit-live
+install -m 0755 "$here"/libexec/* "$here/fastcopy" /usr/libexec/switchkit-live/
+task="$(python3 -c 'import pyanaconda.modules.payloads.payload.rpm_ostree as m; print(m.__path__[0])')/installation.py"
+python3 "$here/patch-anaconda.py" "$task"
+cat > /usr/share/anaconda/post-scripts/install-flatpaks.ks <<'KS'
+%post --erroronfail --nochroot --log=/tmp/anacoda_custom_logs/install-flatpaks.log
+/usr/libexec/switchkit-live/copy-apps
+%end
+KS
+sed -i 's|^restorecon -R /var/lib/flatpak|restorecon -T 0 -R /var/lib/flatpak|' /usr/share/anaconda/post-scripts/restore-selinux-labels.ks
+
+# --- Install screen ----------------------------------------------------------
+web=/usr/share/cockpit/anaconda-webui
+cp "$here"/webui/switchkit.{css,js} "$web/"
+cp /usr/share/switchkit/art/logo-f.svg "$web/switchkit-logo.svg"
+sed -i -e "s/@DISTRO@/$DISTRO_NAME/g" -e "s/@VERSION@/$VERSION_TEXT/g" "$web"/switchkit.{css,js}
+/usr/libexec/switchkit-live/phase waiting || printf '%-200s\n' '{"phase":"waiting"}' > "$web/switchkit-progress.json"
+if [[ -f "$web/index.html.gz" ]]; then gunzip "$web/index.html.gz"; fi
+sed -i 's|</head>|<link rel="stylesheet" href="switchkit.css"><script src="switchkit.js" defer></script></head>|' "$web/index.html"
+grep -q switchkit.js "$web/index.html"
+install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
+sed -i -e 's/#0047ab/#2fe39b/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
+
+# --- Live desktop ------------------------------------------------------------
+echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
+# These belong on an installed system. Here they hide the install window.
+rm -f /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
+rm -rf "/etc/skel/Desktop/Get your Windows apps"
+icon=/usr/share/switchkit/art/logo-f.svg
+for f in /usr/share/applications/liveinst.desktop /usr/share/applications/anaconda.desktop; do
+    if [[ -f "$f" ]]; then
+        sed -i -e "/^Name\(\[.*\]\)\?=/d" -e "/^Icon=/d" "$f"
+        sed -i "/^\[Desktop Entry\]/a Name=Install $DISTRO_NAME\nIcon=$icon" "$f"
+    fi
+done
+# Steam and the app store aren't on the ISO's desktop, which left blank icons.
+layout=/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
+grep -q '^tasks.writeConfig("launchers"' "$layout"
+sed -i 's|^tasks.writeConfig("launchers".*|tasks.writeConfig("launchers", ["applications:liveinst.desktop", "preferred://filemanager", "preferred://browser", "applications:org.kde.konsole.desktop"])|' "$layout"
+
+# Loading screen, for the ISO only. The initramfs was built earlier, so this
+# has to happen before it: see prepare.sh, which copies the picture in place.
+cmp "$here/art/boot-logo.png" /usr/share/plymouth/themes/spinner/watermark.png

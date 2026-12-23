@@ -10,6 +10,7 @@ COPY distro.env /distro.env
 FROM ${BASE_IMAGE}
 ARG IMAGE_NAME="framewraith"
 ARG IMAGE_VENDOR="local"
+ARG IMAGE_TAG="latest"
 ARG PROJECT_URL=""
 ARG BOTH_DRIVERS="yes"
 
@@ -17,7 +18,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    IMAGE_NAME="${IMAGE_NAME}" IMAGE_VENDOR="${IMAGE_VENDOR}" \
+    IMAGE_NAME="${IMAGE_NAME}" IMAGE_VENDOR="${IMAGE_VENDOR}" IMAGE_TAG="${IMAGE_TAG}" \
     PROJECT_URL="${PROJECT_URL}" BOTH_DRIVERS="${BOTH_DRIVERS}" \
     bash /ctx/build_files/build.sh
 

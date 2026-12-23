@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# The first window on the live desktop.
+# shellcheck source=/dev/null
+source /etc/os-release
+yad --center --on-top --no-escape --undecorated --borders=28 --width=560 \
+    --image=/usr/share/switchkit/art/logo-f.svg --title="$NAME" \
+    --buttons-layout=center --button="Try it first:0" --button="Repair the startup menu:20" \
+    --button="Install $NAME:10" \
+    --text="<span size='x-large' weight='bold'>Welcome to $NAME</span>
+
+$NAME is <b>not installed yet</b>. It is running from the ISO, and your disk hasn't been touched.
+
+<b>Install</b> puts it on this PC. You choose the disk and confirm before anything is erased.
+
+<b>Try it first</b> closes this window so you can look around. Games and speed are better once it is installed. The install icon stays on the desktop."
+case $? in
+    10) liveinst & disown ;;
+    20) /usr/bin/bootloader_restore & disown ;;
+esac

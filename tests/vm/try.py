@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Installs an ISO in a virtual machine and starts the result, with nobody there.
+
+  try.py ISO DISK_FILE RESULTS_DIR
+
+The ISO isn't changed. The test script gets in through a small extra disc and
+systemd's credentials, which the virtual machine passes along like a BIOS would.
+"""
+import base64
+import json
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+UNIT = """[Unit]
+Description=Automatic test
+[Service]
+Type=exec
+ExecStartPre=/usr/bin/mkdir -p /run/sktest
+ExecStartPre=/usr/bin/mount -o ro /dev/disk/by-label/SKTEST /run/sktest
+ExecStart=/usr/bin/bash /run/sktest/%s
+"""
+
+
+def credential(name, text):
+    data = base64.b64encode(text.encode()).decode()
+    return ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}={data}"]
+
+
+class Machine:
+    def __init__(self, label, script, iso, disk, results, tools):
+        self.label, self.results, self.start = label, results, time.time()
+        self.serial = results / f"{label}.log"
+        self.sock = tools / f"{label}.sock"
+        args = ["qemu-system-x86_64", "-machine", "q35,accel=kvm", "-cpu", "host", "-smp", "4", "-m", "10G",
+                "-drive", f"if=pflash,format=raw,readonly=on,file={tools}/code.fd",
+                "-drive", f"if=pflash,format=raw,file={tools}/vars.fd",
+                "-drive", f"file={disk},if=none,id=d0,cache=unsafe,discard=unmap",
+                "-device", "nvme,drive=d0,serial=test,bootindex=2",
+                "-drive", f"file={tools}/{label}.iso,media=cdrom,readonly=on",
+                "-device", "virtio-vga,xres=1600,yres=900", "-display", "none",
+                "-device", "virtio-tablet-pci", "-nic", "user,model=virtio-net-pci",
+                "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
+        if iso:
+            args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
+                     "-device", "ide-cd,drive=cd0,bootindex=1"]
+        args += credential("systemd.extra-unit.sktest.service", UNIT % script)
+        args += credential("systemd.unit-dropin.graphical.target", "[Unit]\nWants=sktest.service\n")
+        self.process = subprocess.Popen(args)
+        time.sleep(3)
+        self.qmp = socket.socket(socket.AF_UNIX)
+        self.qmp.connect(str(self.sock))
+        self.reader = self.qmp.makefile()
+        self.reader.readline()
+        self.command("qmp_capabilities")
+
+    def command(self, name, **arguments):
+        self.qmp.sendall(json.dumps({"execute": name, "arguments": arguments}).encode() + b"\n")
+        while True:
+            line = self.reader.readline()
+            if not line:
+                return None
+            answer = json.loads(line)
+            if "return" in answer or "error" in answer:
+                return answer
+
+    def picture(self):
+        name = self.results / f"{self.label}-{int(time.time() - self.start):04d}.png"
+        self.command("screendump", filename=str(name.resolve()), format="png")
+
+    def type(self, text):
+        for key in text:
+            code = "ret" if key == "\n" else key
+            self.command("send-key", keys=[{"type": "qcode", "data": code}])
+            time.sleep(0.15)
+
+    def log(self):
+        return self.serial.read_text(errors="replace") if self.serial.exists() else ""
+
+    def watch(self, limit, on=None):
+        """Takes a picture every 15 seconds until the machine turns itself off."""
+        seen = set()
+        while self.process.poll() is None and time.time() - self.start < limit:
+            try:
+                self.picture()
+                for marker, action in (on or {}).items():
+                    if marker not in seen and marker in self.log():
+                        seen.add(marker)
+                        action()
+            except (BrokenPipeError, ConnectionResetError):
+                break
+            time.sleep(15)
+        off = self.process.poll() is not None or "TEST done" in self.log()
+        self.process.kill()
+        self.process.wait()
+        return off
+
+
+def main(iso, disk, results):
+    results = Path(results)
+    results.mkdir(parents=True, exist_ok=True)
+    tools = Path(tempfile.mkdtemp())
+    firmware = Path("/usr/share/OVMF")
+    shutil.copy(firmware / "OVMF_CODE_4M.fd", tools / "code.fd")
+    shutil.copy(firmware / "OVMF_VARS_4M.fd", tools / "vars.fd")
+    for label, script in (("install", "guest-install.sh"), ("installed", "guest-check.sh")):
+        subprocess.run(["genisoimage", "-quiet", "-V", "SKTEST", "-R", "-J", "-o", tools / f"{label}.iso",
+                        HERE / script], check=True)
+    subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, "80G"], check=True)
+
+    machine = Machine("install", "guest-install.sh", iso, disk, results, tools)
+    machine.watch(45 * 60)
+    log = machine.log()
+    print(log[-15000:])
+    end = re.search(r"TEST install-end status=(\d+) seconds=(\d+)", log)
+    if not end or end.group(1) != "0":
+        sys.exit("The install did not finish.")
+    print(f"\nInstalled in {int(end.group(2)) // 60} min {int(end.group(2)) % 60} s\n")
+
+    machine = Machine("installed", "guest-check.sh", None, disk, results, tools)
+    machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n")})
+    log = machine.log()
+    print(log[-15000:])
+    if "TEST installed-system-up" not in log:
+        sys.exit("The installed system did not start.")
+    print("The installed system started.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])
