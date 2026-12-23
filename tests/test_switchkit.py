@@ -1,3 +1,4 @@
+import gzip
 import importlib.util
 import json
 import os
@@ -118,6 +119,27 @@ class Branding(unittest.TestCase):
             self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/framewraith")
             self.assertEqual(data["image-name"], "framewraith-nvidia")
             self.assertEqual(data["base-image-name"], "kinoite")
+
+
+class Debrand(unittest.TestCase):
+    def run_in(self, root):
+        return subprocess.run(["bash", str(ROOT / "build_files/debrand.sh")], capture_output=True, text=True,
+                              env={**os.environ, "ROOT": str(root), "DISTRO_NAME": "Testo"})
+
+    def test_replaces_login_picture_and_stops_steam_opening(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(SYS / "usr/share/switchkit/art", root / "usr/share/switchkit/art")
+            self.assertNotEqual(self.run_in(root).returncode, 0)  # upstream moved it: stop the build
+            splash = root / "usr/share/plasma/look-and-feel/x/contents/splash/images/bazzite_logo.svgz"
+            steam = root / "etc/skel/.config/autostart/steam.desktop"
+            for f in (splash, steam):
+                f.parent.mkdir(parents=True)
+                f.write_text("old")
+            done = self.run_in(root)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn(b"Framewraith", gzip.decompress(splash.read_bytes()))
+            self.assertFalse(steam.exists())
 
 
 class Welcome(unittest.TestCase):

@@ -77,6 +77,7 @@ bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows app
 
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh
+DISTRO_NAME="$DISTRO_NAME" bash /ctx/build_files/debrand.sh
 
 # Loading screen. It lives in the initramfs, which has to be built again.
 # Same options as Bazzite's build-initramfs.sh. The live image skips this: the

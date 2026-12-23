@@ -34,6 +34,7 @@ def patch(upstream: str, ours: str, name: str) -> str:
     if ours in upstream:
         return upstream
     upstream = drop_unwanted(upstream).replace("Get to know Bazzite", f"{name} is built on Bazzite")
+    upstream = upstream.replace('title: "Manage Bazzite"', f'title: "Manage {name}"')
     out = re.sub(r"^screens:\s*\n", lambda m: "screens:\n" + ours, upstream, count=1, flags=re.M)
     return re.sub(r"^title: .*$", lambda m: f"title: {name} Welcome", out, count=1, flags=re.M)
 
