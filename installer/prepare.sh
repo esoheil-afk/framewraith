@@ -32,6 +32,10 @@ replace() { # file, exact line pattern (sed), new text
     replace titanoboa_hook_postrootfs.sh 'imagetag="$(podman images' 'imagetag="${INSTALL_IMAGE_PAYLOAD##*:}"'
     replace titanoboa_hook_postrootfs.sh 'bootc --source-imgref=containers-storage' \
         'ostreecontainer --url=$imageref:$imagetag --transport=containers-storage --no-signature-verification'
+    # Bazzite adds this Bluetooth option on the first start, then prepares the
+    # system again and restarts. Setting it during the install skips all that.
+    replace titanoboa_hook_postrootfs.sh 'bootloader --append "rootflags=compress=zstd:1"' \
+        'bootloader --append "rootflags=compress=zstd:1 bluetooth.disable_ertm=1"'
     # That kernel option is added by the installer itself on this path.
     replace titanoboa_hook_postrootfs.sh '%include /usr/share/anaconda/post-scripts/set-vconsole-keymap.ks' ''
 }

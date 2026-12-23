@@ -11,6 +11,9 @@ head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce
 systemd-analyze
+systemd-analyze blame --no-pager | head -15
+journalctl -b -u bazzite-hardware-setup --no-pager | tail -20
+ls -l /usr/lib/modules/*/initramfs.img
 systemctl --failed --no-legend --plain
 df -h / /boot /var/home
 flatpak list --columns=application,size
