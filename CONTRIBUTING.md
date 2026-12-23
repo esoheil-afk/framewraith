@@ -16,6 +16,6 @@ You don't need to write code. These all help:
 
 ## Using AI
 
-It's fine, and this project does it too. The rules follow [Fedora's policy](https://docs.fedoraproject.org/en-US/council/policy/ai-contribution-policy/): understand what you send, take responsibility for it, and say when AI did a significant part by adding a line like this to the commit message:
+Much of the code and text in this project is written with an AI assistant, working from the maintainer's decisions. Commits made that way say `Assisted-by:` at the end. The maintainer is responsible for all of it.
 
-    Assisted-by: Claude
+You can use AI tools in your contributions too. The rules follow [Fedora's policy](https://docs.fedoraproject.org/en-US/council/policy/ai-contribution-policy/): understand what you send, take responsibility for it, and say when AI did a significant part.

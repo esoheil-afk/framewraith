@@ -15,6 +15,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Test ISOs: run "Build installer ISO" with publish off. They stay on GitHub as an artifact (free, 90 days) and never use the Cloudflare storage. Publish only versions the owner has tested.
 - The website and README say "under development", final version planned for February 1, 2027, current version is a beta for testing only. No big download buttons until the final release. The beta page and README explain trying it in VMware Workstation Pro, which is free (the owner asked for this).
 - Commits: author is the owner, `Sam <368064158+esoheil-afk@users.noreply.github.com>`, and every commit Claude helped with ends with `Assisted-by: Claude` (Fedora's convention). Never drop that line, never rewrite old history, and never claim testing that hasn't happened.
+- Tone: lead with the owner and what Framewraith does. AI is disclosed calmly in README "Who makes this" and CONTRIBUTING, and nowhere claims AI did less than it did. This repo is public: never write security to-dos or private details in it.
 - Run `bash tests/run.sh` before every push.
 
 ## Status, end of 2026-12-22
@@ -23,7 +24,6 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Next: the owner tests it in VMware Workstation on 2026-12-23. Fix what breaks first.
 - If it passes: build 0.3 from ROADMAP.md, make a test ISO with publish off, let the owner test it, then publish. Publishing replaces the ISO on Cloudflare by itself. The code that removes the old one first hasn't run for real yet, so watch the first time.
 - `AUTO_RELEASE` in `distro.env` stays "no" until the owner has approved an install. Then "yes" turns on the monthly ISO.
-- The Cloudflare R2 key was shown in a chat. The owner needs to replace it before sharing the download link (secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`).
 - Wanted from the owner: specs of his AMD desktop.
 - Website changes, issues and code are fine from a Claude session. Editing releases, repo settings and secrets isn't: ask the owner.
 

@@ -49,11 +49,11 @@ $ how do I copy a file to another computer
 | Windows programs | Bottles (Wine), an `.exe` helper, WinBoat for apps that need real Windows |
 | Virtual machines | KVM with Virtual Machine Manager, UEFI and TPM, so Windows 11 can run in a window |
 | Office | ONLYOFFICE or LibreOffice, both open Word, Excel and PowerPoint files |
-| AI | Claude and ChatGPT desktop apps, set up in one click |
 | Hardware and benchmarks | Mission Center, CPU-X, sensors, FurMark |
 | Privacy | Privacy mode, Proton VPN, Tor Browser, Mullvad Browser, LibreWolf, Brave, KeePassXC, Signal, OnionShare |
 | Security | ClamAV scanner, Kali Linux tools in a separate container |
 | File transfer | `scp`, `ssh` and FileZilla |
+| AI apps | Optional. Claude and ChatGPT are only installed if you ask for them |
 
 The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
 
@@ -150,11 +150,11 @@ A 64-bit Intel or AMD PC with UEFI, 8 GB of RAM (16 GB for games) and 64 GB of d
 
 I'm Sam. I've worked in IT infrastructure since 2003, mostly servers, storage and virtualization, and I started Framewraith because I want people to have a real way off Windows.
 
-I decide what goes in, how it looks and what gets released, and I'm responsible for it. That's my car on the wallpaper, too.
+I decide what goes in, how it looks and what gets released. That's my own car on the wallpaper, too.
 
-**I use AI, and I'd rather say so.** Claude writes much of the code and text here from my direction. The base isn't AI: it's Bazzite, Fedora and KDE, built by people over many years. Every line of Framewraith is public, automatic tests run before each build, and nothing gets called final until I've run it on real hardware.
+I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazzite, Fedora and KDE, built and tested by people over many years. Framewraith is the layer on top: the desktop styles, the switching help, the privacy tools and the setup. I use AI tools to help write that layer, and [this is how](CONTRIBUTING.md#using-ai).
 
-Prefer to check for yourself? Good. Read the code, and [tell me what's wrong](https://github.com/esoheil-afk/framewraith/issues). Help from people is very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+All of it is public, and nothing gets called final until I've run it on real hardware.
 
 ## Have an idea, or found a problem?
 
