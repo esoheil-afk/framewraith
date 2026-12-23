@@ -153,30 +153,57 @@
    ]
   },
   {
-   "name": "Privacy",
-   "title": "Stay private",
-   "text": "All free, all your choice. Nothing here is on until you turn it on.",
+   "name": "Privacy & Security",
+   "title": "Privacy & Security",
+   "text": "All free, all your choice. Privacy mode, VPN and the rest stay off until you turn them on.",
    "cards": [
     {
+     "title": "How protected am I?",
+     "text": "Checks your firewall, disk encryption, VPN, updates and more, and explains each one in plain words. Nothing is sent anywhere.",
+     "button": "Check",
+     "run": "/usr/libexec/switchkit/install-window /usr/libexec/switchkit/privacy-check"
+    },
+    {
      "title": "Privacy mode",
-     "text": "Encrypts the site lookups your PC makes, and stops Wi-Fi networks from recognizing it.",
-     "button": "Turn on",
-     "run": "/usr/libexec/switchkit/install-window ujust privacy on"
+     "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does.",
+     "button": "Choose",
+     "options": [
+      {
+       "label": "Turn on",
+       "tool": "ujust privacy on"
+      },
+      {
+       "label": "Turn off",
+       "tool": "ujust privacy off"
+      }
+     ]
     },
     {
      "title": "Free VPN",
-     "text": "Proton VPN hides your address from websites. The free plan needs an account.",
+     "text": "Proton VPN hides your internet address from websites. The free plan needs an account.",
      "install": "vpn"
     },
     {
+     "title": "Block ads and trackers",
+     "text": "uBlock Origin for Firefox. Firefox opens on its page: click Add to Firefox.",
+     "button": "Open",
+     "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/"
+    },
+    {
      "title": "Private messages and passwords",
-     "text": "Signal, KeePassXC, OnionShare and Metadata Cleaner.",
+     "text": "Signal for messages, KeePassXC for passwords, OnionShare to send files, and Metadata Cleaner to remove location and camera details from photos.",
      "install": "privacy-tools"
     },
     {
      "title": "Virus scanner",
      "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
      "install": "antivirus"
+    },
+    {
+     "title": "Security lab",
+     "text": "Kali Linux tools such as nmap, kept in a box apart from your system. For learning, and for networks you own or have permission to test.",
+     "button": "Install",
+     "run": "/usr/libexec/switchkit/install-window ujust install-security-lab"
     }
    ]
   },

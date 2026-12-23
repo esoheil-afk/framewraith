@@ -65,8 +65,11 @@ jobs:
           source distro.env
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$DISTRO_SLUG"
           # main makes ISOs that update from "latest". Everything else is a test.
-          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; else tag=test; fi
+          # Squeezing the ISO as small as it goes takes over an hour, so tests get
+          # a lighter setting: a bit bigger, and ready much sooner.
+          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; level=19; else tag=test; level=9; fi
           {
+            echo "LEVEL=$level"
             echo "LIVE_IMAGE=$image-live:$tag"
             echo "INSTALL_IMAGE=$image:$tag"
             echo "ISO=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso"
@@ -102,7 +105,7 @@ jobs:
             -v /mnt/podman-storage/tmp:/work \
             -v "$PWD/upload:/output" \
             --mount type=image,source=localhost/payload:latest,dst=/rootfs \
-            quay.io/fedora/fedora:latest bash /build-iso.sh
+            -e LEVEL="$LEVEL" quay.io/fedora/fedora:latest bash /build-iso.sh
           sudo rm -rf /mnt/podman-storage/tmp/*
       - name: Checksum
         run: |

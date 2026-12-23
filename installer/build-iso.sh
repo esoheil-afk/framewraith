@@ -16,7 +16,7 @@ cd /work
 # keep its real owners and security labels. The second pass also reuses files
 # that are already in there, which keeps the ISO small.
 squash=/work/iso/LiveOS/squashfs.img
-mksquashfs /rootfs "$squash" -all-root -noappend -no-progress -comp zstd -Xcompression-level 19 -e sysroot -e ostree
+mksquashfs /rootfs "$squash" -all-root -noappend -no-progress -comp zstd -Xcompression-level "${LEVEL:-19}" -e sysroot -e ostree
 stat -c 'Live system: %s bytes' "$squash"
 mksquashfs /payload "$squash" -no-progress
 stat -c 'With the system to install: %s bytes' "$squash"
