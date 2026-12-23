@@ -44,13 +44,12 @@ about="$ROOT/etc/xdg/kcm-about-distrorc"
 if [[ -f "$about" ]]; then
     sed -i 's|^LogoPath=.*|LogoPath=/usr/share/switchkit/art/logo.svg|' "$about"
 fi
-# The welcome page's window title and icon are inside the program itself.
-page="$(command -v yafti_gtk.py || true)"
+# Bazzite's portal isn't in our menu anymore, but its search results can still
+# open it. Nothing depends on this, so a change upstream doesn't stop the build.
 if [[ -z "$ROOT" ]]; then
-    grep -q "Bazzite Portal" "$page" || echo "The welcome page's title moved. Check it in the test pictures." >&2
-    sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g" "$page"
-    find /usr/share/yafti /usr/share/metainfo /usr/lib/python3*/site-packages -type f \( -name '*.yml' -o -name '*.py' -o -name '*.xml' \) \
-        -exec grep -lZ "Bazzite Portal" {} + 2> /dev/null | xargs -0r sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g"
+    { grep -rlZ --include='*.yml' --include='*.py' --include='*.xml' "Bazzite Portal" \
+        /usr/bin /usr/share/yafti /usr/share/metainfo /usr/lib/python3*/site-packages 2> /dev/null || true; } |
+        xargs -0r sed -i "s/Bazzite Portal/All $DISTRO_NAME Tools/g"
     while IFS= read -r -d '' old; do
         case "$old" in
             *.svg) swap "$ART/logo-f.svg" "$old" ;;
