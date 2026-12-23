@@ -18,11 +18,22 @@ People pick one on the welcome page and can switch at any time.
 
 - [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
   - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
-  - The start menu stays up longer than 3 seconds
+  - The start menu stays up for 10 seconds, with our colors and plain names such as "Start Framewraith"
   - From the ISO, one window comes first: **Install Framewraith** or **Try it first**, with a clear "not installed yet" note
   - The welcome page and announcements only open after Framewraith is installed
   - Our name in place of Bazzite's in the welcome page, while the credits stay
   - No blank icons on the desktop or taskbar
+- [ ] **A faster install,** the top priority. Copying the system took more than 30 minutes in a virtual machine on the first try
+  - Time every step on a virtual machine and on a real PC, and write the results in the test log
+  - Try putting the system on the ISO ready to copy, instead of unpacking and filing 258 layers one by one
+  - Stop the desktop from using the processor while the install runs
+- [ ] **An install screen people can trust**
+  - A real progress bar from the number of layers finished: "Copying Framewraith to your disk. Part 88 of 258. About 16 minutes left"
+  - A "Show details" box with live messages, closed by default
+  - Slides while people wait: what Framewraith is, where the name comes from, free with no accounts, what works and what doesn't, facts about Linux with sources
+  - Our dark and green colors in place of the blue and purple, and "Version 0.3 (build date)" on its own line
+- [ ] **New logo:** an F shaped like a cross with a green light line through it, for the start menu, loading screen and installer. The ghost stays as the signature in system settings
+- [ ] **Clock:** seconds, plus 12-hour time and US dates for people in the US
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
   - Live panels down the right side of the wallpaper, in the headlight green
   - Network: public and local IP address, location, VPN and Tor status, DNS, hardware (MAC) address, speed

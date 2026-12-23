@@ -14,7 +14,7 @@ Tested by Sam. Host: Windows 11 laptop, Intel Core i5-12500H. Virtual machine: 4
 | Reaches the desktop | Yes, about 3 minutes after the start menu |
 | Wallpaper and taskbar | Show up. Some icons are blank |
 | Sees the virtual disk | Yes, 80 GB |
-| Installs and restarts | Not tested yet |
+| Installs and restarts | Second install running, see below |
 | Welcome page after login | Not tested yet on an installed system |
 | No AI by default | Not tested yet on an installed system. The welcome page lists the Claude and ChatGPT installers |
 
@@ -32,3 +32,17 @@ Tested by Sam. Host: Windows 11 laptop, Intel Core i5-12500H. Virtual machine: 4
 | 8 | "Bazzite Portal" and "Manage Bazzite" still appear in the welcome page | 0.3 |
 | 9 | "Install to Hard Drive" and two taskbar buttons have blank icons | 0.3 |
 | 10 | Claude and ChatGPT are listed on the first page people see | 0.3, already planned: they move to the optional folder |
+| 11 | The copy step says nothing while it works. It looks stuck | 0.3: a real progress bar. `ostree refs --repo=/mnt/sysroot/ostree/repo \| grep -c blob` counts the finished layers |
+| 12 | With 3D graphics on, VMware's Linux graphics driver (`vmwgfx`) fails over and over with the KDE desktop and floods the log. Others have reported the same error | Fixed on the website: 3D off |
+| 13 | The installer shows the Bazzite logo and its blue and purple colors | 0.3 |
+| 14 | The installer's date page shows a time 5 hours behind the clock on the taskbar, for a PC in New York | To check |
+| 15 | The clock runs on universal time until the time zone is set, and drifts in the virtual machine | To check |
+
+### Install speed
+
+| Try | Settings | Copy speed | Result |
+|---|---|---|---|
+| 1 | 3D on, side channel mitigations on | About 0.25 GB a minute | Stopped by hand after about 40 minutes, still copying |
+| 2 | Both off | About 0.36 GB a minute in the first 5 minutes | Running |
+
+Both settings changed at once, so we don't know how much each one helped.

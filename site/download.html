@@ -69,7 +69,8 @@
     <li>Open <strong>VM</strong>, <strong>Settings</strong>, and click the <strong>Options</strong> tab at the top.</li>
     <li>Click <strong>Advanced</strong>, the last item in the list.</li>
     <li>Under <strong>Firmware type</strong>, choose <strong>UEFI</strong>. Leave <strong>Enable secure boot</strong> unticked. The warning there is about systems that are already installed, so you can ignore it.</li>
-    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and check that <strong>Accelerate 3D graphics</strong> is ticked. A note about graphics memory is normal.</li>
+    <li>On the same page, <strong>untick Enable side channel mitigations</strong>. It slows virtual machines down, and turning it off only affects this one.</li>
+    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.</li>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
   <h3>Messages you may see</h3>
