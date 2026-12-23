@@ -14,7 +14,7 @@
 
 The name: **frame** as in frame rate, **wraith** as in a ghost. Fast, and hard to track.
 
-No ads, no account needed, and no paid version.
+No ads, no bloatware, no online account, and no paid version. You sign in with a name and password that stay on your PC.
 
 **Also by Sam:** [Rescue USB](https://github.com/esoheil-afk/rescue-usb), a free stick that scans and repairs PCs that won't start.
 
