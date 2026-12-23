@@ -175,6 +175,9 @@ screens:
                     self.assertIn("switchkit steam on|off", switchkit.__doc__)
                 elif "install" in item:
                     self.assertIn(f"[{item['install']}]=", sets)
+                elif "options" in item:
+                    for option in item["options"]:
+                        self.assertRegex(recipes, rf"(?m)^{option['tool'].split()[1]}\b")
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])
                 for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):
