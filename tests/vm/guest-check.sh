@@ -7,7 +7,7 @@ sleep 45; echo "TEST login"
 sleep 150
 set -x
 cat /proc/cmdline
-cat /etc/os-release | head -8
+head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce
 systemd-analyze
