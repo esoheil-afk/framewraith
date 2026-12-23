@@ -36,6 +36,12 @@ People pick one on the welcome page and can switch at any time.
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
 - [ ] Own boot screen and login screen
+- [ ] **Browser page:** pick any of them in one place, with a line on what each is good for. Brave, LibreWolf, Mullvad Browser and Tor Browser are one-click installs today, next to Firefox. To add: Firefox with stricter privacy settings, and a way to set the default
+- [ ] **Everyday tools from [Rescue USB](https://github.com/esoheil-afk/rescue-usb):**
+  - Notepad Next, the free rebuild of Notepad++, as the default text editor
+  - Meld (compare files), GHex, PuTTY and FSearch (instant file search, like Everything)
+  - RustDesk and Remmina for remote help, Wireshark and mtr for networks
+  - GParted, disk health, TestDisk and PhotoRec for drives and lost files
 - [x] One ISO file to download, hosted on Cloudflare R2
 
 ## 0.5: privacy dashboard
@@ -50,6 +56,16 @@ People pick one on the welcome page and can switch at any time.
 - [ ] Quick lock: one shortcut cuts the network, locks the screen and clears the clipboard. It never deletes files
 - [ ] A menu for the security lab, so its tools (Nmap, hashcat and others) open without typing. Also works from the USB stick, for checking a PC that runs Windows
 - [ ] Choose which apps go through the VPN, so games stay fast
+
+## 0.5 as well: developer mode
+
+One switch on the welcome page, off by default, for people who know Linux.
+
+- [ ] Docker next to Podman, with a window to manage containers
+- [ ] A local Kubernetes cluster in one click (kubelet included), to scale apps up and down and delete when done
+- [ ] kubectl, k9s, helm, kubectx, stern, ansible and rclone, the same set as Rescue USB
+- [ ] KVM virtual machines ready for labs, with networks between them
+- [ ] Stops completely when switched off, so it never slows down games
 
 ## 0.6: moving from Windows
 
