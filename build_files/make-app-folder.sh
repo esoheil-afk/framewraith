@@ -21,7 +21,6 @@ app "Zoom" zoom system-software-install
 app "Slack" slack system-software-install
 app "Signal" signal system-software-install
 app "AnyDesk" anydesk system-software-install
-app "TeamViewer" teamviewer system-software-install
 app "RustDesk" rustdesk system-software-install
 app "Google Chrome" chrome system-software-install
 app "Spotify" spotify system-software-install
@@ -30,6 +29,7 @@ app "VLC" vlc system-software-install
 app "ONLYOFFICE" onlyoffice system-software-install
 site "Microsoft Teams" https://teams.microsoft.com internet-web-browser
 site "WhatsApp" https://web.whatsapp.com internet-web-browser
+site "TeamViewer" https://web.teamviewer.com internet-web-browser
 
 icon "$AI" "Install Claude" "Anthropic's app, in beta on Linux" system-software-install "/usr/libexec/switchkit/install-window ujust install-claude"
 icon "$AI" "Install ChatGPT" "OpenAI's app, in preview on Linux" system-software-install "/usr/libexec/switchkit/install-window ujust install-chatgpt"

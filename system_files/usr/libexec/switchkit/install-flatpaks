@@ -20,7 +20,6 @@ declare -A sets=(
     [slack]="com.slack.Slack"
     [signal]="org.signal.Signal"
     [anydesk]="com.anydesk.Anydesk"
-    [teamviewer]="com.teamviewer.TeamViewer"
     [rustdesk]="com.rustdesk.RustDesk"
     [chrome]="com.google.Chrome"
     [spotify]="com.spotify.Client"
