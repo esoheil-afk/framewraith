@@ -56,7 +56,7 @@ People pick one on the welcome page and can switch at any time.
 - [ ] **"Can I switch?"** a small Windows program to run before installing anything. It reads your games, programs and hardware, then says what works, what needs a different app and what won't run
 - [ ] **Install from Windows without a USB stick,** next to Windows. Work with an existing open source project such as iGloo or hop, instead of starting over
 - [ ] Copy files, bookmarks and wallpaper from a Windows drive
-- [ ] Recognize hundreds of Windows installers and offer the right app (a few dozen today)
+- [ ] Recognize hundreds of Windows installers and offer the right app (13 today)
 - [ ] Turn a website into an app, for Microsoft 365, Teams and similar
 - [ ] OneDrive and Google Drive in the file manager
 - [ ] First week guide: short tips that show where the Windows things went
