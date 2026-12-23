@@ -85,7 +85,7 @@ class Portal(unittest.TestCase):
         once = portal.patch(self.upstream, self.ours, "Testo")
         data = yaml.safe_load(once)
         self.assertEqual(data["title"], "Testo Welcome")
-        self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Privacy and Security", "Welcome!"])
+        self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Privacy and Security", "Help and Apps"])
         self.assertEqual(portal.patch(once, self.ours, "Testo"), once)
 
     def test_fails_loudly_if_upstream_changes(self):
