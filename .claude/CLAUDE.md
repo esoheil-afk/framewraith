@@ -26,7 +26,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - The download is still 0.2. The owner tested it in VMware: works, but installs in about 1 hour 30.
 - 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner installed it in VMware in about 12 minutes, against 1 hour 30 for 0.2, and accepts that. First start: 1 min 56 s from Linux starting, no extra restart. He likes it and wants to publish 0.3.
 - After that build, on `next` but in no ISO yet: dark installer bar, Copilot and "no account" slides, Welcome window icon, Fedora's install counter and Firefox reports off. None of it has been seen running.
-- Test build 3 (`[iso]`, evening of December 23) holds everything under "Before the next test ISO" plus his findings. Next: check its pictures, then the owner tests it.
+- Test build 3 (`[iso]`, evening of December 23) holds everything under "Before the next test ISO" plus his findings. It passed the automatic test (run 51507338785, commit 6f3abd5). Next: the owner tests it in VMware, then installs it on his desktop's second NVMe drive (Ryzen 3900X, AMD card) and tries Fortnite with `ujust check-anticheat`. Later commits on `next` are in no build yet.
 - Never publish a test ISO file as it is: PCs installed from one update from the `test` image. Publishing means merging `next` into `main` and building there.
 - Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
 - Publish only after the owner says so. Tell him the ISO size and storage cost first if it goes over 10 GB. The publish code that removes the old ISO first hasn't run for real yet, so watch it.

@@ -45,21 +45,15 @@ python3 -c 'from pyanaconda.modules.common.constants.services import TIMEZONE
 from pyanaconda.modules.common.structures.timezone import GeolocationData
 from pyanaconda.core.constants import ANACONDA_BUS_ADDR_FILE as f
 assert f == "/run/anaconda/bus.address", f'
-cat > /usr/lib/systemd/system/switchkit-watch-installer.path <<'UNIT'
-[Unit]
-Description=Notice when the installer opens
-[Path]
-PathChanged=/run/anaconda/bus.address
-[Install]
-WantedBy=multi-user.target
-UNIT
 cat > /usr/lib/systemd/system/switchkit-watch-installer.service <<'UNIT'
 [Unit]
 Description=Set the live desktop's clock from the installer
 [Service]
 ExecStart=/usr/libexec/switchkit-live/watch-installer
+[Install]
+WantedBy=multi-user.target
 UNIT
-systemctl enable switchkit-watch-installer.path
+systemctl enable switchkit-watch-installer.service
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version

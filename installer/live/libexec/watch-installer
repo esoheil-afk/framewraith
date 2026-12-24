@@ -1,42 +1,59 @@
 #!/usr/bin/env python3
-"""Runs while the installer is open. Sets the live desktop's clock.
+"""Sets the live desktop's clock from the installer.
 
 The live desktop starts on universal time, because nothing on a PC says which
 time zone it is in. Fedora's installer looks that up when it opens, and people
 can change it on its date page. This copies the answer to the live desktop. It
 doesn't look anything up by itself.
+
+Waits until the installer opens. When it closes, this starts over from scratch:
+the next one listens on a new address, and the old connection doesn't notice.
 """
+import os
 import subprocess
+import sys
 import time
+from pathlib import Path
 
-from pyanaconda.modules.common.constants.services import TIMEZONE
-from pyanaconda.modules.common.structures.timezone import GeolocationData
+ADDRESS = Path("/run/anaconda/bus.address")
+HERE = "/usr/libexec/switchkit-live"
+DEFAULT = "America/New_York"  # what the installer says until it knows better
 
 
-def choose(found, chosen, default):
+def choose(found, chosen):
     """The zone to use, or None. The installer's default isn't an answer."""
-    if chosen and chosen != default:
+    if chosen and chosen != DEFAULT:
         return chosen
     return found or None
 
 
+def address():
+    try:
+        return ADDRESS.read_text().strip()
+    except OSError:
+        return ""
+
+
 def main():
-    subprocess.run(["/usr/libexec/switchkit-live/phase", "waiting"], check=False)
-    # Until the installer knows better, it says this.
-    default, current, misses = "America/New_York", None, 0
-    while misses < 15:
+    while not address():
         time.sleep(2)
+    # Only now: loading this takes a moment and some memory.
+    from pyanaconda.modules.common.constants.services import TIMEZONE
+    from pyanaconda.modules.common.structures.timezone import GeolocationData
+    subprocess.run([f"{HERE}/phase", "waiting"], check=False)
+    first, current = address(), None
+    while address() == first:
         try:
             proxy = TIMEZONE.get_proxy()
-            found = GeolocationData.from_structure(proxy.GeolocationResult).timezone
-            zone = choose(found, proxy.Timezone, default)
-            misses = 0
-        except Exception:  # not up yet, or closed
-            misses += 1
-            continue
+            zone = choose(GeolocationData.from_structure(proxy.GeolocationResult).timezone, proxy.Timezone)
+        except Exception:  # still starting, or already gone
+            zone = None
         if zone and zone != current:
-            if subprocess.run(["/usr/libexec/switchkit-live/set-zone", zone], check=False).returncode == 0:
-                current = zone
+            done = subprocess.run([f"{HERE}/set-zone", zone], check=False).returncode == 0
+            print(f"Time zone {zone}: {'set' if done else 'not yet'}", flush=True)
+            current = zone if done else None
+        time.sleep(2)
+    os.execv(sys.executable, [sys.executable, __file__])
 
 
 if __name__ == "__main__":

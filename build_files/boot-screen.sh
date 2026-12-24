@@ -12,7 +12,7 @@ for name in spinner bgrt; do
     for part in '^\[boot-up\]$' '^\[two-step\]$'; do
         [[ "$(grep -c "$part" "$theme")" == 1 ]] || { echo "$theme looks different. Upstream changed." >&2; exit 1; }
     done
-    sed -i -e '/^ProgressBar\(Background\|Foreground\)Color=/d' -e '/^TitleVerticalAlignment=/d' \
-        -e '/^\[two-step\]$/a ProgressBarBackgroundColor=0x1c262c\nProgressBarForegroundColor=0x2fe39b\nProgressBarHorizontalAlignment=.5\nProgressBarVerticalAlignment=.8\nProgressBarHeight=6\nTitleVerticalAlignment=.6' \
+    sed -i -e '/^ProgressBar\(Background\|Foreground\)Color=/d' -e '/^TitleVerticalAlignment=/d' -e '/^VerticalAlignment=/d' \
+        -e '/^\[two-step\]$/a ProgressBarBackgroundColor=0x1c262c\nProgressBarForegroundColor=0x2fe39b\nProgressBarHorizontalAlignment=.5\nProgressBarVerticalAlignment=.75\nProgressBarHeight=6\nTitleVerticalAlignment=.6\nVerticalAlignment=.68' \
         -e "/^\[boot-up\]\$/a UseProgressBar=true\nUseAnimation=true\nSubTitle=Starting $DISTRO_NAME" "$theme"
 done

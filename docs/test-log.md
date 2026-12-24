@@ -113,3 +113,20 @@ He called the install time acceptable, and a significant improvement.
 ## 0.3 test build 3, December 23, 2026
 
 The first try froze for 44 minutes while downloading packages from Fedora, and was stopped. The build now gives up after 20 minutes and tries again by itself.
+
+The third try worked. Automatic test on GitHub:
+
+| Check | Result |
+|---|---|
+| Installs | Yes, in 5 minutes 12 seconds |
+| ISO size | 8.9 GB (8.3 GB the way Windows counts it) |
+| Dark installer bar | Yes, the logo and version stand out |
+| Message on the black "Booting" screen | Yes |
+| Green progress bar on the loading screen | Yes. It touches the top of our logo, moved up for the next build |
+| Welcome window icon | Ours |
+| Clock and date on the installed system | Right: 24-hour, 12/23/2026 |
+| Clock on the live desktop | Still universal time in this test, which opens the installer twice. Our helper kept listening to the first one. Rewritten for the next build. With one installer it may work, to check on the laptop |
+| Heat | Says "hidden in a virtual machine" |
+| Startup file | 153 MB, was 162 MB |
+
+No person has tried this one yet.
