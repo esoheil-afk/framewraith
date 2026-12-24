@@ -364,6 +364,12 @@ class Uses(unittest.TestCase):
         for name in (*switchkit.USES, "map", "plain", "arcade"):
             self.assertTrue((SYS / f"usr/share/switchkit/art/wallpaper-{name}.jpg").exists(), name)
 
+    def test_wallpapers_people_already_use_never_go_away(self):
+        # A PC keeps the path of its wallpaper. Taking the file out in an update leaves
+        # it with a stranger's picture. Add new names here, never remove one.
+        for name in ("night", "plain", "gaming", "light", "work", "map", "arcade", "login"):
+            self.assertTrue((SYS / f"usr/share/switchkit/art/wallpaper-{name}.jpg").exists(), name)
+
     def test_work_takes_steam_off_the_taskbar_and_games_put_it_back(self):
         without = self.pins("work", switchkit.PINS)
         self.assertEqual(without, [p for p in switchkit.PINS if "steam" not in p])

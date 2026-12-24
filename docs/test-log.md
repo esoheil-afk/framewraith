@@ -248,3 +248,17 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Installing an app shows a terminal full of text | It works, but Sam says people new to Linux may think they're being hacked. In the code, the app's card now shows a progress bar instead. If it fails: See why and Try again. Tried with a pretend installer, not with real Flatpak yet |
 | VLC from the Apps page | Installs and opens. No video played yet |
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
+
+### Updating 0.3 to 0.4, on the laptop
+
+The first time anyone updated one version to the next.
+
+| Check | Result |
+|---|---|
+| Download | 301.8 MB of a 5.2 GB system. Only the part that changed |
+| Time | About 5 minutes, download included, while VMware was saving a snapshot |
+| Restart | "Booting Framewraith 0.4", then the new login screen, then the desktop. Welcome says Version 0.4 |
+| Clock | Right |
+| Password | Not asked for |
+| Wallpaper | **Lost.** 0.4 left out the garage picture that 0.2 and 0.3 use, so the PC fell back to another one. Everyone on 0.2 would have had this. The picture is back in the code, and a test now stops a build that drops a wallpaper |
+| Going back to 0.3 | Not tried yet |
