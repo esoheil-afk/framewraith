@@ -30,6 +30,9 @@ set_field() {
 
 set_field NAME "$DISTRO_NAME"
 set_field PRETTY_NAME "$DISTRO_NAME $DISTRO_VERSION"
+# The Updates window reads the date of the last update from here. Upstream's own
+# text has the date of the Bazzite version underneath.
+set_field VERSION "$DISTRO_VERSION ($(TZ=America/New_York date +%Y%m%d))"
 set_field BOOTLOADER_NAME "$DISTRO_NAME $DISTRO_VERSION"
 set_field DEFAULT_HOSTNAME "$DISTRO_SLUG"
 set_field HOME_URL "$HOME_URL"

@@ -111,6 +111,13 @@ install -m 0755 /usr/share/applications/switchkit-apps.desktop "/etc/skel/Deskto
 # Our Updates window does the same job, and two update icons are confusing.
 { grep -rlZ '^Name=System Update' /usr/share/applications || true; } |
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+# The window behind it says "Updates" too, with an icon that looks like one.
+updater=/usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
+sed -i -e 's/^Name=.*/Name=Updates/' -e 's/^Icon=.*/Icon=system-software-update/' "$updater"
+for key in systemUpdateCommand systemRollbackCommand enabled; do
+    grep -q "^$key=" /usr/share/bazzite-updater/config.ini || { echo "The updater's settings changed: $key" >&2; exit 1; }
+done
+test -x /usr/libexec/uupd-update
 # Says what it is, next to GNOME Boxes and WinBoat.
 grep -q '^Name=Virtual Machine Manager$' /usr/share/applications/virt-manager.desktop
 sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /usr/share/applications/virt-manager.desktop
@@ -171,7 +178,7 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh; do
+for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then

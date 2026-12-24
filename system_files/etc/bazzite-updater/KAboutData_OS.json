@@ -1,0 +1,14 @@
+{
+    "displayName": "%OsRelease.NAME",
+    "version": "%OsRelease.VERSION",
+    "programLogo": "%OsRelease.LOGO",
+    "homepage": "%OsRelease.HOME_URL",
+    "bugAddress": "%OsRelease.BUG_REPORT_URL",
+    "copyrightStatement": "© 2026-%CurrentYear",
+    "shortDescription": "A gaming desktop for people leaving Windows",
+    "otherText": "Built on Bazzite by Universal Blue, Fedora and KDE Plasma. Most of what makes it work is their work.",
+    "authors": [
+        { "name": "Sam", "task": "Owner", "emailAddress": "", "webAddress": "https://framewraith.com" },
+        { "name": "The Bazzite maintainers", "task": "The system underneath", "emailAddress": "", "webAddress": "https://bazzite.gg" }
+    ]
+}

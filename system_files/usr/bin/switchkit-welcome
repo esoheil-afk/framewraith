@@ -90,8 +90,8 @@ TOOL_PAGES = {
     "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
 }
 TOOL_ICONS = {"More apps": "grid", "Streaming": "play", "Manage": "gear", "Tweaks": "sliders", "Repair": "wrench"}
-# Not shown. Updates are on the Your PC page, and this one opens Bazzite's own
-# updater after a tip about an app that isn't in our menu.
+# Not shown. Our own Updates button opens the same window, without a terminal and
+# without a tip that calls it by a name our menu doesn't have.
 HIDDEN_TOOLS = {"update-bazzite"}
 WAIT = re.compile(r'; status=\$\?; echo; echo "Press Enter to close\.\.\."; read -r _; exit \$status\s*$')
 

@@ -16,7 +16,7 @@ Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published.
 - Back up your files to a USB drive with Pika Backup
 - "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more, with Kdenlive for editing videos
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
-- Updates window with a "go back" choice, and a button that adds Windows to the startup menu
+- Updates opens a real window with progress bars and a way to go back, made by Robert French as Bazzite Updater. Also a button that adds Windows to the startup menu
 - Clock with seconds, 24-hour time and month-first dates in the US
 - Live desktop follows your time zone during the install
 - One clear time left for the whole install, a step list, and "Done in 12 minutes" at the end

@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Update window: get the newest version, or go back to the one before it.
+# Opens the real window, with progress bars. Its settings are in
+# /etc/bazzite-updater. The text version below is only for when it's missing.
 set -uo pipefail
+if [[ "${1:-}" != --here ]] && command -v bazzite-updater > /dev/null; then exec bazzite-updater; fi
 if [[ "${1:-}" != --here ]]; then exec konsole -e "$0" --here; fi
 
 # shellcheck source=/dev/null
