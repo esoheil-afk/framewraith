@@ -1,47 +1,119 @@
 {
- "_comment": "The welcome window. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress.",
+ "_comment": "The welcome window. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress. 'step' pages get the Next button. 'group' and 'value' mark the choice that is on now.",
  "pages": [
   {
-   "name": "Look",
-   "title": "Make it look the way you like",
-   "text": "Click one to try it. You can change your mind any time.",
+   "name": "Start",
+   "icon": "use",
+   "step": true,
+   "title": "How will you use this PC?",
+   "text": "This sets your wallpaper, info panel and taskbar.",
    "sections": [
     {
-     "title": "Taskbar and menus",
+     "title": "Pick one",
+     "tiles": [
+      {
+       "label": "All gaming",
+       "text": "Graphics, heat and game apps up front",
+       "image": "use-gaming.jpg",
+       "run": "switchkit use gaming",
+       "group": "use",
+       "value": "gaming"
+      },
+      {
+       "label": "Light gaming",
+       "text": "A bit of everything",
+       "image": "use-light.jpg",
+       "run": "switchkit use light",
+       "group": "use",
+       "value": "light"
+      },
+      {
+       "label": "Work",
+       "text": "Protection and storage first, Steam out of the way",
+       "image": "use-work.jpg",
+       "run": "switchkit use work",
+       "group": "use",
+       "value": "work"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "Everything stays available",
+     "text": "Your choice doesn't install or remove anything. Steam is there for all three, and it never starts by itself.",
+     "icon": "check",
+     "button": "",
+     "run": ""
+    }
+   ]
+  },
+  {
+   "name": "Appearance",
+   "title": "Make it feel like home",
+   "text": "Choose a familiar layout. You can change it anytime.",
+   "sections": [
+    {
+     "title": "Taskbar layout",
      "tiles": [
       {
        "label": "Windows 11 style",
-       "image": "style-windows.svg",
-       "run": "switchkit layout windows"
+       "text": "Centered taskbar",
+       "image": "style-windows.jpg",
+       "run": "switchkit layout windows",
+       "group": "layout",
+       "value": "windows"
       },
       {
        "label": "Windows 10 style",
-       "image": "style-classic.svg",
-       "run": "switchkit layout classic"
+       "text": "Start button on the left",
+       "image": "style-classic.jpg",
+       "run": "switchkit layout classic",
+       "group": "layout",
+       "value": "classic"
       },
       {
        "label": "Mac style",
-       "image": "style-mac.svg",
-       "run": "switchkit layout mac"
+       "text": "Floating dock and a menu bar",
+       "image": "style-mac.jpg",
+       "run": "switchkit layout mac",
+       "group": "layout",
+       "value": "mac"
       }
      ]
     },
     {
-     "title": "Desktop",
+     "title": "Desktop style",
      "tiles": [
       {
-       "label": "Command Center, with live PC details",
-       "image": "desktop-command.svg",
-       "run": "switchkit desktop command"
+       "label": "Command Center",
+       "text": "Wallpaper with live PC details",
+       "image": "desktop-command.jpg",
+       "run": "switchkit desktop command",
+       "group": "desktop",
+       "value": "command"
       },
       {
-       "label": "Clean, nothing extra",
-       "image": "desktop-clean.svg",
-       "run": "switchkit desktop clean"
+       "label": "Clean desktop",
+       "text": "Nothing extra",
+       "image": "desktop-clean.jpg",
+       "run": "switchkit desktop clean",
+       "group": "desktop",
+       "value": "clean"
+      },
+      {
+       "label": "World map",
+       "text": "Map with live PC details",
+       "image": "desktop-map.jpg",
+       "run": "switchkit desktop map",
+       "group": "desktop",
+       "value": "map"
       }
      ]
     }
-   ]
+   ],
+   "icon": "look",
+   "step": true
   },
   {
    "name": "Browsers",
@@ -52,34 +124,41 @@
      "title": "Block ads in Firefox",
      "text": "uBlock Origin, a free ad and tracker blocker. Firefox opens on its page: click Add to Firefox.",
      "button": "Open",
-     "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/"
+     "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/",
+     "icon": "shield"
     },
     {
      "title": "Brave",
      "text": "The private pick if you like Chrome. It looks and works like Chrome, runs Chrome extensions and blocks ads and trackers by itself.",
-     "install": "brave"
+     "install": "brave",
+     "icon": "globe"
     },
     {
      "title": "Google Chrome",
      "text": "The same Chrome as on Windows. Sign in to get your bookmarks and passwords. Google collects more data than the others here.",
-     "install": "chrome"
+     "install": "chrome",
+     "icon": "globe"
     },
     {
      "title": "Tor Browser",
      "text": "Hides your address from websites. Slower than the others.",
-     "install": "tor-browser"
+     "install": "tor-browser",
+     "icon": "globe"
     },
     {
      "title": "Mullvad Browser",
      "text": "Makes every visitor look the same, so sites have a hard time following you. No accounts or sync.",
-     "install": "mullvad-browser"
+     "install": "mullvad-browser",
+     "icon": "globe"
     }
-   ]
+   ],
+   "icon": "globe",
+   "step": true
   },
   {
    "name": "Apps",
    "title": "Get your apps back",
-   "text": "Click Install and it comes from Flathub, a trusted app store for Linux. Open means it runs in your browser.",
+   "text": "Install adds an app to this PC. Open runs it.",
    "groups": [
     {
      "title": "Office and email",
@@ -87,14 +166,17 @@
       {
        "title": "ONLYOFFICE",
        "text": "Opens Word, Excel and PowerPoint files, and looks a lot like Microsoft Office.",
-       "install": "onlyoffice"
+       "install": "onlyoffice",
+       "icon": "app"
       },
       {
        "title": "Email, like Outlook",
        "text": "Thunderbird handles Gmail, Outlook.com and most other accounts in one window. Work accounts depend on your company.",
-       "install": "thunderbird"
+       "install": "thunderbird",
+       "icon": "app"
       }
-     ]
+     ],
+     "grid": true
     },
     {
      "title": "Chat and meetings",
@@ -102,41 +184,49 @@
       {
        "title": "Discord",
        "text": "Voice, video and text chat.",
-       "install": "discord"
+       "install": "discord",
+       "icon": "app"
       },
       {
        "title": "Zoom",
        "text": "Video meetings.",
-       "install": "zoom"
+       "install": "zoom",
+       "icon": "app"
       },
       {
        "title": "Telegram",
        "text": "Messages, synced with your phone.",
-       "install": "telegram"
+       "install": "telegram",
+       "icon": "app"
       },
       {
        "title": "Signal",
        "text": "Private messages, linked to your phone.",
-       "install": "signal"
+       "install": "signal",
+       "icon": "app"
       },
       {
        "title": "Slack",
        "text": "Team chat for work.",
-       "install": "slack"
+       "install": "slack",
+       "icon": "app"
       },
       {
        "title": "Microsoft Teams",
        "text": "Microsoft has no Teams app for Linux, so this is the web version.",
        "button": "Open",
-       "run": "xdg-open https://teams.microsoft.com"
+       "run": "xdg-open https://teams.microsoft.com",
+       "icon": "globe"
       },
       {
        "title": "WhatsApp",
        "text": "The web version, linked to your phone.",
        "button": "Open",
-       "run": "xdg-open https://web.whatsapp.com"
+       "run": "xdg-open https://web.whatsapp.com",
+       "icon": "globe"
       }
-     ]
+     ],
+     "grid": true
     },
     {
      "title": "Music and video",
@@ -144,37 +234,44 @@
       {
        "title": "Spotify",
        "text": "The same app as on Windows.",
-       "install": "spotify"
+       "install": "spotify",
+       "icon": "app"
       },
       {
        "title": "VLC",
        "text": "Plays almost any video or music file.",
-       "install": "vlc"
+       "install": "vlc",
+       "icon": "app"
       },
       {
        "title": "OBS Studio",
        "text": "Record your screen or stream.",
-       "install": "obs"
+       "install": "obs",
+       "icon": "app"
       },
       {
        "title": "YouTube",
        "text": "Opens in your browser.",
        "button": "Open",
-       "run": "xdg-open https://www.youtube.com"
+       "run": "xdg-open https://www.youtube.com",
+       "icon": "globe"
       },
       {
        "title": "YouTube Music",
        "text": "Opens in your browser.",
        "button": "Open",
-       "run": "xdg-open https://music.youtube.com"
+       "run": "xdg-open https://music.youtube.com",
+       "icon": "globe"
       },
       {
        "title": "Amazon Music",
        "text": "Opens in your browser.",
        "button": "Open",
-       "run": "xdg-open https://music.amazon.com"
+       "run": "xdg-open https://music.amazon.com",
+       "icon": "globe"
       }
-     ]
+     ],
+     "grid": true
     },
     {
      "title": "Help someone from far away",
@@ -182,20 +279,24 @@
       {
        "title": "AnyDesk",
        "text": "See and control another PC, or let someone help you.",
-       "install": "anydesk"
+       "install": "anydesk",
+       "icon": "app"
       },
       {
        "title": "RustDesk",
        "text": "The same idea, free and open source.",
-       "install": "rustdesk"
+       "install": "rustdesk",
+       "icon": "app"
       },
       {
        "title": "TeamViewer",
        "text": "The web version, to connect to another PC.",
        "button": "Open",
-       "run": "xdg-open https://web.teamviewer.com"
+       "run": "xdg-open https://web.teamviewer.com",
+       "icon": "globe"
       }
-     ]
+     ],
+     "grid": true
     },
     {
      "title": "Tools",
@@ -203,114 +304,181 @@
       {
        "title": "Run a Windows program",
        "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
-       "install": "windows-apps"
+       "install": "windows-apps",
+       "icon": "windows"
       },
       {
        "title": "Hardware monitor",
        "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
-       "install": "hardware"
+       "install": "hardware",
+       "icon": "gauge"
       },
       {
        "title": "Copy files to a server",
        "text": "FileZilla, for SFTP and FTP.",
-       "install": "file-transfer"
+       "install": "file-transfer",
+       "icon": "app"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "icon": "apps",
+   "step": true
+  },
+  {
+   "name": "Games",
+   "title": "Ready to play",
+   "text": "Steam is installed. Sign in to get your library.",
+   "icon": "games",
+   "step": true,
+   "cards": [
+    {
+     "title": "Steam",
+     "text": "To play Windows games, just install them in Steam. It takes care of the rest for most of them.",
+     "button": "Open Steam",
+     "run": "steam",
+     "icon": "games",
+     "tone": "green",
+     "app": "steam"
+    },
+    {
+     "title": "Start Steam with the PC",
+     "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.",
+     "toggle": "switchkit steam",
+     "state": "autostart/steam.desktop",
+     "icon": "play"
+    }
+   ],
+   "groups": [
+    {
+     "title": "Will it run?",
+     "grid": true,
+     "cards": [
+      {
+       "title": "Will my game work?",
+       "text": "ProtonDB shows how Windows games run on Linux, from people who play them.",
+       "button": "Look it up",
+       "run": "xdg-open https://www.protondb.com",
+       "icon": "games"
+      },
+      {
+       "title": "Online games and anti-cheat",
+       "text": "Some online games don't allow Linux. Check yours before you switch.",
+       "button": "Look it up",
+       "run": "xdg-open https://areweanticheatyet.com",
+       "icon": "shield"
+      }
+     ]
+    },
+    {
+     "title": "Extras",
+     "cards": [
+      {
+       "title": "Fortnite",
+       "text": "In beta on Linux since December 2026. It needs Secure Boot, TPM 2.0 and a few settings. This checks your PC and changes nothing.",
+       "button": "Check this PC",
+       "run": "/usr/libexec/switchkit/install-window ujust check-anticheat",
+       "icon": "check"
+      },
+      {
+       "title": "Frame rate on screen",
+       "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.",
+       "button": "",
+       "run": "",
+       "icon": "gauge"
+      },
+      {
+       "title": "RGB lights",
+       "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Check openrgb.org for yours.",
+       "button": "Install",
+       "run": "/usr/libexec/switchkit/install-window ujust openrgb install",
+       "icon": "bulb"
       }
      ]
     }
    ]
   },
   {
-   "name": "Games",
-   "title": "Ready to play",
-   "text": "Steam is already installed.",
-   "cards": [
-    {
-     "title": "Open Steam",
-     "text": "To play Windows games, just install them in Steam. It takes care of the rest for most of them.",
-     "button": "Open",
-     "run": "steam"
-    },
-    {
-     "title": "Start Steam with the PC",
-     "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.",
-     "toggle": "switchkit steam",
-     "state": "autostart/steam.desktop"
-    },
-    {
-     "title": "RGB lights",
-     "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Check openrgb.org for yours.",
-     "button": "Install",
-     "run": "/usr/libexec/switchkit/install-window ujust openrgb install"
-    },
-    {
-     "title": "Will my game work?",
-     "text": "ProtonDB shows how Windows games run on Linux, from people who play them.",
-     "button": "Look it up",
-     "run": "xdg-open https://www.protondb.com"
-    },
-    {
-     "title": "Online games and anti-cheat",
-     "text": "Some online games don't allow Linux. Check yours before you switch.",
-     "button": "Look it up",
-     "run": "xdg-open https://areweanticheatyet.com"
-    },
-    {
-     "title": "Fortnite",
-     "text": "In beta on Linux since December 2026. It needs Secure Boot, TPM 2.0 and a few settings. This checks your PC and changes nothing.",
-     "button": "Check this PC",
-     "run": "/usr/libexec/switchkit/install-window ujust check-anticheat"
-    },
-    {
-     "title": "Frame rate on screen",
-     "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.",
-     "button": "",
-     "run": ""
-    }
-   ]
-  },
-  {
    "name": "Privacy & Security",
    "title": "Privacy & Security",
-   "text": "All free, all your choice. Privacy mode, VPN and the rest stay off until you turn them on.",
+   "text": "Check your protection and turn on what you want.",
+   "icon": "shield",
+   "step": true,
    "cards": [
     {
      "title": "How protected am I?",
      "text": "Checks your firewall, disk encryption, VPN, updates and more, and explains each one in plain words. Nothing is sent anywhere.",
-     "button": "Check",
-     "run": "/usr/libexec/switchkit/install-window /usr/libexec/switchkit/privacy-check"
+     "button": "Run check",
+     "run": "/usr/libexec/switchkit/install-window /usr/libexec/switchkit/privacy-check",
+     "icon": "check",
+     "tone": "green"
     },
     {
      "title": "Privacy mode",
      "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does. While it's on, a green shield shows near the clock.",
      "toggle": "/usr/libexec/switchkit/privacy",
-     "state": "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf"
+     "state": "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf",
+     "icon": "eye"
     },
     {
-     "title": "Free VPN",
-     "text": "Proton VPN hides your internet address from websites. The free plan needs an account.",
-     "install": "vpn"
-    },
+     "title": "Lockdown",
+     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files.",
+     "icon": "lock",
+     "tone": "amber",
+     "buttons": [
+      {
+       "label": "Lock down",
+       "run": "/usr/libexec/switchkit/lockdown"
+      },
+      {
+       "label": "Turn off",
+       "run": "/usr/libexec/switchkit/lockdown shutdown"
+      },
+      {
+       "label": "Internet back on",
+       "run": "/usr/libexec/switchkit/lockdown undo"
+      }
+     ]
+    }
+   ],
+   "groups": [
     {
-     "title": "Block ads and trackers",
-     "text": "uBlock Origin for Firefox. Firefox opens on its page: click Add to Firefox.",
-     "button": "Open",
-     "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/"
-    },
-    {
-     "title": "Private messages and passwords",
-     "text": "Signal for messages, KeePassXC for passwords, OnionShare to send files, and Metadata Cleaner to remove location and camera details from photos.",
-     "install": "privacy-tools"
-    },
-    {
-     "title": "Virus scanner",
-     "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
-     "install": "antivirus"
-    },
-    {
-     "title": "Security lab",
-     "text": "Kali Linux tools such as nmap, kept in a box apart from your system. For learning, and for networks you own or have permission to test.",
-     "button": "Install",
-     "run": "/usr/libexec/switchkit/install-window ujust install-security-lab"
+     "title": "More tools",
+     "cards": [
+      {
+       "title": "Free VPN",
+       "text": "Proton VPN hides your internet address from websites. The free plan needs an account.",
+       "install": "vpn",
+       "icon": "globe"
+      },
+      {
+       "title": "Block ads and trackers",
+       "text": "uBlock Origin for Firefox. Firefox opens on its page: click Add to Firefox.",
+       "button": "Open",
+       "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/",
+       "icon": "shield"
+      },
+      {
+       "title": "Private messages and passwords",
+       "text": "Signal for messages, KeePassXC for passwords, OnionShare to send files, and Metadata Cleaner to remove location and camera details from photos.",
+       "install": "privacy-tools",
+       "icon": "key"
+      },
+      {
+       "title": "Virus scanner",
+       "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
+       "install": "antivirus",
+       "icon": "scan"
+      },
+      {
+       "title": "Security lab",
+       "text": "Kali Linux tools such as nmap, kept in a box apart from your system. For learning, and for networks you own or have permission to test.",
+       "button": "Install",
+       "run": "/usr/libexec/switchkit/install-window ujust install-security-lab",
+       "icon": "flask"
+      }
+     ]
     }
    ]
   },
@@ -323,20 +491,32 @@
      "title": "Updates",
      "text": "Get the newest version now, or go back to the one before it.",
      "button": "Open",
-     "run": "/usr/libexec/switchkit/update"
+     "run": "/usr/libexec/switchkit/update",
+     "icon": "update",
+     "tone": "green"
+    },
+    {
+     "title": "Back up your files",
+     "text": "Pika Backup copies your home folder to a USB drive, by itself if you like. If this PC breaks, install Framewraith again and get your files back. The system isn't in the backup, because reinstalling it takes minutes.",
+     "icon": "backup",
+     "button": "Open",
+     "run": "/usr/libexec/switchkit/backup"
     },
     {
      "title": "Keep Windows too",
      "text": "Adds Windows to the startup menu, if it is still on this PC.",
      "button": "Add Windows",
-     "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub"
+     "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub",
+     "icon": "windows"
     }
-   ]
+   ],
+   "icon": "pc",
+   "step": true
   },
   {
    "name": "Virtual machines",
    "title": "Run another system in a window",
-   "text": "Windows, or another Linux, next to everything else. You need the system's ISO file, and Windows needs its own license.",
+   "text": "Bring the system's ISO file. Windows needs its own license.",
    "groups": [
     {
      "title": "Ready to use",
@@ -345,18 +525,21 @@
        "title": "Virtual Machine Manager (KVM)",
        "text": "Already installed. The closest thing to VMware Workstation here: all the settings, close to full speed. The first click sets it up.",
        "button": "Open",
-       "run": "/usr/libexec/switchkit/open-vms"
+       "run": "/usr/libexec/switchkit/open-vms",
+       "icon": "vm"
       },
       {
        "title": "GNOME Boxes (KVM)",
        "text": "The simple one. Pick an ISO file and it does the rest.",
-       "install": "boxes"
+       "install": "boxes",
+       "icon": "vm"
       },
       {
        "title": "WinBoat (KVM)",
        "text": "Sets up Windows by itself and shows its apps like normal windows. In beta, needs 32 GB of disk. Not for games.",
        "button": "Install",
-       "run": "/usr/libexec/switchkit/install-window ujust install-winboat"
+       "run": "/usr/libexec/switchkit/install-window ujust install-winboat",
+       "icon": "vm"
       }
      ]
     },
@@ -367,17 +550,20 @@
        "title": "VMware Workstation Pro",
        "text": "Free from Broadcom, but it doesn't install here yet. It needs its own drivers inside Linux, built again after system updates, and Secure Boot blocks them.",
        "button": "",
-       "run": ""
+       "run": "",
+       "icon": "vm"
       },
       {
        "title": "Oracle VirtualBox",
        "text": "Same reason as VMware. Virtual Machine Manager does the same job.",
        "button": "",
-       "run": ""
+       "run": "",
+       "icon": "vm"
       }
      ]
     }
-   ]
+   ],
+   "icon": "vm"
   }
  ]
 }

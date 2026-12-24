@@ -17,7 +17,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
 TOOLS = Path(os.environ.get("SWITCHKIT_TOOLS", "/usr/share/yafti/yafti.yml"))
@@ -26,31 +26,55 @@ OFF = CONFIG / "welcome-off"
 
 CSS = b"""
 window { background: #0b1013; color: #d5dfe5; }
-.side { background: #070b0d; padding: 22px 12px 16px; }
-.brand { font-size: 20px; font-weight: 800; color: #eef3f5; }
-.version, .hint { color: #8fa1ab; font-size: 13px; }
+.side { background: #090d10; padding: 20px 14px 16px; border-right: 1px solid #222c33; }
+.brand { font-size: 20px; font-weight: 800; color: #f4f7f9; }
+.version, .hint { color: #9fb0ba; font-size: 13px; }
 .side list { background: transparent; }
-.side row { border-radius: 8px; padding: 8px 14px; margin-bottom: 3px; font-size: 16px; }
+.side row { border-radius: 8px; padding: 7px 12px; margin-bottom: 2px; font-size: 15px; color: #d5dfe5; }
 .side row:hover { background: #141c20; }
 .side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
-.page { padding: 34px 38px; }
-.title { font-size: 29px; font-weight: 800; color: #eef3f5; }
-.lead { font-size: 16px; color: #a9bac3; }
-.section { font-size: 17px; font-weight: 700; color: #eef3f5; margin-top: 10px; }
-.card { background: #121a1e; border-radius: 10px; padding: 15px 18px; }
-.card-title { font-size: 17px; font-weight: 700; color: #eef3f5; }
-.card-text { font-size: 15px; color: #a9bac3; }
-button.go { background: #1c2a30; color: #eef3f5; border-radius: 7px; padding: 7px 16px; font-weight: 600; }
-button.go:hover, button.go:focus-visible { background: #2fe39b; color: #07130e; }
-menubutton.pick > button { background: #1c2a30; color: #eef3f5; border-radius: 7px; padding: 7px 12px; font-weight: 600; }
+.group { color: #8fa1ab; font-size: 13px; font-weight: 600; margin: 12px 0 4px 12px; }
+.head { min-height: 128px; }
+.title { font-size: 31px; font-weight: 800; color: #f4f7f9; }
+.lead { font-size: 16px; color: #d5dfe5; }
+.title, .lead { text-shadow: 0 1px 5px #0b1013; }
+.page { padding: 4px 28px 24px; }
+.section { font-size: 19px; font-weight: 700; color: #f4f7f9; margin-top: 8px; }
+.card { background: #141b20; border: 1px solid #2a353c; border-radius: 12px; padding: 14px 18px; }
+.card.green { background: #10241e; border-color: #28624a; }
+.card.amber { background: #1f1c15; border-color: #6d5c38; }
+.card-title { font-size: 16px; font-weight: 700; color: #f4f7f9; }
+.amber .card-title { color: #f0cf95; }
+.card-text { font-size: 14px; font-weight: 400; color: #b3c0c8; }
+button.go { background: #1c262c; color: #f4f7f9; border: 1px solid #54636d; border-radius: 8px; padding: 6px 16px; font-weight: 600; }
+button.go:hover, button.go:focus-visible { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
+button.go.open { background: #11392b; border-color: #28624a; color: #2fe39b; }
+.green button.go { background: #f0f3f5; border-color: #f0f3f5; color: #0b1013; }
+.green button.go:hover, .green button.go:focus-visible { background: #2fe39b; border-color: #2fe39b; }
+.amber button.go:first-child { background: #f0cf95; border-color: #f0cf95; color: #17130a; }
+button.next { background: #2fe39b; color: #07130e; border-radius: 9px; padding: 9px 22px; font-weight: 700; font-size: 15px; }
+button.next:hover, button.next:focus-visible { background: #6bf0bb; }
+button.later { background: transparent; color: #c2ccd4; font-weight: 600; box-shadow: none; }
+.foot { border-top: 1px solid #222c33; padding: 12px 0; margin: 0 28px; }
+.bit { background: #39444c; border-radius: 3px; min-height: 6px; min-width: 28px; }
+.bit.done { background: #2fe39b; }
+menubutton.pick > button { background: #1c262c; color: #f4f7f9; border: 1px solid #54636d; border-radius: 8px; padding: 6px 12px; font-weight: 600; }
 menubutton.pick > button:hover { background: #2fe39b; color: #07130e; }
-popover contents { background: #121a1e; padding: 10px; }
-.group { color: #8fa1ab; font-size: 13px; margin-top: 12px; }
-button.tile { background: #121a1e; border-radius: 10px; padding: 10px; border: 2px solid transparent; }
-button.tile:hover, button.tile:focus-visible { border-color: #2fe39b; }
-.tile-label { font-size: 15px; color: #d5dfe5; margin-top: 6px; }
+popover contents { background: #141b20; padding: 10px; }
+button.tile { background: #141b20; border-radius: 12px; padding: 0; border: 2px solid #2a353c; }
+button.tile:hover, button.tile:focus-visible { border-color: #7d919d; }
+button.tile.chosen { border-color: #2fe39b; }
+.tile-words { padding: 9px 12px 11px; }
+picture.shot { border-radius: 10px 10px 0 0; }
+.mark { border: 2px solid #7d919d; border-radius: 12px; min-width: 18px; min-height: 18px; }
+.chosen .mark { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
 switch:checked { background: #1fae76; }
 """
+APPSTREAM = Path("/var/lib/flatpak/appstream/flathub/x86_64/active/icons")
+FLATPAKS = [Path("/var/lib/flatpak/app"), Path.home() / ".local/share/flatpak/app"]
+SETS = Path(os.environ.get("SWITCHKIT_SETS", "/usr/libexec/switchkit/install-flatpaks"))
+# What each choice is before anyone picks. "use" has none, so nothing looks chosen.
+USUAL = {"layout": "windows", "desktop": "command"}
 
 
 def pages():
@@ -65,6 +89,7 @@ TOOL_PAGES = {
     "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change. Everything here has an off switch or can be set up again."),
     "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
 }
+TOOL_ICONS = {"More apps": "grid", "Streaming": "play", "Manage": "gear", "Tweaks": "sliders", "Repair": "wrench"}
 WAIT = re.compile(r'; status=\$\?; echo; echo "Press Enter to close\.\.\."; read -r _; exit \$status\s*$')
 
 
@@ -98,7 +123,7 @@ def tool_pages(name, text=None):
                     entry["tool"] = (f"echo {shlex.quote(entry['title'])}; echo {shlex.quote(entry['text'])}; echo; "
                                      f"read -rp 'Press Enter to go ahead, or close this window to stop. ' _; {entry['tool']}")
             cards.append(entry)
-        out.append({"name": short, "title": title.format(name=name), "text": lead.format(name=name), "cards": cards})
+        out.append({"icon": TOOL_ICONS.get(short, "gear"), "search": short in ("More apps", "Streaming"), "name": short, "title": title.format(name=name), "text": lead.format(name=name), "cards": cards})
     return out
 
 
@@ -132,10 +157,87 @@ def names():
     return name, pretty.replace(name, "Version").strip()
 
 
+def app_ids(name):
+    """The Flathub apps behind one Install button."""
+    try:
+        found = re.search(rf"^\s*\[{re.escape(name)}\]=\"([^\"]+)\"", SETS.read_text(), re.M)
+    except OSError:
+        return []
+    return found[1].split() if found else []
+
+
+def installed(ids):
+    return bool(ids) and all(any((root / i).is_dir() for root in FLATPAKS) for i in ids)
+
+
+def chosen(group):
+    try:
+        return (CONFIG / group).read_text(encoding="utf-8").strip()
+    except OSError:
+        return USUAL.get(group)
+
+
+def icon(item, size=26):
+    """The app's own icon when the PC knows it, or one of our line icons."""
+    out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER)
+    ids = app_ids(item["install"]) if item.get("install") else []
+    for folder in ("128x128", "64x64"):
+        picture = APPSTREAM / folder / f"{ids[0] if ids else ''}.png"
+        if len(ids) == 1 and picture.is_file():
+            out.set_from_file(str(picture))
+            out.set_pixel_size(34)
+            return out
+    if item.get("app"):
+        out.set_from_icon_name(item["app"])
+        out.set_pixel_size(40)
+        return out
+    tone = {"green": "-on", "amber": "-amber"}.get(item.get("tone"), "")
+    out.set_from_file(str(SHARE / f"welcome/icons/{item.get('icon', 'app')}{tone}.svg"))
+    return out
+
+
+def button(text, item, name=None):
+    out = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
+    out.add_css_class("go")
+    out.connect("clicked", lambda _b: start(item))
+    if name:
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {name}"])
+    return out
+
+
+def install_button(item):
+    """Says Install, and turns into Open once the app is there."""
+    ids = app_ids(item["install"])
+    if len(ids) != 1:
+        return button("Install", item, item["title"])
+    now = {"item": item}
+    out = Gtk.Button(valign=Gtk.Align.CENTER)
+    out.add_css_class("go")
+
+    def refresh():
+        there = installed(ids)
+        now["item"] = {"run": f"flatpak run {ids[0]}"} if there else item
+        text = "Open" if there else "Install"
+        out.set_label(text)
+        (out.add_css_class if there else out.remove_css_class)("open")
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
+    refresh()
+    out.connect("clicked", lambda _b: start(now["item"]))
+    WATCHED.append(refresh)
+    return out
+
+
+# Things on screen that can change while the window is open.
+WATCHED = []
+
+
 def card(item):
-    box = Gtk.Box(spacing=18)
+    box = Gtk.Box(spacing=16)
     box.add_css_class("card")
-    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, hexpand=True, valign=Gtk.Align.CENTER)
+    if item.get("tone"):
+        box.add_css_class(item["tone"])
+    box.append(icon(item, 34 if item.get("tone") else 26))
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
     words.append(label(item["title"], "card-title"))
     words.append(label(item["text"], "card-text"))
     box.append(words)
@@ -146,6 +248,11 @@ def card(item):
         switch.connect("notify::active", lambda s, _p: start(
             {"run": f"{item['toggle']} {'on' if s.get_active() else 'off'}"}))
         box.append(switch)
+    elif item.get("buttons"):
+        row = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+        for one in item["buttons"]:
+            row.append(button(one["label"], one, item["title"]))
+        box.append(row)
     elif item.get("options"):
         choices = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         popover = Gtk.Popover(child=choices)
@@ -157,48 +264,106 @@ def card(item):
         menu = Gtk.MenuButton(label=text, popover=popover, valign=Gtk.Align.CENTER)
         menu.add_css_class("pick")
         box.append(menu)
+    elif item.get("install"):
+        box.append(install_button(item))
     elif text:
-        button = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
-        button.add_css_class("go")
-        button.connect("clicked", lambda _b: start(item))
-        button.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
-        box.append(button)
+        box.append(button(text, item, item["title"]))
     return box
 
 
-def tile(item):
+def tile(item, first):
+    """One choice out of a few: a whole card that works like a radio button."""
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome" / item["image"]))
+    picture.set_content_fit(Gtk.ContentFit.COVER)
     picture.set_size_request(200, 112)
+    picture.set_overflow(Gtk.Overflow.HIDDEN)
+    picture.add_css_class("shot")
     box.append(picture)
-    text = label(item["label"], "tile-label")
-    text.set_xalign(0.5)
-    text.set_justify(Gtk.Justification.CENTER)
-    box.append(text)
-    button = Gtk.Button(child=box, valign=Gtk.Align.START)
-    button.add_css_class("tile")
-    button.connect("clicked", lambda _b: start(item))
-    return button
+    row = Gtk.Box(spacing=8)
+    row.add_css_class("tile-words")
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, spacing=1)
+    words.append(label(item["label"], "card-title"))
+    words.append(label(item["text"], "card-text"))
+    row.append(words)
+    mark = Gtk.Label(valign=Gtk.Align.CENTER)
+    mark.add_css_class("mark")
+    row.append(mark)
+    box.append(row)
+    out = Gtk.ToggleButton(child=box, group=first)
+    out.add_css_class("tile")
+
+    def refresh():
+        now = chosen(item["group"]) == item["value"]
+        (out.add_css_class if now else out.remove_css_class)("chosen")
+        mark.set_text("\u2713" if now else "")
+        out.set_active(now)
+    refresh()
+    out.connect("clicked", lambda _b: start(item))
+    out.update_property([Gtk.AccessibleProperty.LABEL], [f"{item['label']}. {item['text']}"])
+    WATCHED.append(refresh)
+    return out
+
+
+class Columns(Gtk.Grid):
+    """Cards next to each other, all the same width."""
+    def __init__(self, columns):
+        super().__init__(column_spacing=14, row_spacing=12, column_homogeneous=True)
+        self.columns, self.count = columns, 0
+
+    def add(self, child):
+        child.set_hexpand(True)
+        self.attach(child, self.count % self.columns, self.count // self.columns, 1, 1)
+        self.count += 1
 
 
 def build_page(data):
+    outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome/header.jpg"))
+    picture.set_content_fit(Gtk.ContentFit.COVER)
+    picture.set_can_shrink(True)
+    space = Gtk.Box()
+    space.add_css_class("head")
+    head = Gtk.Overlay(child=space)
+    head.add_overlay(picture)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER, margin_start=28, margin_end=28)
+    words.append(label(data["title"], "title"))
+    lead = label(data["text"], "lead")
+    lead.set_max_width_chars(50)
+    lead.set_halign(Gtk.Align.START)
+    words.append(lead)
+    head.add_overlay(words)
+    head.set_vexpand(False)
+    outer.append(head)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     box.add_css_class("page")
-    box.append(label(data["title"], "title"))
-    box.append(label(data["text"], "lead"))
+    cards = []
+    if data.get("search"):
+        field = Gtk.SearchEntry(placeholder_text="Search this list")
+        field.connect("search-changed", lambda f: [c.set_visible(f.get_text().lower() in t) for c, t in cards])
+        box.append(field)
     for section in data.get("sections", []):
         box.append(label(section["title"], "section"))
-        row = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
-                          column_spacing=12, row_spacing=12, homogeneous=True)
+        row, first = Columns(3), None
         for item in section["tiles"]:
-            row.append(tile(item))
+            one = tile(item, first)
+            first = first or one
+            row.add(one)
         box.append(row)
     for group in [data, *data.get("groups", [])]:
         if group is not data:
             box.append(label(group["title"], "section"))
+        where = Columns(2) if group.get("grid") else box
+        if where is not box:
+            box.append(where)
         for item in group.get("cards", []):
-            box.append(card(item))
-    return Gtk.ScrolledWindow(child=box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+            one = card(item)
+            cards.append((one, f"{item['title']} {item['text']}".lower()))
+            (where.append if where is box else where.add)(one)
+    # Natural size, so previews keep their shape and the page scrolls instead.
+    port = Gtk.Viewport(child=box, vscroll_policy=Gtk.ScrollablePolicy.NATURAL)
+    outer.append(Gtk.ScrolledWindow(child=port, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True))
+    return outer
 
 
 class Welcome(Adw.Application):
@@ -227,35 +392,65 @@ class Welcome(Adw.Application):
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         name, version = names()
         window = Gtk.ApplicationWindow(application=self, title=f"{name} Welcome",
-                                       default_width=1020, default_height=720)
+                                       default_width=1200, default_height=720)
         stack = Gtk.Stack(hexpand=True, vexpand=True)
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         side.add_css_class("side")
-        side.set_size_request(220, -1)
+        side.set_size_request(232, -1)
+        side.set_hexpand(False)
+        top = Gtk.Box(spacing=12, margin_start=6)
         logo = Gtk.Image.new_from_file(str(SHARE / "art/logo-f.svg"))
-        logo.set_pixel_size(64)
-        logo.set_halign(Gtk.Align.START)
-        logo.set_margin_start(12)
-        side.append(logo)
-        for text, css in ((name, "brand"), (version, "version")):
-            line = label(text, css)
-            line.set_margin_start(14)
-            side.append(line)
-        menu = Gtk.ListBox(margin_top=18, vexpand=True)
-        everything = {data["name"]: data for data in pages()}
-        tools = {data["name"]: data for data in tool_pages(name)}
-        for data in list(everything.values()) + list(tools.values()):
-            row = Gtk.ListBoxRow(child=Gtk.Label(label=data["name"], xalign=0))
+        logo.set_pixel_size(50)
+        top.append(logo)
+        names_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
+        names_box.append(label(name, "brand"))
+        names_box.append(label(version, "version"))
+        top.append(names_box)
+        side.append(top)
+        menu = Gtk.ListBox(margin_top=8, vexpand=True)
+        everything = {data["name"]: data for data in pages() + tool_pages(name)}
+        order = list(everything)
+        steps = [n for n in order if everything[n].get("step")]
+        pictures = {}
+        for data in everything.values():
+            line = Gtk.Box(spacing=12)
+            pictures[data["name"]] = Gtk.Image(pixel_size=20)
+            line.append(pictures[data["name"]])
+            line.append(Gtk.Label(label=data["name"], xalign=0))
+            row = Gtk.ListBoxRow(child=line)
             row.page = data["name"]
             menu.append(row)
-        everything.update(tools)
-        first_tool = next(iter(tools), None)
 
         def heading(row, _before):
-            text = label("All tools", "group") if row.page == first_tool else None
-            if text:
-                text.set_margin_start(14)
-            row.set_header(text)
+            text = {order[0]: "Get started", order[len(steps)]: "Tools"}.get(row.page) if len(order) > len(steps) else None
+            row.set_header(label(text, "group") if text else None)
+
+        foot = Gtk.Box(spacing=16)
+        foot.add_css_class("foot")
+        bits = Gtk.Box(spacing=5, valign=Gtk.Align.CENTER)
+        for _ in steps:
+            bit = Gtk.Box()
+            bit.add_css_class("bit")
+            bits.append(bit)
+        foot.append(bits)
+        count = label("", "hint")
+        count.set_hexpand(True)
+        foot.append(count)
+        later = Gtk.Button(label="Finish later")
+        later.add_css_class("later")
+        later.connect("clicked", lambda _b: window.close())
+        foot.append(later)
+        onward = Gtk.Button()
+        onward.add_css_class("next")
+        foot.append(onward)
+
+        def go_on(_button):
+            at = order.index(menu.get_selected_row().page)
+            if at + 1 < len(steps):
+                menu.select_row(menu.get_row_at_index(at + 1))
+            else:
+                window.close()
+        onward.connect("clicked", go_on)
 
         def show_page(_menu, row):
             if row is None:
@@ -264,25 +459,49 @@ class Welcome(Adw.Application):
             if stack.get_child_by_name(row.page) is None:
                 stack.add_named(build_page(everything[row.page]), row.page)
             stack.set_visible_child_name(row.page)
+            for page, picture in pictures.items():
+                tone = "-on" if page == row.page else ""
+                picture.set_from_file(str(SHARE / f"welcome/icons/{everything[page].get('icon', 'app')}{tone}.svg"))
+            foot.set_visible(row.page in steps)
+            if row.page in steps:
+                at = steps.index(row.page)
+                for i, bit in enumerate(list(bits)):
+                    (bit.add_css_class if i <= at else bit.remove_css_class)("done")
+                count.set_text(f"Step {at + 1} of {len(steps)}")
+                last = at + 1 == len(steps)
+                onward.set_label("Done" if last else f"Next: {steps[at + 1]}")
+                later.set_visible(not last)
 
         menu.set_header_func(heading)
         menu.connect("row-selected", show_page)
         menu.select_row(menu.get_row_at_index(0))
         side.append(Gtk.ScrolledWindow(child=menu, vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER))
 
-        again = Gtk.Box(spacing=10, margin_start=14)
+        again = Gtk.Box(spacing=10, margin_start=12)
+        text = label("Show at login", "hint")
+        text.set_hexpand(True)
+        again.append(text)
         show = Gtk.Switch(active=not OFF.exists(), valign=Gtk.Align.CENTER)
         show.connect("notify::active", self.remember)
+        show.update_property([Gtk.AccessibleProperty.LABEL], ["Show at login"])
         again.append(show)
-        again.append(label("Show at login", "hint"))
         side.append(again)
 
+        main = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        main.append(stack)
+        main.append(foot)
         body = Gtk.Box()
         body.append(side)
-        body.append(stack)
+        body.append(main)
         window.set_child(body)
         window.present()
-        self.menu, self.names = menu, list(everything)
+        self.menu, self.names = menu, order
+
+        def look_again():
+            for refresh in WATCHED:
+                refresh()
+            return True
+        GLib.timeout_add_seconds(2, look_again)
 
     @staticmethod
     def remember(switch, _property):

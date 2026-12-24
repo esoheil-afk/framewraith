@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Text blocks for the desktop info panel. Offline: nothing here contacts a server.
 
-  switchkit-info name | version | system | cpu | temp | gpu | gputemp | net | disks
+  switchkit-info title | version | cpuname | heat | gpuname | gpustat | gpuload | protection
+  switchkit-info name | system | cpu | temp | gpu | gputemp | net | disks
 """
 import json
 import os
@@ -15,6 +16,7 @@ HWMON = Path(os.environ.get("SWITCHKIT_HWMON", "/sys/class/hwmon"))
 PCI = Path(os.environ.get("SWITCHKIT_PCI", "/sys/bus/pci/devices"))
 POWER = Path(os.environ.get("SWITCHKIT_POWER", "/sys/class/power_supply"))
 CPUINFO = Path(os.environ.get("SWITCHKIT_CPUINFO", "/proc/cpuinfo"))
+PRIVACY = Path(os.environ.get("SWITCHKIT_PRIVACY", "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf"))
 WIDTH = 44
 
 
@@ -161,9 +163,72 @@ def disks():
     return out or ["No disks found"]
 
 
-BLOCKS = {f.__name__: f for f in (name, version, system, cpu, temp, gpu, gputemp, net, disks)}
+def title():
+    return [os_release().get("NAME", "Linux")]
+
+
+def cpuname():
+    return cpu()[:1]
+
+
+def heat():
+    """Only a real number. A virtual machine has none to show."""
+    value = sensor(("coretemp", "k10temp", "zenpower"))
+    return ["   " + degrees(value) if value is not None else ""]
+
+
+def gpuname():
+    return gpu()[:1]
+
+
+def load():
+    """How busy the graphics card is, 0 to 100, or None when it can't say."""
+    answer = nvidia()
+    if answer and answer.endswith("F"):
+        value = run("nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits").split()
+        return int(value[0]) if value and value[0].isdigit() else None
+    if answer:
+        return None
+    busy = [read(d / "gpu_busy_percent") for d in PCI.glob("*") if (d / "gpu_busy_percent").exists()]
+    return max((int(b) for b in busy if b.isdigit()), default=None)
+
+
+def gpustat():
+    answer, busy = nvidia(), load()
+    if answer and not answer.endswith("F"):
+        return [answer]
+    value = sensor(("amdgpu",))
+    warm = answer or (degrees(value) if value is not None else "")
+    return ["   ".join(x for x in (f"{busy}%" if busy is not None else "", warm) if x)]
+
+
+def gpuload():
+    return [str(load() or 0)]
+
+
+def protection():
+    """Colors are for the panel. Off isn't a warning: it's the normal state."""
+    on, off, look = "${color1}", "${color2}", "${color3}"
+    vpn = re.search(r"^(vpn|wireguard|tun)$", run("nmcli", "-t", "-f", "TYPE", "connection", "show", "--active"), re.M)
+    wall = run("systemctl", "is-active", "firewalld").strip() == "active"
+    try:
+        waiting = any(d.get("staged") for d in json.loads(run("rpm-ostree", "status", "--json"))["deployments"])
+    except (ValueError, KeyError):
+        waiting = False
+    auto = run("systemctl", "is-enabled", "uupd.timer").strip() == "enabled"
+    rows = [("Privacy mode", on + "On" if PRIVACY.exists() else off + "Off"),
+            ("VPN", on + "On" if vpn else off + "Off"),
+            ("Firewall", on + "On" if wall else look + "Off"),
+            ("Updates", look + "Restart to finish" if waiting else on + "Automatic" if auto else off + "By hand")]
+    return ["${color2}" + label + "${alignr}" + value + "${color}" for label, value in rows]
+
+
+BLOCKS = {f.__name__: f for f in (name, title, version, system, cpu, cpuname, temp, heat, gpu, gpuname, gputemp,
+                                  gpustat, gpuload, protection, net, disks)}
+WIDE = ("protection",)
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in BLOCKS:
         sys.exit(__doc__)
-    print("\n".join(line[:WIDTH] for line in BLOCKS[sys.argv[1]]()))
+    lines = BLOCKS[sys.argv[1]]()
+    print("\n".join(lines if sys.argv[1] in WIDE else (line[:WIDTH] for line in lines)))

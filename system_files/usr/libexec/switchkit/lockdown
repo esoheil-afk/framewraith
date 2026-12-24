@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Lockdown: for when you want this PC off the network and locked right now.
+#   lockdown            cut the network, clear the clipboard, lock the screen
+#   lockdown shutdown   clear the clipboard, cut the network, turn the PC off
+#   lockdown undo       network back on
+# It never deletes a file, and undo brings everything back.
+set -uo pipefail
+STATE="${XDG_RUNTIME_DIR:-/tmp}/switchkit-lockdown"
+
+clear_clipboard() {
+    wl-copy --clear 2> /dev/null
+    # KDE keeps a history of what was copied. This empties that too.
+    busctl --user call org.kde.klipper /klipper org.kde.klipper.klipper clearClipboardHistory > /dev/null 2>&1
+}
+
+case "${1:-}" in
+    "")
+        # The network goes first. The rest runs even if one step fails.
+        nmcli networking off || failed=yes
+        touch "$STATE"
+        clear_clipboard
+        loginctl lock-session
+        if [[ -n "${failed:-}" ]]; then
+            notify-send -u critical -a Lockdown "The network is still on" "Pull the cable or turn off Wi-Fi by hand." 2> /dev/null
+        fi
+        # Wait until the person is back, then ask.
+        sleep 5
+        while [[ "$(busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver GetActive 2> /dev/null)" == "b true" ]]; do sleep 1; done
+        [[ -e "$STATE" ]] || exit 0
+        if kdialog --title Lockdown --yesno "This PC is still off the network. Turn the internet back on?" --yes-label "Turn it on" --no-label "Not yet"; then "$0" undo; fi
+        ;;
+    shutdown)
+        kdialog --title Lockdown --warningcontinuecancel "This turns the PC off now. Anything you haven't saved is lost. Your files stay as they are." --continue-label "Turn off" || exit 0
+        clear_clipboard
+        # Only until the PC is off. "networking off" would still be off tomorrow.
+        nmcli -t -f DEVICE,STATE device | awk -F: '$2 ~ /^connected/ {print $1}' | xargs -r -n1 nmcli device disconnect
+        systemctl poweroff
+        ;;
+    undo) nmcli networking on && rm -f "$STATE" ;;
+    status) if [[ "$(nmcli networking)" == enabled ]]; then echo off; else echo on; fi ;;
+    *) echo "Usage: lockdown [shutdown|undo|status]" >&2; exit 2 ;;
+esac

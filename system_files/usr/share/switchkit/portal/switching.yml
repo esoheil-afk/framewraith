@@ -29,6 +29,9 @@
           - id: "clean"
             label: 'Clean'
             script: 'switchkit desktop clean'
+          - id: "map"
+            label: 'World map'
+            script: 'switchkit desktop map'
       - id: "switchkit-windows-apps"
         title: 'Get the apps you had on Windows'
         description: 'Discord, Zoom, Spotify, VLC and more. One click installs each one.'

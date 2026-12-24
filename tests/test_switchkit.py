@@ -178,7 +178,8 @@ class WelcomeWindow(unittest.TestCase):
     def test_tools_show_under_our_name(self):
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
-        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, Gtk=None)
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None,
+                                                Gtk=types.SimpleNamespace(Grid=object))
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
             window = load("window", SYS / "usr/bin/switchkit-welcome")
         found = window.tool_pages("Testo", """
@@ -215,6 +216,7 @@ screens:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
+                self.assertIn(item["run"].split()[2], switchkit.USES + switchkit.DESKTOPS + tuple(switchkit.BUTTONS))
             for item in tiles + cards(page):
                 if "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
@@ -224,6 +226,9 @@ screens:
                 elif "options" in item:
                     for option in item["options"]:
                         self.assertRegex(recipes, rf"(?m)^{option['tool'].split()[1]}\b")
+                elif "buttons" in item:
+                    for one in item["buttons"]:
+                        self.assertTrue((SYS / one["run"].split()[0].lstrip("/")).exists(), one["run"])
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])
                 for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):
@@ -326,6 +331,29 @@ class Heat(unittest.TestCase):
         self.assertEqual(self.heat(flags="fpu hypervisor sse"), "hidden in a virtual machine")
         self.assertEqual(self.heat("gputemp", flags="fpu hypervisor"), "hidden in a virtual machine")
         self.assertEqual(self.heat(), "no sensor found")
+
+
+class Uses(unittest.TestCase):
+    """How will you use this PC?"""
+    def pins(self, use, have):
+        code = """var saved = %s; function panels() { return [{widgets: function () { return [{
+            type: "org.kde.plasma.icontasks", readConfig: function () { return saved; },
+            writeConfig: function (k, v) { saved = v; }}]; }}]; }
+            %s; console.log(JSON.stringify(saved));""" % (json.dumps(have), switchkit.pins_script(use))
+        return json.loads(subprocess.run(["node", "-e", code], check=True, capture_output=True, text=True).stdout)
+
+    def test_every_choice_has_a_wallpaper(self):
+        for name in (*switchkit.USES, "map", "plain", "arcade"):
+            self.assertTrue((SYS / f"usr/share/switchkit/art/wallpaper-{name}.jpg").exists(), name)
+
+    def test_work_takes_steam_off_the_taskbar_and_games_put_it_back(self):
+        without = self.pins("work", switchkit.PINS)
+        self.assertEqual(without, [p for p in switchkit.PINS if "steam" not in p])
+        self.assertEqual(self.pins("gaming", without), switchkit.PINS)
+
+    def test_leaves_someones_own_icons_alone(self):
+        mine = [*switchkit.PINS, "applications:my-app.desktop"]
+        self.assertEqual(self.pins("work", mine), mine)
 
 
 class NoAi(unittest.TestCase):

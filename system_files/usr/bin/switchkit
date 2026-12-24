@@ -7,11 +7,14 @@
   switchkit layout undo      go back to the panels you had before
   switchkit layout status    print the current layout
 
-  switchkit desktop command  car wallpaper with the live info panel
+  switchkit use gaming|light|work   wallpaper, info panel and taskbar for how you use this PC
+  switchkit desktop command  the wallpaper for that choice, with the live info panel
   switchkit desktop clean    plain dark wallpaper, nothing else
+  switchkit desktop map      world map wallpaper with the live info panel
   switchkit panel on|off     show or hide the info panel
   switchkit steam on|off     start Steam with the PC, or only when you open it
 """
+import json
 import os
 import shutil
 import subprocess
@@ -31,6 +34,12 @@ BUTTONS = {
     "classic": {"ButtonsOnLeft": "M", "ButtonsOnRight": "IAX"},
     "mac": {"ButtonsOnLeft": "XIA", "ButtonsOnRight": ""},
 }
+
+DESKTOPS = ("command", "clean", "map")
+USES = ("gaming", "light", "work")
+# Work leaves Steam in the start menu instead of on the taskbar.
+PINS = ["preferred://filemanager", "preferred://browser", "applications:steam.desktop",
+        "applications:io.github.kolunmi.Bazaar.desktop"]
 
 REMOVE_PANELS = "panels().forEach(function (p) { p.remove(); });\n"
 
@@ -72,6 +81,8 @@ def apply(name: str) -> None:
         (STATE / "previous").write_text(current() + "\n", encoding="utf-8")
     call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
          "evaluateScript", "s", script)
+    if used_for() == "work":
+        call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "evaluateScript", "s", pins_script("work"))
     set_buttons(name)
     remember(name)
 
@@ -91,6 +102,39 @@ def undo() -> None:
     remember(previous)
 
 
+def read_state(name: str, allowed: tuple[str, ...], default: str) -> str:
+    try:
+        value = (STATE / name).read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return default
+    return value if value in allowed else default
+
+
+def used_for() -> str:
+    return read_state("use", USES, "light")
+
+
+def pins_script(use: str) -> str:
+    """Only touches taskbars that still have our own icons, never someone's own set."""
+    return f"""var known = {json.dumps(PINS + ["applications:systemsettings.desktop"])};
+panels().forEach(function (p) {{ p.widgets().forEach(function (w) {{
+    if (w.type != "org.kde.plasma.icontasks") return;
+    w.currentConfigGroup = ["General"];
+    var have = String(w.readConfig("launchers", "")).split(",");
+    if (!have.every(function (l) {{ return known.indexOf(l) >= 0; }})) return;
+    w.writeConfig("launchers", known.filter(function (l) {{
+        return l == "applications:steam.desktop" ? {json.dumps(use != "work")} : have.indexOf(l) >= 0;
+    }}));
+}}); }});"""
+
+
+def set_use(use: str) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "use").write_text(use + "\n", encoding="utf-8")
+    call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "evaluateScript", "s", pins_script(use))
+    desktop("command")
+
+
 def panel_wanted() -> bool:
     return not (STATE / "panel-off").exists()
 
@@ -106,6 +150,7 @@ def panel_start() -> None:
     subprocess.run(
         ["systemd-run", "--user", "--quiet", "--collect", "--unit=switchkit-panel",
          "--property=MemoryMax=200M", "--property=CPUQuota=10%", "--property=Nice=15",
+         f"--setenv=SWITCHKIT_USE={used_for()}",
          "conky", "-c", PANEL_CONF], check=True)
 
 
@@ -134,9 +179,11 @@ def steam(choice: str) -> None:
 
 
 def desktop(choice: str) -> None:
-    picture = "wallpaper-night.jpg" if choice == "command" else "wallpaper-plain.jpg"
+    picture = {"command": f"wallpaper-{used_for()}.jpg", "map": "wallpaper-map.jpg"}.get(choice, "wallpaper-plain.jpg")
     subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
-    panel("on" if choice == "command" else "off")
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "desktop").write_text(choice + "\n", encoding="utf-8")
+    panel("off" if choice == "clean" else "on")
 
 
 def main(argv: list[str]) -> int:
@@ -146,7 +193,10 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])
         return 0
-    if len(argv) == 2 and argv[0] == "desktop" and argv[1] in ("command", "clean"):
+    if len(argv) == 2 and argv[0] == "use" and argv[1] in USES:
+        set_use(argv[1])
+        return 0
+    if len(argv) == 2 and argv[0] == "desktop" and argv[1] in DESKTOPS:
         desktop(argv[1])
         return 0
     if len(argv) != 2 or argv[0] != "layout":

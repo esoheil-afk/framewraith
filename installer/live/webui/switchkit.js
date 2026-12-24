@@ -27,7 +27,7 @@
         ["Virtual machines built in", "Run another system in a window, at close to full speed. The software for it is already installed."],
         ["Your apps", "Double-click \"Get your Windows apps\" on your desktop for Discord, Zoom, Spotify and more. One click installs each one."],
         ["No Copilot. No AI unless you ask", "Windows 11 comes with Copilot. Framewraith comes with no AI assistant at all. If you want Claude or ChatGPT, you add it yourself."],
-        ["Pick your look", "Windows 11, Windows 10 or Mac style, with or without the live info panel. The welcome page lets you switch any time."],
+        ["Pick your look", "Windows 11, Windows 10 or Mac style, and a desktop for gaming, a bit of both, or work. The welcome window lets you switch any time."],
         ["You can always go back", "Updates keep the previous version. If one causes trouble, go back to the last one from the Updates window."],
         ["Linux is already around you", "Android phones, the Steam Deck and all 500 of the world's fastest supercomputers run on Linux."],
         ["Where the name comes from", "A wraith is a ghost. " + NAME + " is made to stay out of your way: quiet in the background, fast when you play."],

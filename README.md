@@ -167,7 +167,7 @@ I'm Sam. I've worked in IT infrastructure since 2003, mostly servers, storage an
 
 I decide what goes in, how it looks and what gets released. That's my own car on the wallpaper, too.
 
-I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazzite, Fedora and KDE, built and tested by people over many years. Framewraith is the layer on top: the desktop styles, the switching help, the privacy tools and the setup. I use AI tools to help write that layer, and [this is how](CONTRIBUTING.md#using-ai).
+I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazzite, Fedora and KDE, built and tested by people over many years. Framewraith is the layer on top: the desktop styles, the switching help, the privacy tools and the setup. I use AI tools to help write that layer, and [this is how](CONTRIBUTING.md#using-ai). The aurora, map, arcade and city pictures were made with ChatGPT. The car in them is my own, from my own photo.
 
 All of it is public, and nothing gets called final until I've run it on real hardware.
 

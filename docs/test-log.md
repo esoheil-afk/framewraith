@@ -159,3 +159,5 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Virtual machines | Moved to their own page, named, with GNOME Boxes and WinBoat added. VMware Workstation and VirtualBox are listed as not available yet |
 | Two update icons in the start menu | "System Updater" did the same as our "Updates". Hidden for the next build |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |
+
+Sam approved the look of 0.3 test build 4 from pictures: a new Welcome window, "How will you use this PC?", new wallpapers and info panel, Lockdown and a file backup. Nobody has tried them on a running system yet.

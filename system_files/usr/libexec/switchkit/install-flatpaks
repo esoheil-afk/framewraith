@@ -26,6 +26,7 @@ declare -A sets=(
     [obs]="com.obsproject.Studio"
     [vlc]="org.videolan.VLC"
     [thunderbird]="org.mozilla.thunderbird"
+    [backup]="org.gnome.World.PikaBackup"
     [boxes]="org.gnome.Boxes"
     [file-transfer]="org.filezillaproject.Filezilla"
 )

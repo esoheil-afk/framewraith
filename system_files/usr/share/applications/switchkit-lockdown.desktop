@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lockdown
+Comment=Cut the network, clear the clipboard and lock the screen. Deletes nothing
+Exec=/usr/libexec/switchkit/lockdown
+Icon=system-lock-screen
+Categories=System;
+Keywords=panic;lock;privacy;disconnect;
+Terminal=false

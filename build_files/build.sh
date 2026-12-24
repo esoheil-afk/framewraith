@@ -49,6 +49,11 @@ sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 cp -a /ctx/system_files/. /
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
+# Lets people find our wallpapers in the wallpaper settings too.
+for w in gaming light work map arcade; do
+    ln -s "/usr/share/switchkit/art/wallpaper-$w.jpg" "/usr/share/wallpapers/$DISTRO_NAME-$w.jpg"
+done
+
 # The privacy shield, and plain words when a password is needed.
 systemctl --global enable switchkit-privacy-icon.path
 chmod 0440 /etc/sudoers.d/60-switchkit
@@ -67,7 +72,7 @@ cp /usr/share/switchkit/layouts/windows.js \
 
 # The first desktop also gets our wallpaper. Kept out of the layout files so that
 # switching styles later never replaces a wallpaper someone picked.
-WALLPAPER=/usr/share/switchkit/art/wallpaper-night.jpg
+WALLPAPER=/usr/share/switchkit/art/wallpaper-light.jpg
 cat >> /usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js <<JS
 
 desktops().forEach(function (d) {
