@@ -102,6 +102,12 @@ DISTRO_NAME="$DISTRO_NAME" bash -x /ctx/build_files/debrand.sh
 # Same options as Bazzite's build-initramfs.sh. The live image skips this: the
 # ISO build makes its own.
 install -m 0644 /usr/share/switchkit/art/boot-logo.png /usr/share/plymouth/themes/spinner/watermark.png
+bash /ctx/build_files/boot-screen.sh
+# The PC loads the whole startup file on the black "Booting" screen, so smaller
+# is quicker. These are for server storage and network drives. They stay on the
+# system and still load from the disk, a gaming PC just never starts from them.
+echo 'omit_drivers+=" lpfc qla2xxx qla4xxx bfa bnx2fc bnx2i csiostor cxgb3i cxgb4i cxgb3 cxgb4 qed qede qedf qedi ocfs2 ceph cifs kafs rxrpc "' \
+    > /usr/lib/dracut/dracut.conf.d/99-switchkit.conf
 if [[ "$BOTH_DRIVERS" == yes ]]; then
     kver="$(rpm -q --qf '%{evr}.%{arch}' kernel)"
     cp /usr/lib/os-release /tmp/os-release
@@ -119,6 +125,10 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
     chmod 0600 "/usr/lib/modules/$kver/initramfs.img"
     ls -l "/usr/lib/modules/$kver/initramfs.img"
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | sort -rnk5 | sed -n 1,40p  # the largest files in it
+    # And how much each kind of file takes, to see what is worth trimming next.
+    lsinitrd "/usr/lib/modules/$kver/initramfs.img" | awk '$5 ~ /^[0-9]+$/ { n = split($9, p, "/"); k = p[1]
+        for (i = 2; i <= 7 && i < n; i++) k = k "/" p[i]; size[k] += $5 } END { for (k in size) print size[k], k }' |
+        sort -rn | sed -n 1,25p
     # Without this a system can't find its own files and never starts.
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
 fi

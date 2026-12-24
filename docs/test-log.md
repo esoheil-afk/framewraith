@@ -100,3 +100,4 @@ He called the install time acceptable, and a significant improvement.
 | 2 | The live clock showed New York time at first (21:21), then jumped 5 hours ahead (02:44) during the install. The likely cause: VMware passes on local time, the live system reads it as universal time, and the correct universal time arrives from the internet later | Get the time from the internet first, then set the time zone |
 | 3 | The last page says "Successfully installed" and "Reboot", with no time | Replaced with "Done in 12 minutes" and "Restart now" |
 | 4 | The date on the taskbar is day first (24 12 2026). Sam wants 12/24/2026, and 24-hour time is fine | US systems show month first, with 24-hour time |
+| 5 | "Booting Framewraith 0.3 (ostree:0)" on a black screen tells a new user nothing. Sam asked for a progress bar | A message there, a real progress bar on the logo screen right after, and a smaller startup file |

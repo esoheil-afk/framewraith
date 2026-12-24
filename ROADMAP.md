@@ -33,6 +33,7 @@ From the owner's test of build 2 on December 23:
 - [x] **The right clock:** the live desktop and installer run on universal time, 5 hours ahead in New York. Now the desktop follows the time zone the installer finds, and the first window has a list for people who only look around (written, not seen yet)
 - [x] **A clear finish:** "Done in 14 minutes. Restart when you're ready" (written, not seen on a PC yet)
 - [x] **A message on the black "Booting" screen** of an installed system (written, not seen yet)
+- [x] **A progress bar while it starts:** green, on the logo screen, with "Starting Framewraith". The black screen before it can't show a moving bar: that part of the startup menu isn't in Fedora's signed file. It gets the message, and a smaller startup file to get through it sooner (written, not seen yet)
 - [x] Dark installer bar, so the logo stands out. The first two tries had no effect on the installer version we ship (rewritten, not seen yet)
 - [x] "No Copilot" slide, and a clearer one about no online account (written, not seen yet)
 - [x] Own icon for the Welcome window on the taskbar (written, not seen yet)

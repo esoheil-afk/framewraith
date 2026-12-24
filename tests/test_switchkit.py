@@ -1,3 +1,4 @@
+import configparser
 import gzip
 import importlib.util
 import json
@@ -122,6 +123,27 @@ class Branding(unittest.TestCase):
             self.assertEqual(data["image-ref"], "ostree-unverified-registry:ghcr.io/someone/framewraith")
             self.assertEqual(data["image-name"], "framewraith-nvidia")
             self.assertEqual(data["base-image-name"], "kinoite")
+
+
+class BootScreen(unittest.TestCase):
+    def test_bar_only_changes_normal_starts(self):
+        text = ("[two-step]\nTitleVerticalAlignment=.382\nProgressBarBackgroundColor=0x606060\n"
+                "ProgressBarForegroundColor=0xffffff\n\n[boot-up]\nUseEndAnimation=false\n\n"
+                "[shutdown]\nUseEndAnimation=false\n")
+        with tempfile.TemporaryDirectory() as root:
+            for name in ("spinner", "bgrt"):
+                folder = Path(root) / "usr/share/plymouth/themes" / name
+                folder.mkdir(parents=True)
+                (folder / f"{name}.plymouth").write_text(text)
+            subprocess.run(["bash", str(ROOT / "build_files/boot-screen.sh")], check=True,
+                           env={**os.environ, "ROOT": root, "ENV_FILE": str(ROOT / "distro.env")})
+            theme = configparser.ConfigParser(strict=True)
+            theme.optionxform = str
+            theme.read(folder / "bgrt.plymouth")
+        self.assertEqual(theme["boot-up"]["UseProgressBar"], "true")
+        self.assertEqual(theme["boot-up"]["SubTitle"], "Starting Framewraith")
+        self.assertEqual(theme["two-step"]["ProgressBarForegroundColor"], "0x2fe39b")
+        self.assertNotIn("UseProgressBar", theme["shutdown"])
 
 
 class Steam(unittest.TestCase):
