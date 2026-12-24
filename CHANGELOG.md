@@ -11,7 +11,7 @@ Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published.
 - Two desktops: Command Center with a live info panel, and Clean
 - New Welcome window, with "How will you use this PC?": all gaming, light gaming or work
 - New wallpapers and info panel, with a world map desktop
-- Lockdown: cut the network, clear the clipboard and lock the screen in one click, or with Windows key + Shift + L
+- Lockdown: cut the network, clear the clipboard and lock the screen in one click, or with Ctrl + Shift + F12
 - Help in the start menu: type a word like clock or internet and get a short answer
 - Back up your files to a USB drive with Pika Backup
 - "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more, with Kdenlive for editing videos

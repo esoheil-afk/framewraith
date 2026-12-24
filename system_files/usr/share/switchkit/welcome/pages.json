@@ -429,7 +429,7 @@
     },
     {
      "title": "Lockdown",
-     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files. Shortcut: Windows key + Shift + L.",
+     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files. Shortcut: Ctrl + Shift + F12.",
      "icon": "lock",
      "tone": "amber",
      "buttons": [

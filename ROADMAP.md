@@ -162,7 +162,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 - [ ] **Stealth mode:** one click blocks everything but the VPN, connects it, turns on strict privacy mode and opens Tor Browser. It needs careful leak tests first. It can't promise "invisible"
 - [ ] **Full copy of a PC:** clone the whole disk to a USB drive and bring it back, from the Rescue USB. Copying a disk while the system runs from it isn't safe. Backing up personal files is in 0.4
-- [x] **Lockdown button** (written, not seen yet; the key is Windows key + Shift + L)**:** one click or a key combination cuts the network, clears the clipboard and locks the screen. A second choice also turns the PC off, so with disk encryption the files are out of reach. Nothing gets erased, and it can be undone. Idea from Kodachi's panic modes
+- [x] **Lockdown button** (written, not seen yet; the key is Ctrl + Shift + F12, because Windows takes Windows key + L for itself, even inside a virtual machine)**:** one click or a key combination cuts the network, clears the clipboard and locks the screen. A second choice also turns the PC off, so with disk encryption the files are out of reach. Nothing gets erased, and it can be undone. Idea from Kodachi's panic modes
 - [ ] **Strict privacy mode:** site lookups go out encrypted or not at all. Stronger than today's "when possible", but hotel and airport Wi-Fi sign-in pages won't open, so it stays a separate choice
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
 - [ ] VPN kill switch
