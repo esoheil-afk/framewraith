@@ -161,3 +161,23 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |
 
 Sam approved the look of 0.3 test build 4 from pictures: a new Welcome window, "How will you use this PC?", new wallpapers and info panel, Lockdown and a file backup. Nobody has tried them on a running system yet.
+
+## 0.3 test build 4, automatic test, December 24
+
+Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed. The ISO has the same file name as build 3, so go by the checksum: `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea`.
+
+| Check | Result |
+|---|---|
+| Installs | Yes, in 5 minutes 42 seconds, against 5:12 for build 3 on the same service |
+| ISO size | 8.9 GB (8.3 GB the way Windows counts it), about the same as build 3 |
+| Clock on the live desktop, before the installer opens | Right: New York time, worked out from the PC's clock |
+| Clock after the installer opens | Right. The 5-hour jump is gone. The test picks Los Angeles in the installer, and the desktop follows |
+| Clock on the login screen and installed desktop | Right |
+| Green bar | Clear of our logo |
+| Startup | 34 seconds on the first start, against 29 for build 3 |
+| New Welcome window | Opens with the three choices |
+| New wallpapers, login screen and panel | Show up |
+| Desktop icons | "Get your Windows apps" and "Welcome", nothing else |
+| Nvidia service on a PC without an Nvidia card | Fails 6 times at startup and gives up. Same in build 3. To skip when there's no Nvidia card |
+
+Not tried yet: choosing Gaming or Work, Lockdown, the privacy switch and shield, the backup, updating from build 3 and going back.
