@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Documents
+Comment=Your Documents folder
+Exec=/usr/libexec/switchkit/open-folder DOCUMENTS
+Icon=folder-documents
+Terminal=false

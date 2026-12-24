@@ -14,6 +14,7 @@ Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published.
 - Lockdown: cut the network, clear the clipboard and lock the screen in one click, or with Ctrl + Shift + F12
 - Help in the start menu: type a word like clock or internet and get a short answer
 - Apps install with a progress bar on their card, without a terminal, and one button updates them all
+- This PC, Documents and Settings on the desktop, next to Welcome and Get your Windows apps
 - Drive health and a drive speed test on the Apps page
 - Password managers on the Apps page: Bitwarden, Proton Pass, KeePassXC and 1Password. None comes installed
 - Back up your files to a USB drive with Pika Backup

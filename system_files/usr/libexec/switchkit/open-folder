@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Opens one of your own folders, whatever it is called in your language.
+# Usage: open-folder DOCUMENTS
+exec dolphin "$(xdg-user-dir "${1:-DOCUMENTS}")"

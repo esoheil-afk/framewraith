@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Change how this PC looks and works
+Exec=systemsettings
+Icon=preferences-system
+Terminal=false

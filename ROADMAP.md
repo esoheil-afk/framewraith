@@ -128,6 +128,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [x] Drive health and drive speed on the Apps page (written, not seen yet). Health is KDE's own page, which also warns when a drive starts to fail. Speed is KDiskMark. To check on a real PC: a virtual machine hides the drive's health, and see how the Flathub version's numbers compare with CrystalDiskMark in Windows
 - [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
+- [x] Three more icons on the desktop: This PC, Documents and Settings (written, not seen yet). PCs that update get them too
 - [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell

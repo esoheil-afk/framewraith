@@ -179,7 +179,7 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper; do
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then

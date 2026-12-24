@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=This PC
+Comment=Your files and drives
+Exec=dolphin
+Icon=computer
+Terminal=false
