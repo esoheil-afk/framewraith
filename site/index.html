@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
-  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/#why">Why switch</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
 </header>
 
 <main id="main" tabindex="-1">
@@ -31,7 +31,7 @@
     <h1>Leave Windows.<br>Keep your games.</h1>
     <p>Framewraith is a free Linux desktop for games, work and everything else you do on a PC. It looks the way you're used to, needs no online account, and stays out of your way.</p>
     <p class="actions"><a class="button" href="#look">See the desktop</a><a class="quiet" href="#limits">What it can't do yet</a></p>
-    <p class="status">Under development. The final version is planned for February 1, 2027. The current version is a beta, for testing only.</p>
+    <p class="status">Under development. The final version is planned for February 1, 2027. What you can download today is the 0.2 beta, for testing only. Most pictures here are from 0.3, which isn't out yet.</p>
   </div>
 </section>
 
@@ -39,6 +39,18 @@
   <div><h2>One download, any modern card</h2><p>AMD, Intel and Nvidia drivers are all inside. Swap cards and the right one is already there.</p></div>
   <div><h2>Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in.</p></div>
   <div><h2>Undo a bad update</h2><p>The last version stays on your disk. Restart into it if something breaks.</p></div>
+</section>
+
+<section id="limits" class="limits">
+  <div class="section-head"><h2>Check this before you switch</h2><p>Many of your apps and games will work. Some won't, and it's better to know now.</p></div>
+  <div class="three" id="apps">
+    <div class="on"><h3>Same app, Linux version</h3><p>Steam, Chrome, Firefox, Discord, Spotify, Zoom, Slack, OBS, VLC and Visual Studio Code.</p></div>
+    <div><h3>A different app does the job</h3><p>ONLYOFFICE for Word and Excel files, Krita for painting, Thunderbird for email.</p></div>
+    <div class="no"><h3>No good answer</h3><p>Adobe apps, the full Microsoft Office, and games that block Linux: Valorant, Call of Duty and Battlefield 6. Some RGB and fan software needs Windows drivers too.</p></div>
+  </div>
+  <p class="actions"><a class="button" href="/apps">Check your apps</a><a class="quiet" href="/download#known">Known problems in the beta</a></p>
+  <div class="need"><h3>What your PC needs</h3>
+    <dl class="spec"><div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div><div><dt>Memory</dt><dd>8 GB, or 16 GB for games</dd></div><div><dt>Disk space</dt><dd>64 GB</dd></div><div><dt>Startup</dt><dd>UEFI</dd></div><div><dt>Nvidia</dt><dd>GTX 16-series or newer</dd></div></dl></div>
 </section>
 
 <section id="look" class="look">
@@ -71,7 +83,7 @@
 </section>
 
 <section id="speed" class="speed">
-  <div class="section-head"><h2>From an hour and a half to 8 minutes</h2><p>The first beta took far too long to install. Version 0.3 copies itself to your disk in a new way.</p></div>
+  <div class="section-head"><h2>From an hour and a half to 8 minutes</h2><p>The first beta took far too long to install. Version 0.3 copies itself to your disk in a new way. It isn't out yet: today's download is still the slow one.</p></div>
   <div class="race">
     <div class="lane"><span>0.2 beta</span><b></b><strong>About 90 minutes</strong></div>
     <div class="lane new"><span>0.3 in testing</span><b></b><strong>About 8 minutes</strong></div>
@@ -130,7 +142,7 @@
     <pre aria-live="polite"><span class="dim">$</span> how do I <span id="q">copy a file to another computer</span>
 
   <b id="cmd">scp FILE USER@COMPUTER:/path/</b>
-  <span id="why">Copies FILE over an encrypted connection.</span></pre>
+  <span id="cmd-why">Copies FILE over an encrypted connection.</span></pre>
   </div>
 </section>
 
@@ -144,18 +156,6 @@
     <div><dt>Security</dt><dd>A virus scanner, plus Kali Linux tools kept in their own container.</dd></div>
     <div><dt>Hardware</dt><dd>Mission Center, CPU-X, temperature sensors and FurMark.</dd></div>
   </dl>
-</section>
-
-<section id="limits" class="limits">
-  <div class="section-head"><h2>Check this before you switch</h2><p>Many of your apps and games will work. Some won't, and it's better to know now.</p></div>
-  <div class="three" id="apps">
-    <div class="on"><h3>Same app, Linux version</h3><p>Steam, Chrome, Firefox, Discord, Spotify, Zoom, Slack, OBS, VLC and Visual Studio Code.</p></div>
-    <div><h3>A different app does the job</h3><p>ONLYOFFICE for Word and Excel files, Krita for painting, Thunderbird for email.</p></div>
-    <div class="no"><h3>No good answer</h3><p>Adobe apps, the full Microsoft Office, and games that block Linux: Valorant, Call of Duty and Battlefield 6. Some RGB and fan software needs Windows drivers too.</p></div>
-  </div>
-  <p class="actions"><a class="button" href="/apps">Check your apps</a><a class="quiet" href="/download#known">Known problems in the beta</a></p>
-  <div class="need"><h3>What your PC needs</h3>
-    <dl class="spec"><div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div><div><dt>Memory</dt><dd>8 GB, or 16 GB for games</dd></div><div><dt>Disk space</dt><dd>64 GB</dd></div><div><dt>Startup</dt><dd>UEFI</dd></div><div><dt>Nvidia</dt><dd>GTX 16-series or newer</dd></div></dl></div>
 </section>
 
 <section id="bazzite" class="versus">
@@ -182,11 +182,14 @@
   <div class="qa">
     <details><summary>Do I need to know Linux?</summary><p>No. You use it with a mouse, like Windows. If you ever need a command, type <code>how</code> and ask in plain English.</p></details>
     <details><summary>Can I keep Windows?</summary><p>Yes. Today, run Framewraith in a window on Windows. Once the final version is out, you can put it on a second drive and keep both.</p></details>
+    <details><summary>Will I lose my files?</summary><p>Not by trying it in a window on Windows: that doesn't touch them. Installing it on a drive erases that drive, so copy your files somewhere else first. <a href="/switch">Here's how to switch, step by step</a>, including how to go back.</p></details>
     <details><summary>Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
     <details><summary>What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
     <details><summary>Can I run Windows programs?</summary><p>Many, but not all. Double-click an <code>.exe</code> and Framewraith offers the Linux version or runs it with Wine. If it has to be the real thing, you can run Windows in a virtual machine.</p></details>
     <details><summary>How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk, so you can go back to it from the startup menu.</p></details>
     <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no subscription. The code is public.</p></details>
+    <details><summary>What if you stop working on it?</summary><p>Fair question, because this is one person's project. Your PC would keep working, but it would stop getting updates. Your files are normal files, so you can copy them to any other system. Framewraith is Bazzite underneath, and I plan to write and test the steps for moving a PC over to Bazzite before the final version.</p></details>
+    <details><summary>Who checks that it's secure?</summary><p>Nobody outside the project has checked Framewraith itself. Most of the system comes from Fedora and Bazzite, which many more people work on and look at. My part is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so anyone can read it.</p></details>
     <details><summary>What's different from Bazzite?</summary><p>Framewraith is Bazzite with help for people leaving Windows. <a href="#bazzite">Here's when to pick which</a>.</p></details>
   </div>
 </section>

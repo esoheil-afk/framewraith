@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
-  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/#why">Why switch</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download" aria-current="page">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download" aria-current="page">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
 </header>
 
 <main id="main" class="doc" tabindex="-1">
@@ -49,6 +49,15 @@
   </div>
 </section>
 <section>
+  <h2>The short version</h2>
+  <ol>
+    <li>Install <a href="#try">VMware Workstation Pro</a>. It's free, and it runs Framewraith in a window on Windows.</li>
+    <li>Download the ISO and the ready VMware folder from the box above.</li>
+    <li><a href="#check">Check both files</a>. It takes about a minute.</li>
+    <li>Follow <a href="#easy">option 1</a>. You can skip option 2.</li>
+  </ol>
+</section>
+<section id="check">
   <h2>Check your downloads first</h2>
   <p>This takes about a minute and tells you the files arrived complete and unchanged. Both checks are here, so you can do them together.</p>
   <h3>Windows</h3>
@@ -86,6 +95,7 @@ END</pre>
 <section id="manual">
   <h2>Option 2: set it up yourself</h2>
   <p>Takes a few minutes longer, and you see every setting.</p>
+  <details class="long"><summary>Show every step and setting</summary>
   <h3>Create the virtual machine</h3>
   <p>In VMware Workstation, choose <strong>File</strong>, then <strong>New Virtual Machine</strong>. These are the pages you'll see, in order. If a page isn't listed here, leave it as it is and click <strong>Next</strong>.</p>
   <ol>
@@ -115,6 +125,7 @@ END</pre>
     <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.<img class="vm" src="/img/vm-3d.webp" width="410" height="58" alt="VMware display settings with Accelerate 3D graphics off" loading="lazy"></li>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
+  </details>
 </section>
 <section id="messages">
   <h2>Messages you may see</h2>

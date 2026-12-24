@@ -34,5 +34,5 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   const [cmd, why] = answers[chip.dataset.q];
   document.getElementById('q').textContent = chip.textContent;
   document.getElementById('cmd').textContent = cmd;
-  document.getElementById('why').textContent = why;
+  document.getElementById('cmd-why').textContent = why;
 }));

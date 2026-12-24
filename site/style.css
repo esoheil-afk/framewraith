@@ -123,3 +123,6 @@ nav a{white-space:nowrap}
 @media(max-width:460px){nav .ask-link{font-size:0;gap:0;padding:8px 10px}.brand{font-size:1.1rem}}
 @media(max-width:700px){.apps thead{display:none}.apps tr,.apps th,.apps td{display:block;width:auto!important}.apps tr{border-top:1px solid var(--line);padding:14px 0}.apps th,.apps td{border:0;padding:3px 0}}
 @media(max-width:900px){.limits .spec{grid-template-columns:minmax(0,1fr)}.limits .spec div{display:flex}.limits .spec dd{text-align:right}}
+[hidden]{display:none!important}
+.find{margin-top:22px}.find label{display:block;font-weight:600;margin-bottom:8px;color:var(--bone)}.find input{width:min(100%,420px);font:inherit;color:var(--bone);background:#12181f;border:1px solid #6b7a8c;padding:12px 14px}
+.long summary{cursor:pointer;font-weight:600;color:var(--beam);padding:10px 0}
