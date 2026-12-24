@@ -232,15 +232,28 @@
      "title": "Passwords",
      "cards": [
       {
-       "title": "1Password",
-       "text": "Needs an account. To fill in passwords on websites, also add 1Password to your browser. The two unlock separately.",
-       "install": "1password",
+       "title": "Bitwarden",
+       "text": "Free for all your passwords and devices, with an account. Add it to your browser too, so it fills them in.",
+       "install": "bitwarden",
        "icon": "key"
       },
       {
-       "title": "Bitwarden",
-       "text": "Has a free plan. To fill in passwords on websites, also add Bitwarden to your browser.",
-       "install": "bitwarden",
+       "title": "Proton Pass",
+       "text": "Free for all your passwords and devices, with an account. Opens Proton's page, where you add it to your browser.",
+       "button": "Open",
+       "run": "xdg-open https://proton.me/pass/download",
+       "icon": "globe"
+      },
+      {
+       "title": "KeePassXC",
+       "text": "Free, with no account and nothing online. Your passwords stay in a file on this PC, so keep a backup of it.",
+       "install": "keepassxc",
+       "icon": "key"
+      },
+      {
+       "title": "1Password",
+       "text": "Paid. The app is from Flathub. 1Password links to it but doesn't maintain it. Add it to your browser too, so it fills them in.",
+       "install": "1password",
        "icon": "key"
       }
      ]

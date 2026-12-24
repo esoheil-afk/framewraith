@@ -122,7 +122,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
 - [ ] Updates easy to find: its own line in the Welcome window's list on the left. It opens the real Updates window, with progress bars and no terminal (that part is in the code, not tested yet)
 - [ ] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
-- [x] Password managers on the Apps page (written, not seen yet): 1Password and Bitwarden, one click each. Neither is installed ahead of time
+- [x] Password managers on the Apps page (written, not seen yet): Bitwarden, KeePassXC and 1Password, one click each, and Proton Pass, which opens Proton's own page because its Flathub version isn't made by Proton. None is installed ahead of time
 - [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell

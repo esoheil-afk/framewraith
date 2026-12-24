@@ -28,6 +28,7 @@ declare -A sets=(
     [vlc]="org.videolan.VLC"
     [1password]="com.onepassword.OnePassword"
     [bitwarden]="com.bitwarden.desktop"
+    [keepassxc]="org.keepassxc.KeePassXC"
     [thunderbird]="org.mozilla.thunderbird"
     [backup]="org.gnome.World.PikaBackup"
     [boxes]="org.gnome.Boxes"
