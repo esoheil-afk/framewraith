@@ -31,6 +31,10 @@ dnf5 install -y \
     smartmontools \
     plasma-disks
 
+# Puts "Bazzite Portal Actions" in the start menu's search, and opens Bazzite's
+# own window from there. Our Welcome window has the same tools.
+if rpm -q krunner-yafti > /dev/null; then dnf5 remove -y krunner-yafti; fi
+
 # Socket activation: libvirt uses no resources until someone opens a VM.
 systemctl enable libvirtd.socket
 

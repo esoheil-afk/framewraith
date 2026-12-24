@@ -174,6 +174,25 @@ def cards(page):
     return [c for group in [page, *page.get("groups", [])] for c in group.get("cards", [])]
 
 
+class VmClipboard(unittest.TestCase):
+    """Text goes from the new clipboard to the one VMware sees. Files are left alone."""
+    def copy(self, types, text, state=""):
+        with tempfile.TemporaryDirectory() as temp:
+            fakes = {"systemd-detect-virt": "echo vmware", "wl-paste": f"printf '{types}'",
+                     "xclip": f'if [[ "$*" == *-out* ]]; then echo -n old; else cat > {temp}/x11; fi'}
+            for name, code in fakes.items():
+                Path(temp, name).write_text(f"#!/usr/bin/env bash\n{code}\n")
+                Path(temp, name).chmod(0o755)
+            subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/vm-clipboard"), "--copy"], input=text, text=True, check=True,
+                           env={"PATH": f"{temp}:{os.environ['PATH']}", "WAYLAND_DISPLAY": "x", "CLIPBOARD_STATE": state})
+            return Path(temp, "x11").read_text() if Path(temp, "x11").exists() else None
+
+    def test_passes_on_text_but_not_files_or_passwords(self):
+        self.assertEqual(self.copy("text/plain\\n", "hello\n"), "hello\n")
+        self.assertIsNone(self.copy("text/uri-list\\ntext/plain\\n", "file:/tmp/VMwareDnD/a/new 3.txt"))
+        self.assertIsNone(self.copy("text/plain\\n", "secret", "sensitive"))
+
+
 class WelcomeWindow(unittest.TestCase):
     def test_tools_show_under_our_name(self):
         fake = types.ModuleType("gi")

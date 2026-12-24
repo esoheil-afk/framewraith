@@ -249,7 +249,11 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | VLC from the Apps page | Works: installs, opens, and plays a video with sound. 3D acceleration was off, as our setup says |
 | Kdenlive from the Apps page | Installs and opens, with its first setup page and then the editor. No video edited yet |
 | Backup, from the Your PC page | Pika Backup installs and opens, and a backup can be set up. It covers the home folder and skips caches. It also accepts a folder on the same drive, which wouldn't survive a broken drive. No backup or restore run yet |
-| Copy and paste from Windows | Worked, then stopped. Pasting gave text copied about an hour before. The machine had been suspended and resumed in between. Cause not known yet |
+| Copy and paste of text from Windows | Worked, then stopped, with the machine suspended and resumed in between. Pasting gave text copied about an hour before. Not checked again after a restart |
+| Copying a file from Windows | **Doesn't work.** Pasting makes a file called "pasted file.txt" with `file:/tmp/VMwareDnD/.../new 3.txt` inside, which is the address of the real file. Most likely our own clipboard helper: it takes any text and passes it on as plain text, and a file's address counts as text. The code now leaves files alone. To check in the next build |
+| Dragging a file from Windows | Doesn't work. A known problem in VMware's Linux tools with this kind of desktop (Wayland): https://github.com/vmware/open-vm-tools/issues/792 |
+| Start menu search | Finds VLC and Zoom. A heading says "Bazzite Portal Actions". The add-on behind it is out of the code |
+| Restart | Comes back to the Work desktop, with the apps still there. 1.81 GB of memory in use after a minute |
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
 | Choosing Work | Works. Studio wallpaper, Protection first in the panel, and Steam leaves the taskbar |
 | Clock after suspending the virtual machine and resuming it | Right: 17:44:06, the same second as Windows |
