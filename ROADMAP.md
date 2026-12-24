@@ -141,6 +141,13 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 
+- [ ] **Music and video studio, asked for by someone who makes music:** a "Making music and videos" group on the Apps page. All 17 programs on the list are made for Linux, so nothing needs Wine. Nothing comes installed. Not tested yet
+  - Already there: Kdenlive and OBS Studio. To add, one click each: Blender, HandBrake, Audacity, Natron, Ardour, LMMS, Carla and qpwgraph
+  - One button for the sound plugins: LSP, x42, Dragonfly Reverb, Surge XT, Dexed and Helm from Flathub. A Flathub music program only sees plugins from Flathub, so they have to come from the same place
+  - Calf Studio Gear: found in Fedora's own packages, not on Flathub. Try it in a Distrobox together with Ardour, and see if that is the better home for the whole set
+  - To check before it ships: every plugin loads in Ardour, LMMS and Carla, recording works, and the delay with a real audio interface is low enough
+  - Say on the cards that Ardour's makers only support the version from their own site, and that Natron's last release is from 2022
+
 ## Then: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
