@@ -261,6 +261,29 @@ class InfoPanel(unittest.TestCase):
         self.assertEqual(lines, ["AMD Ryzen 9 X", "Stepping 0", "Cores    4, threads 4"])
 
 
+class Heat(unittest.TestCase):
+    def heat(self, sensors, flags):
+        with tempfile.TemporaryDirectory() as root:
+            for i, (name, value) in enumerate(sensors):
+                folder = Path(root) / "hwmon" / f"hwmon{i}"
+                folder.mkdir(parents=True)
+                (folder / "name").write_text(name + "\n")
+                (folder / "temp1_input").write_text(value + "\n")
+            (Path(root) / "cpuinfo").write_text(f"flags\t\t: {flags}\n")
+            return subprocess.run([sys.executable, str(SYS / "usr/bin/switchkit-info"), "temp"], check=True, text=True,
+                                  capture_output=True, env={**os.environ, "SWITCHKIT_HWMON": root + "/hwmon",
+                                                            "SWITCHKIT_CPUINFO": root + "/cpuinfo"}).stdout.strip()
+
+    def test_real_pcs(self):
+        self.assertEqual(self.heat([("nvme", "40000"), ("coretemp", "61000")], "fpu sse"), "Heat     61 C processor")
+        self.assertEqual(self.heat([("amdgpu", "48000"), ("k10temp", "55250")], "fpu"),
+                         "Heat     55 C processor, 48 C graphics")
+
+    def test_says_why_when_there_is_none(self):
+        self.assertEqual(self.heat([], "fpu hypervisor sse"), "Heat     hidden in a virtual machine")
+        self.assertEqual(self.heat([], "fpu sse"), "Heat     no sensor found")
+
+
 class AppFolder(unittest.TestCase):
     def test_every_icon_installs_a_real_set(self):
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()

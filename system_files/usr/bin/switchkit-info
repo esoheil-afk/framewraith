@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 CPUS = Path(os.environ.get("SWITCHKIT_CPUS", "/usr/share/switchkit/panel/cpus.json"))
+HWMON = Path(os.environ.get("SWITCHKIT_HWMON", "/sys/class/hwmon"))
+CPUINFO = Path(os.environ.get("SWITCHKIT_CPUINFO", "/proc/cpuinfo"))
 WIDTH = 44
 
 
@@ -81,13 +83,20 @@ def cpu(cpuinfo=None, table=None):
 
 
 def temp():
-    best = None
-    for hwmon in Path("/sys/class/hwmon").glob("*"):
-        if read(hwmon / "name") in ("coretemp", "k10temp", "zenpower"):
-            value = read(hwmon / "temp1_input")
-            if value.isdigit():
-                best = int(value) // 1000
-    return [f"Heat     {best} C" if best is not None else "Heat     no sensor found"]
+    """Processor and AMD graphics heat. Nvidia is left out: asking its driver
+    every few seconds keeps a laptop's graphics card awake and uses battery."""
+    found = {}
+    for hwmon in sorted(HWMON.glob("*")):
+        label = {"coretemp": "processor", "k10temp": "processor", "zenpower": "processor",
+                 "amdgpu": "graphics"}.get(read(hwmon / "name"))
+        value = read(hwmon / "temp1_input")
+        if label and value.isdigit():
+            found[label] = max(found.get(label, 0), int(value) // 1000)
+    if found:
+        return ["Heat     " + ", ".join(f"{found[k]} C {k}" for k in ("processor", "graphics") if k in found)]
+    if re.search(r"^flags\s*:.*\bhypervisor\b", read(CPUINFO), re.M):
+        return ["Heat     hidden in a virtual machine"]
+    return ["Heat     no sensor found"]
 
 
 def gpu():
