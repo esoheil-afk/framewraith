@@ -1,8 +1,26 @@
 # Changelog
 
-## 0.4 (in testing, not for download yet)
+## 0.5 (beta)
 
-Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published. See [every build](docs/builds.md).
+- Firewall closed to other PCs on your network. Fedora's desktop setting leaves most ports open. One button opens it when you host a game at home
+- Going back to the version before now sticks: the PC waits for a newer version instead of installing the same one again
+- One Updates page: update everything, go back, or update only your apps
+- Apps install with a progress bar on their card, without a terminal, and one button updates them all
+- This PC, Documents and Settings on the desktop, next to Welcome and Get your Windows apps
+- Drive health and a drive speed test on the Apps page
+- Password managers on the Apps page: Bitwarden, Proton Pass, KeePassXC and 1Password. None comes installed
+- The side panel shows heat on a line of its own, says why when there's no sensor, and uses plain names for the system's own programs
+- Lockdown's shortcut is Ctrl + Shift + F12, because the old one also locked the Windows PC around a virtual machine
+- Copying a file from Windows into a VMware virtual machine no longer turns it into a text file with an address in it (still to be checked in VMware)
+- PCs that update keep their wallpaper and get new desktop icons
+- The privacy shield near the clock has its picture back
+- More answers in Help, and plain words on the Manage page
+- Installer: shorter slides, and the blue Secure Boot screen explained before the restart
+- Bazzite's name is gone from the Updates window and the search. The credits stay
+
+## 0.4 (test build, not published)
+
+Never published. Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published. See [every build](docs/builds.md).
 
 - Install rebuilt: the ISO carries the system ready to copy, instead of unpacking 258 layers one by one
 - Install screen with a real progress bar, time left, a details box and slides
@@ -11,12 +29,8 @@ Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published.
 - Two desktops: Command Center with a live info panel, and Clean
 - New Welcome window, with "How will you use this PC?": all gaming, light gaming or work
 - New wallpapers and info panel, with a world map desktop
-- Lockdown: cut the network, clear the clipboard and lock the screen in one click, or with Ctrl + Shift + F12
+- Lockdown: cut the network, clear the clipboard and lock the screen in one click
 - Help in the start menu: type a word like clock or internet and get a short answer
-- Apps install with a progress bar on their card, without a terminal, and one button updates them all
-- This PC, Documents and Settings on the desktop, next to Welcome and Get your Windows apps
-- Drive health and a drive speed test on the Apps page
-- Password managers on the Apps page: Bitwarden, Proton Pass, KeePassXC and 1Password. None comes installed
 - Back up your files to a USB drive with Pika Backup
 - "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more, with Kdenlive for editing videos
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in

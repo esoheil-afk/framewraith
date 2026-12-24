@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fedora's desktop zone leaves every port from 1025 up open to your network.
+     This one only lets in what people use. It never limits what you open or play:
+     answers to connections this PC starts always come through. -->
+<zone>
+  <short>Home and gaming</short>
+  <description>Closed to other PCs, except for Steam streaming and transfers, KDE Connect and finding devices on your network.</description>
+  <service name="dhcpv6-client"/>
+  <service name="mdns"/>
+  <service name="ssh"/>
+  <service name="samba-client"/>
+  <service name="kdeconnect"/>
+  <service name="steam-streaming"/>
+  <service name="steam-lan-transfer"/>
+  <forward/>
+</zone>

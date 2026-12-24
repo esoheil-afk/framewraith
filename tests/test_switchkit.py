@@ -174,6 +174,30 @@ def cards(page):
     return [c for group in [page, *page.get("groups", [])] for c in group.get("cards", [])]
 
 
+class GoingBack(unittest.TestCase):
+    """After going back, the same version must not come back by itself."""
+    check = load("update_wanted", SYS / "usr/libexec/switchkit/update-wanted")
+
+    def wanted(self, here, other, newest, staged=None):
+        def one(version):
+            return version and {"image": {"image": {"image": "ghcr.io/x/y:latest"}, "timestamp": f"2026-12-2{version}T00:00:00Z",
+                                          "imageDigest": f"sha256:{version}"}}
+        asked = []
+        go = self.check.wanted({"booted": one(here), "rollback": one(other), "staged": staged},
+                               lambda image: asked.append(image) or f"sha256:{newest}")
+        return go, bool(asked)
+
+    def test_waits_only_after_going_back(self):
+        self.assertEqual(self.wanted(4, 3, 5), (True, False))    # a normal PC, not even a question to the server
+        self.assertEqual(self.wanted(4, None, 5), (True, False)) # a fresh install
+        self.assertEqual(self.wanted(3, 4, 4), (False, True))    # went back, and nothing newer yet
+        self.assertEqual(self.wanted(3, 4, 5), (True, True))     # went back, and a newer one is out
+
+    def test_the_hold_is_on_the_background_update_only(self):
+        self.assertTrue((SYS / "usr/lib/systemd/system/uupd.service.d/10-switchkit-went-back.conf").exists())
+        self.assertFalse((SYS / "usr/lib/systemd/system/uupd-manual.service.d").exists())
+
+
 class VmClipboard(unittest.TestCase):
     """Text goes from the new clipboard to the one VMware sees. Files are left alone."""
     def copy(self, types, text, state=""):
@@ -246,7 +270,7 @@ screens:
       - {id: "update-bazzite", title: "Update your system", script: "bazzite-updater"}
       - {id: "check-anticheat", title: "Check Anti-Cheat", script: "ujust check-anticheat"}
 """)
-        self.assertEqual([c["title"] for c in found[0]["cards"]], ["Check Anti-Cheat"])
+        self.assertEqual([c["title"] for c in found[0]["cards"]], ["Check this PC for Fortnite"])
 
     def test_icons_open_pages_that_exist(self):
         pages = {p["name"] for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}

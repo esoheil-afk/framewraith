@@ -498,6 +498,21 @@
        "run": "/usr/libexec/switchkit/lockdown undo"
       }
      ]
+    },
+    {
+     "title": "Firewall",
+     "text": "Keeps other PCs on your network out. It doesn't limit what you play or open. Hosting a game for others at home? Open it, and close it again after.",
+     "icon": "shield",
+     "buttons": [
+      {
+       "label": "Open to my network",
+       "run": "/usr/libexec/switchkit/firewall open"
+      },
+      {
+       "label": "Close",
+       "run": "/usr/libexec/switchkit/firewall closed"
+      }
+     ]
     }
    ],
    "groups": [
@@ -546,14 +561,6 @@
    "text": "Updates also install by themselves in the background.",
    "cards": [
     {
-     "title": "Updates",
-     "text": "Get the newest version now, or go back to the one before it.",
-     "button": "Open",
-     "run": "/usr/libexec/switchkit/update",
-     "icon": "update",
-     "tone": "green"
-    },
-    {
      "title": "Back up your files",
      "text": "Pika Backup copies your home folder to a USB drive, by itself if you like. If this PC breaks, install Framewraith again and get your files back. The system isn't in the backup, because reinstalling it takes minutes.",
      "icon": "backup",
@@ -569,6 +576,35 @@
    ],
    "icon": "pc",
    "step": true
+  },
+  {
+   "name": "Updates",
+   "title": "Keep it up to date",
+   "text": "Updates also install by themselves and start with the next restart.",
+   "icon": "update",
+   "cards": [
+    {
+     "title": "Update everything",
+     "text": "The system and your apps, in one window with progress bars.",
+     "button": "Open",
+     "run": "/usr/libexec/switchkit/update",
+     "icon": "update",
+     "tone": "green"
+    },
+    {
+     "title": "Go back to the version before",
+     "text": "For when an update gives you trouble. Your files stay as they are. This PC then waits for a newer version, instead of installing the same one again.",
+     "button": "Go back",
+     "run": "/usr/libexec/switchkit/go-back",
+     "icon": "backup"
+    },
+    {
+     "title": "Update only your apps",
+     "text": "Everything you installed from here or from the store.",
+     "install": "--update",
+     "icon": "apps"
+    }
+   ]
   },
   {
    "name": "Virtual machines",
@@ -644,6 +680,34 @@
      "run": ""
     },
     {
+     "title": "Fix a clock that shows the wrong time",
+     "text": "Open Settings, search for Date & Time, and turn on setting it automatically. Check the time zone on the same page.",
+     "icon": "gear",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Add a printer",
+     "text": "Turn the printer on, open Settings and search for Printers. Many show up by themselves on the same network.",
+     "icon": "gear",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Connect something with Bluetooth",
+     "text": "Put it in pairing mode, then open Settings, search for Bluetooth and add a new device.",
+     "icon": "gear",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Use a second screen",
+     "text": "Plug it in and press Windows key + P. To set the size and position, open Settings and search for Display.",
+     "icon": "pc",
+     "button": "",
+     "run": ""
+    },
+    {
      "title": "Make the terminal solid",
      "text": "It's slightly see-through. In the terminal, open Settings, Edit Current Profile, Appearance, then Edit the color scheme and set the transparency to 0.",
      "icon": "look",
@@ -659,7 +723,7 @@
     },
     {
      "title": "Go back after a bad update",
-     "text": "On the Your PC page, open Updates and choose to go back. If the desktop won't start, restart and pick the older version from the startup menu.",
+     "text": "On the Updates page, click Go back. If the desktop won't start, restart and pick the older version from the startup menu.",
      "icon": "update",
      "button": "",
      "run": ""

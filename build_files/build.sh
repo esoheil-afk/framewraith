@@ -65,6 +65,18 @@ chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
 
+# The firewall is on in Fedora, but its desktop zone leaves every port from 1025
+# up open to the network. Ours doesn't.
+while read -r service; do
+    test -f "/usr/lib/firewalld/services/$service.xml"
+done < <(grep -oP '(?<=<service name=")[^"]+' /usr/lib/firewalld/zones/switchkit.xml)
+sed -i --follow-symlinks 's/^DefaultZone=.*/DefaultZone=switchkit/' /etc/firewalld/firewalld.conf
+grep -qx DefaultZone=switchkit /etc/firewalld/firewalld.conf
+systemctl is-enabled firewalld.service
+# Going back to an older version has to stick. See the file in uupd.service.d.
+systemctl cat uupd.service | grep '^ExecStart=/usr/bin/uupd' > /dev/null
+command -v skopeo
+
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
 JUST_IMPORT='import "/usr/share/ublue-os/just/70-switchkit.just"'

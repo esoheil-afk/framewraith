@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Text blocks for the desktop info panel. Offline: nothing here contacts a server.
 
-  switchkit-info title | version | cpuname | heat | gpuname | gpustat | gpuload | protection
+  switchkit-info title | version | cpuname | heat | gpuname | gpustat | gpuheat | gpuload | protection
   switchkit-info name | system | cpu | temp | gpu | gputemp | net | disks
 """
 import json
@@ -172,9 +172,15 @@ def cpuname():
 
 
 def heat():
-    """Only a real number. A virtual machine has none to show."""
+    """The panel's Heat line for the processor. Says why when there's no number."""
     value = sensor(("coretemp", "k10temp", "zenpower"))
-    return ["   " + degrees(value) if value is not None else ""]
+    return [degrees(value) if value is not None else no_sensor()]
+
+
+def gpuheat():
+    """The same for the graphics card. Many built into a processor have no sensor."""
+    value = sensor(("amdgpu",))
+    return [nvidia() or (degrees(value) if value is not None else no_sensor())]
 
 
 def gpuname():
@@ -194,12 +200,9 @@ def load():
 
 
 def gpustat():
-    answer, busy = nvidia(), load()
-    if answer and not answer.endswith("F"):
-        return [answer]
-    value = sensor(("amdgpu",))
-    warm = answer or (degrees(value) if value is not None else "")
-    return ["   ".join(x for x in (f"{busy}%" if busy is not None else "", warm) if x)]
+    """How busy, or nothing. Heat has its own line."""
+    busy = load()
+    return [f"{busy}%" if busy is not None else ""]
 
 
 def gpuload():
@@ -223,7 +226,7 @@ def protection():
     return ["${color2}" + label + "${alignr}" + value + "${color}" for label, value in rows]
 
 
-BLOCKS = {f.__name__: f for f in (name, title, version, system, cpu, cpuname, temp, heat, gpu, gpuname, gputemp,
+BLOCKS = {f.__name__: f for f in (name, title, version, system, cpu, cpuname, temp, heat, gpu, gpuheat, gpuname, gputemp,
                                   gpustat, gpuload, protection, net, disks)}
 WIDE = ("protection",)
 

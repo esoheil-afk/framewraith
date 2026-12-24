@@ -19,18 +19,21 @@
     const USUAL = { waiting: 12, copy: 205, deploy: 147, setup: 7, apps: 50, finish: 45 };
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
-        ["Free, and it stays free", NAME + " costs nothing. No ads, no bloatware, no subscription. You sign in with a name and password that stay on this PC."],
+        ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
         ["Your Windows habits still work", "Start menu, taskbar, Ctrl+Shift+Esc for the task manager, Windows+Shift+S for a screenshot."],
-        ["Games", "Steam comes installed and runs many Windows games through Proton. Some online games block Linux with their anti-cheat, so check yours at areweanticheatyet.com."],
-        ["One app for your RGB lights", "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards. No separate app for every brand. Install it from the welcome window."],
-        ["See your PC at work", "Command Center shows your processor, memory, disks and network right on the desktop. Turn it off with one click."],
-        ["Virtual machines built in", "Run another system in a window, at close to full speed. The software for it is already installed."],
-        ["Your apps", "Double-click \"Get your Windows apps\" on your desktop for Discord, Zoom, Spotify and more. One click installs each one."],
-        ["No Copilot. No AI unless you ask", "Windows 11 comes with Copilot. Framewraith comes with no AI assistant at all. If you want Claude or ChatGPT, you add it yourself."],
-        ["Pick your look", "Windows 11, Windows 10 or Mac style, and a desktop for gaming, a bit of both, or work. The welcome window lets you switch any time."],
-        ["You can always go back", "Updates keep the previous version. If one causes trouble, go back to the last one from the Updates window."],
+        ["Games", "Steam is installed and runs many Windows games. Some online games block Linux, so check yours at areweanticheatyet.com."],
+        ["Your apps", "Double-click \"Get your Windows apps\" on your desktop. Discord, Zoom, Spotify and more, one click each."],
+        ["Lockdown", "Ctrl+Shift+F12 cuts the network, clears the clipboard and locks the screen. It never deletes your files."],
+        ["Privacy you can switch on", "Encrypted site lookups and a different hardware address on each Wi-Fi network. A green shield near the clock shows it's on."],
+        ["You can always go back", "Updates keep the version before. If one causes trouble, go back from the Updates page. Your files stay."],
+        ["Back up your files", "Pika Backup copies them to a USB drive, by itself if you like. Install it from the welcome window."],
+        ["No Copilot. No AI unless you ask", NAME + " comes with no AI assistant. If you want one, you add it yourself."],
+        ["Pick your look", "Windows 11, Windows 10 or Mac style, for gaming, work or a bit of both. Switch any time."],
+        ["See your PC at work", "Command Center shows your processor, memory, disks and network on the desktop. One click turns it off."],
+        ["Stuck? Type a word", "Open Help in the start menu and type a word like clock, printer or internet."],
+        ["Virtual machines built in", "Run another system in a window, at close to full speed."],
         ["Linux is already around you", "Android phones, the Steam Deck and all 500 of the world's fastest supercomputers run on Linux."],
-        ["Where the name comes from", "A wraith is a ghost. " + NAME + " is made to stay out of your way: quiet in the background, fast when you play."],
+        ["Where the name comes from", "A wraith is a ghost. " + NAME + " stays out of your way: quiet in the background, fast when you play."],
     ];
 
     let box = null, slide = -1, slideAt = 0, finished = false;
@@ -181,6 +184,7 @@
         el("sk-name").textContent = NAME + " is installed";
         el("sk-h").textContent = "Done in " + (minutes < 2 ? "about a minute" : minutes + " minutes");
         el("sk-p").textContent = "Restart when you're ready, then sign in with the name and password you picked. " +
+            "If a blue screen asks to enroll a key, that's Secure Boot: pick Enroll MOK, Continue, Yes, and type universalblue. " +
             "If this installer comes up again, disconnect the ISO or the USB stick and restart once more.";
         el("sk-work").hidden = true;
         el("sk-done").hidden = false;

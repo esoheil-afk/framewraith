@@ -35,7 +35,7 @@ window { background: #0b1013; color: #d5dfe5; }
 .brand { font-size: 20px; font-weight: 800; color: #f4f7f9; }
 .version, .hint { color: #9fb0ba; font-size: 13px; }
 .side list { background: transparent; }
-.side row { border-radius: 8px; padding: 7px 12px; margin-bottom: 2px; font-size: 15px; color: #d5dfe5; }
+.side row { border-radius: 8px; padding: 6px 12px; margin-bottom: 2px; font-size: 15px; color: #d5dfe5; }
 .side row:hover { background: #141c20; }
 .side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
 .group { color: #8fa1ab; font-size: 13px; font-weight: 600; margin: 12px 0 4px 12px; }
@@ -97,6 +97,15 @@ TOOL_PAGES = {
     "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change. Everything here has an off switch or can be set up again."),
     "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
 }
+# Bazzite's words for a few of them, in ours.
+PLAIN = {
+    "Shed system software layers": ("Remove added system packages", "Puts the system back to how it came. Your files and apps stay."),
+    "Cancel pending deployment": ("Cancel an update that's waiting", "Drops the version that would start with the next restart."),
+    "Check Anti-Cheat": ("Check this PC for Fortnite", "Shows if the settings that Epic's anti-cheat asks for are on. Changes nothing."),
+    "Enable Wake-on-LAN functionality": ("Turn this PC on from another one", "Wake-on-LAN, over a network cable. The other PC needs an app that sends the signal."),
+    "Enable CEC sleep synchronization": ("Turn the TV off with this PC", "For a PC connected to a TV over HDMI. Needs hardware that supports CEC."),
+    "Enable Tailscale": ("Reach your PCs from anywhere", "Tailscale, a private network between your own devices. Needs an account."),
+}
 TOOL_ICONS = {"More apps": "grid", "Streaming": "play", "Manage": "gear", "Tweaks": "sliders", "Repair": "wrench"}
 # Not shown. Our own Updates button opens the same window, without a terminal and
 # without a tip that calls it by a name our menu doesn't have.
@@ -123,7 +132,8 @@ def tool_pages(name, text=None):
                 continue
             def ours(words):
                 return str(words or "").replace("Bazzite", name)
-            entry = {"title": ours(action.get("title")), "text": ours(action.get("description"))}
+            heading, words = PLAIN.get(action.get("title"), (action.get("title"), action.get("description")))
+            entry = {"title": ours(heading), "text": ours(words)}
             if action.get("options"):
                 entry["button"] = "Choose"
                 entry["options"] = [{"label": ours(o["label"]), "tool": WAIT.sub("", o["script"])}
@@ -433,10 +443,14 @@ def tile(item, first):
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome" / item["image"]))
     picture.set_content_fit(Gtk.ContentFit.COVER)
-    picture.set_size_request(200, 112)
+    picture.set_can_shrink(True)
     picture.set_overflow(Gtk.Overflow.HIDDEN)
     picture.add_css_class("shot")
-    box.append(picture)
+    # A fixed height, so two rows fit in the window without scrolling.
+    space = Gtk.Box(height_request=160, width_request=200)
+    frame = Gtk.Overlay(child=space)
+    frame.add_overlay(picture)
+    box.append(frame)
     row = Gtk.Box(spacing=8)
     row.add_css_class("tile-words")
     words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, spacing=1)
@@ -570,7 +584,7 @@ class Welcome(Adw.Application):
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         name, version = names()
         window = Gtk.ApplicationWindow(application=self, title=f"{name} Welcome",
-                                       default_width=1200, default_height=720)
+                                       default_width=1200, default_height=754)
         stack = Gtk.Stack(hexpand=True, vexpand=True)
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         side.add_css_class("side")

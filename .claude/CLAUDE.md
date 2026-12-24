@@ -21,13 +21,13 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
 
-## Status, evening of 2026-12-23
+## Status, evening of 2026-12-24
 
 - **Work happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.2. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves the version.
 - A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 45 minutes in all). It is never published.
-- The download is still 0.2. The next one for the public is 0.4 or later, whichever the owner approves.
+- The download is still 0.2. **The owner approved publishing 0.5 as a beta on 2026-12-24** ("The 0.5 also gets published on the website"), once the automatic test passes. What was left out of 0.5 is under 0.6 in ROADMAP.md.
 - 0.2.1, 0.2.2 and 0.3 were test builds, all called "0.3" at the time. Results and links are in `docs/builds.md` and `docs/test-log.md`.
-- 0.4 was built on December 24. Next: the owner tests it in VMware, updates his 0.3 machine to it and goes back, then installs it on his desktop's second NVMe drive (Ryzen 3900X, AMD card) and tries Fortnite with `ujust check-anticheat`.
+- 0.4 was tested on the owner's laptop on December 24 (`docs/test-log.md`). Still to do on real hardware: his desktop's second NVMe drive (Ryzen 3900X, AMD card), heat, Fortnite, one game measured.
 - **0.5 is the security build (the owner decided on 2026-12-24), and it can't cost performance:** no always-on virus scanner, no changed kernel, nothing running during a game. Measure 0.4 first (startup, idle memory, frame rate in a real game), then 0.5 on the same PC. The one Update window moves to 0.6.
 - The welcome window's icons come from `tools/make-welcome-art.py`. Its design came from ChatGPT; code changes are made here only.
 - Never publish a test ISO file as it is: PCs installed from one update from the `test` image. Publishing means merging `next` into `main` and building there.

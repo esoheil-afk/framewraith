@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Should the background update run? Exits 0 for yes, 1 for no.
+
+No, when this PC went back from a version that is still the newest one. The
+system remembers both: the one running, and the one it can switch to. When the
+second is newer, someone went back. Any doubt means yes: missing an update is
+worse than getting one."""
+import json
+import subprocess
+import sys
+
+
+def run(*command):
+    done = subprocess.run(command, capture_output=True, text=True, timeout=120, check=True)
+    return json.loads(done.stdout)
+
+
+def wanted(status, newest):
+    """newest(image) gives the digest that the update server has now."""
+    here, other = status.get("booted"), status.get("rollback")
+    if not here or not other or status.get("staged"):
+        return True
+    here, other = here["image"], other["image"]
+    if other["timestamp"] <= here["timestamp"]:
+        return True
+    return newest(here["image"]["image"]) != other["imageDigest"]
+
+
+if __name__ == "__main__":
+    try:
+        go = wanted(run("bootc", "status", "--json")["status"],
+                    lambda image: run("skopeo", "inspect", "--no-tags", f"docker://{image}")["Digest"])
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as problem:
+        print(f"Can't tell, so updating: {problem}")
+        go = True
+    if not go:
+        print("This PC went back from the newest version. Waiting for the next one.")
+        subprocess.run(["flatpak", "update", "--system", "-y", "--noninteractive"], check=False)   # apps still update
+    sys.exit(0 if go else 1)

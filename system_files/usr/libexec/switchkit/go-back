@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Goes back to the version before this one, in normal windows.
+set -uo pipefail
+title="Go back"
+say() { kdialog --title "$title" "$@"; }
+count="$(rpm-ostree status --json | jq '[.deployments[] | select(.staged | not)] | length')"
+if [[ "$count" != [2-9]* ]]; then
+    say --msgbox "There's no other version on this PC yet. After the first update, the one before it stays here."
+    exit 0
+fi
+say --warningcontinuecancel "This switches to the other version on this PC. Your files and apps stay as they are. It starts with the next restart." --continue-label "Go back" || exit 0
+if ! problem="$(rpm-ostree rollback 2>&1)"; then say --detailederror "Nothing was changed." "$problem"; exit 1; fi
+say --yesno "Done. Restart now? This PC then waits for a newer version than the one you left, and doesn't install the same one again by itself." --yes-label "Restart" --no-label "Later" && systemctl reboot

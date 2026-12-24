@@ -20,6 +20,13 @@ systemd-analyze blame --no-pager | head -15
 journalctl -b -u bazzite-hardware-setup --no-pager | tail -20
 ls -l /usr/lib/modules/*/initramfs.img
 systemctl --failed --no-legend --plain
+free -m
+firewall-cmd --get-default-zone
+firewall-cmd --list-all
+/usr/libexec/switchkit/firewall status
+systemctl cat uupd.service --no-pager | grep -E '^(#|Exec)'
+systemd-analyze verify uupd.service
+/usr/libexec/switchkit/update-wanted; echo "update-wanted: $?"
 df -h / /boot /var/home
 flatpak list --columns=application,size
 ls -Z /var/lib/flatpak | head -3

@@ -94,47 +94,51 @@ From the owner's test of 0.2.2 on December 23:
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand. Written (`tools/make-vmware-folder.sh`), not opened in VMware yet. Goes on the beta page once it works
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
-## Next, 0.5: harder to break, easy to undo
+## 0.5: harder to break, easy to undo (built December 24)
 
 **The rule for this one: security can't cost you frames.** Nothing here may watch every file or run in the background while you play. Startup time, memory at rest and the frame rate of a real game get measured on 0.4 and again on 0.5, on the same PC. Anything that makes a difference you can notice is changed, turned into a choice, or left out.
+
+Written and tested in parts. Not seen on a real system yet, unless it says so:
+
+- [x] **Firewall made for home and gaming:** closed to the outside unless you open something, with easy choices for playing on your own network
+- [x] New slides for Lockdown, privacy mode, backup and Help. Shorter text on all of them
+- [x] Explain the blue Secure Boot screen on the installer's last page, before the restart: what to pick, and the password when Secure Boot is on
+- [x] Welcome window: both rows on the Appearance page fit without scrolling
+- [x] Side panel: a Heat line of its own for the processor and the graphics card, in all three styles. When there's no sensor it says why, like "hidden in a virtual machine", instead of leaving the line out
+- [x] Updates easy to find: its own line in the Welcome window's list on the left. It opens the real Updates window, with progress bars and no terminal (that part is in the code, not tested yet)
+- [x] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
+- [x] Password managers on the Apps page (written, not seen yet): Bitwarden, KeePassXC and 1Password, one click each, and Proton Pass, which opens Proton's own page because its Flathub version isn't made by Proton. None is installed ahead of time
+- [x] A progress bar on the card when an app installs, no terminal (written, not seen on a real system yet). Closing the window doesn't stop it, and a note says when it's done
+- [x] Going back has to stick. Updates run by themselves in the background, so a PC that went back would get the same version again at a later restart. Hold updates after going back until there's a newer version than the one that was undone, and say so on the screen
+- [x] Going back, in plain words: the button is under "Other Utilities" and says "Rollback". People from Windows look for "Go back to the version before". The Updates page has that button now
+- [x] Drive health and drive speed on the Apps page (written, not seen yet). Health is KDE's own page, which also warns when a drive starts to fail. Speed is KDiskMark. To check on a real PC: a virtual machine hides the drive's health, and see how the Flathub version's numbers compare with CrystalDiskMark in Windows
+- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
+- [x] Three more icons on the desktop: This PC, Documents and Settings (written, not seen yet). PCs that update get them too
+- [x] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
+- [x] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
+
+Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accepts kernels signed with a key Epic knows, and removing `sudo`, because the tools underneath need it.
+
+## Next, 0.6: moved here from 0.5
+
+These need more work, or a look on a real PC first. The same rule about speed counts here.
 
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
 - [ ] **USB protection:** a new keyboard or network adapter asks before it works, and nothing new works while the screen is locked. What's plugged in when you turn it on keeps working. Only does something at the moment you plug something in
 - [ ] **"Scan this drive?"** a button when you plug in a USB drive. It scans when you say so. No always-on scanner, because that costs memory and slows down opening files
-- [ ] **Firewall made for home and gaming:** closed to the outside unless you open something, with easy choices for playing on your own network
 - [ ] **"How protected am I?" gets a fix button** next to each item
 - [ ] **Quiet while you play:** snapshots, scans and updates wait until the game is closed
-
-Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accepts kernels signed with a key Epic knows, and removing `sudo`, because the tools underneath need it.
-
-**The installer, also in 0.5** (Sam's picks on December 24, while testing 0.4):
-
 - [ ] A real screenshot next to the slides where it helps: the desktop styles, Command Center, the Welcome window, the Updates window
-- [ ] New slides for Lockdown, privacy mode, backup and Help. Shorter text on all of them
 - [ ] A window you can move and minimize. It runs in Firefox and its theme hides the title bar, so turn on the normal KDE one. No close button: closing it halfway through would leave a PC that can't start
-- [ ] Open it to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
-- [ ] Explain the blue Secure Boot screen on the installer's last page, before the restart: what to pick, and the password when Secure Boot is on
+- [ ] Open the Welcome window to the left too, so people see the side panel change when they pick a style
+- [ ] Open the installer to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
 - [ ] Starting screen: one Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom (Sam picked this one from two previews)
-- [ ] Welcome window: make both rows on the Appearance page fit without scrolling, and open it to the left so people see the side panel change when they pick a style
-- [ ] Side panel: a Heat line of its own for the processor and the graphics card, in all three styles. When there's no sensor it says why, like "hidden in a virtual machine", instead of leaving the line out
 - [ ] Start menu and the small notes over the taskbar icons (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
-- [ ] Apps page: say which apps bring their own AI, like Zoom, so nobody thinks it came from Framewraith
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
-- [ ] Updates easy to find: its own line in the Welcome window's list on the left. It opens the real Updates window, with progress bars and no terminal (that part is in the code, not tested yet)
-- [ ] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
-- [x] Password managers on the Apps page (written, not seen yet): Bitwarden, KeePassXC and 1Password, one click each, and Proton Pass, which opens Proton's own page because its Flathub version isn't made by Proton. None is installed ahead of time
-- [x] A progress bar on the card when an app installs, no terminal (written, not seen on a real system yet). Closing the window doesn't stop it, and a note says when it's done
-- [ ] Going back has to stick. Updates run by themselves in the background, so a PC that went back would get the same version again at a later restart. Hold updates after going back until there's a newer version than the one that was undone, and say so on the screen
-- [ ] Going back, in plain words: the button is under "Other Utilities" and says "Rollback". People from Windows look for "Go back to the version before". Put a button for it on the Your PC page
 - [ ] Check on a real system: going back from the Updates window asks for the password in KDE's own window, and there's a clear message when there's no older version to go back to
-- [x] Drive health and drive speed on the Apps page (written, not seen yet). Health is KDE's own page, which also warns when a drive starts to fail. Speed is KDiskMark. To check on a real PC: a virtual machine hides the drive's health, and see how the Flathub version's numbers compare with CrystalDiskMark in Windows
-- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
-- [x] Three more icons on the desktop: This PC, Documents and Settings (written, not seen yet). PCs that update get them too
 - [ ] Copy and paste with VMware: files as well as text, and it has to survive suspending the virtual machine. Dragging files depends on VMware. If it can't be fixed, the beta page should say how to move a file
-- [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
-- [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 
 ## Then: ready for other people
