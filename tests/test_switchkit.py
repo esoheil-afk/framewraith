@@ -262,26 +262,46 @@ class InfoPanel(unittest.TestCase):
 
 
 class Heat(unittest.TestCase):
-    def heat(self, sensors, flags):
+    def heat(self, block="temp", sensors=(), flags="fpu", nvidia=None, mains=None):
         with tempfile.TemporaryDirectory() as root:
-            for i, (name, value) in enumerate(sensors):
-                folder = Path(root) / "hwmon" / f"hwmon{i}"
-                folder.mkdir(parents=True)
-                (folder / "name").write_text(name + "\n")
-                (folder / "temp1_input").write_text(value + "\n")
-            (Path(root) / "cpuinfo").write_text(f"flags\t\t: {flags}\n")
-            return subprocess.run([sys.executable, str(SYS / "usr/bin/switchkit-info"), "temp"], check=True, text=True,
-                                  capture_output=True, env={**os.environ, "SWITCHKIT_HWMON": root + "/hwmon",
-                                                            "SWITCHKIT_CPUINFO": root + "/cpuinfo"}).stdout.strip()
+            root = Path(root)
 
-    def test_real_pcs(self):
-        self.assertEqual(self.heat([("nvme", "40000"), ("coretemp", "61000")], "fpu sse"), "Heat     61 C processor")
-        self.assertEqual(self.heat([("amdgpu", "48000"), ("k10temp", "55250")], "fpu"),
-                         "Heat     55 C processor, 48 C graphics")
+            def put(path, text):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text + "\n")
+            for i, (name, value) in enumerate(sensors):
+                put(f"hwmon/{i}/name", name)
+                put(f"hwmon/{i}/temp1_input", value)
+            put("cpuinfo", f"flags\t\t: {flags}")
+            if nvidia:
+                put("pci/a/vendor", "0x10de")
+                put("pci/a/class", "0x030000")
+                put("pci/a/power/runtime_status", nvidia)
+            if mains:
+                put("power/AC/type", "Mains")
+                put("power/AC/online", mains)
+            put("bin/nvidia-smi", "#!/bin/sh\necho 47")
+            (root / "bin/nvidia-smi").chmod(0o755)
+            env = {**os.environ, "PATH": f"{root}/bin:{os.environ['PATH']}", "SWITCHKIT_HWMON": f"{root}/hwmon",
+                   "SWITCHKIT_CPUINFO": f"{root}/cpuinfo", "SWITCHKIT_PCI": f"{root}/pci", "SWITCHKIT_POWER": f"{root}/power"}
+            return subprocess.run([sys.executable, str(SYS / "usr/bin/switchkit-info"), block], check=True, text=True,
+                                  capture_output=True, env=env).stdout.strip().removeprefix("Heat     ")
+
+    def test_processor_and_amd_card(self):
+        sensors = [("nvme", "40000"), ("amdgpu", "48000"), ("k10temp", "55250")]
+        self.assertEqual(self.heat(sensors=sensors), "55 C / 131 F")
+        self.assertEqual(self.heat("gputemp", sensors), "48 C / 118 F")
+
+    def test_nvidia_never_costs_battery(self):
+        self.assertEqual(self.heat("gputemp", nvidia="active"), "47 C / 117 F")
+        self.assertEqual(self.heat("gputemp", nvidia="active", mains="1"), "47 C / 117 F")
+        self.assertEqual(self.heat("gputemp", nvidia="active", mains="0"), "not read on battery")
+        self.assertEqual(self.heat("gputemp", nvidia="suspended", mains="1"), "card is asleep")
 
     def test_says_why_when_there_is_none(self):
-        self.assertEqual(self.heat([], "fpu hypervisor sse"), "Heat     hidden in a virtual machine")
-        self.assertEqual(self.heat([], "fpu sse"), "Heat     no sensor found")
+        self.assertEqual(self.heat(flags="fpu hypervisor sse"), "hidden in a virtual machine")
+        self.assertEqual(self.heat("gputemp", flags="fpu hypervisor"), "hidden in a virtual machine")
+        self.assertEqual(self.heat(), "no sensor found")
 
 
 class AppFolder(unittest.TestCase):

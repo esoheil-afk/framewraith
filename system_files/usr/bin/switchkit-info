@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Text blocks for the desktop info panel. Offline: nothing here contacts a server.
 
-  switchkit-info name | version | system | cpu | temp | gpu | net | disks
+  switchkit-info name | version | system | cpu | temp | gpu | gputemp | net | disks
 """
 import json
 import os
@@ -12,6 +12,8 @@ from pathlib import Path
 
 CPUS = Path(os.environ.get("SWITCHKIT_CPUS", "/usr/share/switchkit/panel/cpus.json"))
 HWMON = Path(os.environ.get("SWITCHKIT_HWMON", "/sys/class/hwmon"))
+PCI = Path(os.environ.get("SWITCHKIT_PCI", "/sys/bus/pci/devices"))
+POWER = Path(os.environ.get("SWITCHKIT_POWER", "/sys/class/power_supply"))
 CPUINFO = Path(os.environ.get("SWITCHKIT_CPUINFO", "/proc/cpuinfo"))
 WIDTH = 44
 
@@ -82,21 +84,46 @@ def cpu(cpuinfo=None, table=None):
     return lines
 
 
-def temp():
-    """Processor and AMD graphics heat. Nvidia is left out: asking its driver
-    every few seconds keeps a laptop's graphics card awake and uses battery."""
-    found = {}
-    for hwmon in sorted(HWMON.glob("*")):
-        label = {"coretemp": "processor", "k10temp": "processor", "zenpower": "processor",
-                 "amdgpu": "graphics"}.get(read(hwmon / "name"))
-        value = read(hwmon / "temp1_input")
-        if label and value.isdigit():
-            found[label] = max(found.get(label, 0), int(value) // 1000)
-    if found:
-        return ["Heat     " + ", ".join(f"{found[k]} C {k}" for k in ("processor", "graphics") if k in found)]
+def degrees(c):
+    return f"{c} C / {round(c * 9 / 5 + 32)} F"
+
+
+def sensor(names):
+    values = [read(h / "temp1_input") for h in HWMON.glob("*") if read(h / "name") in names]
+    return max((int(v) // 1000 for v in values if v.isdigit()), default=None)
+
+
+def no_sensor():
     if re.search(r"^flags\s*:.*\bhypervisor\b", read(CPUINFO), re.M):
-        return ["Heat     hidden in a virtual machine"]
-    return ["Heat     no sensor found"]
+        return "hidden in a virtual machine"
+    return "no sensor found"
+
+
+def temp():
+    """Processor heat."""
+    heat = sensor(("coretemp", "k10temp", "zenpower"))
+    return ["Heat     " + (degrees(heat) if heat is not None else no_sensor())]
+
+
+def nvidia():
+    """Asking Nvidia's driver keeps the card awake, so not on battery and not
+    while the card sleeps. Returns None when there is no Nvidia card."""
+    cards = [d for d in PCI.glob("*") if read(d / "vendor") == "0x10de" and read(d / "class").startswith("0x03")]
+    if not cards:
+        return None
+    mains = [read(d / "online") for d in POWER.glob("*") if read(d / "type") == "Mains"]
+    if mains and "1" not in mains:
+        return "not read on battery"
+    if all(read(d / "power/runtime_status") == "suspended" for d in cards):
+        return "card is asleep"
+    value = run("nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits").split()
+    return degrees(int(value[0])) if value and value[0].isdigit() else None
+
+
+def gputemp():
+    """Graphics heat."""
+    heat = sensor(("amdgpu",))
+    return ["Heat     " + (nvidia() or (degrees(heat) if heat is not None else no_sensor()))]
 
 
 def gpu():
@@ -134,7 +161,7 @@ def disks():
     return out or ["No disks found"]
 
 
-BLOCKS = {f.__name__: f for f in (name, version, system, cpu, temp, gpu, net, disks)}
+BLOCKS = {f.__name__: f for f in (name, version, system, cpu, temp, gpu, gputemp, net, disks)}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in BLOCKS:

@@ -108,4 +108,4 @@ He called the install time acceptable, and a significant improvement.
 | 6 | The terminal is see-through, so the text of the window behind it mixes with the commands | Barely see-through (95% solid, was 90%). Sam likes the look |
 | 7 | The Welcome window still has the generic yellow icon on the taskbar and title bar | Already changed after build 2, to check in build 3 |
 | 8 | "Putting the system together" took about 4 minutes on the laptop (9:37 to 9:41 PM), against 30 seconds in GitHub's test. The copy before it took 5 | The time left now counts on that. Making the step itself faster is on the roadmap |
-| 9 | The live panel says "no sensor found" for heat. VMware doesn't pass the processor's heat sensor to the virtual machine | It now says "hidden in a virtual machine", and adds AMD graphics heat on real PCs. To check on real hardware |
+| 9 | The live panel says "no sensor found" for heat. VMware doesn't pass the processor's heat sensor to the virtual machine | It now says "hidden in a virtual machine", and real PCs get processor and graphics heat (AMD and Nvidia) in C and F. To check on real hardware |
