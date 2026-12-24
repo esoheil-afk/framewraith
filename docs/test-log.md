@@ -88,7 +88,8 @@ Tested by Sam on the same laptop as 0.2. The install is done. The first start is
 |---|---|---|
 | Copying the system | 45 minutes | About 5 minutes (12.9 of 13.0 GB after 4 minutes 55 seconds) |
 | Whole install | About 1 hour 30 minutes | About 12 minutes (started at 9:32 PM, finished page on screen at 9:44 PM) |
-| Restart to login screen | About 4 minutes | Not reported yet |
+| Restart to login screen | About 4 minutes | Not timed. Black "Booting" screen at 9:53 PM, login screen by 9:55 PM. Sam: a lot faster than 0.2 |
+| Clock on the installed system | Not checked | Right: 9:55 PM, December 23 |
 
 What he said: the ISO starts much faster, the loading message shows up, and the logo and icons are right. The bright green bar on top of the installer hides the logo.
 
