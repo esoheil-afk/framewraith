@@ -1,6 +1,6 @@
 # Roadmap
 
-## 0.2: the foundation (now)
+## Done in 0.2: the foundation
 
 - [x] AMD, Intel and Nvidia drivers in one image
 - [x] Windows 11, Windows 10 and Mac desktop styles
@@ -12,7 +12,7 @@
 - [ ] Install next to Windows 11 on a real AMD PC
 - [ ] Test on a real Nvidia PC
 
-## 0.3: two desktops (the next build, after 0.2 passes its test)
+## Now, 0.4: fast install and a new look
 
 People pick one on the welcome page and can switch at any time.
 
@@ -32,7 +32,7 @@ People pick one on the welcome page and can switch at any time.
   - A real progress bar from the number of layers finished: "Copying Framewraith to your disk. Part 88 of 258. About 16 minutes left"
   - A "Show details" box with live messages, closed by default
   - Slides while people wait: what Framewraith is, where the name comes from, free with no accounts, what works and what doesn't, facts about Linux with sources
-  - Our dark and green colors in place of the blue and purple, and "Version 0.3 (build date)" on its own line
+  - Our dark and green colors in place of the blue and purple, and "Version 0.4 (build 12242026)" on its own line
 - [ ] **New logo:** an F shaped like a cross with a green light line through it, for the start menu, loading screen and installer. The ghost stays as the signature in system settings
 - [ ] **Clock:** seconds, plus 12-hour time and US dates for people in the US
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
@@ -66,7 +66,7 @@ People pick one on the welcome page and can switch at any time.
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
-## 0.4: ready for other people
+## Next: ready for other people
 
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
@@ -81,7 +81,7 @@ People pick one on the welcome page and can switch at any time.
   - GParted, disk health, TestDisk and PhotoRec for drives and lost files
 - [x] One ISO file to download, hosted on Cloudflare R2
 
-## 0.5: privacy dashboard
+## Then: privacy dashboard
 
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
 - [ ] VPN kill switch
@@ -94,7 +94,7 @@ People pick one on the welcome page and can switch at any time.
 - [ ] A menu for the security lab, so its tools (Nmap, hashcat and others) open without typing. Also works from the USB stick, for checking a PC that runs Windows
 - [ ] Choose which apps go through the VPN, so games stay fast
 
-## 0.5 as well: developer mode
+## Then as well: developer mode
 
 One switch on the welcome page, off by default, for people who know Linux.
 
@@ -104,7 +104,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] KVM virtual machines ready for labs, with networks between them
 - [ ] Stops completely when switched off, so it never slows down games
 
-## 0.6: moving from Windows
+## After that: moving from Windows
 
 - [ ] **"Can I switch?"** a small Windows program to run before installing anything. It reads your games, programs and hardware, then says what works, what needs a different app and what won't run
 - [ ] **Install from Windows without a USB stick,** next to Windows. Work with an existing open source project such as iGloo or hop, instead of starting over
@@ -118,7 +118,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] Windows 11 virtual machine in one click
 - [ ] Older Nvidia cards (GTX 10-series and earlier)
 
-## 0.7: the gamer's control center
+## Later: the gamer's control center
 
 - [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
 - [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet

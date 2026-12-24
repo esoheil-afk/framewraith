@@ -105,9 +105,9 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
-**Coming in 0.3, in testing now:** a live info panel, a much faster install and one window that sets up your browsers and apps.
+**Coming in 0.4, in testing now:** a live info panel, a much faster install and one window that sets up your browsers and apps.
 
-![Framewraith 0.3 with the live info panel](docs/screenshots/command-center.jpg)
+![A test build with the live info panel](docs/screenshots/command-center.jpg)
 
 ## Status
 
@@ -125,7 +125,7 @@ VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom ma
 
 Two ways to set it up:
 
-1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings started the 0.3 test version on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
+1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings started a newer test build on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
 2. **[Set it up yourself](https://framewraith.com/download#manual),** page by page.
 
 The checksums for both files are [on the same page](https://framewraith.com/download).
