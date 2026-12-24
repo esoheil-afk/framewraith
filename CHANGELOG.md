@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.3 (in testing, not for download yet)
+## 0.4 (in testing, not for download yet)
+
+Everything since 0.2. The test builds 0.2.1, 0.2.2 and 0.3 were never published. See [every build](docs/builds.md).
 
 - Install rebuilt: the ISO carries the system ready to copy, instead of unpacking 258 layers one by one
 - Install screen with a real progress bar, time left, a details box and slides

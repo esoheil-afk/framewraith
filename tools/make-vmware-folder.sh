@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Makes a zip with a ready VMware Workstation virtual machine, without the ISO.
 # People unzip it, put the ISO next to it and double-click Framewraith.vmx.
-# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip [LABEL]    Needs qemu-img and zip.
-# LABEL, like "build05", goes in the folder name and the name VMware shows.
+# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip    Needs qemu-img and zip.
+# The folder, and the name VMware shows, match the ISO: framewraith-0.4-12242026.
 #
 # A folder and not an OVA: importing an OVA can drop settings, and it can't find
 # the ISO by itself. The settings are the same as the steps on /download.
@@ -12,8 +12,7 @@ iso="${1:?ISO file name}" out="$(realpath -m "${2:?output zip}")"
 source "$(dirname "$0")/../distro.env"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-label="${3:-}"
-folder="$DISTRO_NAME-${label:-VM}"
+folder="${iso%.iso}"
 dir="$work/$folder"
 mkdir "$dir"
 # 80 GB for the virtual machine, a few MB on the PC until something is in it.
@@ -22,7 +21,7 @@ cat > "$dir/$DISTRO_NAME.vmx" <<VMX
 .encoding = "UTF-8"
 config.version = "8"
 virtualHW.version = "20"
-displayName = "$DISTRO_NAME${label:+ $label}"
+displayName = "$folder"
 guestOS = "fedora-64"
 firmware = "efi"
 uefi.secureBoot.enabled = "FALSE"

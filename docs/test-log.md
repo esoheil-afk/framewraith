@@ -1,5 +1,7 @@
 # Test log
 
+The tests called 0.2.1, 0.2.2 and 0.3 here all said "0.3" on the screen. [Every build](builds.md) explains why.
+
 What happened when somebody really tried a build, what was confusing, and what we changed because of it.
 
 ## 0.2 beta (2026.12.23), VMware Workstation Pro 26H2, December 23, 2026
@@ -53,7 +55,7 @@ The laptop had Windows' Memory Integrity on, so VMware ran on top of the Windows
 
 The installed 0.2 took about 4 minutes from restart to the login screen, about 2 of them on a black screen with nothing but "Booting". The first start also prepared the system a second time and restarted by itself, to add one Bluetooth setting.
 
-## 0.3 test build 1, automatic test on GitHub, December 23, 2026
+## 0.2.1, automatic test on GitHub, December 23, 2026
 
 No person has tried this one. GitHub installed it in its own virtual machine, which is faster than the laptop above, so the times can't be compared directly.
 
@@ -66,7 +68,7 @@ No person has tried this one. GitHub installed it in its own virtual machine, wh
 
 The repeat of that test, started the way a person's PC starts, reached the login screen and the desktop. It installed in 4 minutes 11 seconds.
 
-## 0.3 test build 2, automatic test on GitHub, December 23, 2026
+## 0.2.2, automatic test on GitHub, December 23, 2026
 
 Still no person. The test skips the installer's own pages, so clicking through them is not tested.
 
@@ -80,11 +82,11 @@ Still no person. The test skips the installer's own pages, so clicking through t
 | AI apps installed | None |
 | Small things to fix | The Welcome window has a generic icon on the taskbar. The installer's top bar is green instead of dark. The Nvidia container service fails when there is no Nvidia card, which is harmless. The black "Booting" screen has no message yet |
 
-## 0.3 test build 2, VMware Workstation Pro 26H2, December 23, 2026
+## 0.2.2, VMware Workstation Pro 26H2, December 23, 2026
 
 Tested by Sam on the same laptop as 0.2. The install and the first start are done.
 
-| Check | 0.2 | 0.3 test build 2 |
+| Check | 0.2 | 0.2.2 |
 |---|---|---|
 | Copying the system | 45 minutes | About 5 minutes (12.9 of 13.0 GB after 4 minutes 55 seconds) |
 | Whole install | About 1 hour 30 minutes | About 12 minutes (started at 9:32 PM, finished page on screen at 9:44 PM) |
@@ -100,17 +102,17 @@ He called the install time acceptable, and a significant improvement.
 
 | # | Found | Plan |
 |---|---|---|
-| 1 | The green bar on top hides the logo. Build 2 already had a rule for a dark bar, but it used a name that this version of Fedora's installer doesn't have | Rewritten for the version we ship. Check it in the next test's pictures |
+| 1 | The green bar on top hides the logo. 0.2.2 already had a rule for a dark bar, but it used a name that this version of Fedora's installer doesn't have | Rewritten for the version we ship. Check it in the next test's pictures |
 | 2 | The live clock showed New York time at first (21:21), then jumped 5 hours ahead (02:44) during the install. The likely cause: VMware passes on local time, the live system reads it as universal time, and the correct universal time arrives from the internet later | Get the time from the internet first, then set the time zone |
 | 3 | The last page says "Successfully installed" and "Reboot", with no time | Replaced with "Done in 12 minutes" and "Restart now" |
 | 4 | The date on the taskbar is day first (24 12 2026). Sam wants 12/24/2026, and 24-hour time is fine | US systems show month first, with 24-hour time |
 | 5 | "Booting Framewraith 0.3 (ostree:0)" on a black screen tells a new user nothing. Sam asked for a progress bar | A message there, a real progress bar on the logo screen right after, and a smaller startup file |
 | 6 | The terminal is see-through, so the text of the window behind it mixes with the commands | Barely see-through (95% solid, was 90%). Sam likes the look |
-| 7 | The Welcome window still has the generic yellow icon on the taskbar and title bar | Already changed after build 2, to check in build 3 |
+| 7 | The Welcome window still has the generic yellow icon on the taskbar and title bar | Already changed after 0.2.2, to check in 0.3 |
 | 8 | "Putting the system together" took about 4 minutes on the laptop (9:37 to 9:41 PM), against 30 seconds in GitHub's test. The copy before it took 5 | The time left now counts on that. Making the step itself faster is on the roadmap |
 | 9 | The live panel says "no sensor found" for heat. VMware doesn't pass the processor's heat sensor to the virtual machine | It now says "hidden in a virtual machine", and real PCs get processor and graphics heat (AMD and Nvidia) in C and F. To check on real hardware |
 
-## 0.3 test build 3, December 23, 2026
+## 0.3, December 23, 2026
 
 The first try froze for 44 minutes while downloading packages from Fedora, and was stopped. The build now gives up after 20 minutes and tries again by itself.
 
@@ -138,7 +140,7 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Clock on the live desktop, before the installer opens | Right to the second, but in universal time. For the next build, it works out the hours from the PC's own clock and the internet time, without looking up where you are |
 | Clock after the installer opens | 5 hours back (05:14 at 10:14 AM), with the right zone, New York. Fedora's installer replaces the exact time with the PC's own clock, which VMware and Windows keep in local time. Fixed in Fedora's newest code but not in a release. Same fix added to ours, for the next build |
 | Opening the installer | About 50 seconds with nothing on the screen. For the next build, the window stays open and says it's opening, and Firefox is read from the ISO ahead of time. How much faster that makes it isn't measured yet |
-| Install time | About 7 minutes by the laptop's clock (10:18:44 to 10:25:41), against 12 for build 2 and 1 hour 30 for 0.2. The installer said 7:30 in all: disk 0:12, copy 3:25 (13 GB, 63 MB a second), setup 2:21, apps 1:32 |
+| Install time | About 7 minutes by the laptop's clock (10:18:44 to 10:25:41), against 12 for 0.2.2 and 1 hour 30 for 0.2. The installer said 7:30 in all: disk 0:12, copy 3:25 (13 GB, 63 MB a second), setup 2:21, apps 1:32 |
 | Clock speed during the install | The virtual machine's clock gained about 35 seconds in 7 minutes. Likely the same bug: after the installer put it 5 hours back, the time service slowly speeds it up to catch up. That also explains 7:30 against 7. To check with the clock fix in |
 | Time left | Too long early on: 13 minutes at 5% and 9 at 16%, when about 6:20 and 5:20 were left. Close from the middle on. It trusted the slow start of the copy too much. Now goes by the last 30 seconds, in the next build |
 | Details list and finish page | Both work, and Sam likes the list |
@@ -146,7 +148,7 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Black screen after the restart | About 46 seconds, against about 2 minutes in 0.2 |
 | Green bar | Crosses the logo on the ISO and touches it on the installed system. The first fix would still have crossed the ISO's logo, which is taller. Now above both, with a test |
 | Clock on the login screen | Right. It says 10:28 AM while the desktop uses 24-hour time |
-| Startup, measured with `systemd-analyze` | 1 minute 1 second, against 1 minute 56 for build 2. The slowest parts (manual pages 19 s, library list 16 s, Homebrew 10 s, app settings 10 s) are first-start work |
+| Startup, measured with `systemd-analyze` | 1 minute 1 second, against 1 minute 56 for 0.2.2. The slowest parts (manual pages 19 s, library list 16 s, Homebrew 10 s, app settings 10 s) are first-start work |
 | Startup after two more restarts | 27 seconds (kernel 10, startup file 2, the rest 15). The black screen took 23 seconds, counted by hand, against 46 on the first start |
 | Installing Brave and OpenRGB from the Welcome window | Both work |
 | Switching between Windows 11, Windows 10 and Mac style | Works, no crashes |
@@ -160,24 +162,24 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Two update icons in the start menu | "System Updater" did the same as our "Updates". Hidden for the next build |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |
 
-Sam approved the look of 0.3 test build 4 from pictures: a new Welcome window, "How will you use this PC?", new wallpapers and info panel, Lockdown and a file backup. Nobody has tried them on a running system yet.
+Sam approved the look of 0.4 from pictures: a new Welcome window, "How will you use this PC?", new wallpapers and info panel, Lockdown and a file backup. Nobody has tried them on a running system yet.
 
-## 0.3 test build 4, automatic test, December 24
+## 0.4, first try, automatic test, December 24
 
-Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed. The ISO first had the same file name as build 3. There's now a copy called `framewraith-0.3-build04.iso`. Checksum: `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea`. Sam found that confusing, and it was. Starting with build 05, the number is in the file name, the startup menu and the Welcome window, and a number can't be used twice.
+Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed. Its file name and its screen still said 0.3, so it was replaced. The ISO called 0.4 is a new one, made after the names were fixed. See [every build](builds.md).
 
 | Check | Result |
 |---|---|
-| Installs | Yes, in 5 minutes 42 seconds, against 5:12 for build 3 on the same service |
-| ISO size | 8.9 GB (8.3 GB the way Windows counts it), about the same as build 3 |
+| Installs | Yes, in 5 minutes 42 seconds, against 5:12 for 0.3 on the same service |
+| ISO size | 8.9 GB (8.3 GB the way Windows counts it), about the same as 0.3 |
 | Clock on the live desktop, before the installer opens | Right: New York time, worked out from the PC's clock |
 | Clock after the installer opens | Right. The 5-hour jump is gone. The test picks Los Angeles in the installer, and the desktop follows |
 | Clock on the login screen and installed desktop | Right |
 | Green bar | Clear of our logo |
-| Startup | 34 seconds on the first start, against 29 for build 3 |
+| Startup | 34 seconds on the first start, against 29 for 0.3 |
 | New Welcome window | Opens with the three choices |
 | New wallpapers, login screen and panel | Show up |
 | Desktop icons | "Get your Windows apps" and "Welcome", nothing else |
-| Nvidia service on a PC without an Nvidia card | Fails 6 times at startup and gives up. Same in build 3. To skip when there's no Nvidia card |
+| Nvidia service on a PC without an Nvidia card | Fails 6 times at startup and gives up. Same in 0.3. To skip when there's no Nvidia card |
 
-Not tried yet: choosing Gaming or Work, Lockdown, the privacy switch and shield, the backup, updating from build 3 and going back.
+Not tried yet: choosing Gaming or Work, Lockdown, the privacy switch and shield, the backup, updating from 0.3 and going back.

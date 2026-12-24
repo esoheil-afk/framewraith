@@ -10,8 +10,8 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - The ISO reuses Bazzite's live installer at a pinned commit, renamed by `installer/prepare.sh`. It also turns on their Nvidia handling, because our one image has every driver.
 - `framewraith` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `framewraith-live` is only the live session on the ISO.
 - Don't poll builds. Schedule one check about 45 minutes later.
+- **Naming, settled by the owner on 2026-12-24. Never change it without asking him:** `framewraith-VERSION-MMDDYYYY.iso`, like `framewraith-0.4-12242026.iso`. No "build 04", no dashes or dots in the date. Every test ISO gets a new version (raise `DISTRO_VERSION`). The screen says "Version 0.4 (build 12242026)". File name, screen, GitHub, website and what you tell him must all match.
 - `docs/builds.md` lists every build, what worked, what didn't, and the lessons. Read it before planning a build. Every build gets a row before it's made and its result after, failed tries too (the owner asked for this).
-- Raise `TEST_BUILD` in `distro.env` before every `[iso]` commit. Builds 3 and 4 had the same file name and the owner couldn't tell them apart. Use that number when you talk about a build.
 - The project is Framewraith. Paddock OS and Umbrapex were earlier names: Paddock OS belongs to another distro, so never bring it back. The repo was renamed from `paddock-os` to `framewraith` on 2026-12-22; an old session may still need the old name for git and API calls.
 - `site/` is the plain HTML website for framewraith.com. Cloudflare publishes it from `main` using `wrangler.jsonc`. Change it, push, and it updates. Never put `[skip ci]` in a commit that changes `site/`: Cloudflare skips it too. System builds already ignore that folder.
 - Test ISOs: run "Build installer ISO" with publish off. They stay on GitHub as an artifact (free, 90 days) and never use the Cloudflare storage. Publish only versions the owner has tested.
@@ -23,14 +23,11 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Status, evening of 2026-12-23
 
-- **Work on 0.3 happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.2. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves 0.3.
-- A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 40 minutes in all). It is never published.
-- The download is still 0.2. The owner tested it in VMware: works, but installs in about 1 hour 30.
-- 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner installed it in VMware in about 12 minutes, against 1 hour 30 for 0.2, and accepts that. First start: 1 min 56 s from Linux starting, no extra restart. He likes it and wants to publish 0.3.
-- After that build, on `next` but in no ISO yet: dark installer bar, Copilot and "no account" slides, Welcome window icon, Fedora's install counter and Firefox reports off. None of it has been seen running.
-- Test build 3 (`[iso]`, evening of December 23) holds everything under "Before the next test ISO" plus his findings. It passed the automatic test (run 51507338785, commit 6f3abd5). Next: the owner tests it in VMware, then installs it on his desktop's second NVMe drive (Ryzen 3900X, AMD card) and tries Fortnite with `ujust check-anticheat`. Later commits on `next` are in no build yet.
-- Test build 3 was tested by the owner in VMware on December 24: installs in about 7 minutes, starts in 27 seconds. Findings in `docs/test-log.md`.
-- Test build 4 (`[iso]`, December 24) adds the clock fix, the new Welcome window, "How will you use this PC?" (`switchkit use`), new wallpapers and panel, privacy switch and shield, Lockdown and Pika Backup. Next: the owner tests it in VMware, also updates his build 3 machine to it and goes back, then the desktop's second drive.
+- **Work happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.2. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves the version.
+- A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 45 minutes in all). It is never published.
+- The download is still 0.2. The next one for the public is 0.4 or later, whichever the owner approves.
+- 0.2.1, 0.2.2 and 0.3 were test builds, all called "0.3" at the time. Results and links are in `docs/builds.md` and `docs/test-log.md`.
+- 0.4 was built on December 24. Next: the owner tests it in VMware, updates his 0.3 machine to it and goes back, then installs it on his desktop's second NVMe drive (Ryzen 3900X, AMD card) and tries Fortnite with `ujust check-anticheat`.
 - The welcome window's icons come from `tools/make-welcome-art.py`. Its design came from ChatGPT; code changes are made here only.
 - Never publish a test ISO file as it is: PCs installed from one update from the `test` image. Publishing means merging `next` into `main` and building there.
 - Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
@@ -44,7 +41,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Not verified yet
 
-- 0.3 on the owner's laptop: first start, Welcome window, every button in it
+- 0.4 on the owner's laptop: first start, Welcome window, every button in it
 - The installer's own pages in the automatic test, which skips them
 - Update and rollback
 - `kglobalshortcutsrc` and `kde-mimeapps.list` defaults on a fresh account

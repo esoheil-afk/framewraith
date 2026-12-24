@@ -46,7 +46,7 @@ def name():
 def version():
     info = os_release()
     # The live ISO writes its own version file, installed systems use os-release.
-    return [read("/etc/switchkit-iso-version") or info.get("PRETTY_NAME", "").replace(info.get("NAME", ""), "").strip()]
+    return [read("/etc/switchkit-iso-version").replace("(build ", "(") or info.get("PRETTY_NAME", "").replace(info.get("NAME", ""), "").strip()]
 
 
 def system():

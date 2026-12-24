@@ -2,19 +2,33 @@
 
 One row for every ISO we made, including the ones that failed. The [test log](test-log.md) has the details, and the [changelog](../CHANGELOG.md) says what's new for people who download it.
 
-How the numbers work: **0.3** is the version people get. **Build 04** is a try on the way there. Only versions can be downloaded from the website, so going from 0.2 to 0.3 skips nothing.
+## How builds are named
+
+`framewraith-0.4-12242026.iso` is Framewraith, version 0.4, built on 12/24/2026.
+
+- Every test ISO gets a new version number, so no two are ever the same.
+- The date is the day it was built, month first, without dashes.
+- The installer shows the same thing: "Version 0.4 (build 12242026)".
+- A test build isn't for download. When one passes, that version goes on the website.
+
+## The list
 
 The Code link opens the project exactly as it was for that build.
 
-| Build | Date | Code | Published | Result |
+| Version | Built | Code | Published | Result |
 |---|---|---|---|---|
-| 0.1 | December 22, 2026 | [`c09664d`](https://github.com/esoheil-afk/framewraith/tree/c09664d12cd1ef74574de136567fe9d74efc1e68) | No | The ISO was made. Never tested by a person. Under an earlier name |
-| 0.2 | December 23, 2026 | [`1d3823b`](https://github.com/esoheil-afk/framewraith/tree/1d3823b1355cea2edfbe2b1e086b135ff7c851d4), tag `v0.2-2026.12.23` | **Yes** | Works in VMware. Slow: about 1 hour 30 to install |
-| 0.3 build 01 | December 23, 2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
-| 0.3 build 02 | December 23, 2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
-| 0.3 build 03 | December 24, 2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
-| 0.3 build 04 | December 24, 2026 | [`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938) | No | Passed the automatic test. Sam is testing it |
-| 0.3 build 05 | Not built yet | branch `next` | No | Planned: build number on the screen, Kdenlive, no Nvidia service without an Nvidia card |
+| 0.1 | 12/22/2026 | [`c09664d`](https://github.com/esoheil-afk/framewraith/tree/c09664d12cd1ef74574de136567fe9d74efc1e68) | No | The ISO was made. Never tested by a person. Under an earlier name |
+| 0.2 | 12/23/2026 | [`1d3823b`](https://github.com/esoheil-afk/framewraith/tree/1d3823b1355cea2edfbe2b1e086b135ff7c851d4) | **Yes** | Works in VMware. Slow: about 1 hour 30 to install |
+| 0.2.1 | 12/23/2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
+| 0.2.2 | 12/23/2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
+| 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
+| 0.4 | 12/24/2026 | branch `next` | No | Being built. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced |
+
+### Why there's a 0.2.1 and a 0.2.2
+
+We made four test builds in two days and called all of them 0.3. Two and two even had the same file name. They were given their own numbers on 12/24/2026, in the order they were made. The files were renamed, but 0.2.1 and 0.2.2 still say "0.3" on their own screens, because that's baked in. From 0.4 on, the name and the screen always match.
+
+The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York. From 0.4 on they follow New York.
 
 ## What changed, what worked, what didn't
 
@@ -30,61 +44,51 @@ The Code link opens the project exactly as it was for that build.
 - **Worked:** starts, installs, all three desktop styles.
 - **Didn't work:** 1 hour 30 to install with nothing moving on the screen, an extra restart, Bazzite's name and blank icons in places. VMware needs UEFI and 3D graphics off.
 
-### 0.3 build 01
+### 0.2.1
 
 - **New:** a new way to install that copies a ready system instead of unpacking 258 layers.
 - **Worked:** installs in 4 minutes 12 seconds in the automatic test.
 - **Didn't work:** the automatic test installed without a window, so the system started to a text login. The test was wrong, not the system. Run the way a person does it, it reached the desktop.
 
-### 0.3 build 02
+### 0.2.2
 
 - **New:** our own Welcome window, login screen and live panel.
 - **Worked:** about 12 minutes to install on Sam's laptop, and no extra restart.
 - **Didn't work:** the clock jumped 5 hours during the install, a green bar hid our logo, and a black screen said nothing.
 
-### 0.3 build 03
+### 0.3
 
 - **New:** progress bar, time left, step list, "Done in 12 minutes" page.
 - **Tries:** three. The first was stopped after 3 minutes to add Sam's install times. The second froze for 47 minutes on a download from Fedora. The third worked.
 - **Worked:** about 7 minutes to install, starts in 27 seconds, apps, sound, video and privacy mode.
 - **Didn't work:** the clock went 5 hours back when the installer opened, the green bar crossed the logo, app icons inside a folder opened as text, and privacy mode asked for a password without showing it was on.
 
-### 0.3 build 04
+### 0.4
 
-- **New:** new Welcome window with three ways to use the PC, new wallpapers and panel, Lockdown, file backup, privacy switch without a password.
+- **New:** Kdenlive in the Welcome window, and the new file names. Also a new Welcome window with three ways to use the PC, new wallpapers and panel, Lockdown, file backup, privacy switch without a password.
 - **Worked in the automatic test:** the clock is right all the way through, and the green bar is clear of the logo.
-- **To test by a person:** everything new, updating from build 03, and going back.
+- **To test by a person:** everything new, updating from 0.3, and going back.
 
 ## Checksums
 
-| Build | SHA-256 of the ISO |
+| Version | SHA-256 of the ISO |
 |---|---|
 | 0.1 | `7a93265884d99c65ae43ad229ad3ad2d442cf3ab08f0daf11251fe53457a09ac` |
 | 0.2 | `a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e` |
-| 0.3 build 01 | `f93cc14ea5f6dae588cfb045b611e9274403003b05168c734763b8c84ba42932` |
-| 0.3 build 02 | `55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5` |
-| 0.3 build 03 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
-| 0.3 build 04 | `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea` |
+| 0.2.1 | `f93cc14ea5f6dae588cfb045b611e9274403003b05168c734763b8c84ba42932` |
+| 0.2.2 | `55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5` |
+| 0.3 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
 
 ## Test downloads
 
-For testing only. You need to be signed in to GitHub, and it deletes them on March 24, 2027.
-
-| Build | File |
-|---|---|
-| 0.3 build 01 | [framewraith-0.3-build01.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791218067) |
-| 0.3 build 02 | [framewraith-0.3-build02.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17790268656) |
-| 0.3 build 03 | [framewraith-0.3-build03.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791790307) |
-| 0.3 build 04 | [framewraith-0.3-build04.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791307228) |
-
-These are exact copies with the right names, so the checksums above still match. The first ones only had a date in the name: 01 and 02 were both `framewraith-0.3-2026.12.23.iso`, and 03 and 04 were both `framewraith-0.3-2026.12.24.iso`. From build 05 on, the name is right from the start.
+Links go here once the files have their new names.
 
 ## Lessons, also for the next project
 
-1. **Number every build from day one,** in the file name and on the screen. A date isn't enough.
+1. **Settle the naming on day one, and don't change it.** Name, version, date. One version per build, the same in the file name, on the screen, on GitHub and on the website.
 2. **Copy a ready system, don't unpack layers.** That took the install from 1 hour 30 to about 7 minutes.
 3. **Test the way a person does it.** An automatic test that skips the window can fail when the system is fine, or pass when a page is broken.
-4. **An automatic pass isn't a finished test.** Most of the problems in builds 02 and 03 were found by a person looking at the screen.
+4. **An automatic pass isn't a finished test.** Most of the problems in 0.2.2 and 0.3 were found by a person looking at the screen.
 5. **Anything that takes longer than a few seconds has to say so.** A still screen looks broken.
 6. **Expect the PC's clock to be in local time.** Windows and VMware keep it that way. Get the time zone right before the installer opens.
 7. **Downloads freeze.** Give every long step a time limit and let it start over.
@@ -96,6 +100,6 @@ These are exact copies with the right names, so the checksums above still match.
 
 ## Rules for the next build
 
-1. Raise `TEST_BUILD` in `distro.env`.
-2. Add its row to the table above. The build stops if the row is missing or the number was used.
+1. Raise `DISTRO_VERSION` in `distro.env`.
+2. Add its row to the table above. The build stops if the row is missing or the name was used.
 3. After the test, write down the result, the checksum, the download link, what worked and what didn't.

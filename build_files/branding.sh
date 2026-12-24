@@ -28,13 +28,9 @@ set_field() {
     fi
 }
 
-# Test builds say which one they are: "Framewraith 0.3 build 05".
-version="$DISTRO_VERSION"
-if [[ "$IMAGE_TAG" == test ]]; then version+=" build ${TEST_BUILD:?}"; fi
-
 set_field NAME "$DISTRO_NAME"
-set_field PRETTY_NAME "$DISTRO_NAME $version"
-set_field BOOTLOADER_NAME "$DISTRO_NAME $version"
+set_field PRETTY_NAME "$DISTRO_NAME $DISTRO_VERSION"
+set_field BOOTLOADER_NAME "$DISTRO_NAME $DISTRO_VERSION"
 set_field DEFAULT_HOSTNAME "$DISTRO_SLUG"
 set_field HOME_URL "$HOME_URL"
 set_field DOCUMENTATION_URL "$HOME_URL"

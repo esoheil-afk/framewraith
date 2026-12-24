@@ -90,19 +90,19 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Stop if this build is not in the list, or its number was used
+      - name: Stop if this build is not in the list, or its name was used
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           source distro.env
-          if ! grep -q "^| $DISTRO_VERSION build $TEST_BUILD |" docs/builds.md; then
-            echo "::error::Add a row for $DISTRO_VERSION build $TEST_BUILD to docs/builds.md first."
+          if ! grep -q "^| $DISTRO_VERSION |" docs/builds.md; then
+            echo "::error::Add a row for $DISTRO_VERSION to docs/builds.md first."
             exit 1
           fi
-          name="$DISTRO_SLUG-$DISTRO_VERSION-build$TEST_BUILD.iso"
+          name="$DISTRO_SLUG-$DISTRO_VERSION-$(TZ=America/New_York date +%m%d%Y).iso"
           used="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq .total_count)"
           if [[ "$used" != 0 ]]; then
-            echo "::error::$name exists already. Raise TEST_BUILD in distro.env."
+            echo "::error::$name exists already. Raise DISTRO_VERSION in distro.env."
             exit 1
           fi
       - env:

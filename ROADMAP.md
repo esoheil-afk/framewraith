@@ -1,6 +1,8 @@
 # Roadmap
 
-## 0.2: the foundation (now)
+Version numbers go up with every test build, so the steps below don't have numbers until they're built. [Every build](docs/builds.md) lists the ones we made.
+
+## Done in 0.2: the foundation
 
 - [x] AMD, Intel and Nvidia drivers in one image
 - [x] Windows 11, Windows 10 and Mac desktop styles
@@ -12,13 +14,13 @@
 - [ ] Install next to Windows 11 on a real AMD PC
 - [ ] Test on a real Nvidia PC
 
-## 0.3: two desktops (the next build, after 0.2 passes its test)
+## Now, 0.4: fast install and a new look
 
 People pick one on the welcome page and can switch at any time.
 
-**0.3 doesn't go up for download until all of this is true,** in VMware on the same laptop that needed about an hour and a half for 0.2:
+**It doesn't go up for download until all of this is true,** in VMware on the same laptop that needed about an hour and a half for 0.2:
 
-- [x] Installs in 15 minutes or less (about 12 with test build 2)
+- [x] Installs in 15 minutes or less (about 12 with 0.2.2)
 - [ ] First start reaches the login screen in 3 minutes or less, without restarting itself
 - [ ] Never more than 10 seconds of a screen that says nothing
 - [ ] No Bazzite logo or name where people would think they installed the wrong thing (the credits stay)
@@ -26,7 +28,7 @@ People pick one on the welcome page and can switch at any time.
 
 ### Before the next test ISO
 
-From the owner's test of build 2 on December 23:
+From the owner's test of 0.2.2 on December 23:
 
 - [x] **One clear time left:** "Step 1 of 4" and the time left for the whole install (written and replayed with the times of a real install, not seen on a PC yet). The bar said 6% while the text under it said 1.3 of 13 GB, which is 10%
 - [x] **A details box worth opening:** every step with a check mark and how long it took, plus the copy speed (same)
@@ -39,11 +41,11 @@ From the owner's test of build 2 on December 23:
 - [x] Own icon for the Welcome window on the taskbar (written, not seen yet)
 - [x] Fedora's install counter and Firefox's usage reports off (written, not seen yet)
 
-### Everything in 0.3
+### Everything in it
 
 - [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
   - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
-  - No silent black screen. After "Booting Framewraith" an installed system shows nothing for a minute or more in a virtual machine. The ISO says "Loading" there from 0.3. Installed systems need it too
+  - No silent black screen. After "Booting Framewraith" an installed system shows nothing for a minute or more in a virtual machine. The ISO says "Loading" there now. Installed systems need it too
   - The start menu stays up for 10 seconds, with our colors and plain names such as "Start Framewraith"
   - From the ISO, one window comes first: **Install Framewraith** or **Try it first**, with a clear "not installed yet" note
   - The welcome page and announcements only open after Framewraith is installed
@@ -58,7 +60,7 @@ From the owner's test of build 2 on December 23:
   - A real progress bar from the number of layers finished: "Copying Framewraith to your disk. Part 88 of 258. About 16 minutes left"
   - A "Show details" box with live messages, closed by default
   - Slides while people wait: what Framewraith is, where the name comes from, free with no accounts, what works and what doesn't, facts about Linux with sources
-  - Our dark and green colors in place of the blue and purple, and "Version 0.3 (build date)" on its own line
+  - Our dark and green colors in place of the blue and purple, and "Version 0.4 (build 12242026)" on its own line
 - [ ] **New logo:** an F shaped like a cross with a green light line through it, for the start menu, loading screen and installer. The ghost stays as the signature in system settings
 - [x] **Clock:** seconds, 24-hour time, and dates as 12/24/2026 for people in the US (written, not seen yet)
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
@@ -92,7 +94,7 @@ From the owner's test of build 2 on December 23:
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand. Written (`tools/make-vmware-folder.sh`), not opened in VMware yet. Goes on the beta page once it works
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
-## 0.4: ready for other people
+## Next: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
@@ -114,10 +116,10 @@ From the owner's test of build 2 on December 23:
   - GParted, disk health, TestDisk and PhotoRec for drives and lost files
 - [x] One ISO file to download, hosted on Cloudflare R2
 
-## 0.5: privacy dashboard
+## Then: privacy dashboard
 
 - [ ] **Stealth mode:** one click blocks everything but the VPN, connects it, turns on strict privacy mode and opens Tor Browser. It needs careful leak tests first. It can't promise "invisible"
-- [ ] **Full copy of a PC:** clone the whole disk to a USB drive and bring it back, from the Rescue USB. Copying a disk while the system runs from it isn't safe. Backing up personal files is in 0.3
+- [ ] **Full copy of a PC:** clone the whole disk to a USB drive and bring it back, from the Rescue USB. Copying a disk while the system runs from it isn't safe. Backing up personal files is in 0.4
 - [x] **Lockdown button** (written, not seen yet; the key combination is still to do)**:** one click or a key combination cuts the network, clears the clipboard and locks the screen. A second choice also turns the PC off, so with disk encryption the files are out of reach. Nothing gets erased, and it can be undone. Idea from Kodachi's panic modes
 - [ ] **Strict privacy mode:** site lookups go out encrypted or not at all. Stronger than today's "when possible", but hotel and airport Wi-Fi sign-in pages won't open, so it stays a separate choice
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
@@ -131,7 +133,7 @@ From the owner's test of build 2 on December 23:
 - [ ] A menu for the security lab, so its tools (Nmap, hashcat and others) open without typing. Also works from the USB stick, for checking a PC that runs Windows
 - [ ] Choose which apps go through the VPN, so games stay fast
 
-## 0.5 as well: developer mode
+## Then as well: developer mode
 
 One switch on the welcome page, off by default, for people who know Linux.
 
@@ -141,7 +143,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] KVM virtual machines ready for labs, with networks between them
 - [ ] Stops completely when switched off, so it never slows down games
 
-## 0.6: moving from Windows
+## After that: moving from Windows
 
 - [ ] **"Can I switch?"** a small Windows program to run before installing anything. It reads your games, programs and hardware, then says what works, what needs a different app and what won't run
 - [ ] **Install from Windows without a USB stick,** next to Windows. Work with an existing open source project such as iGloo or hop, instead of starting over
@@ -155,7 +157,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] Windows 11 virtual machine in one click
 - [ ] Older Nvidia cards (GTX 10-series and earlier)
 
-## 0.7: the gamer's control center
+## Later: the gamer's control center
 
 - [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
 - [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet
