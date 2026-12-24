@@ -146,4 +146,8 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Black screen after the restart | About 46 seconds, against about 2 minutes in 0.2 |
 | Green bar | Crosses the logo on the ISO and touches it on the installed system. The first fix would still have crossed the ISO's logo, which is taller. Now above both, with a test |
 | Clock on the login screen | Right. It says 10:28 AM while the desktop uses 24-hour time |
+| Startup, measured with `systemd-analyze` | 1 minute 1 second, against 1 minute 56 for build 2. The slowest parts (manual pages 19 s, library list 16 s, Homebrew 10 s, app settings 10 s) look like first-start work. To measure again on a second start |
+| Welcome window | Opens with our icon. Easy to lose once closed: now on the desktop too. All the apps from the desktop folder are now on its Apps page |
+| Virtual machines | Moved to their own page, named, with GNOME Boxes and WinBoat added. VMware Workstation and VirtualBox are listed as not available yet |
+| Two update icons in the start menu | "System Updater" did the same as our "Updates". Hidden for the next build |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |

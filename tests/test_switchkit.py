@@ -170,6 +170,10 @@ class Steam(unittest.TestCase):
                 switchkit.CONFIG = old
 
 
+def cards(page):
+    return [c for group in [page, *page.get("groups", [])] for c in group.get("cards", [])]
+
+
 class WelcomeWindow(unittest.TestCase):
     def test_tools_show_under_our_name(self):
         fake = types.ModuleType("gi")
@@ -194,6 +198,14 @@ screens:
         self.assertEqual(found[0]["cards"][1]["options"][0]["tool"], "ssh on")
         self.assertEqual(window.tool_pages("Testo", "nonsense"), [])
 
+    def test_has_every_app_from_the_desktop_folder(self):
+        folder = (ROOT / "build_files/make-app-folder.sh").read_text()
+        pages = json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]
+        offered = " ".join(f"{c.get('install')} {c.get('run', '')}" for p in pages for c in cards(p)).split()
+        wanted = re.findall(r'^app "[^"]+" (\S+)', folder, re.M) + re.findall(r'^site "[^"]+" (\S+)', folder, re.M)
+        self.assertGreater(len(wanted), 15)
+        self.assertEqual([w for w in wanted if w not in offered], [])
+
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
@@ -202,7 +214,7 @@ screens:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
-            for item in tiles + page.get("cards", []):
+            for item in tiles + cards(page):
                 if "toggle" in item:
                     self.assertIn("switchkit steam on|off", switchkit.__doc__)
                 elif "install" in item:

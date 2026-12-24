@@ -26,6 +26,7 @@ declare -A sets=(
     [obs]="com.obsproject.Studio"
     [vlc]="org.videolan.VLC"
     [thunderbird]="org.mozilla.thunderbird"
+    [boxes]="org.gnome.Boxes"
     [file-transfer]="org.filezillaproject.Filezilla"
 )
 if [[ "${1:-}" == --list ]]; then

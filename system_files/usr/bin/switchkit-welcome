@@ -192,8 +192,11 @@ def build_page(data):
         for item in section["tiles"]:
             row.append(tile(item))
         box.append(row)
-    for item in data.get("cards", []):
-        box.append(card(item))
+    for group in [data, *data.get("groups", [])]:
+        if group is not data:
+            box.append(label(group["title"], "section"))
+        for item in group.get("cards", []):
+            box.append(card(item))
     return Gtk.ScrolledWindow(child=box, hscrollbar_policy=Gtk.PolicyType.NEVER)
 
 

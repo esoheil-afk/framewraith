@@ -93,6 +93,14 @@ python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw
     xargs -0r sed -i -e "s/Bazzite Portal/All $DISTRO_NAME Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 
 bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows apps"
+# Once the welcome window is closed, people look for it on the desktop.
+install -m 0755 /usr/share/applications/switchkit-welcome.desktop /etc/skel/Desktop/Welcome.desktop
+# Our Updates window does the same job, and two update icons are confusing.
+{ grep -rlZ '^Name=System Update' /usr/share/applications || true; } |
+    xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+# Says what it is, next to GNOME Boxes and WinBoat.
+grep -q '^Name=Virtual Machine Manager$' /usr/share/applications/virt-manager.desktop
+sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /usr/share/applications/virt-manager.desktop
 
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh

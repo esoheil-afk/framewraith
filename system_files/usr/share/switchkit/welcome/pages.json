@@ -79,38 +79,143 @@
   {
    "name": "Apps",
    "title": "Get your apps back",
-   "text": "Each one installs with a click, from Flathub.",
-   "cards": [
+   "text": "Click Install and it comes from Flathub, a trusted app store for Linux. Open means it runs in your browser.",
+   "groups": [
     {
-     "title": "Apps you had on Windows",
-     "text": "Discord, Zoom, Telegram, Spotify, VLC and more, in a folder on your desktop.",
-     "button": "Open the folder",
-     "run": "xdg-open \"$HOME/Desktop/Get your Windows apps\""
+     "title": "Office and email",
+     "cards": [
+      {
+       "title": "ONLYOFFICE",
+       "text": "Opens Word, Excel and PowerPoint files, and looks a lot like Microsoft Office.",
+       "install": "onlyoffice"
+      },
+      {
+       "title": "Email, like Outlook",
+       "text": "Thunderbird handles Gmail, Outlook.com and most other accounts in one window. Work accounts depend on your company.",
+       "install": "thunderbird"
+      }
+     ]
     },
     {
-     "title": "ONLYOFFICE",
-     "text": "Opens Word, Excel and PowerPoint files, and looks a lot like Microsoft Office.",
-     "install": "onlyoffice"
+     "title": "Chat and meetings",
+     "cards": [
+      {
+       "title": "Discord",
+       "text": "Voice, video and text chat.",
+       "install": "discord"
+      },
+      {
+       "title": "Zoom",
+       "text": "Video meetings.",
+       "install": "zoom"
+      },
+      {
+       "title": "Telegram",
+       "text": "Messages, synced with your phone.",
+       "install": "telegram"
+      },
+      {
+       "title": "Signal",
+       "text": "Private messages, linked to your phone.",
+       "install": "signal"
+      },
+      {
+       "title": "Slack",
+       "text": "Team chat for work.",
+       "install": "slack"
+      },
+      {
+       "title": "Microsoft Teams",
+       "text": "Microsoft has no Teams app for Linux, so this is the web version.",
+       "button": "Open",
+       "run": "xdg-open https://teams.microsoft.com"
+      },
+      {
+       "title": "WhatsApp",
+       "text": "The web version, linked to your phone.",
+       "button": "Open",
+       "run": "xdg-open https://web.whatsapp.com"
+      }
+     ]
     },
     {
-     "title": "Email, like Outlook",
-     "text": "Thunderbird handles Gmail, Outlook.com and most other accounts in one window. Work accounts depend on your company.",
-     "install": "thunderbird"
+     "title": "Music and video",
+     "cards": [
+      {
+       "title": "Spotify",
+       "text": "The same app as on Windows.",
+       "install": "spotify"
+      },
+      {
+       "title": "VLC",
+       "text": "Plays almost any video or music file.",
+       "install": "vlc"
+      },
+      {
+       "title": "OBS Studio",
+       "text": "Record your screen or stream.",
+       "install": "obs"
+      },
+      {
+       "title": "YouTube",
+       "text": "Opens in your browser.",
+       "button": "Open",
+       "run": "xdg-open https://www.youtube.com"
+      },
+      {
+       "title": "YouTube Music",
+       "text": "Opens in your browser.",
+       "button": "Open",
+       "run": "xdg-open https://music.youtube.com"
+      },
+      {
+       "title": "Amazon Music",
+       "text": "Opens in your browser.",
+       "button": "Open",
+       "run": "xdg-open https://music.amazon.com"
+      }
+     ]
     },
     {
-     "title": "Run a Windows program",
-     "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
-     "install": "windows-apps"
+     "title": "Help someone from far away",
+     "cards": [
+      {
+       "title": "AnyDesk",
+       "text": "See and control another PC, or let someone help you.",
+       "install": "anydesk"
+      },
+      {
+       "title": "RustDesk",
+       "text": "The same idea, free and open source.",
+       "install": "rustdesk"
+      },
+      {
+       "title": "TeamViewer",
+       "text": "The web version, to connect to another PC.",
+       "button": "Open",
+       "run": "xdg-open https://web.teamviewer.com"
+      }
+     ]
     },
     {
-     "title": "Hardware monitor",
-     "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
-     "install": "hardware"
-    },
-    {
-     "title": "Copy files to a server",
-     "text": "FileZilla, for SFTP and FTP.",
-     "install": "file-transfer"
+     "title": "Tools",
+     "cards": [
+      {
+       "title": "Run a Windows program",
+       "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
+       "install": "windows-apps"
+      },
+      {
+       "title": "Hardware monitor",
+       "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
+       "install": "hardware"
+      },
+      {
+       "title": "Copy files to a server",
+       "text": "FileZilla, for SFTP and FTP.",
+       "install": "file-transfer"
+      }
+     ]
     }
    ]
   },
@@ -234,12 +339,52 @@
      "text": "Adds Windows to the startup menu, if it is still on this PC.",
      "button": "Add Windows",
      "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub"
+    }
+   ]
+  },
+  {
+   "name": "Virtual machines",
+   "title": "Run another system in a window",
+   "text": "Windows, or another Linux, next to everything else. You need the system's ISO file, and Windows needs its own license.",
+   "groups": [
+    {
+     "title": "Ready to use",
+     "cards": [
+      {
+       "title": "Virtual Machine Manager (KVM)",
+       "text": "Already installed. The closest thing to VMware Workstation here: all the settings, close to full speed. The first click sets it up.",
+       "button": "Open",
+       "run": "/usr/libexec/switchkit/open-vms"
+      },
+      {
+       "title": "GNOME Boxes (KVM)",
+       "text": "The simple one. Pick an ISO file and it does the rest.",
+       "install": "boxes"
+      },
+      {
+       "title": "WinBoat (KVM)",
+       "text": "Sets up Windows by itself and shows its apps like normal windows. In beta, needs 32 GB of disk. Not for games.",
+       "button": "Install",
+       "run": "/usr/libexec/switchkit/install-window ujust install-winboat"
+      }
+     ]
     },
     {
-     "title": "Virtual machines",
-     "text": "Run Windows or another system in a window.",
-     "button": "Set up",
-     "run": "/usr/libexec/switchkit/install-window ujust setup-vms"
+     "title": "Not available here yet",
+     "cards": [
+      {
+       "title": "VMware Workstation Pro",
+       "text": "Free from Broadcom, but it doesn't install here yet. It needs its own drivers inside Linux, built again after system updates, and Secure Boot blocks them.",
+       "button": "",
+       "run": ""
+      },
+      {
+       "title": "Oracle VirtualBox",
+       "text": "Same reason as VMware. Virtual Machine Manager does the same job.",
+       "button": "",
+       "run": ""
+      }
+     ]
     }
    ]
   }

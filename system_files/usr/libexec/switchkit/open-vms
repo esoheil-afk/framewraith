@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Opens Virtual Machine Manager. The first time, turns on KVM for this account.
+set -euo pipefail
+if [[ " $(id -nG) " == *" libvirt "* && -e /dev/kvm ]]; then
+    exec virt-manager
+fi
+if [[ " $(id -nG "$USER") " == *" libvirt "* && -e /dev/kvm ]]; then
+    exec kdialog --title "Virtual machines" --msgbox "It's set up. Log out and back in once, then open this again."
+fi
+exec /usr/libexec/switchkit/install-window ujust setup-vms
