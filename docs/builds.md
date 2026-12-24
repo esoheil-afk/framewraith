@@ -2,7 +2,7 @@
 
 One row for every ISO we made, including the ones that failed. The [test log](test-log.md) has the details, and the [changelog](../CHANGELOG.md) says what's new for people who download it.
 
-How the numbers work: **0.3** is the version people get. **Build 04** is a try on the way there. Only versions go on the website, so going from 0.2 to 0.3 skips nothing.
+How the numbers work: **0.3** is the version people get. **Build 04** is a try on the way there. Only versions can be downloaded from the website, so going from 0.2 to 0.3 skips nothing.
 
 The Code link opens the project exactly as it was for that build.
 
