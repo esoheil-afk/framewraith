@@ -183,3 +183,20 @@ Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed.
 | Nvidia service on a PC without an Nvidia card | Fails 6 times at startup and gives up. Same in 0.3. To skip when there's no Nvidia card |
 
 Not tried yet: choosing Gaming or Work, Lockdown, the privacy switch and shield, the backup, updating from 0.3 and going back.
+
+## 0.4, automatic test, December 24
+
+Actions run 51652129442, commit 5f3f52b. Passed. This is the one to test.
+
+| Check | Result |
+|---|---|
+| Installs | Yes, in 7 minutes 12 seconds. The first try took 5:42 on the same service. GitHub gives each test a different PC, so small differences don't mean much |
+| ISO size | 8.9 GB (8.3 GB the way Windows counts it) |
+| Name | "Version 0.4 (build 12242026)" in the installer. 0.4 in the startup menu, the Welcome window and the panel |
+| Clock | Right from the live desktop to the installed system |
+| Services that fail at startup | None. The Nvidia one is now skipped without an Nvidia card |
+| Startup, first start | 37 seconds |
+| Memory at rest, with the Welcome window open | 1.8 GB of 9.7 |
+| Help page | Listed in the Welcome window. Not opened in this test |
+
+Not tried yet: Gaming and Work, Help, Lockdown and its shortcut, the privacy switch and shield, the backup, Kdenlive, updating from 0.3 and going back.

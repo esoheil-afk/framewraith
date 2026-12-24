@@ -22,7 +22,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.2.1 | 12/23/2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
 | 0.2.2 | 12/23/2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
-| 0.4 | 12/24/2026 | branch `next` | No | Being built. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
+| 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Sam is testing it. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | Not built yet | branch `next` | No | Planned: the security build. Everything gets measured against 0.4, so it can't slow games down |
 
 ### Why there's a 0.2.1 and a 0.2.2
@@ -67,7 +67,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 ### 0.4
 
 - **New:** Kdenlive in the Welcome window, a searchable Help page, a shortcut for Lockdown (Windows key + Shift + L), and the new file names. Also a new Welcome window with three ways to use the PC, new wallpapers and panel, Lockdown, file backup, privacy switch without a password.
-- **Worked in the automatic test:** the clock is right all the way through, and the green bar is clear of the logo.
+- **Worked in the automatic test:** the clock is right all the way through, the green bar is clear of the logo, the name is the same everywhere, and nothing fails at startup.
 - **To test by a person:** everything new, updating from 0.3, and going back.
 
 ## Checksums
@@ -79,6 +79,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.2.1 | `f93cc14ea5f6dae588cfb045b611e9274403003b05168c734763b8c84ba42932` |
 | 0.2.2 | `55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5` |
 | 0.3 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
+| 0.4 | `515c64490329f9f08f53ab7e80294f7f2388ce7c355f014977ffed665e793c0a` |
 
 ## Test downloads
 
@@ -89,8 +90,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 | 0.2.1 | [framewraith-0.2.1-12232026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17792751071) |
 | 0.2.2 | [framewraith-0.2.2-12232026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791877079) |
 | 0.3 | [framewraith-0.3-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791434318) |
-
-0.4 goes here when it passes its automatic test.
+| 0.4 | [framewraith-0.4-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51652129442/artifacts/17797297212) |
 
 ## Lessons, also for the next project
 
