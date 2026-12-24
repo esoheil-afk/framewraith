@@ -94,6 +94,10 @@ From the owner's test of build 2 on December 23:
 
 ## 0.4: ready for other people
 
+- [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
+- [ ] **Email that feels like Outlook:** Thunderbird in the apps folder, with a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
+- [ ] **Music and video in the apps folder:** YouTube, YouTube Music and Amazon Music as web apps with their own icons, next to Spotify and VLC
+- [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and Bazzite took part in it. Find out if Framewraith meets the requirements (Secure Boot with the distribution's keys, TPM 2.0, IOMMU), test it on real hardware, and write the setup steps
 - [ ] **A help file on the desktop,** in plain words: change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
 - [ ] **A faster "Putting the system together" step.** It took 4 of the 12 minutes on the first laptop
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
@@ -158,6 +162,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 
 - [ ] **Hardware monitor with an HWiNFO-style layout**, written from scratch on top of Linux's own sensor drivers. Every sensor in one list, with minimum, maximum and logging.
 - [ ] More of the small Windows tools people miss, rebuilt as native apps
+- [ ] **A manager for Linux PCs, as its own project:** the parts people use in Active Directory (accounts, groups, group policy, one web page to run it) for any Linux distribution, installed as a normal package. Built on what exists, such as Samba and FreeIPA, instead of a new login protocol
 - [ ] **Join a Windows domain** and follow its group policies, using Samba and SSSD
 - [ ] **A small-office server edition** that hosts the domain itself, using Samba
 
