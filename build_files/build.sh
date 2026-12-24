@@ -28,7 +28,8 @@ dnf5 install -y \
     qemu-guest-agent \
     spice-vdagent \
     lm_sensors \
-    smartmontools
+    smartmontools \
+    plasma-disks
 
 # Socket activation: libvirt uses no resources until someone opens a VM.
 systemctl enable libvirtd.socket
@@ -201,4 +202,5 @@ fi
 ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"
 ujust --show openrgb > /dev/null
 ujust --show check-anticheat > /dev/null  # the Fortnite button
+test -f /usr/share/applications/kcm_disks.desktop  # "Is my drive failing?" opens it
 python3 -c "import yaml"  # the welcome window reads the tools with it

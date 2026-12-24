@@ -350,6 +350,19 @@
        "icon": "gauge"
       },
       {
+       "title": "Is my drive failing?",
+       "text": "Shows the health of your SSDs and hard drives. This PC also warns you by itself when one shows signs of failing.",
+       "button": "Open",
+       "run": "kinfocenter kcm_disks",
+       "icon": "shield"
+      },
+      {
+       "title": "How fast is my drive?",
+       "text": "KDiskMark, which looks and works like CrystalDiskMark. The test writes to the drive, so don't run it all day.",
+       "install": "disk-speed",
+       "icon": "gauge"
+      },
+      {
        "title": "Copy files to a server",
        "text": "FileZilla, for SFTP and FTP.",
        "install": "file-transfer",

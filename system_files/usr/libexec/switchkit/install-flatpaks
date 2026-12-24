@@ -4,6 +4,7 @@ set -euo pipefail
 declare -A sets=(
     [hardware]="io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x"
     [benchmarks]="com.geeks3d.furmark"
+    [disk-speed]="io.github.jonmagon.kdiskmark"
     [onlyoffice]="org.onlyoffice.desktopeditors"
     [libreoffice]="org.libreoffice.LibreOffice"
     [windows-apps]="com.usebottles.bottles"
