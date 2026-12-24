@@ -187,4 +187,4 @@ Something missing? [Tell us what keeps you on Windows](https://github.com/esohei
 
 ## Ideas from people
 
-- **Video creators.** Someone asked for a version for content creators and video editors. First step: offer Kdenlive in the Welcome window, next to OBS and Krita, and see if people use it. A separate version only makes sense if that isn't enough.
+- **Video creators.** Someone asked for a version for content creators and video editors. First step, done for the next test build: Kdenlive in the Welcome window, next to OBS. Then see if people use it. A separate version only makes sense if that isn't enough.

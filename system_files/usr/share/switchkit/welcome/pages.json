@@ -250,6 +250,12 @@
        "icon": "app"
       },
       {
+       "title": "Kdenlive",
+       "text": "Edit videos for YouTube or family.",
+       "install": "kdenlive",
+       "icon": "app"
+      },
+      {
        "title": "YouTube",
        "text": "Opens in your browser.",
        "button": "Open",

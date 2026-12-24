@@ -11,7 +11,7 @@
 - New wallpapers and info panel, with a world map desktop
 - Lockdown: cut the network, clear the clipboard and lock the screen in one click
 - Back up your files to a USB drive with Pika Backup
-- "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more
+- "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more, with Kdenlive for editing videos
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
 - Updates window with a "go back" choice, and a button that adds Windows to the startup menu
 - Clock with seconds, 24-hour time and month-first dates in the US

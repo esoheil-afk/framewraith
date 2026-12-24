@@ -24,6 +24,7 @@ declare -A sets=(
     [chrome]="com.google.Chrome"
     [spotify]="com.spotify.Client"
     [obs]="com.obsproject.Studio"
+    [kdenlive]="org.kde.kdenlive"
     [vlc]="org.videolan.VLC"
     [thunderbird]="org.mozilla.thunderbird"
     [backup]="org.gnome.World.PikaBackup"
