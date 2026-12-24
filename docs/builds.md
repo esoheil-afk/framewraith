@@ -22,7 +22,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.2.1 | 12/23/2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
 | 0.2.2 | 12/23/2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
-| 0.4 | 12/24/2026 | branch `next` | No | Being built. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced |
+| 0.4 | 12/24/2026 | branch `next` | No | Being built. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -81,7 +81,15 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 
 ## Test downloads
 
-Links go here once the files have their new names.
+For testing only. You need to be signed in to GitHub, and it deletes them on March 24, 2027.
+
+| Version | File |
+|---|---|
+| 0.2.1 | [framewraith-0.2.1-12232026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17792751071) |
+| 0.2.2 | [framewraith-0.2.2-12232026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791877079) |
+| 0.3 | [framewraith-0.3-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791434318) |
+
+0.4 goes here when it passes its automatic test.
 
 ## Lessons, also for the next project
 

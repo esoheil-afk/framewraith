@@ -2,7 +2,7 @@ name: Build image
 on:
   push:
     branches: [main, next]
-    paths-ignore: ["**.md", "docs/**", "site/**", "tests/vm/**", ".github/workflows/try-iso.yml", ".github/workflows/rename-iso.yml", "wrangler.jsonc"]
+    paths-ignore: ["**.md", "docs/**", "site/**", "tests/vm/**", ".github/workflows/try-iso.yml", "wrangler.jsonc"]
   pull_request:
   schedule:
     - cron: "17 11 * * 2"  # weekly, to pick up Bazzite and Fedora updates
@@ -62,15 +62,21 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Build
         run: |
-          podman build --pull=newer \
-            --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
-            --build-arg IMAGE_NAME="$NAME" \
-            --build-arg IMAGE_VENDOR="$OWNER" \
-            --build-arg IMAGE_TAG="$TAG" \
-            --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
-            --build-arg BOTH_DRIVERS="${{ matrix.both }}" \
-            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
-            --tag "$REF:$TAG" --tag "$REF:$DATED" .
+          # Fedora's servers sometimes don't answer for a moment. Try three times.
+          for try in 1 2 3; do
+            podman build --pull=newer \
+              --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
+              --build-arg IMAGE_NAME="$NAME" \
+              --build-arg IMAGE_VENDOR="$OWNER" \
+              --build-arg IMAGE_TAG="$TAG" \
+              --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
+              --build-arg BOTH_DRIVERS="${{ matrix.both }}" \
+              --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+              --tag "$REF:$TAG" --tag "$REF:$DATED" . && exit 0
+            echo "Try $try didn't work."
+            sleep 60
+          done
+          exit 1
       - name: Push
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
         env:
