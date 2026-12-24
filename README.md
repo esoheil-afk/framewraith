@@ -105,6 +105,10 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
+**Coming in 0.3, in testing now:** a live info panel, a much faster install and one window that sets up your browsers and apps.
+
+![Framewraith 0.3 with the live info panel](docs/screenshots/command-center.jpg)
+
 ## Status
 
 | | |

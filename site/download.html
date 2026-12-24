@@ -50,15 +50,15 @@
     <li><strong>Type of configuration:</strong> choose <strong>Custom (advanced)</strong>, not the recommended one. It shows you every setting below.</li>
     <li><strong>Hardware compatibility:</strong> don't change anything.</li>
     <li><strong>Guest operating system installation:</strong> choose <strong>Installer disc image file (iso)</strong> and browse to the Framewraith file. VMware says it could not detect the operating system. That's normal.</li>
-    <li><strong>Select a guest operating system:</strong> Linux, then <strong>Fedora 64-bit</strong>.</li>
+    <li><strong>Select a guest operating system:</strong> Linux, then <strong>Fedora 64-bit</strong>.<img class="vm" src="img/vm-system.webp" width="424" height="426" alt="VMware page with Linux and Fedora 64-bit selected" loading="lazy"></li>
     <li><strong>Name and location:</strong> any name you like. If the location has <strong>OneDrive</strong> in it, change it to a normal folder such as <code>C:\VMs\Framewraith</code>, so OneDrive doesn't try to upload the whole virtual machine.</li>
-    <li><strong>Processors:</strong> number of processors <strong>4</strong>, number of cores per processor <strong>1</strong> (4 cores in total).</li>
-    <li><strong>Memory:</strong> 12 GB. Type <strong>12288</strong> in the MB box.</li>
+    <li><strong>Processors:</strong> number of processors <strong>4</strong>, number of cores per processor <strong>1</strong> (4 cores in total).<img class="vm" src="img/vm-processors.webp" width="424" height="426" alt="VMware page with 4 processors and 1 core per processor" loading="lazy"></li>
+    <li><strong>Memory:</strong> 12 GB. Type <strong>12288</strong> in the MB box.<img class="vm" src="img/vm-memory.webp" width="424" height="426" alt="VMware page with memory set to 12288 MB" loading="lazy"></li>
     <li><strong>Network type:</strong> Use network address translation (<strong>NAT</strong>).</li>
     <li><strong>I/O controller type:</strong> leave it on <strong>LSI Logic (Recommended)</strong>. The disk type below doesn't use it.</li>
-    <li><strong>Disk type:</strong> leave it on <strong>NVMe (Recommended)</strong>. This is a virtual disk, so it's the right choice whether your PC has an NVMe drive, another kind of SSD or a hard drive.</li>
+    <li><strong>Disk type:</strong> leave it on <strong>NVMe (Recommended)</strong>. This is a virtual disk, so it's the right choice whether your PC has an NVMe drive, another kind of SSD or a hard drive.<img class="vm" src="img/vm-disk.webp" width="424" height="426" alt="VMware page with NVMe selected" loading="lazy"></li>
     <li><strong>Select a disk:</strong> Create a new virtual disk. Don't choose a physical disk.</li>
-    <li><strong>Disk capacity:</strong> type <strong>80</strong>. Leave <strong>Allocate all disk space now</strong> unticked, so it only takes up space as it fills. Choose <strong>Store virtual disk as a single file</strong>.</li>
+    <li><strong>Disk capacity:</strong> type <strong>80</strong>. Leave <strong>Allocate all disk space now</strong> unticked, so it only takes up space as it fills. Choose <strong>Store virtual disk as a single file</strong>.<img class="vm" src="img/vm-size.webp" width="424" height="426" alt="VMware page with an 80 GB disk stored as a single file" loading="lazy"></li>
     <li><strong>Disk file:</strong> don't change anything, click <strong>Next</strong>.</li>
     <li><strong>Ready to create:</strong> click <strong>Finish</strong>.</li>
   </ol>
@@ -69,8 +69,8 @@
     <li>Open <strong>VM</strong>, <strong>Settings</strong>, and click the <strong>Options</strong> tab at the top.</li>
     <li>Click <strong>Advanced</strong>, the last item in the list.</li>
     <li>Under <strong>Firmware type</strong>, choose <strong>UEFI</strong>. Leave <strong>Enable secure boot</strong> unticked. The warning there is about systems that are already installed, so you can ignore it.</li>
-    <li>On the same page, <strong>untick Enable side channel mitigations</strong>. It slows virtual machines down, and turning it off only affects this one.</li>
-    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.</li>
+    <li>On the same page, <strong>untick Enable side channel mitigations</strong>. It slows virtual machines down, and turning it off only affects this one. When both are right, the page looks like this:<img class="vm" src="img/vm-uefi.webp" width="410" height="406" alt="VMware advanced options with UEFI selected, secure boot off and side channel mitigations off" loading="lazy"></li>
+    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.<img class="vm" src="img/vm-3d.webp" width="410" height="58" alt="VMware display settings with Accelerate 3D graphics off" loading="lazy"></li>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
   <h3>Messages you may see</h3>
