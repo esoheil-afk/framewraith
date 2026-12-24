@@ -9,11 +9,13 @@ source "$here/names"   # DISTRO_NAME, VERSION_TEXT, SUPPORT_URL
 install -d /usr/libexec/switchkit-live
 python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'  # the first window needs these
 install -m 0755 "$here"/libexec/* "$here/fastcopy" /usr/libexec/switchkit-live/
+install -m 0644 "$here/names" /usr/libexec/switchkit-live/names
 task="$(python3 -c 'import pyanaconda.modules.payloads.payload.rpm_ostree as m; print(m.__path__[0])')/installation.py"
 python3 "$here/patch-anaconda.py" "$task"
 cat > /usr/share/anaconda/post-scripts/install-flatpaks.ks <<'KS'
 %post --erroronfail --nochroot --log=/tmp/anacoda_custom_logs/install-flatpaks.log
 /usr/libexec/switchkit-live/copy-apps
+/usr/libexec/switchkit-live/boot-message /mnt/sysroot/boot/grub2
 %end
 KS
 sed -i 's|^restorecon -R /var/lib/flatpak|restorecon -T 0 -R /var/lib/flatpak|' /usr/share/anaconda/post-scripts/restore-selinux-labels.ks
@@ -37,6 +39,27 @@ sed -i "s|$fedora|$SUPPORT_URL|g" "$web/index.js"
 qrencode -t SVG -m 1 -o "$web/qr-code-feedback.svg" "$SUPPORT_URL"
 install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
 sed -i -e 's/#0047ab/#0e1216/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
+
+# The live desktop's clock follows the time zone the installer finds.
+python3 -c 'from pyanaconda.modules.common.constants.services import TIMEZONE
+from pyanaconda.modules.common.structures.timezone import GeolocationData
+from pyanaconda.core.constants import ANACONDA_BUS_ADDR_FILE as f
+assert f == "/run/anaconda/bus.address", f'
+cat > /usr/lib/systemd/system/switchkit-watch-installer.path <<'UNIT'
+[Unit]
+Description=Notice when the installer opens
+[Path]
+PathChanged=/run/anaconda/bus.address
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat > /usr/lib/systemd/system/switchkit-watch-installer.service <<'UNIT'
+[Unit]
+Description=Set the live desktop's clock from the installer
+[Service]
+ExecStart=/usr/libexec/switchkit-live/watch-installer
+UNIT
+systemctl enable switchkit-watch-installer.path
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version

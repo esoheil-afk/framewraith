@@ -6,14 +6,18 @@
     const NAME = "@DISTRO@";
     const VERSION = "@VERSION@";
 
-    // Share of the whole bar each step gets.
-    const STEPS = {
-        copy:   { from: 0,  to: 62,  text: "Copying " + NAME + " to your disk" },
-        deploy: { from: 62, to: 70,  text: "Putting the system together" },
-        setup:  { from: 70, to: 74,  text: "Setting up startup and your account" },
-        apps:   { from: 74, to: 95,  text: "Copying the apps that come with it" },
-        finish: { from: 95, to: 99,  text: "Finishing up" },
-    };
+    // What the person sees, and which of the installer's phases belong to it.
+    // "usual" is how many seconds each phase took in the automatic test of
+    // build 2. A slower PC stretches all of them by about the same amount, and
+    // the copy shows by how much.
+    const STEPS = [
+        { text: "Preparing your disk", phases: ["waiting"] },
+        { text: "Copying " + NAME, phases: ["copy"] },
+        { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
+        { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
+    ];
+    const USUAL = { waiting: 18, copy: 190, deploy: 30, setup: 10, apps: 60, finish: 34 };
+    const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", NAME + " costs nothing. No ads, no bloatware, no subscription. You sign in with a name and password that stay on this PC."],
         ["Your Windows habits still work", "Start menu, taskbar, Ctrl+Shift+Esc for the task manager, Windows+Shift+S for a screenshot."],
@@ -29,34 +33,42 @@
         ["Where the name comes from", "A wraith is a ghost. " + NAME + " is made to stay out of your way: quiet in the background, fast when you play."],
     ];
 
-    let box = null, slide = -1, slideAt = 0, lastPhase = null, lastPercent = 0, samples = [];
+    let box = null, slide = -1, slideAt = 0, finished = false;
+    let begun = 0, phase = null, phaseAt = 0, slower = 1, lastPercent = 0, shownMinutes = 0;
+    let samples = [], times = [], copied = "";
     const el = id => document.getElementById(id);
-    const size = n => (n / 1e9).toFixed(1) + " GB";
-
-    function log(line) {
-        const pre = el("sk-log");
-        pre.textContent += new Date().toTimeString().slice(0, 8) + "  " + line + "\n";
-        pre.scrollTop = pre.scrollHeight;
-    }
+    const size = n => (n / 1e9).toFixed(1);
+    // Seconds since the page opened. The clock itself can jump during an
+    // install, when the time zone or the time from the internet arrives.
+    const now = () => performance.now() / 1000;
+    const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+    const stepOf = name => STEPS.findIndex(step => step.phases.includes(name));
 
     function open() {
         box = document.createElement("div");
         box.id = "sk";
         box.innerHTML = '<div class="in"><div class="top"><img src="switchkit-logo.svg" alt=""><div><b id="sk-name"></b><span id="sk-version"></span></div></div>' +
             '<div class="slide"><h2 id="sk-h"></h2><p id="sk-p"></p></div>' +
-            '<div class="row"><strong id="sk-step"></strong><span id="sk-pct"></span></div>' +
+            '<div id="sk-work"><div class="row"><strong id="sk-left"></strong><span id="sk-pct"></span></div>' +
             '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="sk-bar"><i id="sk-fill"></i></div>' +
-            '<div class="note" id="sk-note"></div><button id="sk-more" aria-expanded="false">Show details</button><pre id="sk-log" hidden></pre></div>';
+            '<div class="note" id="sk-step"></div></div>' +
+            '<div id="sk-done" hidden><button class="main" id="sk-restart">Restart now</button><button id="sk-stay">Not yet</button></div>' +
+            '<button id="sk-more" aria-expanded="false" aria-controls="sk-list">Show details</button><ol id="sk-list" hidden></ol></div>';
         document.body.appendChild(box);
         el("sk-name").textContent = "Installing " + NAME;
         el("sk-version").textContent = VERSION;
         el("sk-more").addEventListener("click", () => {
-            const pre = el("sk-log");
-            pre.hidden = !pre.hidden;
-            el("sk-more").textContent = pre.hidden ? "Show details" : "Hide details";
-            el("sk-more").setAttribute("aria-expanded", String(!pre.hidden));
-            pre.scrollTop = pre.scrollHeight;
+            const list = el("sk-list");
+            list.hidden = !list.hidden;
+            el("sk-more").textContent = list.hidden ? "Show details" : "Hide details";
+            el("sk-more").setAttribute("aria-expanded", String(!list.hidden));
         });
+        for (const step of STEPS) {
+            const row = document.createElement("li");
+            row.innerHTML = '<i aria-hidden="true"></i><span></span><em></em><small></small>';
+            row.querySelector("span").textContent = step.text;
+            el("sk-list").appendChild(row);
+        }
     }
 
     function close() {
@@ -64,48 +76,132 @@
         box = null;
     }
 
-    // Minutes left in this step, from the speed over the last 30 seconds.
-    function left(data) {
-        const now = Date.now() / 1000;
-        samples.push([now, data.done]);
-        while (samples.length > 2 && now - samples[0][0] > 30) samples.shift();
-        const seconds = now - samples[0][0], moved = data.done - samples[0][1];
-        if (seconds < 10 || moved <= 0) return "";
-        const minutes = Math.ceil((data.total - data.done) / (moved / seconds) / 60);
-        return minutes <= 1 ? ". Less than a minute left in this step" : ". About " + minutes + " minutes left in this step";
+    // Bytes per second over the last 30 seconds, or 0 when it's too early to say.
+    function speed(data) {
+        samples.push([now(), data.done]);
+        while (samples.length > 2 && now() - samples[0][0] > 30) samples.shift();
+        const seconds = now() - samples[0][0];
+        return seconds < 8 ? 0 : (data.done - samples[0][1]) / seconds;
+    }
+
+    // Seconds left for the whole install, or null when it's too early to say.
+    function left(data, rate) {
+        const here = now() - phaseAt;
+        let rest;
+        if (data.phase === "waiting") return null;
+        if (data.phase === "copy") {
+            const part = data.done / data.total;
+            if (here < 10 || part < 0.02) return null;
+            slower = Math.max(0.3, here / part / USUAL.copy);
+            rest = here / part - here;
+        } else if (data.phase === "apps" && rate > 0) {
+            rest = (data.total - data.done) / rate;
+        } else {
+            rest = USUAL[data.phase] * slower - here;
+        }
+        // A step can always take a bit longer than expected.
+        rest = Math.max(rest, 4);
+        for (const later of ORDER.slice(ORDER.indexOf(data.phase) + 1)) rest += USUAL[later] * slower;
+        return rest;
+    }
+
+    function words(seconds) {
+        if (seconds === null) return "Working out how long this takes";
+        let minutes = Math.ceil(seconds / 60);
+        // Don't jump back and forth between two numbers.
+        if (shownMinutes && minutes === shownMinutes + 1) minutes = shownMinutes;
+        shownMinutes = minutes;
+        if (minutes > 1) return "About " + minutes + " minutes left";
+        return seconds > 25 ? "About a minute left" : "Almost done";
+    }
+
+    function rows(current, detail) {
+        [...el("sk-list").children].forEach((row, i) => {
+            row.className = i < current ? "done" : i === current ? "now" : "";
+            row.querySelector("em").textContent = i <= current && times[i] ? clock((times[i].end || now()) - times[i].start) : "";
+            const small = i === 1 && i < current ? copied : i === current ? detail : "";
+            row.querySelector("small").textContent = small;
+        });
     }
 
     function show(data) {
-        const step = STEPS[data.phase];
-        if (!step) return;
+        if (!(data.phase in USUAL)) return;
+        // Steps only go forward. Anything else is left over from earlier.
+        if (phase && ORDER.indexOf(data.phase) < ORDER.indexOf(phase)) return;
         if (!box) open();
-        if (data.phase !== lastPhase) {
-            lastPhase = data.phase;
+        if (!begun) begun = now();
+        const current = stepOf(data.phase);
+        if (data.phase !== phase) {
+            phase = data.phase;
+            phaseAt = now();
             samples = [];
-            log(step.text);
+            if (!times[current]) {
+                const before = times[times.length - 1];
+                if (before) before.end = now();
+                times[current] = { start: now() };
+            }
         }
-        const part = data.total ? Math.min(1, data.done / data.total) : 0;
-        const percent = Math.max(lastPercent, Math.floor(step.from + part * (step.to - step.from)));
-        if (percent >= lastPercent + 5 && data.total) log(size(data.done) + " of " + size(data.total) + ", " + data.files + " files");
-        lastPercent = percent;
-        el("sk-step").textContent = step.text;
-        el("sk-pct").textContent = percent + "%";
-        el("sk-fill").style.width = percent + "%";
-        el("sk-bar").setAttribute("aria-valuenow", percent);
-        el("sk-note").textContent = data.total ? size(data.done) + " of " + size(data.total) + left(data) : "This step has no numbers to show, but it is working.";
-        if (Date.now() - slideAt > 15000) {
+        const rate = data.total ? speed(data) : 0;
+        const rest = left(data, rate);
+        const spent = now() - begun;
+        const percent = rest === null ? 1 : Math.min(99, Math.floor(100 * spent / (spent + rest)));
+        lastPercent = Math.max(lastPercent, percent);
+        el("sk-left").textContent = words(rest);
+        el("sk-pct").textContent = lastPercent + "%";
+        el("sk-fill").style.width = lastPercent + "%";
+        el("sk-bar").setAttribute("aria-valuenow", lastPercent);
+        el("sk-step").textContent = "Step " + (current + 1) + " of " + STEPS.length + ": " + STEPS[current].text;
+        let detail = "Working";
+        if (data.total && data.done >= data.total) {
+            detail = "Making sure everything is saved to the disk";
+        } else if (data.total) {
+            detail = size(data.done) + " of " + size(data.total) + " GB" + (rate > 0 ? ", " + Math.round(rate / 1e6) + " MB a second" : "");
+        }
+        if (data.phase === "copy" && now() > phaseAt) {
+            copied = size(data.total) + " GB, " + Math.round(data.done / (now() - phaseAt) / 1e6) + " MB a second on average";
+        }
+        rows(current, detail);
+        if (!slideAt || now() - slideAt > 15) {
             slide = (slide + 1) % SLIDES.length;
-            slideAt = Date.now();
+            slideAt = now();
             el("sk-h").textContent = SLIDES[slide][0];
             el("sk-p").textContent = SLIDES[slide][1];
         }
     }
 
+    // The installer's own last page stays underneath. Our buttons press its
+    // buttons, so restarting works exactly the way it does without us.
+    function done(page) {
+        const restart = page.querySelector("button.pf-m-primary");
+        if (finished || !box || !restart) return false;
+        finished = true;
+        times[times.length - 1].end = now();
+        const minutes = Math.round((now() - begun) / 60);
+        el("sk-name").textContent = NAME + " is installed";
+        el("sk-h").textContent = "Done in " + (minutes < 2 ? "about a minute" : minutes + " minutes");
+        el("sk-p").textContent = "Restart when you're ready, then sign in with the name and password you picked. " +
+            "If this installer comes up again, disconnect the ISO or the USB stick and restart once more.";
+        el("sk-work").hidden = true;
+        el("sk-done").hidden = false;
+        rows(STEPS.length, "");
+        el("sk-restart").addEventListener("click", () => {
+            el("sk-restart").disabled = true;
+            el("sk-restart").textContent = "Restarting";
+            restart.click();
+        });
+        el("sk-stay").addEventListener("click", close);
+        el("sk-restart").focus();
+        return true;
+    }
+
     async function tick() {
-        const over = document.querySelector(".anaconda-screen-progress-status-success, .anaconda-screen-progress-status-danger, #critical-error-bz-report-modal, .pf-v6-c-modal-box");
+        const good = document.querySelector(".anaconda-screen-progress-status-success");
+        const over = document.querySelector(".anaconda-screen-progress-status-danger, #critical-error-bz-report-modal, .pf-v6-c-modal-box");
         const installing = document.querySelector("[class*=anaconda-screen-progress-status]");
         if (over || !installing) {
             close();
+        } else if (good) {
+            if (!finished && !done(good)) close();
         } else {
             try {
                 const reply = await fetch("switchkit-progress.json", { cache: "no-store" });
@@ -114,9 +210,9 @@
                 // Half-written or not there yet. The next look will tell.
             }
         }
-        setTimeout(tick, 1500);
+        setTimeout(tick, 1000);
     }
     try { localStorage.setItem("shell:style", "dark"); } catch (e) { /* private mode */ }
     document.documentElement.classList.add("pf-v6-theme-dark");
-    setTimeout(tick, 1500);
+    setTimeout(tick, 1000);
 })();

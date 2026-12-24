@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Runs while the installer is open. Sets the live desktop's clock.
+
+The live desktop starts on universal time, because nothing on a PC says which
+time zone it is in. Fedora's installer looks that up when it opens, and people
+can change it on its date page. This copies the answer to the live desktop. It
+doesn't look anything up by itself.
+"""
+import subprocess
+import time
+
+from pyanaconda.modules.common.constants.services import TIMEZONE
+from pyanaconda.modules.common.structures.timezone import GeolocationData
+
+
+def choose(found, chosen, default):
+    """The zone to use, or None. The installer's default isn't an answer."""
+    if chosen and chosen != default:
+        return chosen
+    return found or None
+
+
+def main():
+    subprocess.run(["/usr/libexec/switchkit-live/phase", "waiting"], check=False)
+    # Until the installer knows better, it says this.
+    default, current, misses = "America/New_York", None, 0
+    while misses < 15:
+        time.sleep(2)
+        try:
+            proxy = TIMEZONE.get_proxy()
+            found = GeolocationData.from_structure(proxy.GeolocationResult).timezone
+            zone = choose(found, proxy.Timezone, default)
+            misses = 0
+        except Exception:  # not up yet, or closed
+            misses += 1
+            continue
+        if zone and zone != current:
+            subprocess.run(["timedatectl", "set-timezone", zone], check=False)
+            current = zone
+
+
+if __name__ == "__main__":
+    main()

@@ -13,6 +13,8 @@ CSS = b"""
 window { background: #0b1013; color: #d5dfe5; border-radius: 14px; border: 1px solid #26313a; }
 .title { font-size: 27px; font-weight: 800; color: #eef3f5; }
 .text { font-size: 16px; color: #b6c4cc; }
+.small { font-size: 14px; color: #8fa1ab; }
+dropdown button { font-size: 14px; font-weight: 400; padding: 5px 12px; }
 .note { font-size: 16px; color: #eef3f5; background: #123227; border-radius: 8px; padding: 11px 15px; }
 button { border-radius: 8px; padding: 12px 18px; font-size: 16px; font-weight: 700; background: #1c2a30; color: #eef3f5; }
 button:hover { background: #26383f; }
@@ -28,6 +30,39 @@ def name():
     with open("/etc/os-release", encoding="utf-8") as f:
         pairs = dict(line.strip().split("=", 1) for line in f if "=" in line)
     return os.environ.get("SWITCHKIT_NAME") or pairs.get("NAME", "Linux").strip('"')
+
+
+def zones():
+    """Every time zone, the way people say it: "New York (America)"."""
+    out = {}
+    with open("/usr/share/zoneinfo/zone.tab", encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                zone = line.split("\t")[2].strip()
+                area, _, city = zone.partition("/")
+                out[f"{city.replace('_', ' ')} ({area})"] = zone
+    return dict(sorted(out.items()))
+
+
+def clock_row():
+    """Nothing on a PC says which time zone it is in, and looking it up online
+    without asking isn't our style. So people who only look around can pick it."""
+    known = zones()
+    row = Gtk.Box(spacing=12)
+    row.append(label("Clock on this desktop. Installing sets it for you.", "small"))
+    picker = Gtk.DropDown.new_from_strings(["Universal time (UTC)", *known])
+    picker.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
+    picker.set_enable_search(True)
+    picker.set_search_match_mode(Gtk.StringFilterMatchMode.SUBSTRING)
+    picker.set_hexpand(True)
+    picker.set_halign(Gtk.Align.END)
+
+    def picked(*_):
+        zone = known.get(picker.get_selected_item().get_string(), "UTC")
+        subprocess.Popen(["sudo", "-n", "timedatectl", "set-timezone", zone])
+    picker.connect("notify::selected", picked)
+    row.append(picker)
+    return row
 
 
 def label(text, css):
@@ -73,6 +108,7 @@ class First(Adw.Application):
         row.append(install)
         row.append(button("Try it first", None, None))
         box.append(row)
+        box.append(clock_row())
         box.append(button("Repair the startup menu of an installed system", "quiet", ["/usr/bin/bootloader_restore"]))
         window.set_child(box)
         window.set_default_widget(install)

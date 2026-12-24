@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Puts a message on the black "Booting" screen of the installed system, which
+# otherwise says nothing while the first files load. Usage: boot-message GRUB_DIR
+#
+# The startup menu (GRUB) calls load_video right before it loads the system, and
+# it reads custom.cfg every time, so this keeps working after updates.
+set -euo pipefail
+# shellcheck source=/dev/null
+source /usr/libexec/switchkit-live/names   # DISTRO_NAME
+mkdir -p "$1"
+cat > "$1/custom.cfg" <<CFG
+# Written by the $DISTRO_NAME installer.
+function load_video {
+  insmod all_video
+  echo
+  echo '  Starting $DISTRO_NAME. This screen can stay like this for a minute or two.'
+}
+CFG

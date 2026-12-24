@@ -47,5 +47,7 @@ tail -n 25 /tmp/anacoda_custom_logs/*.log
 echo "TEST installer-window"
 systemd-run --quiet --machine=liveuser@.host --user liveinst
 sleep 75
+echo "TEST clock $(timedatectl show -p Timezone --value) $(systemctl is-active switchkit-watch-installer.path)"
+journalctl -b -u switchkit-watch-installer.service --no-pager | tail -n 15
 echo "TEST done"
 systemctl poweroff

@@ -70,8 +70,8 @@ class Machine:
             if "return" in answer or "error" in answer:
                 return answer
 
-    def picture(self):
-        name = self.results / f"{self.label}-{int(time.time() - self.start):04d}.png"
+    def picture(self, label=None):
+        name = self.results / f"{label or self.label}-{int(time.time() - self.start):04d}.png"
         self.command("screendump", filename=str(name.resolve()), format="png")
 
     def type(self, text):
@@ -82,6 +82,12 @@ class Machine:
 
     def log(self):
         return self.serial.read_text(errors="replace") if self.serial.exists() else ""
+
+    def watch_start(self, seconds):
+        """A picture every second, for screens that are gone in a moment."""
+        for _ in range(seconds):
+            self.picture("startup")
+            time.sleep(1)
 
     def watch(self, limit, on=None):
         """Takes a picture every 15 seconds until the machine turns itself off."""
@@ -143,7 +149,9 @@ def main(iso, disk, results):
     print(f"\nInstalled in {int(end.group(2)) // 60} min {int(end.group(2)) % 60} s\n")
 
     machine = Machine("installed", "guest-check.sh", None, disk, results, tools)
+    machine.watch_start(24)
     machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n")})
+    show_pictures(results, "startup")
     show_pictures(results, "installed")
     log = machine.log()
     print(log[-15000:])

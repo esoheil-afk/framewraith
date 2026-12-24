@@ -26,7 +26,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - The download is still 0.2. The owner tested it in VMware: works, but installs in about 1 hour 30.
 - 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner is installing it in VMware now. Copying the 13 GB system took about 5 minutes, against 45 in 0.2. Total time, first start and his findings are still to come.
 - After that build, on `next` but in no ISO yet: dark installer bar, Copilot and "no account" slides, Welcome window icon, Fedora's install counter and Firefox reports off. None of it has been seen running.
-- Still to write: "Before the next test ISO" in ROADMAP.md. Collect the owner's findings first, then one build with everything.
+- "Before the next test ISO" in ROADMAP.md is written too, and in no build yet. Next: the owner's findings from build 2, then one build with everything (`[iso]`).
 - Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
 - Publish only after the owner says so. Tell him the ISO size and storage cost first if it goes over 10 GB. The publish code that removes the old ISO first hasn't run for real yet, so watch it.
 - `AUTO_RELEASE` in `distro.env` stays "no" until the owner has approved an install. Then "yes" turns on the monthly ISO.

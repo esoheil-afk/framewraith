@@ -7,6 +7,9 @@ sleep 45; echo "TEST login"
 sleep 150
 set -x
 cat /proc/cmdline
+cat /boot/grub2/custom.cfg
+grep -n 'custom.cfg\|load_video' /boot/grub2/grub.cfg
+timedatectl show -p Timezone
 head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce

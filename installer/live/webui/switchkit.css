@@ -41,5 +41,20 @@ h1#anaconda-header-title::after, #anaconda-header-title h1::after {
 #sk .note { color: #8fa1ab; font-size: 14px; margin: 10px 0 20px; }
 #sk button { background: none; border: 1px solid #33424b; border-radius: 6px; color: #d5dfe5; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
 #sk button:hover, #sk button:focus-visible { border-color: #2fe39b; }
-#sk pre { margin: 12px 0 0; padding: 12px; height: 170px; overflow: auto; background: #060a0c; border-radius: 6px;
-          color: #a9bac3; font: 13px/1.5 "DejaVu Sans Mono", monospace; white-space: pre-wrap; }
+#sk [hidden] { display: none; }
+#sk #sk-done { display: flex; gap: 12px; margin: 0 0 24px; }
+#sk #sk-done[hidden] { display: none; }
+#sk #sk-done button { font-size: 16px; padding: 10px 22px; }
+#sk button.main { background: #2fe39b; border-color: #2fe39b; color: #06140e; font-weight: 700; }
+#sk button.main:hover { background: #6df0ba; }
+#sk ol { list-style: none; margin: 14px 0 0; padding: 6px 18px; background: #060a0c; border-radius: 6px; }
+#sk li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; padding: 9px 0; color: #8fa1ab; }
+#sk li + li { border-top: 1px solid #1c262c; }
+#sk li i { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #33424b; border-radius: 50%; }
+#sk li em { font-style: normal; font-variant-numeric: tabular-nums; }
+#sk li small { grid-column: 2 / 4; font-size: 14px; color: #8fa1ab; }
+#sk li small:empty { display: none; }
+#sk li.now, #sk li.done { color: #eef3f5; }
+#sk li.now i { border-color: #2fe39b; background: radial-gradient(#2fe39b 40%, transparent 45%); }
+#sk li.done i { width: 8px; height: 14px; margin: -3px 0 0 3px; border: solid #2fe39b; border-width: 0 2.5px 2.5px 0;
+                border-radius: 0; transform: rotate(45deg); }

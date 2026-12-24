@@ -28,11 +28,11 @@ People pick one on the welcome page and can switch at any time.
 
 From the owner's test of build 2 on December 23:
 
-- [ ] **One clear time left:** "Step 1 of 4" and the time left for the whole install. The bar said 6% while the text under it said 1.3 of 13 GB, which is 10%
-- [ ] **A details box worth opening:** every step with a check mark and how long it took, plus the copy speed
-- [ ] **The right clock:** the live desktop and installer run on universal time, 5 hours ahead in New York
-- [ ] **A clear finish:** "Done in 14 minutes. Restart when you're ready"
-- [ ] **A message on the black "Booting" screen** of an installed system
+- [x] **One clear time left:** "Step 1 of 4" and the time left for the whole install (written and replayed with the times of a real install, not seen on a PC yet). The bar said 6% while the text under it said 1.3 of 13 GB, which is 10%
+- [x] **A details box worth opening:** every step with a check mark and how long it took, plus the copy speed (same)
+- [x] **The right clock:** the live desktop and installer run on universal time, 5 hours ahead in New York. Now the desktop follows the time zone the installer finds, and the first window has a list for people who only look around (written, not seen yet)
+- [x] **A clear finish:** "Done in 14 minutes. Restart when you're ready" (written, not seen on a PC yet)
+- [x] **A message on the black "Booting" screen** of an installed system (written, not seen yet)
 - [x] Dark installer bar, so the logo stands out (written, not seen yet)
 - [x] "No Copilot" slide, and a clearer one about no online account (written, not seen yet)
 - [x] Own icon for the Welcome window on the taskbar (written, not seen yet)
