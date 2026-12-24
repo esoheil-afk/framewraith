@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Help
+Comment=Short answers: clock, wallpaper, updates, going back, and more
+Exec=switchkit-welcome --page Help
+Icon=help-contents
+Categories=System;
+Keywords=how;guide;clock;wallpaper;terminal;rollback;undo;
+Terminal=false

@@ -429,7 +429,7 @@
     },
     {
      "title": "Lockdown",
-     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files.",
+     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files. Shortcut: Windows key + Shift + L.",
      "icon": "lock",
      "tone": "amber",
      "buttons": [
@@ -570,6 +570,92 @@
     }
    ],
    "icon": "vm"
+  },
+  {
+   "name": "Help",
+   "title": "How do I...?",
+   "text": "Type a word, like clock or internet.",
+   "search": true,
+   "icon": "bulb",
+   "cards": [
+    {
+     "title": "Change the wallpaper",
+     "text": "Right-click an empty spot on the desktop and choose Desktop and Wallpaper.",
+     "icon": "look",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Show the clock with AM and PM",
+     "text": "Right-click the clock and choose Configure Digital Clock. The 12 or 24-hour choice is under Time display.",
+     "icon": "look",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Make the terminal solid",
+     "text": "It's slightly see-through. In the terminal, open Settings, Edit Current Profile, Appearance, then Edit the color scheme and set the transparency to 0.",
+     "icon": "look",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Switch to the Windows 11, Windows 10 or Mac layout",
+     "text": "It's on the Appearance page. Your files and apps stay as they are.",
+     "icon": "look",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Go back after a bad update",
+     "text": "On the Your PC page, open Updates and choose to go back. If the desktop won't start, restart and pick the older version from the startup menu.",
+     "icon": "update",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Turn the internet back on after Lockdown",
+     "text": "Privacy & Security page, Internet back on.",
+     "icon": "globe",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Run a Windows program",
+     "text": "Double-click the .exe file. It offers the Linux version if there is one, or sets up the tool that runs it.",
+     "icon": "windows",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Close a program that's stuck",
+     "text": "Press Ctrl + Shift + Esc, pick the program and end it. Same keys as Windows.",
+     "icon": "pc",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Take a picture of part of the screen",
+     "text": "Press Windows key + Shift + S. Same keys as Windows.",
+     "icon": "eye",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Open the settings",
+     "text": "Press Windows key + I. Same keys as Windows.",
+     "icon": "gear",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Find a command",
+     "text": "Open Ask for a Command from the start menu and type what you want in plain words.",
+     "icon": "apps",
+     "button": "",
+     "run": ""
+    }
+   ]
   }
  ]
 }

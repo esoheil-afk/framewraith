@@ -6,3 +6,6 @@ RectangularRegionScreenShot=Meta+Shift+S\tMeta+Shift+Print
 
 [services][systemsettings.desktop]
 _launch=Meta+I
+
+[services][switchkit-lockdown.desktop]
+_launch=Meta+Shift+L

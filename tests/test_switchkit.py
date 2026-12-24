@@ -202,6 +202,7 @@ screens:
     def test_icons_open_pages_that_exist(self):
         pages = {p["name"] for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}
         for file, page in (("usr/share/applications/switchkit-apps.desktop", "Apps"),
+                           ("usr/share/applications/switchkit-help.desktop", "Help"),
                            ("usr/share/switchkit/portal/switching.yml", "Apps"),
                            ("usr/libexec/switchkit/privacy-icon", "Privacy & Security")):
             text = (SYS / file).read_text()
