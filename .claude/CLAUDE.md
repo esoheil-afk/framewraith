@@ -19,22 +19,31 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
 
-## Status, end of 2026-12-22
+## Status, evening of 2026-12-23
 
-- 0.2 beta (2026.12.23) is online as one ISO at dl.framewraith.com/framewraith.iso. Nobody has booted it yet.
-- Next: the owner tests it in VMware Workstation on 2026-12-23. Fix what breaks first.
-- If it passes: build 0.3 from ROADMAP.md, make a test ISO with publish off, let the owner test it, then publish. Publishing replaces the ISO on Cloudflare by itself. The code that removes the old one first hasn't run for real yet, so watch the first time.
+- **Work on 0.3 happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.2. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves 0.3.
+- A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 40 minutes in all). It is never published.
+- The download is still 0.2. The owner tested it in VMware: works, but installs in about 1 hour 30.
+- 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner is installing it in VMware now. Copying the 13 GB system took about 5 minutes, against 45 in 0.2. Total time, first start and his findings are still to come.
+- After that build, on `next` but in no ISO yet: dark installer bar, Copilot and "no account" slides, Welcome window icon, Fedora's install counter and Firefox reports off. None of it has been seen running.
+- Still to write: "Before the next test ISO" in ROADMAP.md. Collect the owner's findings first, then one build with everything.
+- Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
+- Publish only after the owner says so. Tell him the ISO size and storage cost first if it goes over 10 GB. The publish code that removes the old ISO first hasn't run for real yet, so watch it.
 - `AUTO_RELEASE` in `distro.env` stays "no" until the owner has approved an install. Then "yes" turns on the monthly ISO.
-- Wanted from the owner: specs of his AMD desktop.
-- Website changes, issues and code are fine from a Claude session. Editing releases, repo settings and secrets isn't: ask the owner.
+- Website changes, issues and code are fine from a Claude session. Editing releases, repo settings, packages and secrets isn't: ask the owner.
+- Claims about Windows need a source and exact wording. Copilot can be uninstalled since April 2026, so don't write that it can't.
+- The hardware monitor (HWiNFO-style) is worked on in a separate chat.
 
 ## Not verified yet
 
-- Install, boot, update and rollback
+- 0.3 on the owner's laptop: total install time, first start, Welcome window, every button in it
+- The installer's own pages in the automatic test, which skips them
+- Update and rollback
 - `kglobalshortcutsrc` and `kde-mimeapps.list` defaults on a fresh account
 - `switchkit layout undo` (needs a systemd user session)
 - Global menu in the Mac layout with real apps
 - The Claude and ChatGPT containers, WinBoat with Podman, `setup-vms`
+- Real hardware, Nvidia cards and real games
 
 ## Next
 

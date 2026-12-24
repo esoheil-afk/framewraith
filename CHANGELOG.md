@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3 (in testing, nobody has tried it yet)
+## 0.3 (in testing, not for download yet)
 
 - Install rebuilt: the ISO carries the system ready to copy, instead of unpacking 258 layers one by one
 - Install screen with a real progress bar, time left, a details box and slides
@@ -11,6 +11,8 @@
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
 - Updates window with a "go back" choice, and a button that adds Windows to the startup menu
 - Clock with seconds
+- Own Welcome window, login screen and settings, without Bazzite's name in the way
+- Nothing reports in: Fedora's weekly install counter and Firefox's usage reports are off
 - Every ISO now gets installed and started in a virtual machine automatically before anyone downloads it
 
 ## Unreleased

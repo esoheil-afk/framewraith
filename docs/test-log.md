@@ -79,3 +79,15 @@ Still no person. The test skips the installer's own pages, so clicking through t
 | Welcome window, app folder, live PC panel | All show up |
 | AI apps installed | None |
 | Small things to fix | The Welcome window has a generic icon on the taskbar. The installer's top bar is green instead of dark. The Nvidia container service fails when there is no Nvidia card, which is harmless. The black "Booting" screen has no message yet |
+
+## 0.3 test build 2, VMware Workstation Pro 26H2, December 23, 2026
+
+Tested by Sam on the same laptop as 0.2. The test is still going.
+
+| Check | 0.2 | 0.3 test build 2 |
+|---|---|---|
+| Copying the system | 45 minutes | About 5 minutes (12.9 of 13.0 GB after 4 minutes 55 seconds) |
+| Whole install | About 1 hour 30 minutes | Not reported yet |
+| Restart to login screen | About 4 minutes | Not reported yet |
+
+What he said: the ISO starts much faster, the loading message shows up, and the logo and icons are right. The bright green bar on top of the installer hides the logo.

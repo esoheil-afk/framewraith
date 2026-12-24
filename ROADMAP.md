@@ -24,6 +24,22 @@ People pick one on the welcome page and can switch at any time.
 - [ ] No Bazzite logo or name where people would think they installed the wrong thing (the credits stay)
 - [ ] Installed and used by the owner, not only by the automatic test
 
+### Before the next test ISO
+
+From the owner's test of build 2 on December 23:
+
+- [ ] **One clear time left:** "Step 1 of 4" and the time left for the whole install. The bar said 6% while the text under it said 1.3 of 13 GB, which is 10%
+- [ ] **A details box worth opening:** every step with a check mark and how long it took, plus the copy speed
+- [ ] **The right clock:** the live desktop and installer run on universal time, 5 hours ahead in New York
+- [ ] **A clear finish:** "Done in 14 minutes. Restart when you're ready"
+- [ ] **A message on the black "Booting" screen** of an installed system
+- [x] Dark installer bar, so the logo stands out (written, not seen yet)
+- [x] "No Copilot" slide, and a clearer one about no online account (written, not seen yet)
+- [x] Own icon for the Welcome window on the taskbar (written, not seen yet)
+- [x] Fedora's install counter and Firefox's usage reports off (written, not seen yet)
+
+### Everything in 0.3
+
 - [ ] **A first start that explains itself,** from the [first real test](docs/test-log.md)
   - Own loading screen with our logo, a progress bar and a line such as "Starting Framewraith. This can take a few minutes"
   - No silent black screen. After "Booting Framewraith" an installed system shows nothing for a minute or more in a virtual machine. The ISO says "Loading" there from 0.3. Installed systems need it too
