@@ -360,7 +360,16 @@
     }
    ],
    "icon": "apps",
-   "step": true
+   "step": true,
+   "cards": [
+    {
+     "title": "Update all your apps",
+     "text": "Every app on this PC, with one click. They also update by themselves in the background.",
+     "install": "--update",
+     "icon": "update",
+     "tone": "green"
+    }
+   ]
   },
   {
    "name": "Games",

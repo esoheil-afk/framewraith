@@ -38,6 +38,7 @@ if [[ "${1:-}" == --list ]]; then
     printf '%s\n' "${sets[@]}" | tr ' ' '\n'
     exit 0
 fi
+if [[ "${1:-}" == --update ]]; then exec flatpak update -y; fi
 if [[ -z "${1:-}" || -z "${sets[$1]:-}" ]]; then
     echo "Choose one: ${!sets[*]}" >&2
     exit 2

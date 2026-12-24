@@ -233,8 +233,11 @@ def readable(text):
     return "\n".join(line for line in lines if line and not STEP.search(line))
 
 
-def install(name, title, changed):
-    """Installs a set of apps without a terminal. Flatpak only says how far it is
+UPDATE = "--update"   # stands in for a set's name: every app already on the PC
+
+
+def install(name, title, changed, after=None):
+    """Installs a set of apps, or updates them all, without a terminal. Flatpak only says how far it is
     when it thinks it has a screen, so it gets one that nobody sees."""
     job = JOBS[name] = {"done": 0.0, "log": "", "failed": False}
     ours, theirs = pty.openpty()
@@ -250,6 +253,8 @@ def install(name, title, changed):
         good = process.wait() == 0
         if good:
             del JOBS[name]
+            if after:
+                after(job["log"])
         else:
             job["failed"] = True
         changed()
@@ -259,8 +264,11 @@ def install(name, title, changed):
         app.release()
 
     def note(good):
-        out = Gio.Notification.new(f"{title} is installed" if good else f"{title} didn't install")
-        out.set_body("It's in the start menu." if good else "Open Welcome to see why.")
+        if name == UPDATE:
+            out = Gio.Notification.new("Your apps are up to date" if good else "Your apps didn't update")
+        else:
+            out = Gio.Notification.new(f"{title} is installed" if good else f"{title} didn't install")
+        out.set_body("Open Welcome to see why." if not good else "" if name == UPDATE else "It's in the start menu.")
         return out
 
     def more(_fd, _condition):
@@ -282,7 +290,7 @@ def install(name, title, changed):
 
 
 def see_why(title, text):
-    window = Gtk.Window(title=f"{title} didn't install", default_width=640, default_height=380, modal=True,
+    window = Gtk.Window(title=title, default_width=640, default_height=380, modal=True,
                         transient_for=Gio.Application.get_default().props.active_window)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     box.add_css_class("page")
@@ -299,13 +307,12 @@ def see_why(title, text):
     window.present()
 
 
-def install_button(item):
-    """Says Install, shows how far it is, and turns into Open once the app is there."""
-    name, ids = item["install"], app_ids(item["install"])
+def job_box(name, title):
+    """The parts a job needs on a card: See why, the button itself, and the bar."""
     box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
     why = Gtk.Button(label="See why")
     why.add_css_class("go")
-    why.connect("clicked", lambda _b: see_why(item["title"], readable(JOBS.get(name, {}).get("log", ""))))
+    why.connect("clicked", lambda _b: see_why(title, readable(JOBS.get(name, {}).get("log", ""))))
     out = Gtk.Button()
     out.add_css_class("go")
     bar = Gtk.ProgressBar(show_text=True, valign=Gtk.Align.CENTER)
@@ -314,17 +321,50 @@ def install_button(item):
     for part in (why, out, bar):
         box.append(part)
 
-    def refresh():
+    def refresh(verb):
         job = JOBS.get(name)
-        there = installed(ids) and not job
-        busy = bool(job) and not job["failed"]
-        why.set_visible(bool(job) and job["failed"])
+        failed, busy = bool(job) and job["failed"], bool(job) and not job["failed"]
+        why.set_visible(failed)
         out.set_visible(not busy)
         bar.set_visible(busy)
         if busy:
             bar.set_fraction(job["done"])
-            bar.set_text(f"Installing {job['done']:.0%}" if job["done"] else "Getting ready")
-        text = "Try again" if job and job["failed"] else "Install"
+            bar.set_text(f"{verb} {job['done']:.0%}" if job["done"] else "Getting ready")
+        return failed
+    return box, out, refresh
+
+
+def update_button(item):
+    """Updates every app on the PC. They also update by themselves in the background."""
+    said = {"text": "Update all"}
+    box, out, show = job_box(UPDATE, "Your apps didn't update")
+
+    def refresh():
+        out.set_label("Try again" if show("Updating") else said["text"])
+
+    def after(log):
+        said["text"] = "Up to date"
+        out.set_tooltip_text("There was nothing to update." if "Nothing to do" in log else "Everything was updated.")
+        GLib.timeout_add_seconds(60, back)
+
+    def back():
+        said["text"] = "Update all"
+        refresh()
+        return False
+    refresh()
+    out.connect("clicked", lambda _b: install(UPDATE, item["title"], refresh, after))
+    WATCHED.append(refresh)
+    return box
+
+
+def install_button(item):
+    """Says Install, shows how far it is, and turns into Open once the app is there."""
+    name, ids = item["install"], app_ids(item["install"])
+    box, out, show = job_box(name, f"{item['title']} didn't install")
+
+    def refresh():
+        text = "Try again" if show("Installing") else "Install"
+        there = installed(ids) and name not in JOBS
         if there:
             text = "Open" if len(ids) == 1 else "Installed"
         out.set_label(text)
@@ -381,7 +421,7 @@ def card(item):
         menu.add_css_class("pick")
         box.append(menu)
     elif item.get("install"):
-        box.append(install_button(item))
+        box.append(update_button(item) if item["install"] == UPDATE else install_button(item))
     elif text:
         box.append(button(text, item, item["title"]))
     return box

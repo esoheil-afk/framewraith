@@ -239,7 +239,8 @@ screens:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
                                     f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
                 elif "install" in item:
-                    self.assertIn(f"[{item['install']}]=", sets)
+                    self.assertIn(f'"${{1:-}}" == {item["install"]} ]]' if item["install"] == "--update"
+                                  else f"[{item['install']}]=", sets)
                 elif "options" in item:
                     for option in item["options"]:
                         self.assertRegex(recipes, rf"(?m)^{option['tool'].split()[1]}\b")
