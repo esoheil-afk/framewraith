@@ -184,3 +184,7 @@ We build on other people's work and say so. Licenses get checked before any code
 | [LACT](https://github.com/ilya-zlobintsev/LACT) | Graphics card tuning for AMD, Nvidia and Intel |
 
 Something missing? [Tell us what keeps you on Windows](https://github.com/esoheil-afk/framewraith/issues).
+
+## Ideas from people
+
+- **Video creators.** Someone asked for a version for content creators and video editors. First step: offer Kdenlive in the Welcome window, next to OBS and Krita, and see if people use it. A separate version only makes sense if that isn't enough.
