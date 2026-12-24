@@ -4,14 +4,16 @@ One row for every ISO we made, including the ones that failed. The [test log](te
 
 How the numbers work: **0.3** is the version people get. **Build 04** is a try on the way there. Only versions go on the website, so going from 0.2 to 0.3 skips nothing.
 
+The Code link opens the project exactly as it was for that build.
+
 | Build | Date | Code | Published | Result |
 |---|---|---|---|---|
-| 0.1 | December 22, 2026 | `c09664d` | No | The ISO was made. Never tested by a person. Under an earlier name |
-| 0.2 | December 23, 2026 | `1d3823b`, tag `v0.2-2026.12.23` | **Yes** | Works in VMware. Slow: about 1 hour 30 to install |
-| 0.3 build 01 | December 23, 2026 | `333ad02`, tag `v0.3-build01` | No | Installs in the automatic test. No person tried it |
-| 0.3 build 02 | December 23, 2026 | `d0ef99b`, tag `v0.3-build02` | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
-| 0.3 build 03 | December 24, 2026 | `6f3abd5`, tag `v0.3-build03` | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
-| 0.3 build 04 | December 24, 2026 | `40b06c5`, tag `v0.3-build04` | No | Passed the automatic test. Sam is testing it |
+| 0.1 | December 22, 2026 | [`c09664d`](https://github.com/esoheil-afk/framewraith/tree/c09664d12cd1ef74574de136567fe9d74efc1e68) | No | The ISO was made. Never tested by a person. Under an earlier name |
+| 0.2 | December 23, 2026 | [`1d3823b`](https://github.com/esoheil-afk/framewraith/tree/1d3823b1355cea2edfbe2b1e086b135ff7c851d4), tag `v0.2-2026.12.23` | **Yes** | Works in VMware. Slow: about 1 hour 30 to install |
+| 0.3 build 01 | December 23, 2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
+| 0.3 build 02 | December 23, 2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
+| 0.3 build 03 | December 24, 2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
+| 0.3 build 04 | December 24, 2026 | [`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938) | No | Passed the automatic test. Sam is testing it |
 | 0.3 build 05 | Not built yet | branch `next` | No | Planned: build number on the screen, Kdenlive, no Nvidia service without an Nvidia card |
 
 ## What changed, what worked, what didn't
