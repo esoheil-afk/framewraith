@@ -116,6 +116,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Explain the blue Secure Boot screen on the installer's last page, before the restart: what to pick, and the password when Secure Boot is on
 - [ ] Starting screen: one Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom (Sam picked this one from two previews)
 - [ ] Welcome window: make both rows on the Appearance page fit without scrolling, and open it to the left so people see the side panel change when they pick a style
+- [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 
 ## Then: ready for other people

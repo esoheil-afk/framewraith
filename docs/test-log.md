@@ -223,5 +223,8 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Starting screen on the installed system | Our name, green bar and logo, nothing overlapping |
 | Welcome window | Opens after signing in, says Version 0.4, and shows the three choices. All text and icons fit |
 | Clock on the installed system | Right: 16:33:39 at 4:33 PM |
-| Choosing All gaming | Works. The wallpaper changes to the car in the rain and the panel shows different lines. Not checked line by line yet, because the Welcome window covers half the panel |
+| Choosing All gaming | Works. The wallpaper changes to the car in the rain and the panel shows different lines. Processor, graphics, memory, what's using the most, storage and network all show. The panel doesn't cover the car or the name |
 | Welcome, Appearance page | Works. The second row is cut off at the bottom: "Wallpaper with live PC details" shows only its top half until you scroll. Looks only, for 0.5 |
+| Memory on the installed system, Welcome window minimized | 2.07 GB of 11.7 |
+| Panel, "Using the most" | Works, but shows the programs' real names: kwin_wayland, plasmashell, conky. Plain names would be clearer, for 0.5 |
+| Graphics load and heat | Empty. Expected in a virtual machine. To check on a real PC |
