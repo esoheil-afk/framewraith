@@ -116,6 +116,8 @@ From the owner's test of build 2 on December 23:
 
 ## 0.5: privacy dashboard
 
+- [ ] **Lockdown button:** one click or a key combination cuts the network, clears the clipboard and locks the screen. A second choice also turns the PC off, so with disk encryption the files are out of reach. Nothing gets erased, and it can be undone. Idea from Kodachi's panic modes
+- [ ] **Strict privacy mode:** site lookups go out encrypted or not at all. Stronger than today's "when possible", but hotel and airport Wi-Fi sign-in pages won't open, so it stays a separate choice
 - [ ] One window for VPN, Tor, DNS and firewall status, inspired by Kodachi
 - [ ] VPN kill switch
 - [ ] **"Am I leaking?"** one click checks your IP address, DNS and browser, and explains the result in plain words
