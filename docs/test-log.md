@@ -219,3 +219,4 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Install time | 5 minutes 50 seconds, against 7:30 for 0.3 on the same laptop. Disk 0:10 (0:12), copy 3:16 (3:25), setup 0:50 (2:21), apps and finishing 1:34 (1:32). Nearly all of the difference is in the setup part. Our code for that part didn't change, so we don't know why, and one run each isn't proof |
 | Clock at the end of the install | Right: 16:28:39, the same second as Windows |
 | Installer window | Can't be moved with the mouse or minimized, and it covers the side panel. The installer runs in Firefox, and its theme hides the title bar. For 0.5 |
+| First restart | A blue "Perform MOK management" screen. Normal: the installer asked to add the Secure Boot key. It waits until someone answers, and nothing explains it. Now on the website's beta page. GitHub's test never sees it, because its virtual PC has no Secure Boot |
