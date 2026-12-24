@@ -120,6 +120,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Start menu and the small notes over the taskbar icons (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
 - [ ] Apps page: say which apps bring their own AI, like Zoom, so nobody thinks it came from Framewraith
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
+- [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
