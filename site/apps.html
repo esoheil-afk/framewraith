@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will my Windows apps work? Framewraith compatibility</title>
+<meta name="description" content="What replaces Office, Photoshop, Steam, HWiNFO and other Windows apps on Framewraith, and what doesn't work.">
+<meta property="og:title" content="Will my Windows apps work on Framewraith?">
+<meta property="og:description" content="What works, what works with limits, and what doesn't.">
+<meta property="og:image" content="https://framewraith.com/img/share.jpg">
+<meta property="og:url" content="https://framewraith.com/apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/apps">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/#why">Why switch</a><a href="/#inside">What's inside</a><a href="/apps" aria-current="page">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+</header>
+
+<main id="main" class="doc wide" tabindex="-1">
+<section>
+  <h1>Will your apps work?</h1>
+  <p class="lead">Not every Windows app has a match on Linux, and some matches are weaker than the original. If one you can't live without says "Not really", keep Windows for it.</p>
+</section>
+<section>
+  <h2>Games</h2>
+  <table class="apps">
+    <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Steam games</th><td>Steam, already installed</td><td><strong class="ok">Works</strong> Many Windows games run through Proton. Check yours on <a href="https://www.protondb.com">ProtonDB</a>.</td></tr>
+      <tr><th scope="row">Epic Games and GOG</th><td>Heroic Games Launcher</td><td><strong class="some">With limits</strong> It signs in to your Epic and GOG libraries. Not every game runs.</td></tr>
+      <tr><th scope="row">Valorant, Fortnite, Call of Duty, Battlefield 6</th><td>None</td><td><strong class="no">Not really</strong> Their anti-cheat blocks Linux. <a href="https://areweanticheatyet.com">Look up other online games</a>.</td></tr>
+      <tr><th scope="row">MSI Afterburner overlay</th><td>MangoHud, built in</td><td><strong class="ok">Works</strong> Shows frame rate and temperatures in games.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Work</h2>
+  <table class="apps">
+    <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Word, Excel, PowerPoint</th><td>ONLYOFFICE or LibreOffice</td><td><strong class="some">With limits</strong> Both open and save Office files. Macros and complicated layouts can come out different. <a href="https://learn.microsoft.com/en-us/answers/questions/5191593/office-365-on-linux-is-possible">Microsoft has no Linux version</a>, but Office in the browser works.</td></tr>
+      <tr><th scope="row">Outlook</th><td>Thunderbird, or Outlook in the browser</td><td><strong class="some">With limits</strong> Some work accounts only allow Microsoft's own apps. Ask your IT team.</td></tr>
+      <tr><th scope="row">Microsoft Teams</th><td>Teams in the browser</td><td><strong class="ok">Works</strong> Same account, no app to install.</td></tr>
+      <tr><th scope="row">Zoom, Slack</th><td>Same apps</td><td><strong class="ok">Works</strong> Both have a Linux version.</td></tr>
+      <tr><th scope="row">OneDrive, Google Drive</th><td>Both in the browser</td><td><strong class="some">With limits</strong> Nothing keeps a folder in sync out of the box yet.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Photos and video</h2>
+  <table class="apps">
+    <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Photoshop</th><td>GIMP, or Krita for painting</td><td><strong class="no">Not really</strong> They're good, but they aren't Photoshop, and layered files don't always open right. <a href="https://helpx.adobe.com/creative-cloud/system-requirements.html">Adobe supports Windows and Mac only</a>.</td></tr>
+      <tr><th scope="row">OBS Studio, VLC</th><td>Same apps</td><td><strong class="ok">Works</strong> Both have a Linux version.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Everyday</h2>
+  <table class="apps">
+    <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chrome, Firefox, Brave</th><td>Same apps</td><td><strong class="ok">Works</strong> Sign in and your bookmarks come back.</td></tr>
+      <tr><th scope="row">Discord, Spotify, Telegram</th><td>Same apps</td><td><strong class="ok">Works</strong> All three have a Linux version.</td></tr>
+      <tr><th scope="row">WhatsApp</th><td>WhatsApp in the browser</td><td><strong class="ok">Works</strong> Link it with your phone, like on Windows.</td></tr>
+      <tr><th scope="row">File Explorer</th><td>Dolphin, already installed</td><td><strong class="ok">Works</strong> Tabs, split view and network folders.</td></tr>
+      <tr><th scope="row">7-Zip, WinRAR</th><td>Ark, already installed</td><td><strong class="ok">Works</strong> Opens zip, 7z and rar files.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>PC tools</h2>
+  <table class="apps">
+    <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Task Manager, CPU-Z</th><td>Mission Center and CPU-X</td><td><strong class="ok">Works</strong> The same kind of details, made for Linux.</td></tr>
+      <tr><th scope="row">HWiNFO</th><td>Mission Center</td><td><strong class="some">With limits</strong> Fewer sensors. HWiNFO reads them through a Windows driver, so it can't work here.</td></tr>
+      <tr><th scope="row">RGB software</th><td>OpenRGB</td><td><strong class="some">With limits</strong> Controls many brands, not all. <a href="https://openrgb.org">Check your parts</a>.</td></tr>
+      <tr><th scope="row">Hyper-V, VMware Workstation</th><td>KVM, built in</td><td><strong class="ok">Works</strong> Also the way to run real Windows for the one program you can't replace.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Something not on this list?</h2>
+  <p>Many small Windows programs run through Wine. Framewraith sets that up for you: install "Run a Windows program" from the welcome window, then double-click the <code>.exe</code>. Programs that need their own Windows driver won't work that way.</p>
+  <p>You can look a program up in the <a href="https://appdb.winehq.org">Wine database</a>, or <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">ask me</a>.</p>
+</section>
+</main>
+
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+</body>
+</html>

@@ -5,7 +5,7 @@ document.querySelectorAll('[role=tablist]').forEach(list => {
   const shot = panel.querySelector('img');
   function pick(tab) {
     tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    shot.src = `img/${tab.dataset.shot}`;
+    shot.src = `/img/${tab.dataset.shot}`;
     shot.alt = tab.dataset.alt;
     panel.setAttribute('aria-labelledby', tab.id);
   }
