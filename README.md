@@ -153,7 +153,7 @@ These are all good. Pick the one that fits you:
 
 ## What it can't do
 
-- **Some online games.** Valorant, Fortnite, Call of Duty and Battlefield 6 block Linux. No Linux system can fix that. [Check your games here](https://areweanticheatyet.com).
+- **Some online games.** Valorant, Call of Duty and Battlefield 6 block Linux. No Linux system can fix that. Fortnite [opened a Linux beta](https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta) in December 2026, not tested on Framewraith yet. [Check your games here](https://areweanticheatyet.com).
 - **Older Nvidia cards.** You need an RTX or GTX 16-series card or newer.
 - **Windows-only drivers**, such as some RGB and fan control programs.
 
