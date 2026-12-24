@@ -81,6 +81,7 @@ h3{font:600 1.2rem/1.3 Chakra,system-ui,sans-serif}.small{color:var(--fog);font-
 .side-tabs button{text-align:left;border-bottom:0;border-left:3px solid var(--line);padding:10px 0 10px 18px}
 .side-tabs span{display:block;font:400 .95rem/1.45 Plex,sans-serif;color:var(--fog)}
 figcaption{color:var(--fog);font-size:.92rem;margin-top:12px}
+.proof{max-width:760px;margin-bottom:26px}
 .race{display:grid;gap:18px;margin-bottom:26px}
 .lane{display:grid;grid-template-columns:9.5em minmax(0,1fr) 9.5em;gap:20px;align-items:center;color:var(--fog)}
 .lane b{height:30px;width:100%;background:#39435a;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
@@ -100,7 +101,7 @@ figcaption{color:var(--fog);font-size:.92rem;margin-top:12px}
 .plan ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--line);margin-left:9px}.plan li{padding:0 0 26px 26px}.plan li::before{top:5px;left:-11px}}
 @media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:6px 12px}.lane b{grid-row:2;grid-column:1/3}}
 .under{margin-top:14px}.vm{display:block;max-width:100%;height:auto;margin:14px 0 22px;border:1px solid var(--line)}
-.lane.new b{width:13.4%}
+.lane.new b{width:8.9%}
 .skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--beam);color:#06140e;padding:10px 16px}.skip:focus{left:12px}
 main:focus{outline:0}
 nav [aria-current]{color:var(--bone);border-bottom:2px solid var(--beam)}
