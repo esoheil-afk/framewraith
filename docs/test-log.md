@@ -248,6 +248,8 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Installing an app shows a terminal full of text | It works, but Sam says people new to Linux may think they're being hacked. In the code, the app's card now shows a progress bar instead. If it fails: See why and Try again. Tried with a pretend installer, not with real Flatpak yet |
 | VLC from the Apps page | Installs and opens. No video played yet |
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
+| Choosing Work | Works. Studio wallpaper, Protection first in the panel, and Steam leaves the taskbar |
+| Clock after suspending the virtual machine and resuming it | Right: 17:44:06, the same second as Windows |
 
 ### Updating 0.3 to 0.4, on the laptop
 
@@ -263,4 +265,4 @@ The first time anyone updated one version to the next.
 | Wallpaper | **Lost.** 0.4 left out the garage picture that 0.2 and 0.3 use, so the PC fell back to another one. Everyone on 0.2 would have had this. The picture is back in the code, and a test now stops a build that drops a wallpaper |
 | Side panel | Right, and it says 0.4. Choosing All gaming works |
 | Desktop icons | **The Welcome icon is missing.** Sam noticed. New icons only reach new accounts. In the code, each new icon is now added once at the first sign-in after an update, and stays away if someone deletes it. Not in this ISO |
-| Going back to 0.3 | Not tried yet |
+| Going back to 0.3 | Works as far as seen: Updates, 2, password, restart, then "Booting Framewraith 0.3". The desktop after it wasn't checked |
