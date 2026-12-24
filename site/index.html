@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="34" height="34">Framewraith</a>
-  <nav><a href="#look">Desktop</a><a href="#why">Why switch</a><a href="#inside">What's inside</a><a href="#limits">Limits</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <nav><a href="#look">Desktop</a><a href="#why">Why switch</a><a href="#inside">What's inside</a><a href="#limits">Limits</a><a href="#plan">Roadmap</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
 </header>
 
 <main id="top">
@@ -39,11 +39,37 @@
 <section id="look" class="look">
   <div class="section-head"><h2>Pick the desktop you already know</h2><p>Switch any time. Your files, apps and wallpaper stay put.</p></div>
   <div class="tabs" role="tablist" aria-label="Desktop styles">
-    <button role="tab" id="t-windows" aria-controls="shot" aria-selected="true" data-shot="windows" data-alt="Desktop with a centered taskbar">Windows 11 style</button>
-    <button role="tab" id="t-classic" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="classic" data-alt="Desktop with the start button on the left">Windows 10 style</button>
-    <button role="tab" id="t-mac" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="mac" data-alt="Desktop with a menu bar on top and a dock at the bottom">Mac style</button>
+    <button role="tab" id="t-windows" aria-controls="shot" aria-selected="true" data-shot="windows.jpg" data-alt="Desktop with a centered taskbar">Windows 11 style</button>
+    <button role="tab" id="t-classic" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="classic.jpg" data-alt="Desktop with the start button on the left">Windows 10 style</button>
+    <button role="tab" id="t-mac" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="mac.jpg" data-alt="Desktop with a menu bar on top and a dock at the bottom">Mac style</button>
   </div>
   <div id="shot" class="bracket" role="tabpanel" aria-labelledby="t-windows"><img id="shot-img" src="img/windows.jpg" width="1600" height="900" alt="Desktop with a centered taskbar" loading="lazy"></div>
+</section>
+
+<section id="first" class="first">
+  <div class="first-text">
+    <h2>One window sets it all up</h2>
+    <p>It opens after you sign in. Click what you want and it installs. No commands and no hunting for downloads.</p>
+    <div class="tabs side-tabs" role="tablist" aria-label="Pages of the welcome window" aria-orientation="vertical">
+      <button role="tab" id="w-browsers" aria-controls="win" aria-selected="true" data-shot="welcome-browsers.webp" data-alt="Browser page with Firefox ad blocking, Brave, Chrome, Tor Browser and Mullvad Browser">Browsers<span>Brave, Chrome, Tor and more</span></button>
+      <button role="tab" id="w-apps" aria-controls="win" aria-selected="false" tabindex="-1" data-shot="welcome-apps.webp" data-alt="Apps page with office, chat, remote help and everyday apps">Apps<span>The ones you used on Windows</span></button>
+      <button role="tab" id="w-privacy" aria-controls="win" aria-selected="false" tabindex="-1" data-shot="welcome-privacy.webp" data-alt="Privacy and security page of the welcome window">Privacy &amp; Security<span>Turn on only what you need</span></button>
+      <button role="tab" id="w-look" aria-controls="win" aria-selected="false" tabindex="-1" data-shot="welcome-look.webp" data-alt="Page for choosing the taskbar style and desktop">Look<span>Taskbar and desktop styles</span></button>
+    </div>
+  </div>
+  <figure>
+    <div id="win" role="tabpanel" aria-labelledby="w-browsers"><img src="img/welcome-browsers.webp" width="1530" height="1080" alt="Browser page with Firefox ad blocking, Brave, Chrome, Tor Browser and Mullvad Browser" loading="lazy"></div>
+    <figcaption>From version 0.3, which is still being tested.</figcaption>
+  </figure>
+</section>
+
+<section id="speed" class="speed">
+  <div class="section-head"><h2>From an hour and a half to 12 minutes</h2><p>The first beta took far too long to install. Version 0.3 copies itself to your disk in a new way.</p></div>
+  <div class="race">
+    <div class="lane"><span>0.2 beta</span><b style="--w:100%"></b><strong>About 90 minutes</strong></div>
+    <div class="lane new"><span>0.3 in testing</span><b style="--w:13.4%"></b><strong>About 12 minutes</strong></div>
+  </div>
+  <p class="small">Same laptop, inside VMware Workstation. Your PC will be different. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
 </section>
 
 <section id="why" class="why">
@@ -89,15 +115,37 @@
   </dl>
 </section>
 
+<section id="bazzite" class="versus">
+  <div class="section-head"><h2>Why not just use Bazzite?</h2><p>Maybe you should. Framewraith is built on it, and it's very good. It depends on what you're after.</p></div>
+  <div class="pair">
+    <div><h3>Pick Bazzite if</h3><ul><li>You have a Steam Deck or another handheld</li><li>You want the PC to start straight into Steam, like a console</li><li>You want something finished today, with a big community behind it</li></ul></div>
+    <div class="ours"><h3>Pick Framewraith if</h3><ul><li>You're leaving Windows and want it to feel familiar from the first login</li><li>You want one download, whichever graphics card you have</li><li>You want browsers, privacy tools and your apps in one window</li><li>You'd rather ask <code>how</code> than search forums for commands</li></ul></div>
+  </div>
+</section>
+
 <section id="limits" class="limits">
   <div class="section-head"><h2>Check this before you switch</h2></div>
+  <div class="split">
   <ul>
     <li><strong>Some online games won't run.</strong> Valorant, Fortnite, Call of Duty and Battlefield 6 block Linux. <a href="https://areweanticheatyet.com">Look up your games</a>.</li>
     <li><strong>Nvidia cards need to be recent.</strong> RTX or GTX 16-series and newer.</li>
     <li><strong>Some Windows drivers have no Linux version,</strong> mostly RGB lighting and fan control software.</li>
-    <li><strong>It isn't finished.</strong> The current version is a beta, for testing only. The final version is planned for February 1, 2027.</li>
+    <li><strong>It isn't finished.</strong> The current version is a beta, for testing only. See its <a href="/download#known">known problems</a>.</li>
   </ul>
-  <p class="need"><strong>You need:</strong> a 64-bit Intel or AMD PC with UEFI, 8 GB of RAM (16 GB for games) and 64 GB of disk space.</p>
+  <div class="need"><h3>What your PC needs</h3>
+    <dl class="spec"><div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div><div><dt>Memory</dt><dd>8 GB, or 16 GB for games</dd></div><div><dt>Disk space</dt><dd>64 GB</dd></div><div><dt>Startup</dt><dd>UEFI</dd></div><div><dt>Nvidia</dt><dd>GTX 16-series or newer</dd></div></dl></div>
+  </div>
+</section>
+
+<section id="plan" class="plan">
+  <div class="section-head"><h2>Where it's going</h2></div>
+  <ol>
+    <li class="now"><h3>Now: 0.3</h3><p>Fast install, the welcome window and a live info panel on the desktop. I'm testing it before anyone can download it.</p></li>
+    <li><h3>Next: 0.4</h3><p>One place for updates, drivers and going back a version. Tests on real hardware.</p></li>
+    <li><h3>February 1, 2027</h3><p>The planned first final version. After that, a new download every month.</p></li>
+    <li><h3>Later</h3><p>A privacy dashboard, and help moving your files and bookmarks over from Windows.</p></li>
+  </ol>
+  <p class="small"><a href="https://github.com/esoheil-afk/framewraith/blob/main/ROADMAP.md">Read the full roadmap</a></p>
 </section>
 
 <section id="rescue" class="duo">
@@ -106,17 +154,19 @@
   <div class="bracket"><img src="img/rescue.jpg" width="1280" height="800" alt="Rescue USB desktop with repair tools and an info panel" loading="lazy"></div>
 </section>
 
-<section id="who">
+<section class="people">
+<div id="who">
   <div class="section-head"><h2>Who makes this</h2>
   <p>I'm Sam. I've worked in IT infrastructure since 2003, and I want people to have a real way off Windows. I decide what goes in, how it looks and what gets released. That's my car on the wallpaper.</p>
   <p>The kernel, drivers and desktop come from Bazzite, Fedora and KDE, built by people over many years. Framewraith is the layer on top. All of it is public, and nothing gets called final until I've run it on real hardware. <a href="https://github.com/esoheil-afk/framewraith#who-makes-this">How it's made</a>.</p></div>
-</section>
+</div>
 
-<section class="talk" id="talk">
+<div class="talk" id="talk">
   <h2>Have a question or an idea?</h2>
   <p>Ask me anything, report a problem, or tell me you'd like to help. You don't have to know Linux: trying it and saying what confused you is real help.</p>
   <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Talk to me on GitHub</a><a class="quiet" href="https://github.com/esoheil-afk/framewraith/blob/main/CONTRIBUTING.md">Ways to help</a></p>
   <p class="small">You need a free GitHub account. Everyone can read what you post, so leave out anything private.</p>
+</div>
 </section>
 
 <section class="end">
