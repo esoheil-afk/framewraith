@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Get your Windows apps
+Comment=Discord, Zoom, Spotify and more, one click each
+Exec=switchkit-welcome --page Apps
+Icon=system-software-install
+Categories=System;
+Keywords=discord;zoom;spotify;telegram;office;install;download;
+Terminal=false

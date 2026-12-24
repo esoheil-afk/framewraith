@@ -7,7 +7,7 @@
 - First window says Framewraith isn't installed yet and offers to install it. The welcome page waits until after the install
 - New F logo, our colors in the installer, our loading screen
 - Two desktops: Command Center with a live info panel, and Clean
-- "Get your Windows apps" folder: double-click to install Discord, Zoom, Chrome and more
+- "Get your Windows apps" on the desktop: one click each for Discord, Zoom, Spotify and more
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
 - Updates window with a "go back" choice, and a button that adds Windows to the startup menu
 - Clock with seconds, 24-hour time and month-first dates in the US

@@ -29,8 +29,7 @@ VALUES = {
 
 
 def clicked(_bus, _sender, _path, _interface, _method, _args, call):
-    subprocess.Popen(["switchkit-welcome"], env={**os.environ, "SWITCHKIT_PAGE": "Privacy & Security"},
-                     start_new_session=True)
+    subprocess.Popen(["switchkit-welcome", "--page", "Privacy & Security"], start_new_session=True)
     call.return_value(None)
 
 

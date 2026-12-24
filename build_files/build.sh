@@ -98,9 +98,11 @@ python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw
 { grep -rlZ "Bazzite Portal" /usr/share/applications || true; } |
     xargs -0r sed -i -e "s/Bazzite Portal/All $DISTRO_NAME Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 
-bash /ctx/build_files/make-app-folder.sh "/etc/skel/Desktop/Get your Windows apps"
-# Once the welcome window is closed, people look for it on the desktop.
-install -m 0755 /usr/share/applications/switchkit-welcome.desktop /etc/skel/Desktop/Welcome.desktop
+# Once the welcome window is closed, people look for it on the desktop. These sit
+# on the desktop itself: inside a folder, KDE asks whether to launch an icon or
+# open it as text.
+install -D -m 0755 /usr/share/applications/switchkit-welcome.desktop /etc/skel/Desktop/Welcome.desktop
+install -m 0755 /usr/share/applications/switchkit-apps.desktop "/etc/skel/Desktop/Get your Windows apps.desktop"
 # Our Updates window does the same job, and two update icons are confusing.
 { grep -rlZ '^Name=System Update' /usr/share/applications || true; } |
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'

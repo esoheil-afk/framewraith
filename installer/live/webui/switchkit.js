@@ -25,7 +25,7 @@
         ["One app for your RGB lights", "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards. No separate app for every brand. Install it from the welcome window."],
         ["See your PC at work", "Command Center shows your processor, memory, disks and network right on the desktop. Turn it off with one click."],
         ["Virtual machines built in", "Run another system in a window, at close to full speed. The software for it is already installed."],
-        ["Your apps", "The folder \"Get your Windows apps\" on your desktop has Discord, Zoom, Chrome, Spotify and more. Double-click one to install it."],
+        ["Your apps", "Double-click \"Get your Windows apps\" on your desktop for Discord, Zoom, Spotify and more. One click installs each one."],
         ["No Copilot. No AI unless you ask", "Windows 11 comes with Copilot. Framewraith comes with no AI assistant at all. If you want Claude or ChatGPT, you add it yourself."],
         ["Pick your look", "Windows 11, Windows 10 or Mac style, with or without the live info panel. The welcome page lets you switch any time."],
         ["You can always go back", "Updates keep the previous version. If one causes trouble, go back to the last one from the Updates window."],

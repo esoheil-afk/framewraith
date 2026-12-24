@@ -7,6 +7,8 @@
  {"ask":"test internet ping connection","cmd":"ping -c 4 1.1.1.1","why":"Sends 4 test packets."},
  {"ask":"trace route tracert","cmd":"tracepath example.com","why":"The Linux version of tracert."},
  {"ask":"open ports listening netstat","cmd":"sudo ss -tulpn","why":"The Linux version of netstat -ano."},
+ {"ask":"install claude ai assistant app","cmd":"ujust install-claude","why":"Anthropic's app, in beta on Linux. Nothing AI is installed unless you do this."},
+ {"ask":"install chatgpt ai assistant app","cmd":"ujust install-chatgpt","why":"OpenAI's app, in preview on Linux. Nothing AI is installed unless you do this."},
  {"ask":"update system upgrade patch","cmd":"ujust update","why":"Updates the system and your apps. The system part applies after a restart."},
  {"ask":"undo update rollback previous version broken","cmd":"brh rollback","why":"Goes back to the version before the last update after you restart."},
  {"ask":"graphics card gpu driver which","cmd":"lspci -k | grep -A3 -E 'VGA|3D'","why":"Shows the card and the driver it is using."},

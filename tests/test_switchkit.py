@@ -178,7 +178,7 @@ class WelcomeWindow(unittest.TestCase):
     def test_tools_show_under_our_name(self):
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
-        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gtk=None)
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, Gtk=None)
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
             window = load("window", SYS / "usr/bin/switchkit-welcome")
         found = window.tool_pages("Testo", """
@@ -198,13 +198,14 @@ screens:
         self.assertEqual(found[0]["cards"][1]["options"][0]["tool"], "ssh on")
         self.assertEqual(window.tool_pages("Testo", "nonsense"), [])
 
-    def test_has_every_app_from_the_desktop_folder(self):
-        folder = (ROOT / "build_files/make-app-folder.sh").read_text()
-        pages = json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]
-        offered = " ".join(f"{c.get('install')} {c.get('run', '')}" for p in pages for c in cards(p)).split()
-        wanted = re.findall(r'^app "[^"]+" (\S+)', folder, re.M) + re.findall(r'^site "[^"]+" (\S+)', folder, re.M)
-        self.assertGreater(len(wanted), 15)
-        self.assertEqual([w for w in wanted if w not in offered], [])
+    def test_icons_open_pages_that_exist(self):
+        pages = {p["name"] for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}
+        for file, page in (("usr/share/applications/switchkit-apps.desktop", "Apps"),
+                           ("usr/share/switchkit/portal/switching.yml", "Apps"),
+                           ("usr/libexec/switchkit/privacy-icon", "Privacy & Security")):
+            text = (SYS / file).read_text()
+            self.assertTrue(f"--page {page}" in text or f'"--page", "{page}"' in text, file)
+            self.assertIn(page, pages)
 
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
@@ -327,19 +328,10 @@ class Heat(unittest.TestCase):
         self.assertEqual(self.heat(), "no sensor found")
 
 
-class AppFolder(unittest.TestCase):
-    def test_every_icon_installs_a_real_set(self):
-        sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(["bash", str(ROOT / "build_files/make-app-folder.sh"), tmp], check=True)
-            icons = list(Path(tmp).rglob("*.desktop"))
-            self.assertGreater(len(icons), 10)
-            for icon in icons:
-                for name in re.findall(r"install-set (\S+)", icon.read_text()):
-                    self.assertIn(f"[{name}]=", sets)
-            top = "".join(i.read_text() for i in Path(tmp).glob("*.desktop"))
-            self.assertNotRegex(top, "(?i)claude|chatgpt")
-
+class NoAi(unittest.TestCase):
+    def test_welcome_window_never_offers_ai(self):
+        text = (SYS / "usr/share/switchkit/welcome/pages.json").read_text()
+        self.assertNotRegex(text, r"(?i)claude|chatgpt|copilot|\bAI\b")
 
 
 class GuessZone(unittest.TestCase):

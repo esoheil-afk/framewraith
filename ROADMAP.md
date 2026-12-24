@@ -79,11 +79,11 @@ From the owner's test of build 2 on December 23:
 - [ ] A plain dark wallpaper without the car
 - [ ] **No AI unless you ask for it**
   - Firefox's own AI features off from the start. People can turn them back on in its settings
-  - Claude and ChatGPT move to an "Optional AI apps" folder: double-click to install, or use one command. Nothing from it is installed, running or suggested otherwise
+  - Claude and ChatGPT: one command each, `ujust install-claude` and `ujust install-chatgpt`. Not installed, running or offered anywhere in the windows
   - An automatic check that stops a build if an AI app gets in by default, including from the systems we build on
 - [ ] **Keep Windows too:** a welcome page section with one button that adds Windows to the startup menu, and a plain guide for a second drive or a shared one
 - [ ] **Updates with one click,** like Windows Update: a window that shows what's new, an Update button, and a "go back to the last version" button. No commands. Until then, updates install in the background
-- [ ] **"Get your Windows apps" folder:** double-click to install
+- [ ] **"Get your Windows apps":** one icon on the desktop that opens the list in the Welcome window
   - Chat and meetings: Discord, Telegram, Zoom, Slack, Signal, with web versions of Teams and WhatsApp
   - Remote help: AnyDesk, TeamViewer and RustDesk
   - Google Chrome, Steam, Spotify and OBS
@@ -96,8 +96,8 @@ From the owner's test of build 2 on December 23:
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
-- [ ] **Email that feels like Outlook:** Thunderbird is in the apps folder (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
-- [x] **Music and video in the apps folder:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
+- [ ] **Email that feels like Outlook:** Thunderbird is on the Apps page (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
+- [x] **Music and video apps:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
 - [ ] **A help file on the desktop,** in plain words: change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
 - [ ] **A faster "Putting the system together" step.** It took 4 of the 12 minutes on the first laptop

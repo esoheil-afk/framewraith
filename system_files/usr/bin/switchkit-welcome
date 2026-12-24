@@ -3,6 +3,7 @@
 
   switchkit-welcome           open it
   switchkit-welcome --login   open it, unless the person turned that off
+  switchkit-welcome --page X  open it on page X, also when it's open already
 """
 import json
 import os
@@ -16,7 +17,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
 TOOLS = Path(os.environ.get("SWITCHKIT_TOOLS", "/usr/share/yafti/yafti.yml"))
@@ -202,7 +203,18 @@ def build_page(data):
 
 class Welcome(Adw.Application):
     def __init__(self):
-        super().__init__(application_id="io.github.switchkit.Welcome")
+        super().__init__(application_id="io.github.switchkit.Welcome",
+                         flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+        self.menu = self.names = None
+
+    # Runs in the window that is already open, if there is one.
+    def do_command_line(self, line):
+        words = line.get_arguments()
+        self.activate()
+        page = words[words.index("--page") + 1] if "--page" in words[:-1] else os.environ.get("SWITCHKIT_PAGE")
+        if page in self.names:
+            self.menu.select_row(self.menu.get_row_at_index(self.names.index(page)))
+        return 0
 
     def do_activate(self):
         if self.props.active_window:
@@ -270,9 +282,7 @@ class Welcome(Adw.Application):
         body.append(stack)
         window.set_child(body)
         window.present()
-        first = os.environ.get("SWITCHKIT_PAGE")
-        if first:
-            menu.select_row(menu.get_row_at_index(list(everything).index(first)))
+        self.menu, self.names = menu, list(everything)
 
     @staticmethod
     def remember(switch, _property):
@@ -286,4 +296,4 @@ class Welcome(Adw.Application):
 if __name__ == "__main__":
     if "--login" in sys.argv and OFF.exists():
         sys.exit(0)
-    sys.exit(Welcome().run([sys.argv[0]]))
+    sys.exit(Welcome().run(sys.argv))

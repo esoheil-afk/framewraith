@@ -31,9 +31,9 @@
             script: 'switchkit desktop clean'
       - id: "switchkit-windows-apps"
         title: 'Get the apps you had on Windows'
-        description: 'Discord, Zoom, Chrome, Spotify, VLC and more. Double-click one to install it.'
+        description: 'Discord, Zoom, Spotify, VLC and more. One click installs each one.'
         default: false
-        script: 'xdg-open "$HOME/Desktop/Get your Windows apps"'
+        script: 'switchkit-welcome --page Apps'
       - id: "switchkit-update"
         title: 'Updates'
         description: 'Get the newest version, or go back to the one before it.'

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs an install in a terminal window that stays open, so people can read
-# what happened. Used by the icons in "Get your Windows apps".
+# what happened. Used by the welcome window.
 set -euo pipefail
 # shellcheck disable=SC2016
 exec konsole -e bash -c '"$@"; status=$?; echo

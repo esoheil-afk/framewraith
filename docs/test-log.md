@@ -152,6 +152,8 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Switching between Windows 11, Windows 10 and Mac style | Works, no crashes |
 | How protected am I? | Works. It ended with "New apps are in the start menu", which is only true for installs. Fixed for the next build |
 | Privacy mode | Turns on, and websites open. It asked for a password, and nothing showed that it was on. For the next build: a switch without a password for the PC's administrator, and a green shield near the clock while it's on |
+| Sound and video in Firefox | Work |
+| Installing Zoom from the "Get your Windows apps" folder | Failed: it opened the icon's text in an editor. Inside a folder, KDE asks whether to open an icon with the editor or launch it. For the next build, one desktop icon opens the app list in the Welcome window instead |
 | Password question in the terminal | Showed Linux's old lecture, and nothing while typing. Now plain words and stars |
 | Welcome window | Opens with our icon. Easy to lose once closed: now on the desktop too. All the apps from the desktop folder are now on its Apps page |
 | Virtual machines | Moved to their own page, named, with GNOME Boxes and WinBoat added. VMware Workstation and VirtualBox are listed as not available yet |
