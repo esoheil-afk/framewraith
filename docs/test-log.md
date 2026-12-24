@@ -136,4 +136,6 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Ready VMware folder | Opens in VMware Workstation with the right settings, and starts to the live desktop. Didn't need the "Upgrade" VMware offers |
 | Black screen to the live desktop | About 1 minute |
 | Clock on the live desktop, before the installer opens | Right to the second, but in universal time. For the next build, it works out the hours from the PC's own clock and the internet time, without looking up where you are |
+| Clock after the installer opens | 5 hours back (05:14 at 10:14 AM), with the right zone, New York. Fedora's installer replaces the exact time with the PC's own clock, which VMware and Windows keep in local time. Fixed in Fedora's newest code but not in a release. Same fix added to ours, for the next build |
+| Opening the installer | About 50 seconds with nothing on the screen. For the next build, the window stays open and says it's opening, and Firefox is read from the ISO ahead of time. How much faster that makes it isn't measured yet |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |

@@ -345,3 +345,20 @@ class GuessZone(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstallerClock(unittest.TestCase):
+    """The installer must not replace the exact time with the PC's own clock."""
+    installer = load("patch_anaconda", ROOT / "installer/live/patch-anaconda.py")
+
+    def test_keeps_the_exact_time(self):
+        before = "def time_initialize(proxy):\n" + self.installer.CLOCK + "    execWithRedirect(cmd, args)\n"
+        after = self.installer.patch_clock(before)
+        compile(after, "timezone.py", "exec")
+        self.assertLess(after.index("waitsync"), after.index("hctosys"))
+
+    def test_steps_aside_for_fedoras_fix_and_stops_on_surprises(self):
+        fixed = "def is_system_clock_synchronized(): pass\n"
+        self.assertEqual(self.installer.patch_clock(fixed), fixed)
+        with self.assertRaises(ValueError):
+            self.installer.patch_clock("something else")

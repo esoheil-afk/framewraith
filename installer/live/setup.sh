@@ -11,7 +11,8 @@ python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw
 install -m 0755 "$here"/libexec/* "$here/fastcopy" /usr/libexec/switchkit-live/
 install -m 0644 "$here/names" /usr/libexec/switchkit-live/names
 task="$(python3 -c 'import pyanaconda.modules.payloads.payload.rpm_ostree as m; print(m.__path__[0])')/installation.py"
-python3 "$here/patch-anaconda.py" "$task"
+clock="$(python3 -c 'import importlib.util as u; print(u.find_spec("pyanaconda.timezone").origin)')"
+python3 "$here/patch-anaconda.py" "$task" "$clock"
 cat > /usr/share/anaconda/post-scripts/install-flatpaks.ks <<'KS'
 %post --erroronfail --nochroot --log=/tmp/anacoda_custom_logs/install-flatpaks.log
 /usr/libexec/switchkit-live/copy-apps

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Points the installer's "deploy" step at our fast copy.
+"""Points the installer's "deploy" step at our fast copy, and keeps it from
+setting the clock wrong.
 
 Only changes the installer on the live ISO. The idea of preparing the system
 while the ISO is built comes from Jiajun Leng's Bazzite prototype:
@@ -25,6 +26,20 @@ OURS = '''\
                 [self._physroot, stateroot]
             )
 '''
+CLOCK = '''\
+    cmd = "hwclock"
+    args = ["--hctosys"]
+'''
+# Fedora's fix from anaconda's main branch, not in a release yet. Without it, the
+# installer replaces the exact time with the PC's own clock, which Windows and
+# VMware keep in local time. In New York that puts it 5 hours back.
+KEEP_CLOCK = '''\
+    from subprocess import run
+    if run(["chronyc", "-n", "waitsync", "1"], check=False).returncode == 0:
+        log.debug("The clock already has the exact time.")
+        return
+
+'''
 
 
 def patch(source: str) -> str:
@@ -36,8 +51,17 @@ def patch(source: str) -> str:
     return source[:start] + START + OURS + source[end:]
 
 
+def patch_clock(source: str) -> str:
+    if "is_system_clock_synchronized" in source:
+        return source   # Fedora's own fix has arrived
+    if source.count(CLOCK) != 1:
+        raise ValueError("The installer sets the clock differently now. Upstream changed.")
+    return source.replace(CLOCK, KEEP_CLOCK + CLOCK)
+
+
 if __name__ == "__main__":
-    path = Path(sys.argv[1])
-    text = patch(path.read_text(encoding="utf-8"))
-    compile(text, str(path), "exec")
-    path.write_text(text, encoding="utf-8")
+    for file, change in zip(sys.argv[1:3], (patch, patch_clock), strict=True):
+        path = Path(file)
+        text = change(path.read_text(encoding="utf-8"))
+        compile(text, str(path), "exec")
+        path.write_text(text, encoding="utf-8")
