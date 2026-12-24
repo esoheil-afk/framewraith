@@ -32,8 +32,8 @@
 <section class="hero">
   <div class="hero-text">
     <h1>Leave Windows.<br>Keep your games.</h1>
+    <p><strong>Framewraith is a free operating system.</strong> It takes the place of Windows and runs your whole PC: games, work, school and everyday things. It looks the way you're used to and needs no online account.</p>
     <p>Many Windows games run through Steam. Some online ones, like Call of Duty and Valorant, don't. <a href="/apps">Check yours first</a>.</p>
-    <p>Don't play much? Framewraith is a full PC for work, school and everyday life too. It's free, looks the way you're used to, and needs no online account.</p>
     <p class="actions"><a class="button" href="#look">See the desktop</a><a class="quiet" href="#limits">What it can't do yet</a></p>
     <p class="status">Under development. The final version is planned for February 1, 2027. What you can download today is the 0.2 beta, for testing only. Most pictures here are from newer test builds, which aren't out yet.</p>
   </div>
@@ -53,8 +53,20 @@
     <div class="no"><h3>No good answer</h3><p>Adobe apps, the full Microsoft Office, and games that block Linux: Valorant, Call of Duty and Battlefield 6. Some RGB and fan software needs Windows drivers too.</p></div>
   </div>
   <p class="actions"><a class="button" href="/apps">Check your apps</a><a class="quiet" href="/download#known">Known problems in the beta</a></p>
-  <div class="need"><h3>What your PC needs</h3>
-    <dl class="spec"><div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div><div><dt>Memory</dt><dd>8 GB, or 16 GB for games</dd></div><div><dt>Disk space</dt><dd>64 GB</dd></div><div><dt>Startup</dt><dd>UEFI</dd></div><div><dt>Nvidia</dt><dd>GTX 16-series or newer</dd></div></dl></div>
+  <div class="needs why" id="needs"><h3>What your PC needs</h3>
+  <div class="bracket"><table>
+    <thead><tr><th><span class="hide">Part</span></th><th>Windows 11</th><th>Fedora</th><th>Framewraith</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Processor</th><td data-on="Windows 11">1 GHz with 2 cores, from <a href="https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors">Microsoft's list</a>. For Intel Core, 8th generation and up</td><td data-on="Fedora">2 GHz with 2 cores</td><td data-on="Framewraith" class="ours">2 GHz with 4 cores, Intel or AMD, 64-bit</td></tr>
+      <tr><th scope="row">Memory</th><td data-on="Windows 11">4 GB</td><td data-on="Fedora">2 GB</td><td data-on="Framewraith" class="ours">8 GB, or 16 GB for games</td></tr>
+      <tr><th scope="row">Disk</th><td data-on="Windows 11">64 GB</td><td data-on="Fedora">15 GB</td><td data-on="Framewraith" class="ours">64 GB</td></tr>
+      <tr><th scope="row">TPM 2.0 chip</th><td data-on="Windows 11"><strong>Required</strong></td><td data-on="Fedora">Not required / supported</td><td data-on="Framewraith" class="ours">Not required / supported</td></tr>
+      <tr><th scope="row">Secure Boot</th><td data-on="Windows 11">The PC has to support it</td><td data-on="Fedora">Not required / supported</td><td data-on="Framewraith" class="ours">Not required / supported</td></tr>
+      <tr><th scope="row">Online account</th><td data-on="Windows 11">Microsoft account, for Home and personal Pro</td><td data-on="Fedora">None</td><td data-on="Framewraith" class="ours">None</td></tr>
+      <tr><th scope="row">Price</th><td data-on="Windows 11">Comes with the PC, or a license</td><td data-on="Fedora">Free</td><td data-on="Framewraith" class="ours">Free</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">These are the official minimums from <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">Microsoft</a>, <a href="https://docs.fedoraproject.org/en-US/fedora/latest/release-notes/hardware_overview/">Fedora</a> and <a href="https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/">Bazzite</a>. Framewraith is Bazzite underneath, and Bazzite is Fedora set up for games, so it asks for more. Bazzite lists 50 GB of disk. I list 64 to leave room for updates. It also needs UEFI, and an Nvidia card has to be GTX 16-series or newer. Fortnite asks for TPM 2.0 and Secure Boot, so turn both on if you play it. A minimum isn't what a system uses: <a href="#light">that's here</a>.</p></div>
 </section>
 
 <section id="look" class="look">
@@ -102,7 +114,7 @@
     <div class="lane new"><span>0.3 test build</span><b></b><strong>About 8 minutes</strong></div>
   </div>
   <div class="bracket proof"><img src="/img/installed.webp" width="920" height="660" alt="Framewraith is installed. Done in 8 minutes: preparing the disk 0:12, copying 3:25, setting up 2:21, apps and finishing 1:32" loading="lazy"></div>
-  <p class="small">Real screenshot from December 24, 2026. Same laptop, inside VMware Workstation. Your PC will be different. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
+  <p class="small">Real screenshot from December 24, 2026. Same laptop, inside VMware Workstation. That's a PC running inside another PC, with Windows and its Hyper-V layer still running underneath, <a href="https://knowledge.broadcom.com/external/article/417896/">which slows VMware down</a>. I expect a real PC to be faster, and the numbers go here once I've tested on one. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
 </section>
 
 <section id="switch" class="paths">
@@ -133,7 +145,7 @@
       <tr><th scope="row">Older PCs</th><td data-on="Windows 11">Needs a <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">TPM 2.0 chip</a> and a processor Microsoft supports.</td><td data-on="Framewraith" class="ours">No TPM needed. A 64-bit Intel or AMD processor and UEFI. Fortnite is the exception: it asks for TPM 2.0.</td></tr>
     </tbody>
   </table>
-  <p class="small">On paper, Windows 11 asks for 4 GB of memory and Framewraith for 8, the same as Bazzite. I haven't tested it with less yet. For games, plan on 16 GB with either one.</p>
+  <p class="small">For games, plan on 16 GB of memory with either one. Numbers from a real PC go here once I've tested on one.</p>
 </section>
 
 <section id="why" class="why">
@@ -142,10 +154,11 @@
     <thead><tr><th><span class="hide">Topic</span></th><th>Windows 11</th><th>Framewraith</th></tr></thead>
     <tbody>
       <tr><th scope="row">Signing in</th><td data-on="Windows 11">Home, and Pro for personal use, need internet and a <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">Microsoft account</a> during setup.</td><td data-on="Framewraith" class="ours">You pick a name and a password. They stay on your PC. No email address.</td></tr>
-      <tr><th scope="row">Ads</th><td data-on="Windows 11">The Start menu can suggest apps to you. You can <a href="https://www.windowscentral.com/software-apps/windows-11/how-to-disable-annoying-ads-on-windows-11">turn that off</a>, one setting at a time.</td><td data-on="Framewraith" class="ours">None in the menus or anywhere else in the system.</td></tr>
+      <tr><th scope="row">Ads</th><td data-on="Windows 11">Suggests apps and Microsoft's own services in <a href="https://helpdeskgeek.com/turn-off-ads-windows-11/">Start, the lock screen, File Explorer, Settings and Widgets</a>. You can turn most of it off, one setting at a time. Microsoft <a href="https://www.windowslatest.com/2026/03/22/microsoft-says-itll-make-windows-11-a-calmer-os-with-fewer-upsells-or-ads-in-the-start-menu-and-other-places/">said in March 2026</a> that it's cutting back.</td><td data-on="Framewraith" class="ours">None in the menus or anywhere else in the system. Nothing to turn off.</td></tr>
+      <tr><th scope="row">Search</th><td data-on="Windows 11">Outside Europe, web results in the taskbar search <a href="https://amkstation.com/switching-from-bing-to-google-search-in-windows-11/">come from Bing and can open in Edge</a>, even if you picked another browser.</td><td data-on="Framewraith" class="ours">The start menu searches your PC. Web searches happen in the browser and search engine you choose.</td></tr>
       <tr><th scope="row">Your data</th><td data-on="Windows 11">Microsoft counts some <a href="https://support.microsoft.com/en-us/windows/privacy/diagnostics-feedback-and-privacy-in-windows">diagnostic data</a> as required.</td><td data-on="Framewraith" class="ours">I don't collect anything about you. There's no server on my side to send it to.</td></tr>
       <tr><th scope="row">AI</th><td data-on="Windows 11">Comes with <a href="https://www.windowscentral.com/software-apps/windows-11/how-to-disable-windows-copilot-in-windows-11">Copilot</a>. You can remove the app, but AI tools stay in apps like Notepad and Paint.</td><td data-on="Framewraith" class="ours">No Copilot. No assistant of any kind, and the system never suggests one. Want one? You add it yourself.</td></tr>
-      <tr><th scope="row">Extra apps</th><td data-on="Windows 11">Comes with app shortcuts you didn't ask for.</td><td data-on="Framewraith" class="ours">No trial versions and no sponsored apps. Steam, a browser and the basics. You choose the rest.</td></tr>
+      <tr><th scope="row">Extra apps</th><td data-on="Windows 11">Comes with <a href="https://4sysops.com/archives/uninstall-microsoft-store-apps-with-group-policy-and-intune-in-windows-11-25h2/">Clipchamp, Solitaire, News, Teams, Xbox</a> and more. PC makers often add their own on top.</td><td data-on="Framewraith" class="ours">No trial versions and no sponsored apps. Steam, a browser and the basics. You choose the rest.</td></tr>
       <tr><th scope="row">Restarts</th><td data-on="Windows 11">Standard monthly updates <a href="https://support.microsoft.com/en-US/servicing/os/windows/2025/04/understanding-security-updates-that-get-installed-without-a-restart">need a restart</a> at least once a month.</td><td data-on="Framewraith" class="ours">Updates get ready in the background and wait. You restart when it suits you, and the version before stays on your disk.</td></tr>
       <tr><th scope="row">Price</th><td data-on="Windows 11">Paid for with your PC, or with a license.</td><td data-on="Framewraith" class="ours">Free, with no paid version.</td></tr>
     </tbody>
@@ -216,6 +229,7 @@
 <section id="faq" class="faq">
   <div class="section-head"><h2>Common questions</h2></div>
   <div class="qa">
+    <details><summary>What is this, in plain words?</summary><p>An operating system is what your PC runs before anything else: the desktop, the start menu, the files, the drivers. Windows is one. The one on a Mac is another. Framewraith is one too, built on Linux, which is free and made by people all over the world. You install it on a PC and use it like you use Windows today.</p></details>
     <details><summary>Do I need to know Linux?</summary><p>No. You use it with a mouse, like Windows. If you ever need a command, type <code>how</code> and ask in plain English.</p></details>
     <details><summary>Is it only for gamers?</summary><p>No. It's a full desktop for work, school, browsing and light video editing. The gaming parts stay out of your way if you don't use them, and Steam doesn't start by itself.</p></details>
     <details><summary>What does Linux do better than Windows?</summary><p>You're in charge of it. It won't restart on you, show you ads or ask you to sign in to an online account.</p><p>It also looks after your disk. The file system, called <a href="https://fedoramagazine.org/btrfs-coming-to-fedora-33">Btrfs</a>, checks your files every time it reads them, so it can tell when one went bad. It also compresses files to save space. It can't bring back a damaged file by itself, so keep a backup.</p><p>What Windows still does better is app support. More companies make their programs for it.</p></details>
@@ -226,7 +240,7 @@
     <details><summary>What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
     <details><summary>Can I run Windows programs?</summary><p>Many, but not all. Double-click an <code>.exe</code> and Framewraith offers the Linux version or runs it with Wine. If it has to be the real thing, you can run Windows in a virtual machine.</p></details>
     <details><summary>How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk, so you can go back to it from the startup menu.</p></details>
-    <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no subscription. The code is public.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no subscription, and no key to buy. Linux is free, and I'm not going to charge for something built on it. The code is public.</p></details>
     <details><summary>What if you stop working on it?</summary><p>Fair question, because this is one person's project. Your PC would keep working, but it would stop getting updates. Your files are normal files, so you can copy them to any other system. Framewraith is Bazzite underneath, and I plan to write and test the steps for moving a PC over to Bazzite before the final version.</p></details>
     <details><summary>Who checks that it's secure?</summary><p>Nobody outside the project has checked Framewraith itself. Most of the system comes from Fedora and Bazzite, which many more people work on and look at. My part is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so anyone can read it.</p></details>
     <details><summary>What's different from Bazzite?</summary><p>Framewraith is Bazzite with help for people leaving Windows. <a href="#bazzite">Here's when to pick which</a>.</p></details>
