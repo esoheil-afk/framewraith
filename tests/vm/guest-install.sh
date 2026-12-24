@@ -4,6 +4,9 @@
 exec > /dev/ttyS0 2>&1
 echo "TEST live-ready"
 sleep 100   # time for the desktop and the first window to appear in pictures
+# try.py sets this PC's clock 5 hours back, like a Windows PC in New York.
+echo "TEST first-clock $(timedatectl show -p Timezone --value) $(date)"
+journalctl -b -u switchkit-guess-zone.service --no-pager | tail -n 5
 # shellcheck source=/dev/null
 source /switchkit-payload/info
 cat /switchkit-payload/info

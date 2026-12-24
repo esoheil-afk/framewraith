@@ -49,7 +49,9 @@ class Machine:
                 "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
         if iso:
             args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
-                     "-device", "ide-cd,drive=cd0,bootindex=1"]
+                     "-device", "ide-cd,drive=cd0,bootindex=1",
+                     # Windows PCs keep local time in the PC's clock. This is New York in winter.
+                     "-rtc", "base=" + time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 5 * 3600))]
         args += credential("systemd.extra-unit.sktest.service", UNIT % script)
         args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
         self.process = subprocess.Popen(args)

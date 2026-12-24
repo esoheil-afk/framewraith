@@ -135,5 +135,5 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 |---|---|
 | Ready VMware folder | Opens in VMware Workstation with the right settings, and starts to the live desktop. Didn't need the "Upgrade" VMware offers |
 | Black screen to the live desktop | About 1 minute |
-| Clock on the live desktop, before the installer opens | Right to the second, but in universal time. Expected: nothing on a PC says which time zone it's in |
+| Clock on the live desktop, before the installer opens | Right to the second, but in universal time. For the next build, it works out the hours from the PC's own clock and the internet time, without looking up where you are |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |

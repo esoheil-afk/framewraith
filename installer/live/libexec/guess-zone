@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Sets the live desktop's clock from the PC's own clock. Asks nobody where you are.
+
+Windows PCs and VMware keep local time in the PC's clock. Once the exact time
+arrives from the internet, the difference between the two says how many hours
+this place is from universal time. That gives the right time on the clock, not
+the city: the zone it picks is only the best known one with that difference.
+
+Leaves the clock alone when the difference makes no sense, when there is none
+(Linux and Macs keep universal time there), or when a zone was already set.
+"--again" replaces a zone that was set.
+"""
+import datetime
+import re
+import subprocess
+import sys
+import time
+import zoneinfo
+
+ZONES = "/usr/share/zoneinfo/zone.tab"
+WELL_KNOWN = """America/New_York America/Chicago America/Denver America/Los_Angeles America/Anchorage
+Pacific/Honolulu America/Halifax America/Sao_Paulo Europe/London Europe/Berlin Europe/Athens Europe/Moscow
+Asia/Tehran Asia/Dubai Asia/Karachi Asia/Kolkata Asia/Dhaka Asia/Bangkok Asia/Shanghai Asia/Tokyo
+Australia/Sydney Pacific/Auckland""".split()
+
+
+def difference(kernel_log, uptime, now):
+    """Seconds between the PC's clock and universal time, or None.
+
+    The kernel notes what the PC's clock said when it started. Reading the clock
+    later doesn't work, because the exact time is written back to it."""
+    found = re.search(r"^\[\s*([\d.]+)\].*setting system clock to .*\((\d+)\)", kernel_log, re.M)
+    if not found:
+        return None
+    off = int(found[2]) - float(found[1]) + uptime - now
+    rounded = round(off / 900) * 900   # zones differ by quarter hours
+    if abs(off - rounded) > 240 or not -12 * 3600 <= rounded <= 14 * 3600:
+        return None   # this clock is just wrong
+    return rounded
+
+
+def zone_for(seconds, now):
+    if not seconds:
+        return "UTC"
+    with open(ZONES, encoding="utf-8") as f:
+        every = sorted(line.split("\t")[2].strip() for line in f if not line.startswith("#"))
+    moment = datetime.datetime.fromtimestamp(now, datetime.timezone.utc)
+    for zone in WELL_KNOWN + every:
+        if moment.astimezone(zoneinfo.ZoneInfo(zone)).utcoffset().total_seconds() == seconds:
+            return zone
+    return None
+
+
+def output(*command):
+    return subprocess.run(command, check=True, text=True, capture_output=True).stdout
+
+
+def main():
+    again = "--again" in sys.argv
+    subprocess.run(["systemctl", "start", "chronyd"], check=True)
+    # Up to 10 minutes, so there's time to join a Wi-Fi network.
+    if subprocess.run(["chronyc", "-n", "waitsync", "300", "0", "0", "2"], stdout=subprocess.DEVNULL, check=False).returncode:
+        sys.exit("No time from the internet. The clock stays as it is.")
+    output("chronyc", "makestep")
+    now = time.time()
+    seconds = difference(output("dmesg"), time.monotonic(), now)
+    if seconds is None:
+        sys.exit("The PC's clock doesn't say which zone this is.")
+    zone = zone_for(seconds, now)
+    print(f"The PC's clock is {seconds / 3600:+g} hours from universal time: {zone}", flush=True)
+    current = output("timedatectl", "show", "-p", "Timezone", "--value").strip()
+    if zone and (again or current in ("", "UTC", "Etc/UTC")):
+        subprocess.run(["/usr/libexec/switchkit-live/set-zone", zone], check=True)
+
+
+if __name__ == "__main__":
+    main()

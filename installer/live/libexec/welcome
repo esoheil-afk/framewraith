@@ -45,12 +45,12 @@ def zones():
 
 
 def clock_row():
-    """Nothing on a PC says which time zone it is in, and looking it up online
-    without asking isn't our style. So people who only look around can pick it."""
+    """guess-zone goes by the PC's own clock, which isn't always right, and looking
+    it up online without asking isn't our style. So people can also pick it."""
     known = zones()
     row = Gtk.Box(spacing=12)
     row.append(label("Clock on this desktop. Installing sets it for you.", "small"))
-    picker = Gtk.DropDown.new_from_strings(["Universal time (UTC)", *known])
+    picker = Gtk.DropDown.new_from_strings(["Automatic", *known])
     picker.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
     picker.set_enable_search(True)
     picker.set_search_match_mode(Gtk.StringFilterMatchMode.SUBSTRING)
@@ -58,8 +58,9 @@ def clock_row():
     picker.set_halign(Gtk.Align.END)
 
     def picked(*_):
-        zone = known.get(picker.get_selected_item().get_string(), "UTC")
-        subprocess.Popen(["sudo", "-n", "/usr/libexec/switchkit-live/set-zone", zone])
+        zone = known.get(picker.get_selected_item().get_string())
+        command = ["set-zone", zone] if zone else ["guess-zone", "--again"]
+        subprocess.Popen(["sudo", "-n", f"/usr/libexec/switchkit-live/{command[0]}", command[1]])
     picker.connect("notify::selected", picked)
     row.append(picker)
     return row

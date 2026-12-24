@@ -53,7 +53,17 @@ ExecStart=/usr/libexec/switchkit-live/watch-installer
 [Install]
 WantedBy=multi-user.target
 UNIT
-systemctl enable switchkit-watch-installer.service
+# Before that, it goes by the PC's own clock.
+cat > /usr/lib/systemd/system/switchkit-guess-zone.service <<'UNIT'
+[Unit]
+Description=Set the live desktop's clock from the PC's clock
+[Service]
+ExecStart=/usr/libexec/switchkit-live/guess-zone
+[Install]
+WantedBy=multi-user.target
+UNIT
+command -v chronyc dmesg
+systemctl enable switchkit-watch-installer.service switchkit-guess-zone.service
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version

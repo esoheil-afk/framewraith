@@ -318,5 +318,30 @@ class AppFolder(unittest.TestCase):
             self.assertNotRegex(top, "(?i)claude|chatgpt")
 
 
+
+class GuessZone(unittest.TestCase):
+    """The live desktop's clock, from the PC's own clock."""
+    zone = load("guess_zone", ROOT / "installer/live/libexec/guess-zone")
+    DECEMBER, JULY = 1798124400, 1814371200
+
+    def guess(self, hours, now=DECEMBER, wrong_by=0):
+        clock = int(now - 180 + 2 + hours * 3600 + wrong_by)
+        log = f"[    0.10] x\n[    2.000000] rtc_cmos 00:01: setting system clock to 2026-12-24T10:00:00 UTC ({clock})\n"
+        seconds = self.zone.difference(log, 180, now)
+        return None if seconds is None else self.zone.zone_for(seconds, now)
+
+    def test_right_hour(self):
+        for hours, now, zone in [(-5, self.DECEMBER, "America/New_York"), (-4, self.JULY, "America/New_York"),
+                                 (-6, self.DECEMBER, "America/Chicago"), (3.5, self.DECEMBER, "Asia/Tehran"),
+                                 (5.75, self.DECEMBER, "Asia/Kathmandu"), (0, self.DECEMBER, "UTC")]:
+            self.assertEqual(self.guess(hours, now), zone)
+
+    def test_a_slightly_wrong_clock_is_fine_but_a_broken_one_is_not(self):
+        self.assertEqual(self.guess(-5, wrong_by=150), "America/New_York")
+        self.assertIsNone(self.guess(-5, wrong_by=420))
+        self.assertIsNone(self.guess(-24 * 400))
+        self.assertIsNone(self.zone.difference("nothing here", 180, self.DECEMBER))
+
+
 if __name__ == "__main__":
     unittest.main()
