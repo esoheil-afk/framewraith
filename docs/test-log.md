@@ -138,4 +138,8 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Clock on the live desktop, before the installer opens | Right to the second, but in universal time. For the next build, it works out the hours from the PC's own clock and the internet time, without looking up where you are |
 | Clock after the installer opens | 5 hours back (05:14 at 10:14 AM), with the right zone, New York. Fedora's installer replaces the exact time with the PC's own clock, which VMware and Windows keep in local time. Fixed in Fedora's newest code but not in a release. Same fix added to ours, for the next build |
 | Opening the installer | About 50 seconds with nothing on the screen. For the next build, the window stays open and says it's opening, and Firefox is read from the ISO ahead of time. How much faster that makes it isn't measured yet |
+| Install time | About 7 minutes by the laptop's clock (10:18:44 to 10:25:41), against 12 for build 2 and 1 hour 30 for 0.2. The installer said 7:30 in all: disk 0:12, copy 3:25 (13 GB, 63 MB a second), setup 2:21, apps 1:32 |
+| Clock speed during the install | The virtual machine's clock gained about 35 seconds in 7 minutes. Likely the same bug: after the installer put it 5 hours back, the time service slowly speeds it up to catch up. That also explains 7:30 against 7. To check with the clock fix in |
+| Time left | Too long early on: 13 minutes at 5% and 9 at 16%, when about 6:20 and 5:20 were left. Close from the middle on. To tune: it trusts the slow start of the copy too much |
+| Details list and finish page | Both work, and Sam likes the list |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |
