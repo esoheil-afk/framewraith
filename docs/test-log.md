@@ -211,3 +211,5 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows). Started from the
 | Name | "Version 0.4 (12242026), live" in the panel. Same as the file |
 | Clock | Right. 16:20:15, the same second as Windows, and the date is right. It was wrong in 0.2.2 and 0.3 |
 | Memory, live desktop | 1.64 GB of 11.7 |
+| Opening the installer | A few seconds. The window dims and the button says it's opening. In 0.3 it took about 50 seconds with nothing on the screen |
+| Welcome window while the installer opens | Gets wider, because the button's new text is longer. Looks only. Fixed in the code for the next build |

@@ -81,9 +81,11 @@ def preload():
 
 
 class First(Adw.Application):
-    def wait_for_installer(self, button, box):
+    def wait_for_installer(self, button, box, note):
         """Without this, nothing shows for most of a minute and it looks broken."""
-        button.set_label("Opening the installer. This can take a minute.")
+        # Keep the button's text short: a long one makes the whole window wider.
+        button.set_label("Opening...")
+        note.set_label("Opening the installer. This can take a minute. Your disk hasn't been touched.")
         box.set_sensitive(False)
         self.waited = 0
 
@@ -111,7 +113,8 @@ class First(Adw.Application):
         logo.set_halign(Gtk.Align.START)
         box.append(logo)
         box.append(label(f"Welcome to {distro}", "title"))
-        box.append(label("It's running from the ISO. Nothing has been installed, and your disk hasn't been touched.", "note"))
+        note = label("It's running from the ISO. Nothing has been installed, and your disk hasn't been touched.", "note")
+        box.append(note)
         box.append(label("Installing lets you choose the disk, and you confirm before anything is erased. "
                          "Games and speed are better once it's installed.", "text"))
 
@@ -124,7 +127,7 @@ class First(Adw.Application):
                 if command:
                     subprocess.Popen(command, start_new_session=True)
                 if command == ["liveinst"]:
-                    self.wait_for_installer(out, box)
+                    self.wait_for_installer(out, box, note)
                 else:
                     self.quit()
             out.connect("clicked", clicked)
