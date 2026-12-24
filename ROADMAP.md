@@ -122,6 +122,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
 - [ ] Updates easy to find: its own line in the Welcome window's list on the left. It opens the real Updates window, with progress bars and no terminal (that part is in the code, not tested yet)
 - [ ] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
+- [ ] Password managers on the Apps page: 1Password (Sam uses it) and Bitwarden, next to KeePassXC. Say plainly that the 1Password app from Flathub unlocks separately from its browser extension
 - [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
