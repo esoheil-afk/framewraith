@@ -25,7 +25,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           source tests/vm/iso.env
-          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "$ISO" --dir /mnt/try
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?name=$ISO" --jq ".artifacts[0].id")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/mnt/try/$ISO"
       - name: Install it and start it
         timeout-minutes: 75
         run: python3 tests/vm/try.py /mnt/try/*.iso /mnt/try/disk.qcow2 results

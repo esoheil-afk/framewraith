@@ -164,7 +164,7 @@ Sam approved the look of 0.3 test build 4 from pictures: a new Welcome window, "
 
 ## 0.3 test build 4, automatic test, December 24
 
-Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed. The ISO has the same file name as build 3, so go by the checksum: `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea`. Sam found that confusing, and it was. Starting with build 05, the number is in the file name, the startup menu and the Welcome window, and a number can't be used twice.
+Actions run 51632938627, commit 40b06c5, in a virtual machine on GitHub. Passed. The ISO first had the same file name as build 3. There's now a copy called `framewraith-0.3-build04.iso`. Checksum: `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea`. Sam found that confusing, and it was. Starting with build 05, the number is in the file name, the startup menu and the Welcome window, and a number can't be used twice.
 
 | Check | Result |
 |---|---|

@@ -66,7 +66,18 @@ The Code link opens the project exactly as it was for that build.
 | 0.3 build 03 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
 | 0.3 build 04 | `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea` |
 
-Builds 01 and 02 have the same file name, and so do 03 and 04, because it only had the date. Go by the checksum. From build 05 on, the number is in the name.
+## Test downloads
+
+For testing only. You need to be signed in to GitHub, and it deletes them on March 24, 2027.
+
+| Build | File |
+|---|---|
+| 0.3 build 01 | [framewraith-0.3-build01.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791218067) |
+| 0.3 build 02 | [framewraith-0.3-build02.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17790268656) |
+| 0.3 build 03 | [framewraith-0.3-build03.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791790307) |
+| 0.3 build 04 | [framewraith-0.3-build04.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51641971216/artifacts/17791307228) |
+
+These are exact copies with the right names, so the checksums above still match. The first ones only had a date in the name: 01 and 02 were both `framewraith-0.3-2026.12.23.iso`, and 03 and 04 were both `framewraith-0.3-2026.12.24.iso`. From build 05 on, the name is right from the start.
 
 ## Lessons, also for the next project
 
@@ -87,4 +98,4 @@ Builds 01 and 02 have the same file name, and so do 03 and 04, because it only h
 
 1. Raise `TEST_BUILD` in `distro.env`.
 2. Add its row to the table above. The build stops if the row is missing or the number was used.
-3. After the test, write down the result, the checksum, what worked and what didn't.
+3. After the test, write down the result, the checksum, the download link, what worked and what didn't.
