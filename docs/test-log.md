@@ -231,3 +231,7 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Processor heat in the panel | Missing. 0.3 had its own Heat line, which said "hidden in a virtual machine". The new panel puts heat next to the processor's load and leaves it out when there's no sensor, so it looks like it was removed. Sam noticed. Own line again in 0.5 |
 | Installing an app from Welcome (Zoom) | Works with one click. The button changes from Install to Open, and Zoom shows up in the start menu marked "New!". Free space went from 65.6 to 64.4 GB |
 | Start menu over another window | Too see-through. The text behind it mixes with the menu's own small text |
+| Opening Zoom | Works. Version 7.2.5 opens to its sign-in page. In 0.3 the icon opened as a text file. Not signed in, no meeting tried |
+| Memory with Zoom and Welcome open | 2.72 GB of 11.7 |
+| Welcome, Games page | Opens. Starting Steam at login is off, as it should be |
+| Zoom's AI panel | Zoom shows its own AI panel when it opens. It's part of Zoom, not Framewraith. The Zoom card should say so, for 0.5 |
