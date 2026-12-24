@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framewraith history: every version and why it changed</title>
+<meta name="description" content="What each Framewraith version fixed, what went wrong along the way, and what's being tested now.">
+<meta property="og:title" content="Framewraith history">
+<meta property="og:description" content="What each version fixed, and what went wrong along the way.">
+<meta property="og:image" content="https://framewraith.com/img/share.jpg">
+<meta property="og:url" content="https://framewraith.com/history">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/history">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+</header>
+
+<main id="main" class="doc" tabindex="-1">
+<section>
+  <h1>How it got here</h1>
+  <p class="lead">Every version, what went wrong, and what changed because of it.</p>
+  <p>The versions you can download have short numbers, like 0.2 and 0.3. On the way to each one I make test builds, find what's broken and fix it. Those have their own numbers.</p>
+</section>
+<section>
+  <h2>0.3, being tested now</h2>
+  <p>Not out yet. It took four test builds so far:</p>
+  <ul>
+    <li><strong>Build 01</strong> tried a new way to install. It copies a ready system to your disk instead of putting it together piece by piece. Only an automatic test ran it.</li>
+    <li><strong>Build 02</strong> was the first one I installed myself. It took about 12 minutes, down from an hour and a half. But the clock jumped 5 hours during the install, and a black screen gave no sign of life.</li>
+    <li><strong>Build 03</strong> added a progress bar and the time left, and installed in about 7 minutes. After the first start, it's up in 27 seconds. The clock was still wrong once the installer opened, and some app icons opened as text.</li>
+    <li><strong>Build 04</strong> fixes the clock and the icons. It adds a new welcome window, wallpapers for gaming and work, a lockdown button and file backup. It passed the automatic test, and I'm trying it now.</li>
+  </ul>
+  <p>If build 04 holds up, it becomes the 0.3 beta. If it doesn't, there will be a build 05.</p>
+</section>
+<section>
+  <h2>0.2, December 23, 2026</h2>
+  <p>The first one anyone could download, and <a href="/download">still the one you get today</a>.</p>
+  <ul>
+    <li><strong>What worked:</strong> it starts, installs, and all three desktop styles work.</li>
+    <li><strong>What didn't:</strong> the install took about an hour and a half and looked stuck. It restarted by itself once, and some windows still said Bazzite.</li>
+  </ul>
+</section>
+<section>
+  <h2>0.1, December 22, 2026</h2>
+  <p>The first draft. It proved the idea could be built. I never put it out.</p>
+</section>
+<section>
+  <h2>Want the details?</h2>
+  <p>GitHub has <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/builds.md">every build</a>, including the ones that failed, and the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">full test log</a>.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+</body>
+</html>
