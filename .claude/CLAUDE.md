@@ -24,9 +24,10 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - **Work on 0.3 happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.2. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves 0.3.
 - A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 40 minutes in all). It is never published.
 - The download is still 0.2. The owner tested it in VMware: works, but installs in about 1 hour 30.
-- 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner installed it in VMware in about 12 minutes, against 1 hour 30 for 0.2, and accepts that. First start and the rest of his findings are still to come.
+- 0.3 test build 2 (Actions run 51439528886, commit d0ef99b) passed the automatic test. The owner installed it in VMware in about 12 minutes, against 1 hour 30 for 0.2, and accepts that. First start: 1 min 56 s from Linux starting, no extra restart. He likes it and wants to publish 0.3.
 - After that build, on `next` but in no ISO yet: dark installer bar, Copilot and "no account" slides, Welcome window icon, Fedora's install counter and Firefox reports off. None of it has been seen running.
-- "Before the next test ISO" in ROADMAP.md is written too, and in no build yet. Next: the owner's findings from build 2, then one build with everything (`[iso]`).
+- Test build 3 (`[iso]`, evening of December 23) holds everything under "Before the next test ISO" plus his findings. Next: check its pictures, then the owner tests it.
+- Never publish a test ISO file as it is: PCs installed from one update from the `test` image. Publishing means merging `next` into `main` and building there.
 - Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
 - Publish only after the owner says so. Tell him the ISO size and storage cost first if it goes over 10 GB. The publish code that removes the old ISO first hasn't run for real yet, so watch it.
 - `AUTO_RELEASE` in `distro.env` stays "no" until the owner has approved an install. Then "yes" turns on the monthly ISO.

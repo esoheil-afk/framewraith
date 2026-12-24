@@ -82,13 +82,16 @@ Still no person. The test skips the installer's own pages, so clicking through t
 
 ## 0.3 test build 2, VMware Workstation Pro 26H2, December 23, 2026
 
-Tested by Sam on the same laptop as 0.2. The install is done. The first start is still to come.
+Tested by Sam on the same laptop as 0.2. The install and the first start are done.
 
 | Check | 0.2 | 0.3 test build 2 |
 |---|---|---|
 | Copying the system | 45 minutes | About 5 minutes (12.9 of 13.0 GB after 4 minutes 55 seconds) |
 | Whole install | About 1 hour 30 minutes | About 12 minutes (started at 9:32 PM, finished page on screen at 9:44 PM) |
-| Restart to login screen | About 4 minutes | Not timed. Black "Booting" screen at 9:53 PM, login screen by 9:55 PM. Sam: a lot faster than 0.2 |
+| Restart to login screen | About 4 minutes | 1 minute 56 seconds from the moment Linux starts (`systemd-analyze`: kernel 20 s, initrd 6 s, the rest 1 min 30 s). The black "Booting" screen before that wasn't timed. Sam: a lot faster than 0.2 |
+| Extra restart on the first start | Yes | None (`journalctl --list-boots` shows one start) |
+| Steam opens by itself | Not checked | No sign of it in the photos after login |
+| Welcome window | "Bazzite Portal" | Our own. Sam: the menu looks great |
 | Clock on the installed system | Not checked | Right: 9:55 PM, December 23 |
 
 What he said: the ISO starts much faster, the loading message shows up, and the logo and icons are right. The bright green bar on top of the installer hides the logo.
@@ -102,3 +105,5 @@ He called the install time acceptable, and a significant improvement.
 | 3 | The last page says "Successfully installed" and "Reboot", with no time | Replaced with "Done in 12 minutes" and "Restart now" |
 | 4 | The date on the taskbar is day first (24 12 2026). Sam wants 12/24/2026, and 24-hour time is fine | US systems show month first, with 24-hour time |
 | 5 | "Booting Framewraith 0.3 (ostree:0)" on a black screen tells a new user nothing. Sam asked for a progress bar | A message there, a real progress bar on the logo screen right after, and a smaller startup file |
+| 6 | The terminal is see-through, so the text of the window behind it mixes with the commands | Solid background |
+| 7 | The Welcome window still has the generic yellow icon on the taskbar and title bar | Already changed after build 2, to check in build 3 |

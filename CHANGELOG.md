@@ -10,7 +10,10 @@
 - "Get your Windows apps" folder: double-click to install Discord, Zoom, Chrome and more
 - No AI unless you ask: Firefox's AI features are off, Claude and ChatGPT sit in their own folder, and a build stops if an AI app gets in
 - Updates window with a "go back" choice, and a button that adds Windows to the startup menu
-- Clock with seconds
+- Clock with seconds, 24-hour time and month-first dates in the US
+- Live desktop follows your time zone during the install
+- One clear time left for the whole install, a step list, and "Done in 12 minutes" at the end
+- A message on the black "Booting" screen and a progress bar on the loading screen
 - Own Welcome window, login screen and settings, without Bazzite's name in the way
 - Nothing reports in: Fedora's weekly install counter and Firefox's usage reports are off
 - Every ISO now gets installed and started in a virtual machine automatically before anyone downloads it

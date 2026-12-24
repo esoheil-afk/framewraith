@@ -133,6 +133,10 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
 fi
 
+# The terminal let the window behind it show through, which made it hard to read.
+grep -rn '^Opacity=' /usr/share/konsole /etc/xdg/konsolerc || true
+find /usr/share/konsole -name '*.colorscheme' -exec sed -i 's/^Opacity=.*/Opacity=1/' {} +
+
 update-desktop-database /usr/share/applications || true
 
 # --- Checks: fail the build here, not on someone's PC -----------------------

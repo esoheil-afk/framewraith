@@ -10,6 +10,8 @@ cat /proc/cmdline
 cat /boot/grub2/custom.cfg
 grep -n 'custom.cfg\|load_video' /boot/grub2/grub.cfg
 timedatectl show -p Timezone
+cat /etc/adjtime
+grep -rn '^Opacity=' /usr/share/konsole | head
 head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce
