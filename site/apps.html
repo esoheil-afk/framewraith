@@ -29,7 +29,7 @@
 <section>
   <h1>Will your apps work?</h1>
   <p class="lead">Not every Windows app has a match on Linux, and some matches are weaker than the original. If one you can't live without says "Not really", keep Windows for it.</p>
-  <p class="find"><label for="find">Find an app or game</label><input id="find" type="search" autocomplete="off" placeholder="Try Roblox or Word"></p>
+  <p class="find"><label for="find">Find an app or game</label><input id="find" type="search" autocomplete="off" placeholder="Try GTA 5, COD or Discord"></p>
   <p id="none" role="status" hidden>Not on my list. Try <a href="https://www.protondb.com">ProtonDB</a> for a game or the <a href="https://appdb.winehq.org">Wine database</a> for a program.</p>
 </section>
 <section>
@@ -37,15 +37,15 @@
   <table class="apps">
     <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Steam games</th><td>Steam, already installed</td><td><strong class="ok">Works</strong> Many Windows games run through Proton. Check yours on <a href="https://www.protondb.com">ProtonDB</a>.</td></tr>
-      <tr><th scope="row">Epic Games and GOG</th><td>Heroic Games Launcher</td><td><strong class="some">With limits</strong> It signs in to your Epic and GOG libraries. Not every game runs.</td></tr>
-      <tr><th scope="row">Fortnite</th><td>In beta on Linux since December 2026</td><td><strong class="some">With limits</strong> <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">It needs</a> Secure Boot, TPM 2.0 and IOMMU turned on. Bazzite is supported. I haven't tested it on Framewraith yet.</td></tr>
-      <tr><th scope="row">Minecraft</th><td>Same game (Java Edition)</td><td><strong class="some">With limits</strong> Java Edition has a Linux version. Bedrock Edition doesn't.</td></tr>
+      <tr data-also="valve proton"><th scope="row">Steam games</th><td>Steam, already installed</td><td><strong class="ok">Works</strong> Many Windows games run through Proton. Check yours on <a href="https://www.protondb.com">ProtonDB</a>.</td></tr>
+      <tr data-also="egs"><th scope="row">Epic Games and GOG</th><td>Heroic Games Launcher</td><td><strong class="some">With limits</strong> It signs in to your Epic and GOG libraries. Not every game runs.</td></tr>
+      <tr data-also="fn"><th scope="row">Fortnite</th><td>In beta on Linux since December 2026</td><td><strong class="some">With limits</strong> <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">It needs</a> Secure Boot, TPM 2.0 and IOMMU turned on. Bazzite is supported. I haven't tested it on Framewraith yet.</td></tr>
+      <tr data-also="mc bedrock java"><th scope="row">Minecraft</th><td>Same game (Java Edition)</td><td><strong class="some">With limits</strong> Java Edition has a Linux version. Bedrock Edition doesn't.</td></tr>
       <tr><th scope="row">Roblox</th><td>Sober, made by other people</td><td><strong class="some">With limits</strong> <a href="https://www.omgubuntu.co.uk/2026/10/play-roblox-linux-sober">Roblox doesn't support Linux</a>. Sober runs it anyway, but it's unofficial and can stop working after an update.</td></tr>
-      <tr><th scope="row">GTA V</th><td>Steam</td><td><strong class="some">With limits</strong> Story mode works. <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-online-is-no-longer-compatible-with-steam-deck-thanks-to-its-new-anti-cheat-software-despite-battleye-having-an-opt-in-system-for-this-sort-of-thing">GTA Online blocks Linux</a>.</td></tr>
-      <tr><th scope="row">Xbox Game Pass</th><td>Streaming in the browser</td><td><strong class="some">With limits</strong> Microsoft has no app for Linux. <a href="https://www.windowscentral.com/gaming/pc-gaming/xbox-game-pass-on-linux-xodus-nexus-just-made-it-happen-and-it-works-way-better-than-you-think">Xodus Nexus</a>, a new project by other people, can run some games on the PC itself.</td></tr>
-      <tr><th scope="row">Valorant, Call of Duty, Battlefield 6</th><td>None</td><td><strong class="no">Not really</strong> Their anti-cheat blocks Linux. <a href="https://areweanticheatyet.com">Look up other online games</a>.</td></tr>
-      <tr><th scope="row">MSI Afterburner overlay</th><td>MangoHud, built in</td><td><strong class="ok">Works</strong> Shows frame rate and temperatures in games.</td></tr>
+      <tr data-also="gta 5 gta5 gtav gta online grand theft auto"><th scope="row">GTA V</th><td>Steam</td><td><strong class="some">With limits</strong> Story mode works. <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-online-is-no-longer-compatible-with-steam-deck-thanks-to-its-new-anti-cheat-software-despite-battleye-having-an-opt-in-system-for-this-sort-of-thing">GTA Online blocks Linux</a>.</td></tr>
+      <tr data-also="gamepass pc game pass"><th scope="row">Xbox Game Pass</th><td>Streaming in the browser</td><td><strong class="some">With limits</strong> Microsoft has no app for Linux. <a href="https://www.windowscentral.com/gaming/pc-gaming/xbox-game-pass-on-linux-xodus-nexus-just-made-it-happen-and-it-works-way-better-than-you-think">Xodus Nexus</a>, a new project by other people, can run some games on the PC itself.</td></tr>
+      <tr data-also="cod warzone black ops modern warfare bf6 bf 6"><th scope="row">Valorant, Call of Duty, Battlefield 6</th><td>None</td><td><strong class="no">Not really</strong> Their anti-cheat blocks Linux. <a href="https://areweanticheatyet.com">Look up other online games</a>.</td></tr>
+      <tr data-also="fps frame rate rivatuner"><th scope="row">MSI Afterburner overlay</th><td>MangoHud, built in</td><td><strong class="ok">Works</strong> Shows frame rate and temperatures in games.</td></tr>
     </tbody>
   </table>
 </section>
@@ -54,11 +54,11 @@
   <table class="apps">
     <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Word, Excel, PowerPoint</th><td>ONLYOFFICE or LibreOffice</td><td><strong class="some">With limits</strong> Both open and save Office files. Macros and complicated layouts can come out different. <a href="https://learn.microsoft.com/en-us/answers/questions/5191593/office-365-on-linux-is-possible">Microsoft has no Linux version</a>, but Office in the browser works.</td></tr>
-      <tr><th scope="row">Outlook</th><td>Thunderbird, or Outlook in the browser</td><td><strong class="some">With limits</strong> Some work accounts only allow Microsoft's own apps. Ask your IT team.</td></tr>
-      <tr><th scope="row">Microsoft Teams</th><td>Teams in the browser</td><td><strong class="ok">Works</strong> Same account, no app to install.</td></tr>
+      <tr data-also="microsoft office ms office 365 m365 ppt"><th scope="row">Word, Excel, PowerPoint</th><td>ONLYOFFICE or LibreOffice</td><td><strong class="some">With limits</strong> Both open and save Office files. Macros and complicated layouts can come out different. <a href="https://learn.microsoft.com/en-us/answers/questions/5191593/office-365-on-linux-is-possible">Microsoft has no Linux version</a>, but Office in the browser works.</td></tr>
+      <tr data-also="email mail"><th scope="row">Outlook</th><td>Thunderbird, or Outlook in the browser</td><td><strong class="some">With limits</strong> Some work accounts only allow Microsoft's own apps. Ask your IT team.</td></tr>
+      <tr data-also="ms teams"><th scope="row">Microsoft Teams</th><td>Teams in the browser</td><td><strong class="ok">Works</strong> Same account, no app to install.</td></tr>
       <tr><th scope="row">Zoom, Slack</th><td>Same apps</td><td><strong class="ok">Works</strong> Both have a Linux version.</td></tr>
-      <tr><th scope="row">OneDrive, Google Drive</th><td>Both in the browser</td><td><strong class="some">With limits</strong> Nothing keeps a folder in sync out of the box yet.</td></tr>
+      <tr data-also="gdrive"><th scope="row">OneDrive, Google Drive</th><td>Both in the browser</td><td><strong class="some">With limits</strong> Nothing keeps a folder in sync out of the box yet.</td></tr>
     </tbody>
   </table>
 </section>
@@ -67,8 +67,8 @@
   <table class="apps">
     <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Photoshop</th><td>GIMP, or Krita for painting</td><td><strong class="no">Not really</strong> They're good, but they aren't Photoshop, and layered files don't always open right. <a href="https://helpx.adobe.com/creative-cloud/system-requirements.html">Adobe supports Windows and Mac only</a>.</td></tr>
-      <tr><th scope="row">OBS Studio, VLC</th><td>Same apps</td><td><strong class="ok">Works</strong> Both have a Linux version.</td></tr>
+      <tr data-also="adobe ps"><th scope="row">Photoshop</th><td>GIMP, or Krita for painting</td><td><strong class="no">Not really</strong> They're good, but they aren't Photoshop, and layered files don't always open right. <a href="https://helpx.adobe.com/creative-cloud/system-requirements.html">Adobe supports Windows and Mac only</a>.</td></tr>
+      <tr data-also="streaming video player"><th scope="row">OBS Studio, VLC</th><td>Same apps</td><td><strong class="ok">Works</strong> Both have a Linux version.</td></tr>
     </tbody>
   </table>
 </section>
@@ -77,13 +77,13 @@
   <table class="apps">
     <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Chrome, Firefox, Brave</th><td>Same apps</td><td><strong class="ok">Works</strong> Sign in and your bookmarks come back.</td></tr>
+      <tr data-also="browser"><th scope="row">Chrome, Firefox, Brave</th><td>Same apps</td><td><strong class="ok">Works</strong> Sign in and your bookmarks come back.</td></tr>
       <tr><th scope="row">Discord, Spotify, Telegram</th><td>Same apps</td><td><strong class="ok">Works</strong> All three have a Linux version.</td></tr>
       <tr><th scope="row">WhatsApp</th><td>WhatsApp in the browser</td><td><strong class="ok">Works</strong> Link it with your phone, like on Windows.</td></tr>
       <tr><th scope="row">Printers</th><td>Built in</td><td><strong class="some">With limits</strong> Printers with AirPrint usually work without a driver. <a href="https://openprinting.github.io/printers/">See if yours is on the list</a>.</td></tr>
       <tr><th scope="row">VPN</th><td>Proton VPN, or your VPN's own app</td><td><strong class="some">With limits</strong> Several big ones have a Linux app. For a work VPN, ask your IT team.</td></tr>
       <tr><th scope="row">File Explorer</th><td>Dolphin, already installed</td><td><strong class="ok">Works</strong> Tabs, split view and network folders.</td></tr>
-      <tr><th scope="row">7-Zip, WinRAR</th><td>Ark, already installed</td><td><strong class="ok">Works</strong> Opens zip, 7z and rar files.</td></tr>
+      <tr data-also="7zip zip rar"><th scope="row">7-Zip, WinRAR</th><td>Ark, already installed</td><td><strong class="ok">Works</strong> Opens zip, 7z and rar files.</td></tr>
     </tbody>
   </table>
 </section>
@@ -92,10 +92,10 @@
   <table class="apps">
     <thead><tr><th scope="col">On Windows</th><th scope="col">On Framewraith</th><th scope="col">How well</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Task Manager, CPU-Z</th><td>Mission Center and CPU-X</td><td><strong class="ok">Works</strong> The same kind of details, made for Linux.</td></tr>
+      <tr data-also="cpuz"><th scope="row">Task Manager, CPU-Z</th><td>Mission Center and CPU-X</td><td><strong class="ok">Works</strong> The same kind of details, made for Linux.</td></tr>
       <tr><th scope="row">HWiNFO</th><td>Mission Center</td><td><strong class="some">With limits</strong> Fewer sensors. HWiNFO reads them through a Windows driver, so it can't work here.</td></tr>
-      <tr><th scope="row">RGB software</th><td>OpenRGB</td><td><strong class="some">With limits</strong> Controls many brands, not all. <a href="https://openrgb.org">Check your parts</a>.</td></tr>
-      <tr><th scope="row">Hyper-V, VMware Workstation</th><td>KVM, built in</td><td><strong class="ok">Works</strong> Also the way to run real Windows for the one program you can't replace.</td></tr>
+      <tr data-also="icue corsair razer synapse lighting"><th scope="row">RGB software</th><td>OpenRGB</td><td><strong class="some">With limits</strong> Controls many brands, not all. <a href="https://openrgb.org">Check your parts</a>.</td></tr>
+      <tr data-also="virtual machine vm virtualbox"><th scope="row">Hyper-V, VMware Workstation</th><td>KVM, built in</td><td><strong class="ok">Works</strong> Also the way to run real Windows for the one program you can't replace.</td></tr>
     </tbody>
   </table>
 </section>

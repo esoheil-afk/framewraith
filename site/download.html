@@ -27,8 +27,9 @@
 
 <main id="main" class="doc" tabindex="-1">
 <section>
-  <h1>Under development</h1>
-  <p class="lead">The final version of Framewraith is planned for February 1, 2027. Until then, there's only a beta. It's for testing, it isn't finished, and it shouldn't go on a PC you rely on.</p>
+  <h1>Try Framewraith without replacing Windows</h1>
+  <p class="lead">Look around the desktop, install apps and see how it all works, in a window on your Windows PC. Your Windows and your files stay as they are.</p>
+  <p class="status">Under development. This is a beta, for testing only, so don't put it on a PC you rely on. The final version is planned for February 1, 2027. A window can't show you how fast games run.</p>
   <div class="bracket files">
     <h2>Framewraith 0.2 beta</h2>
     <p>For testing only. <a href="https://dl.framewraith.com/framewraith.iso">Get the ISO file</a></p>
@@ -88,9 +89,16 @@ END</pre>
     <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.2.zip" download>VMware folder</a>.</li>
     <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
     <li>Move the ISO into the <strong>Framewraith-VM</strong> folder. It has to be called <code>framewraith-0.2-2026.12.23.iso</code>, because the virtual machine looks for that name.</li>
-    <li>Double-click <strong>Framewraith.vmx</strong>, then <strong>Power on this virtual machine</strong>. If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
+    <li>Double-click <strong>Framewraith.vmx</strong>. It opens in VMware, but don't start it yet.</li>
+    <li>Check your PC's memory. The folder is set to use 12 GB.
+      <ul>
+        <li><strong>More than 16 GB:</strong> leave it alone.</li>
+        <li><strong>16 GB:</strong> open <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong> and change it to 8 GB.</li>
+        <li><strong>Less than 16 GB:</strong> don't try it this way. Windows and Framewraith would have to share it, and that isn't enough for both.</li>
+      </ul>
+    </li>
+    <li>Click <strong>Power on this virtual machine</strong>. If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
   </ol>
-  <p>It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less, lower it to 8 GB first, under <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong>.</p>
 </section>
 <section id="manual">
   <h2>Option 2: set it up yourself</h2>

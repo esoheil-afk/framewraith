@@ -7,7 +7,7 @@ find.addEventListener('input', () => {
   sections.forEach(section => {
     let here = false;
     section.querySelectorAll('tbody tr').forEach(row => {
-      row.hidden = !row.textContent.toLowerCase().includes(words);
+      row.hidden = !(row.textContent + ' ' + (row.dataset.also || '')).toLowerCase().includes(words);
       here = here || !row.hidden;
     });
     section.hidden = !here;

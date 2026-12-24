@@ -126,3 +126,4 @@ nav a{white-space:nowrap}
 [hidden]{display:none!important}
 .find{margin-top:22px}.find label{display:block;font-weight:600;margin-bottom:8px;color:var(--bone)}.find input{width:min(100%,420px);font:inherit;color:var(--bone);background:#12181f;border:1px solid #6b7a8c;padding:12px 14px}
 .long summary{cursor:pointer;font-weight:600;color:var(--beam);padding:10px 0}
+.doc .status{margin-bottom:32px}
