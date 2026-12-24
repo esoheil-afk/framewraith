@@ -107,6 +107,14 @@ From the owner's test of 0.2.2 on December 23:
 
 Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accepts kernels signed with a key Epic knows, and removing `sudo`, because the tools underneath need it.
 
+**The installer, also in 0.5** (Sam's picks on December 24, while testing 0.4):
+
+- [ ] A real screenshot next to the slides where it helps: the desktop styles, Command Center, the Welcome window, the Updates window
+- [ ] New slides for Lockdown, privacy mode, backup and Help. Shorter text on all of them
+- [ ] A window you can move and minimize. It runs in Firefox and its theme hides the title bar, so turn on the normal KDE one. No close button: closing it halfway through would leave a PC that can't start
+- [ ] Open it to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
+- [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
+
 ## Then: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
@@ -115,15 +123,14 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [x] **Music and video apps:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
 - [x] **A Help page in the start menu,** in plain words (written, not seen yet): change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
-- [ ] **Pictures on the install screen (proposed).** One real screenshot next to each slide where it helps: the desktop styles, Command Center, the Welcome window, the Updates window. New slides for Lockdown, privacy mode, backup and Help. Shorter text. Hide the side panel while the installer is open
 - [ ] **An even faster install.** The parts, one after the other:
 
-  | Part | 0.3, VMware on a laptop | 0.4, GitHub's test |
-  |---|---|---|
-  | Preparing the disk | 0:12 | about 0:20 |
-  | Copying the system, 13 GB in 240,000 files | 3:25 | about 4:00 |
-  | Putting it together and setting up | 2:21 | about 1:00 |
-  | Apps (6.5 GB) and finishing | 1:32 | about 1:50 |
+  | Part | 0.3, VMware on a laptop | 0.4, same laptop | 0.4, GitHub's test |
+  |---|---|---|---|
+  | Preparing the disk | 0:12 | 0:10 | about 0:20 |
+  | Copying the system, 13 GB in 240,000 files | 3:25 | 3:16 | about 4:00 |
+  | Putting it together and setting up | 2:21 | 0:50 | about 1:00 |
+  | Apps (6.5 GB) and finishing | 1:32 | 1:34 | about 1:50 |
 
   In this order, with one change at a time and the same PC before and after:
   1. Copy the apps while the system is being put together. They don't depend on each other. Could save about a minute

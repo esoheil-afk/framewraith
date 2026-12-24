@@ -203,7 +203,7 @@ Not tried yet: Gaming and Work, Help, Lockdown and its shortcut, the privacy swi
 
 ## 0.4, VMware Workstation Pro, December 24
 
-On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows). Started from the ISO, not installed yet.
+On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 
 | Check | Result |
 |---|---|
@@ -216,3 +216,6 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows). Started from the
 | Clock after the installer opens | Right: 16:24:56 at 4:25 PM. The 5-hour jump from 0.3 is gone on the laptop too |
 | Install screen | Works. Version matches the file. Disk prepared in 0:10, against 0:12 in 0.3. The copy was at 8.5 of 13.0 GB after 2:15, 68 MB a second |
 | Side panel behind the installer | The installer covers its left half, so numbers show without their names. Looks only |
+| Install time | 5 minutes 50 seconds, against 7:30 for 0.3 on the same laptop. Disk 0:10 (0:12), copy 3:16 (3:25), setup 0:50 (2:21), apps and finishing 1:34 (1:32). Nearly all of the difference is in the setup part. Our code for that part didn't change, so we don't know why, and one run each isn't proof |
+| Clock at the end of the install | Right: 16:28:39, the same second as Windows |
+| Installer window | Can't be moved with the mouse or minimized, and it covers the side panel. The installer runs in Firefox, and its theme hides the title bar. For 0.5 |
