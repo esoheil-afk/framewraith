@@ -216,7 +216,8 @@ screens:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
             for item in tiles + cards(page):
                 if "toggle" in item:
-                    self.assertIn("switchkit steam on|off", switchkit.__doc__)
+                    self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
+                                    f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
                 elif "install" in item:
                     self.assertIn(f"[{item['install']}]=", sets)
                 elif "options" in item:

@@ -1,0 +1,9 @@
+[Unit]
+Description=Show a shield near the clock while privacy mode is on
+PartOf=graphical-session.target
+
+[Path]
+PathExists=/etc/NetworkManager/conf.d/90-switchkit-privacy.conf
+
+[Install]
+WantedBy=graphical-session.target

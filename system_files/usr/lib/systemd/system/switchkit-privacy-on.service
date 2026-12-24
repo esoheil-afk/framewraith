@@ -1,0 +1,6 @@
+[Unit]
+Description=Turn privacy mode on
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/privacy apply-on

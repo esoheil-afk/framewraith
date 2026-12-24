@@ -281,18 +281,9 @@
     },
     {
      "title": "Privacy mode",
-     "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does.",
-     "button": "Choose",
-     "options": [
-      {
-       "label": "Turn on",
-       "tool": "ujust privacy on"
-      },
-      {
-       "label": "Turn off",
-       "tool": "ujust privacy off"
-      }
-     ]
+     "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does. While it's on, a green shield shows near the clock.",
+     "toggle": "/usr/libexec/switchkit/privacy",
+     "state": "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf"
     },
     {
      "title": "Free VPN",

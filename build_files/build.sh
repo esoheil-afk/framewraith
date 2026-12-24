@@ -49,6 +49,12 @@ sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 cp -a /ctx/system_files/. /
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
+# The privacy shield, and plain words when a password is needed.
+systemctl --global enable switchkit-privacy-icon.path
+chmod 0440 /etc/sudoers.d/60-switchkit
+visudo -c
+python3 -c 'from gi.repository import Gio, GLib'
+
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
 JUST_IMPORT='import "/usr/share/ublue-os/just/70-switchkit.just"'

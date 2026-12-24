@@ -149,6 +149,10 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Startup, measured with `systemd-analyze` | 1 minute 1 second, against 1 minute 56 for build 2. The slowest parts (manual pages 19 s, library list 16 s, Homebrew 10 s, app settings 10 s) are first-start work |
 | Startup after two more restarts | 27 seconds (kernel 10, startup file 2, the rest 15). The black screen took 23 seconds, counted by hand, against 46 on the first start |
 | Installing Brave and OpenRGB from the Welcome window | Both work |
+| Switching between Windows 11, Windows 10 and Mac style | Works, no crashes |
+| How protected am I? | Works. It ended with "New apps are in the start menu", which is only true for installs. Fixed for the next build |
+| Privacy mode | Turns on, and websites open. It asked for a password, and nothing showed that it was on. For the next build: a switch without a password for the PC's administrator, and a green shield near the clock while it's on |
+| Password question in the terminal | Showed Linux's old lecture, and nothing while typing. Now plain words and stars |
 | Welcome window | Opens with our icon. Easy to lose once closed: now on the desktop too. All the apps from the desktop folder are now on its Apps page |
 | Virtual machines | Moved to their own page, named, with GNOME Boxes and WinBoat added. VMware Workstation and VirtualBox are listed as not available yet |
 | Two update icons in the start menu | "System Updater" did the same as our "Updates". Hidden for the next build |

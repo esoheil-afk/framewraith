@@ -1,0 +1,8 @@
+// The privacy switch works without a password, for the PC's own administrator,
+// sitting at the PC. Only these two units, and each does one fixed thing.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && action.lookup("verb") == "start" &&
+        ["switchkit-privacy-on.service", "switchkit-privacy-off.service"].indexOf(action.lookup("unit")) >= 0 &&
+        subject.local && subject.active && subject.isInGroup("wheel"))
+        return polkit.Result.YES;
+});

@@ -4,6 +4,7 @@
 set -euo pipefail
 # shellcheck disable=SC2016
 exec konsole -e bash -c '"$@"; status=$?; echo
-if [ $status = 0 ]; then echo "Finished. New apps are in the start menu."
-else echo "That did not work. The lines above say why."; fi
+if [ $status != 0 ]; then echo "That did not work. The lines above say why."
+elif [[ "$*" == *install* ]]; then echo "Finished. New apps are in the start menu."
+else echo "Finished."; fi
 read -rp "Press Enter to close this window."' install "$@"

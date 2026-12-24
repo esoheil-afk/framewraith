@@ -1,0 +1,3 @@
+# Plain words instead of the usual lecture, and stars while typing.
+Defaults lecture_file=/usr/share/switchkit/sudo-note
+Defaults pwfeedback

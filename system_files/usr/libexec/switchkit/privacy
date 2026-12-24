@@ -6,11 +6,25 @@ set -euo pipefail
 NM=/etc/NetworkManager/conf.d/90-switchkit-privacy.conf
 DNS=/etc/systemd/resolved.conf.d/90-switchkit-privacy.conf
 
+# The part that changes the system runs as a service, so the PC's administrator
+# can flip this without a password. See 60-switchkit-privacy.rules.
+switch() { # on|off
+    if systemctl start "switchkit-privacy-$1.service"; then
+        echo "Privacy mode is $1."
+        [[ "$1" == on ]] && note="Look for the green shield near the clock." || note="The shield is gone from the taskbar."
+        notify-send -a Privacy -i switchkit-privacy "Privacy mode is $1" "$note" 2> /dev/null || true
+    else
+        notify-send -a Privacy -i dialog-warning "Privacy mode didn't change" "It is still $("$0" status)." 2> /dev/null || true
+        exit 1
+    fi
+}
+
 case "${1:-status}" in
-    on)
-        sudo mkdir -p "$(dirname "$NM")" "$(dirname "$DNS")"
+    on|off) switch "$1" ;;
+    apply-on)
+        mkdir -p "$(dirname "$NM")" "$(dirname "$DNS")"
         # A made-up hardware address per Wi-Fi network, and no PC name sent to the router.
-        sudo tee "$NM" > /dev/null <<'CONF'
+        tee "$NM" > /dev/null <<'CONF'
 [device-switchkit]
 wifi.scan-rand-mac-address=yes
 
@@ -22,21 +36,19 @@ ipv6.dhcp-send-hostname=0
 CONF
         # Encrypted DNS through Quad9, which also blocks known malware sites.
         # "opportunistic" keeps hotel and airport login pages working.
-        sudo tee "$DNS" > /dev/null <<'CONF'
+        tee "$DNS" > /dev/null <<'CONF'
 [Resolve]
 DNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net
 Domains=~.
 DNSOverTLS=opportunistic
 CONF
-        sudo systemctl restart systemd-resolved
-        sudo systemctl restart NetworkManager
-        echo "Privacy mode is on. Turn it off any time with: ujust privacy off"
+        systemctl restart systemd-resolved
+        systemctl restart NetworkManager
         ;;
-    off)
-        sudo rm -f "$NM" "$DNS"
-        sudo systemctl restart systemd-resolved
-        sudo systemctl restart NetworkManager
-        echo "Privacy mode is off."
+    apply-off)
+        rm -f "$NM" "$DNS"
+        systemctl restart systemd-resolved
+        systemctl restart NetworkManager
         ;;
     status) if [[ -f "$NM" ]]; then echo on; else echo off; fi ;;
     *) echo "Usage: privacy on|off|status" >&2; exit 2 ;;
