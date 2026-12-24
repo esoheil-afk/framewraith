@@ -23,7 +23,7 @@ No ads, no account needed, and no paid version.
 - **Ready for games.** Steam and Proton are built in, along with a frame rate and temperature overlay.
 - **Helps with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
 - **Privacy tools one click away.** Encrypted DNS, a free VPN, private browsers and a virus scanner.
-- **No AI pushed on you.** There's no built-in assistant, and nothing nags you to try one.
+- **No AI pushed on you.** No Copilot, no built-in assistant, and nothing nags you to try one.
 - **Updates itself.** If an update breaks something, go back to the previous version.
 
 ## Why this one
@@ -76,7 +76,7 @@ The bigger apps aren't preinstalled. The welcome page installs the ones you pick
 
 ## No AI unless you ask for it
 
-Windows keeps adding Copilot and AI to more places. Framewraith doesn't come with an AI assistant, and it won't suggest one. The `how` command isn't AI either: it's a plain list of commands that works offline.
+Windows 11 comes with Copilot, and AI tools are built into apps like Notepad and Paint. Framewraith has no Copilot. It doesn't come with any AI assistant, and it won't suggest one. The `how` command isn't AI either: it's a plain list of commands that works offline.
 
 If you do want one, it's your choice to install it:
 
