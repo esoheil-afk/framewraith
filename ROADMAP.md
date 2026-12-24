@@ -117,7 +117,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Starting screen: one Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom (Sam picked this one from two previews)
 - [ ] Welcome window: make both rows on the Appearance page fit without scrolling, and open it to the left so people see the side panel change when they pick a style
 - [ ] Side panel: a Heat line of its own for the processor and the graphics card, in all three styles. When there's no sensor it says why, like "hidden in a virtual machine", instead of leaving the line out
-- [ ] Start menu (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
+- [ ] Start menu and the small notes over the taskbar icons (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
 - [ ] Apps page: say which apps bring their own AI, like Zoom, so nobody thinks it came from Framewraith
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
