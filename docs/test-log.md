@@ -235,3 +235,5 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Memory with Zoom and Welcome open | 2.72 GB of 11.7 |
 | Welcome, Games page | Opens. Starting Steam at login is off, as it should be |
 | Zoom's AI panel | Zoom shows its own AI panel when it opens. It's part of Zoom, not Framewraith. The Zoom card should say so, for 0.5 |
+| Privacy check | Works. Firewall on, remote access off and updates automatic are good. It points out no disk encryption, privacy mode off, no VPN and Secure Boot off, all true for this virtual machine |
+| Lockdown button | Locks the screen right away. Still to check: that the network was cut, and that the question to turn it back on shows up after signing in |
