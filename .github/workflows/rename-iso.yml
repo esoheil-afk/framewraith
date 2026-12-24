@@ -1,0 +1,46 @@
+name: Name the old test ISOs by build number
+# Builds 01 to 04 got a date in their file name, so two and two looked the same.
+# GitHub can't rename a file, so this makes a copy and checks it's identical.
+# Runs only when this file changes. Not needed from build 05 on.
+on:
+  push:
+    branches: [next]
+    paths: [".github/workflows/rename-iso.yml"]
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { build: "01", run: "51409127513", sha: f93cc14ea5f6dae588cfb045b611e9274403003b05168c734763b8c84ba42932 }
+          - { build: "02", run: "51439528886", sha: 55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5 }
+          - { build: "03", run: "51507338785", sha: da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a }
+          - { build: "04", run: "51632938627", sha: b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea }
+    name: Build ${{ matrix.build }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NEW: framewraith-0.3-build${{ matrix.build }}.iso
+      SHA: ${{ matrix.sha }}
+    steps:
+      - name: Get the original and check it
+        run: |
+          sudo mkdir -p /mnt/iso/tmp && sudo chown -R "$USER" /mnt/iso
+          TMPDIR=/mnt/iso/tmp gh run download "${{ matrix.run }}" --repo "$GITHUB_REPOSITORY" --pattern "*.iso" --dir /mnt/iso/old
+          mv "$(find /mnt/iso/old -type f -name '*.iso')" "/mnt/iso/$NEW"
+          echo "$SHA  /mnt/iso/$NEW" | sha256sum -c
+      - id: up
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: /mnt/iso/${{ env.NEW }}
+          archive: false  # the ISO itself, not a zip
+          if-no-files-found: error
+          retention-days: 90
+      - name: Download the copy and check it too
+        run: |
+          rm -rf /mnt/iso/*
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.up.outputs.artifact-id }}/zip" > /mnt/iso/copy
+          echo "$SHA  /mnt/iso/copy" | sha256sum -c
