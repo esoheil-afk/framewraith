@@ -39,23 +39,53 @@
       <div><dt>SHA-256</dt><dd><code>a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e</code></dd></div>
       <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a> and <a href="#known">known problems</a></dd></div>
     </dl>
+    <h3>Ready VMware folder</h3>
+    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.2.zip" download>Get the VMware folder</a></p>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>20 KB. The ISO isn't in it</dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.2.zip</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f</code></dd></div>
+    </dl>
   </div>
 </section>
 <section>
-  <h2>Check the download first</h2>
-  <p>Do this before you install. It takes about a minute and tells you the file arrived complete and unchanged.</p>
+  <h2>Check your downloads first</h2>
+  <p>This takes about a minute and tells you the files arrived complete and unchanged. Both checks are here, so you can do them together.</p>
   <h3>Windows</h3>
-  <p>Open the folder with the ISO, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste this:</p>
-  <pre>(Get-FileHash .\framewraith*.iso).Hash -eq (irm https://dl.framewraith.com/framewraith.iso.sha256).Split(' ')[0]</pre>
-  <p><strong>True</strong> means it's good. <strong>False</strong> means delete it and download it again.</p>
+  <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
+  <p>The ISO:</p>
+  <pre>(Get-FileHash .\framewraith-0.2-2026.12.23.iso).Hash -eq 'a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e'</pre>
+  <p>The VMware folder:</p>
+  <pre>(Get-FileHash .\framewraith-vm-0.2.zip).Hash -eq 'f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f'</pre>
+  <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
   <h3>Linux</h3>
-  <pre>curl -s https://dl.framewraith.com/framewraith.iso.sha256 | sha256sum -c</pre>
-  <p>Run it in the folder with the ISO, and keep the file name as it is. It should end with <strong>OK</strong>.</p>
+  <p>Run this in the folder with both files:</p>
+  <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
+a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e  framewraith-0.2-2026.12.23.iso
+f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f  framewraith-vm-0.2.zip
+END</pre>
+  <p>Each file should say <strong>OK</strong>.</p>
 </section>
 <section id="try">
   <h2>Try the beta without changing your PC</h2>
   <p>You can run it in a window on Windows. Your files and your Windows stay as they are, and you delete it when you're done.</p>
   <p>VMware Workstation Pro does this, and you don't have to pay for it. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
+  <p>Then pick one of these two ways. Both end up with the same settings.</p>
+</section>
+<section id="easy">
+  <h2>Option 1: use the ready folder</h2>
+  <p>For VMware Workstation 17 or newer. This is new, and I haven't opened it in VMware on my own PC yet. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
+  <ol>
+    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.2.zip" download>VMware folder</a>.</li>
+    <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
+    <li>Move the ISO into the <strong>Framewraith-VM</strong> folder. It has to be called <code>framewraith-0.2-2026.12.23.iso</code>, because the virtual machine looks for that name.</li>
+    <li>Double-click <strong>Framewraith.vmx</strong>, then <strong>Power on this virtual machine</strong>. If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
+  </ol>
+  <p>It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less, lower it to 8 GB first, under <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong>.</p>
+</section>
+<section id="manual">
+  <h2>Option 2: set it up yourself</h2>
+  <p>Takes a few minutes longer, and you see every setting.</p>
   <h3>Create the virtual machine</h3>
   <p>In VMware Workstation, choose <strong>File</strong>, then <strong>New Virtual Machine</strong>. These are the pages you'll see, in order. If a page isn't listed here, leave it as it is and click <strong>Next</strong>.</p>
   <ol>
@@ -85,7 +115,9 @@
     <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.<img class="vm" src="/img/vm-3d.webp" width="410" height="58" alt="VMware display settings with Accelerate 3D graphics off" loading="lazy"></li>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
-  <h3>Messages you may see</h3>
+</section>
+<section id="messages">
+  <h2>Messages you may see</h2>
   <ul>
     <li><strong>"Booting 'Launch Framewraith Installer'":</strong> it's loading, even if nothing moves. Give it about 5 minutes to reach the desktop.</li>
     <li><strong>"Side channel mitigations":</strong> not an error. Tick <strong>Do not show this hint again</strong> and click <strong>OK</strong>.</li>
