@@ -4,7 +4,9 @@
     --brand-default: #0b7d50;
     --brand-default-dark: #086040;
 }
-/* The bar on top: dark, with one green line. */
+/* The bar on top: dark, with one green line. The installer on our ISO (web UI 90)
+   has no name for this bar. Newer ones call it anaconda-header-bar. */
+.pf-v6-c-page__main-group > .pf-v6-c-page__main-section:first-child,
 #anaconda-header-bar { background: #0e1216 !important; border-bottom: 2px solid #2fe39b; }
 .anaconda, .pf-v6-theme-dark {
     --pf-t--global--color--brand--default: #2fe39b;
@@ -14,7 +16,7 @@
     --pf-t--global--text--color--on-brand--hover: #06140e;
     --pf-t--global--text--color--on-brand--clicked: #06140e;
 }
-h1#anaconda-header-title::after, #anaconda-header-title h1::after {
+.pf-v6-c-page__main-group > .pf-v6-c-page__main-section:first-child h1::after {
     content: "@VERSION@";
     display: block;
     font-size: 0.8rem;

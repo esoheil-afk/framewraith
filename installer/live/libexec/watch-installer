@@ -35,8 +35,8 @@ def main():
             misses += 1
             continue
         if zone and zone != current:
-            subprocess.run(["timedatectl", "set-timezone", zone], check=False)
-            current = zone
+            if subprocess.run(["/usr/libexec/switchkit-live/set-zone", zone], check=False).returncode == 0:
+                current = zone
 
 
 if __name__ == "__main__":

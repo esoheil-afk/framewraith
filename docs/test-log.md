@@ -82,12 +82,20 @@ Still no person. The test skips the installer's own pages, so clicking through t
 
 ## 0.3 test build 2, VMware Workstation Pro 26H2, December 23, 2026
 
-Tested by Sam on the same laptop as 0.2. The test is still going.
+Tested by Sam on the same laptop as 0.2. The install is done. The first start is still to come.
 
 | Check | 0.2 | 0.3 test build 2 |
 |---|---|---|
 | Copying the system | 45 minutes | About 5 minutes (12.9 of 13.0 GB after 4 minutes 55 seconds) |
-| Whole install | About 1 hour 30 minutes | Not reported yet |
+| Whole install | About 1 hour 30 minutes | About 12 minutes (started at 9:32 PM, finished page on screen at 9:44 PM) |
 | Restart to login screen | About 4 minutes | Not reported yet |
 
 What he said: the ISO starts much faster, the loading message shows up, and the logo and icons are right. The bright green bar on top of the installer hides the logo.
+
+He called the install time acceptable, and a significant improvement.
+
+| # | Found | Plan |
+|---|---|---|
+| 1 | The green bar on top hides the logo. Build 2 already had a rule for a dark bar, but it used a name that this version of Fedora's installer doesn't have | Rewritten for the version we ship. Check it in the next test's pictures |
+| 2 | The live clock showed New York time at first (21:21), then jumped 5 hours ahead (02:44) during the install. The likely cause: VMware passes on local time, the live system reads it as universal time, and the correct universal time arrives from the internet later | Get the time from the internet first, then set the time zone |
+| 3 | The last page says "Successfully installed" and "Reboot", with no time | Replaced with "Done in 12 minutes" and "Restart now" |

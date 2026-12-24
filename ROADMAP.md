@@ -18,7 +18,7 @@ People pick one on the welcome page and can switch at any time.
 
 **0.3 doesn't go up for download until all of this is true,** in VMware on the same laptop that needed about an hour and a half for 0.2:
 
-- [ ] Installs in 15 minutes or less
+- [x] Installs in 15 minutes or less (about 12 with test build 2)
 - [ ] First start reaches the login screen in 3 minutes or less, without restarting itself
 - [ ] Never more than 10 seconds of a screen that says nothing
 - [ ] No Bazzite logo or name where people would think they installed the wrong thing (the credits stay)
@@ -33,7 +33,7 @@ From the owner's test of build 2 on December 23:
 - [x] **The right clock:** the live desktop and installer run on universal time, 5 hours ahead in New York. Now the desktop follows the time zone the installer finds, and the first window has a list for people who only look around (written, not seen yet)
 - [x] **A clear finish:** "Done in 14 minutes. Restart when you're ready" (written, not seen on a PC yet)
 - [x] **A message on the black "Booting" screen** of an installed system (written, not seen yet)
-- [x] Dark installer bar, so the logo stands out (written, not seen yet)
+- [x] Dark installer bar, so the logo stands out. The first two tries had no effect on the installer version we ship (rewritten, not seen yet)
 - [x] "No Copilot" slide, and a clearer one about no online account (written, not seen yet)
 - [x] Own icon for the Welcome window on the taskbar (written, not seen yet)
 - [x] Fedora's install counter and Firefox's usage reports off (written, not seen yet)

@@ -59,7 +59,7 @@ def clock_row():
 
     def picked(*_):
         zone = known.get(picker.get_selected_item().get_string(), "UTC")
-        subprocess.Popen(["sudo", "-n", "timedatectl", "set-timezone", zone])
+        subprocess.Popen(["sudo", "-n", "/usr/libexec/switchkit-live/set-zone", zone])
     picker.connect("notify::selected", picked)
     row.append(picker)
     return row

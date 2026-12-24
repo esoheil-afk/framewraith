@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Sets the live desktop's time zone, once the clock itself is right.
+# Usage: set-zone ZONE
+#
+# Windows PCs and VMware keep local time in the PC's own clock, and the live
+# system reads that as universal time. It looks right by accident until the time
+# arrives from the internet. Setting the zone before that would put the clock
+# hours off, so without internet nothing changes.
+set -euo pipefail
+[[ -f "/usr/share/zoneinfo/$1" ]]
+systemctl start chronyd
+for _ in {1..30}; do
+    if chronyc -n waitsync 1 > /dev/null 2>&1; then
+        chronyc makestep > /dev/null
+        timedatectl set-timezone "$1"
+        exit 0
+    fi
+    sleep 1
+done
+echo "No time from the internet yet. The clock stays as it is." >&2
+exit 1
