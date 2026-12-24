@@ -6,7 +6,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
-![Framewraith desktop](docs/screenshots/windows.jpg)
+![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
+
+<sub>A real screenshot of test build 0.4, running in VMware. The version to download is still 0.2.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -105,9 +107,7 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
-**Coming in 0.4, in testing now:** a live info panel, a much faster install and one window that sets up your browsers and apps.
-
-![A test build with the live info panel](docs/screenshots/command-center.jpg)
+**Coming in the next beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
 
 ## Status
 
