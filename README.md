@@ -132,6 +132,8 @@ The checksums for both files are [on the same page](https://framewraith.com/down
 
 The settings are the same either way: Custom; Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 processors with 1 core each; 12 GB (12288 MB) of memory; NAT networking; an 80 GB NVMe disk stored as a single file; side channel mitigations off; and 3D acceleration off, because a Linux driver bug makes it slow. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
 
+**A blue screen called "Perform MOK management"** after installing is normal. In a virtual machine, press Enter on **Continue boot**. On a PC with Secure Boot on, [follow these steps](https://framewraith.com/download#blue).
+
 **Like it?** When the final version is out, a second drive lets you keep Windows and use both.
 
 ## How updates work

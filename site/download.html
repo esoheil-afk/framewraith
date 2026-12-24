@@ -138,9 +138,25 @@ END</pre>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
 </section>
+<section id="blue">
+  <h2>The blue screen after installing</h2>
+  <p>The first time it restarts, you may get a blue screen called <strong>Perform MOK management</strong>. It isn't an error. It's asking about Secure Boot, and it waits until you choose. Use the arrow keys and Enter. The mouse doesn't work there.</p>
+  <img class="vm" src="/img/blue-screen.webp" width="640" height="455" alt="Blue screen titled Perform MOK management, with four choices: Continue boot, Enroll MOK, Enroll key from disk, Enroll hash from disk" loading="lazy">
+  <p><strong>In a virtual machine, or on a PC with Secure Boot off:</strong> leave it on <strong>Continue boot</strong> and press Enter. That's all.</p>
+  <p><strong>On a PC with Secure Boot on:</strong></p>
+  <ol>
+    <li>Choose <strong>Enroll MOK</strong>, then <strong>Continue</strong>, then <strong>Yes</strong>.</li>
+    <li>Type the password <code>universalblue</code> and press Enter. Nothing shows while you type. That's normal.</li>
+    <li>Choose <strong>Reboot</strong>.</li>
+  </ol>
+  <p>This lets your PC trust the system's kernel. The password is the same for everyone and it's public. It comes from Universal Blue, the project behind Bazzite. It isn't your own password.</p>
+  <p><strong>Picked Continue boot with Secure Boot on?</strong> The PC may stop with "bad shim signature". Turn Secure Boot off in your PC's settings, start Framewraith, open the terminal and run <code>ujust enroll-secure-boot-key</code>. Then turn Secure Boot back on, restart, and follow the three steps above.</p>
+  <p class="small">I've seen this screen in VMware, with Secure Boot off. The steps for Secure Boot come from <a href="https://docs.bazzite.gg/General/Installation_Guide/secure_boot/">Bazzite's guide</a>, and I haven't tried them on a real PC yet.</p>
+</section>
 <section id="messages">
   <h2>Messages you may see</h2>
   <ul>
+    <li><strong>A blue screen, "Perform MOK management":</strong> normal after installing. In a virtual machine, press Enter on <strong>Continue boot</strong>. <a href="#blue">More about it</a>.</li>
     <li><strong>"Booting 'Launch Framewraith Installer'":</strong> it's loading, even if nothing moves. Give it about 5 minutes to reach the desktop.</li>
     <li><strong>"Side channel mitigations":</strong> not an error. Tick <strong>Do not show this hint again</strong> and click <strong>OK</strong>.</li>
     <li><strong>"Removable Devices":</strong> VMware is listing things like your webcam. You don't need them. Tick the same box and click <strong>OK</strong>.</li>

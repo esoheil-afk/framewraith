@@ -137,3 +137,4 @@ nav a{white-space:nowrap}
 @media(max-width:1280px){nav a[href*="#"]{display:none}}
 @media(max-width:460px){.top{gap:10px}.menu summary{padding:0 10px;gap:6px}}
 @media(max-width:380px){nav a[href="/download"]:not(.x){display:none!important}}
+#blue p+p,#blue ol+p{margin-top:16px}
