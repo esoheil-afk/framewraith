@@ -213,3 +213,6 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows). Started from the
 | Memory, live desktop | 1.64 GB of 11.7 |
 | Opening the installer | A few seconds. The window dims and the button says it's opening. In 0.3 it took about 50 seconds with nothing on the screen |
 | Welcome window while the installer opens | Gets wider, because the button's new text is longer. Looks only. Fixed in the code for the next build |
+| Clock after the installer opens | Right: 16:24:56 at 4:25 PM. The 5-hour jump from 0.3 is gone on the laptop too |
+| Install screen | Works. Version matches the file. Disk prepared in 0:10, against 0:12 in 0.3. The copy was at 8.5 of 13.0 GB after 2:15, 68 MB a second |
+| Side panel behind the installer | The installer covers its left half, so numbers show without their names. Looks only |

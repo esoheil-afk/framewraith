@@ -115,6 +115,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [x] **Music and video apps:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
 - [x] **A Help page in the start menu,** in plain words (written, not seen yet): change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
+- [ ] **Pictures on the install screen (proposed).** One real screenshot next to each slide where it helps: the desktop styles, Command Center, the Welcome window, the Updates window. New slides for Lockdown, privacy mode, backup and Help. Shorter text. Hide the side panel while the installer is open
 - [ ] **An even faster install.** The parts, one after the other:
 
   | Part | 0.3, VMware on a laptop | 0.4, GitHub's test |
