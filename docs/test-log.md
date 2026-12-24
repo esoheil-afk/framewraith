@@ -229,3 +229,5 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Panel, "Using the most" | Works, but shows the programs' real names: kwin_wayland, plasmashell, conky. Plain names would be clearer, for 0.5 |
 | Graphics load and heat | Empty. Expected in a virtual machine. To check on a real PC |
 | Processor heat in the panel | Missing. 0.3 had its own Heat line, which said "hidden in a virtual machine". The new panel puts heat next to the processor's load and leaves it out when there's no sensor, so it looks like it was removed. Sam noticed. Own line again in 0.5 |
+| Installing an app from Welcome (Zoom) | Works with one click. The button changes from Install to Open, and Zoom shows up in the start menu marked "New!". Free space went from 65.6 to 64.4 GB |
+| Start menu over another window | Too see-through. The text behind it mixes with the menu's own small text |
