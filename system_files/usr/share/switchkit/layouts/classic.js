@@ -17,4 +17,11 @@ panel.addWidget("org.kde.plasma.systemtray")
 var clock = panel.addWidget("org.kde.plasma.digitalclock")
 clock.currentConfigGroup = ["Appearance"]
 clock.writeConfig("showSeconds", 2)
+// 24-hour time everywhere. US systems get 12/24/2026, and so does the ISO's
+// desktop ("C"). Other countries keep their own date order.
+clock.writeConfig("use24hFormat", 2)
+if (/^C$|_US/.test(locale)) {
+    clock.writeConfig("dateFormat", "custom")
+    clock.writeConfig("customDateFormat", "MM/dd/yyyy")
+}
 panel.addWidget("org.kde.plasma.showdesktop")

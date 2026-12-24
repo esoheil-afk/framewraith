@@ -59,7 +59,7 @@ From the owner's test of build 2 on December 23:
   - Slides while people wait: what Framewraith is, where the name comes from, free with no accounts, what works and what doesn't, facts about Linux with sources
   - Our dark and green colors in place of the blue and purple, and "Version 0.3 (build date)" on its own line
 - [ ] **New logo:** an F shaped like a cross with a green light line through it, for the start menu, loading screen and installer. The ghost stays as the signature in system settings
-- [ ] **Clock:** seconds, plus 12-hour time and US dates for people in the US
+- [x] **Clock:** seconds, 24-hour time, and dates as 12/24/2026 for people in the US (written, not seen yet)
 - [ ] **Command Center:** high tech, with the feel of Kodachi, in our own design
   - Live panels down the right side of the wallpaper, in the headlight green
   - Same layout as the info panel on [Rescue USB](https://github.com/esoheil-afk/rescue-usb): dark see-through box, colored section titles with a line, usage bars. It replaces the plain text list on the live desktop
