@@ -115,7 +115,20 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [x] **Music and video apps:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
 - [x] **A Help page in the start menu,** in plain words (written, not seen yet): change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
-- [ ] **A faster "Putting the system together" step.** It took 4 of the 12 minutes on the first laptop
+- [ ] **An even faster install.** The parts, one after the other:
+
+  | Part | 0.3, VMware on a laptop | 0.4, GitHub's test |
+  |---|---|---|
+  | Preparing the disk | 0:12 | about 0:20 |
+  | Copying the system, 13 GB in 240,000 files | 3:25 | about 4:00 |
+  | Putting it together and setting up | 2:21 | about 1:00 |
+  | Apps (6.5 GB) and finishing | 1:32 | about 1:50 |
+
+  In this order, with one change at a time and the same PC before and after:
+  1. Copy the apps while the system is being put together. They don't depend on each other. Could save about a minute
+  2. Find out what holds the copy back: reading the ISO, or writing many small files. The apps copy about twice as fast, and their files are bigger
+  3. See what "Putting it together" does for 1 to 2 minutes, and do some of it while the ISO is built
+  4. Only if that isn't enough: write a ready-made disk image instead of files. Likely the fastest, but the ISO can't share files with the live system then, so it gets a lot bigger
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
