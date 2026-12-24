@@ -81,13 +81,19 @@ jobs:
         run: bash installer/prepare.sh "$RUNNER_TEMP/bazzite"
       - name: Build the live system
         run: |
-          sudo env TMPDIR=/mnt/podman-storage/tmp podman build \
-            --cap-add sys_admin \
-            --security-opt label=disable \
-            --build-arg BASE_IMAGE="$LIVE_IMAGE" \
-            --build-arg INSTALL_IMAGE_PAYLOAD="$INSTALL_IMAGE" \
-            --build-arg FLATPAK_DIR_SHORTNAME=kde_flatpaks \
-            -t localhost/payload:latest "$RUNNER_TEMP/bazzite/src/installer"
+          # This takes about 5 minutes. A download from Fedora can freeze and never
+          # give up, so stop after 20 and start it again.
+          for try in 1 2 3; do
+            sudo timeout --kill-after=30 20m env TMPDIR=/mnt/podman-storage/tmp podman build \
+              --cap-add sys_admin \
+              --security-opt label=disable \
+              --build-arg BASE_IMAGE="$LIVE_IMAGE" \
+              --build-arg INSTALL_IMAGE_PAYLOAD="$INSTALL_IMAGE" \
+              --build-arg FLATPAK_DIR_SHORTNAME=kde_flatpaks \
+              -t localhost/payload:latest "$RUNNER_TEMP/bazzite/src/installer" && exit 0
+            echo "Try $try didn't work."
+          done
+          exit 1
       - name: Prepare the system to install
         run: |
           sudo mkdir -p /mnt/podman-storage/payload
