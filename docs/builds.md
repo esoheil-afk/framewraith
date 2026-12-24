@@ -1,0 +1,88 @@
+# Every build
+
+One row for every ISO we made, including the ones that failed. The [test log](test-log.md) has the details, and the [changelog](../CHANGELOG.md) says what's new for people who download it.
+
+How the numbers work: **0.3** is the version people get. **Build 04** is a try on the way there. Only versions go on the website, so going from 0.2 to 0.3 skips nothing.
+
+| Build | Date | Code | Published | Result |
+|---|---|---|---|---|
+| 0.1 | December 22, 2026 | `c09664d` | No | The ISO was made. Never tested by a person. Under an earlier name |
+| 0.2 | December 23, 2026 | `1d3823b`, tag `v0.2-2026.12.23` | **Yes** | Works in VMware. Slow: about 1 hour 30 to install |
+| 0.3 build 01 | December 23, 2026 | `333ad02`, tag `v0.3-build01` | No | Installs in the automatic test. No person tried it |
+| 0.3 build 02 | December 23, 2026 | `d0ef99b`, tag `v0.3-build02` | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
+| 0.3 build 03 | December 24, 2026 | `6f3abd5`, tag `v0.3-build03` | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
+| 0.3 build 04 | December 24, 2026 | `40b06c5`, tag `v0.3-build04` | No | Passed the automatic test. Sam is testing it |
+| 0.3 build 05 | Not built yet | branch `next` | No | Planned: build number on the screen, Kdenlive, no Nvidia service without an Nvidia card |
+
+## What changed, what worked, what didn't
+
+### 0.1
+
+- **New:** three desktop styles, help with `.exe` files, virtual machines, a live ISO.
+- **Didn't work:** the first try used `bootc-image-builder`. It refused our system, because it has no package list for `bazzite-45`.
+- **Fix:** use Bazzite's own live installer.
+
+### 0.2
+
+- **New:** the Framewraith name, one ISO for AMD, Intel and Nvidia, privacy tools, the `how` command.
+- **Worked:** starts, installs, all three desktop styles.
+- **Didn't work:** 1 hour 30 to install with nothing moving on the screen, an extra restart, Bazzite's name and blank icons in places. VMware needs UEFI and 3D graphics off.
+
+### 0.3 build 01
+
+- **New:** a new way to install that copies a ready system instead of unpacking 258 layers.
+- **Worked:** installs in 4 minutes 12 seconds in the automatic test.
+- **Didn't work:** the automatic test installed without a window, so the system started to a text login. The test was wrong, not the system. Run the way a person does it, it reached the desktop.
+
+### 0.3 build 02
+
+- **New:** our own Welcome window, login screen and live panel.
+- **Worked:** about 12 minutes to install on Sam's laptop, and no extra restart.
+- **Didn't work:** the clock jumped 5 hours during the install, a green bar hid our logo, and a black screen said nothing.
+
+### 0.3 build 03
+
+- **New:** progress bar, time left, step list, "Done in 12 minutes" page.
+- **Tries:** three. The first was stopped after 3 minutes to add Sam's install times. The second froze for 47 minutes on a download from Fedora. The third worked.
+- **Worked:** about 7 minutes to install, starts in 27 seconds, apps, sound, video and privacy mode.
+- **Didn't work:** the clock went 5 hours back when the installer opened, the green bar crossed the logo, app icons inside a folder opened as text, and privacy mode asked for a password without showing it was on.
+
+### 0.3 build 04
+
+- **New:** new Welcome window with three ways to use the PC, new wallpapers and panel, Lockdown, file backup, privacy switch without a password.
+- **Worked in the automatic test:** the clock is right all the way through, and the green bar is clear of the logo.
+- **To test by a person:** everything new, updating from build 03, and going back.
+
+## Checksums
+
+| Build | SHA-256 of the ISO |
+|---|---|
+| 0.1 | `7a93265884d99c65ae43ad229ad3ad2d442cf3ab08f0daf11251fe53457a09ac` |
+| 0.2 | `a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e` |
+| 0.3 build 01 | `f93cc14ea5f6dae588cfb045b611e9274403003b05168c734763b8c84ba42932` |
+| 0.3 build 02 | `55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5` |
+| 0.3 build 03 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
+| 0.3 build 04 | `b02432f8222e07122c50fe8876b30a62a26e3bbde66f35e7dfcbe52dcfea58ea` |
+
+Builds 01 and 02 have the same file name, and so do 03 and 04, because it only had the date. Go by the checksum. From build 05 on, the number is in the name.
+
+## Lessons, also for the next project
+
+1. **Number every build from day one,** in the file name and on the screen. A date isn't enough.
+2. **Copy a ready system, don't unpack layers.** That took the install from 1 hour 30 to about 7 minutes.
+3. **Test the way a person does it.** An automatic test that skips the window can fail when the system is fine, or pass when a page is broken.
+4. **An automatic pass isn't a finished test.** Most of the problems in builds 02 and 03 were found by a person looking at the screen.
+5. **Anything that takes longer than a few seconds has to say so.** A still screen looks broken.
+6. **Expect the PC's clock to be in local time.** Windows and VMware keep it that way. Get the time zone right before the installer opens.
+7. **Downloads freeze.** Give every long step a time limit and let it start over.
+8. **Check names against the version you ship.** The dark bar failed once because we used a name from another version of it.
+9. **Keep the upstream ID.** Scripts and app sources look for `bazzite`. Change only what people see.
+10. **Look up an app before listing it.** Two we picked weren't on Flathub.
+11. **Icons go on the desktop, not in a folder there.** KDE asks whether to open or edit icons inside a folder.
+12. **In VMware:** UEFI on, 3D graphics off, outside OneDrive.
+
+## Rules for the next build
+
+1. Raise `TEST_BUILD` in `distro.env`.
+2. Add its row to the table above. The build stops if the row is missing or the number was used.
+3. After the test, write down the result, the checksum, what worked and what didn't.

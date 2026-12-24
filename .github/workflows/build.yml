@@ -90,11 +90,15 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Stop if this build number was used already
+      - name: Stop if this build is not in the list, or its number was used
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           source distro.env
+          if ! grep -q "^| $DISTRO_VERSION build $TEST_BUILD |" docs/builds.md; then
+            echo "::error::Add a row for $DISTRO_VERSION build $TEST_BUILD to docs/builds.md first."
+            exit 1
+          fi
           name="$DISTRO_SLUG-$DISTRO_VERSION-build$TEST_BUILD.iso"
           used="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq .total_count)"
           if [[ "$used" != 0 ]]; then

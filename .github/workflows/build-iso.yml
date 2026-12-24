@@ -130,6 +130,13 @@ jobs:
           if-no-files-found: error
           retention-days: 90
           compression-level: 0
+      - name: Tag the code this test build came from
+        if: env.BUILD_TEXT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source distro.env
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$DISTRO_VERSION-build$TEST_BUILD" -f sha="$GITHUB_SHA"
       - name: Publish on the Releases page
         if: needs.settings.outputs.publish == 'yes'
         env:
