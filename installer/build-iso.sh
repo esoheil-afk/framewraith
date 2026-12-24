@@ -45,8 +45,8 @@ CFG
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
         # Loading takes a while and GRUB shows nothing by itself. It looks broken.
         echo "  echo"
-        echo "  echo '  Loading. The screen can stay like this for a few minutes.'"
-        echo "  echo '  Still here after 10 minutes? Restart and pick the basic graphics choice.'"
+        echo "  echo '  Loading. This usually takes a minute or two, longer on a slow PC.'"
+        echo "  echo '  Still here after 5 minutes? Restart and pick the basic graphics choice.'"
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"
         if [[ "$initrd" != null ]]; then echo "  initrd $initrd"; fi
