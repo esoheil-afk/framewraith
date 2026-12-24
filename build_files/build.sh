@@ -133,9 +133,11 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
 fi
 
-# The terminal let the window behind it show through, which made it hard to read.
+# The terminal is barely see-through. The owner likes it that way: keep it. It
+# was 0.9, where text from the window behind mixed with the commands.
 grep -rn '^Opacity=' /usr/share/konsole /etc/xdg/konsolerc || true
-find /usr/share/konsole -name '*.colorscheme' -exec sed -i 's/^Opacity=.*/Opacity=1/' {} +
+find /usr/share/konsole -name '*.colorscheme' -exec sed -i 's/^Opacity=.*/Opacity=0.95/' {} +
+grep -rq '^Opacity=0.95$' /usr/share/konsole
 
 update-desktop-database /usr/share/applications || true
 

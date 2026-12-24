@@ -7,16 +7,16 @@
     const VERSION = "@VERSION@";
 
     // What the person sees, and which of the installer's phases belong to it.
-    // "usual" is how many seconds each phase took in the automatic test of
-    // build 2. A slower PC stretches all of them by about the same amount, and
-    // the copy shows by how much.
+    // USUAL is how long each phase takes compared to the others, from Sam's
+    // laptop. The copy shows how fast this PC is, and the rest follows from it.
+    // Faster PCs finish "deploy" much sooner than this. Better early than late.
     const STEPS = [
         { text: "Preparing your disk", phases: ["waiting"] },
         { text: "Copying " + NAME, phases: ["copy"] },
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 18, copy: 190, deploy: 30, setup: 10, apps: 60, finish: 34 };
+    const USUAL = { waiting: 18, copy: 190, deploy: 147, setup: 7, apps: 75, finish: 34 };
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", NAME + " costs nothing. No ads, no bloatware, no subscription. You sign in with a name and password that stay on this PC."],

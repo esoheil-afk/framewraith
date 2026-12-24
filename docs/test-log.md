@@ -105,5 +105,6 @@ He called the install time acceptable, and a significant improvement.
 | 3 | The last page says "Successfully installed" and "Reboot", with no time | Replaced with "Done in 12 minutes" and "Restart now" |
 | 4 | The date on the taskbar is day first (24 12 2026). Sam wants 12/24/2026, and 24-hour time is fine | US systems show month first, with 24-hour time |
 | 5 | "Booting Framewraith 0.3 (ostree:0)" on a black screen tells a new user nothing. Sam asked for a progress bar | A message there, a real progress bar on the logo screen right after, and a smaller startup file |
-| 6 | The terminal is see-through, so the text of the window behind it mixes with the commands | Solid background |
+| 6 | The terminal is see-through, so the text of the window behind it mixes with the commands | Barely see-through (95% solid, was 90%). Sam likes the look |
 | 7 | The Welcome window still has the generic yellow icon on the taskbar and title bar | Already changed after build 2, to check in build 3 |
+| 8 | "Putting the system together" took about 4 minutes on the laptop (9:37 to 9:41 PM), against 30 seconds in GitHub's test. The copy before it took 5 | The time left now counts on that. Making the step itself faster is on the roadmap |

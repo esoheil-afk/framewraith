@@ -94,6 +94,8 @@ From the owner's test of build 2 on December 23:
 
 ## 0.4: ready for other people
 
+- [ ] **A help file on the desktop,** in plain words: change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
+- [ ] **A faster "Putting the system together" step.** It took 4 of the 12 minutes on the first laptop
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
