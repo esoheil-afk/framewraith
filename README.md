@@ -125,7 +125,7 @@ VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom ma
 
 Two ways to set it up:
 
-1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. It's new, so [say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
+1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings started the 0.3 test version on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
 2. **[Set it up yourself](https://framewraith.com/download#manual),** page by page.
 
 The checksums for both files are [on the same page](https://framewraith.com/download).
