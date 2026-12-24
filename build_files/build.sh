@@ -162,6 +162,14 @@ grep -rq '^Opacity=0.95$' /usr/share/konsole
 
 update-desktop-database /usr/share/applications || true
 
+# The desktop looks icons up in a ready-made list. On an installed system every
+# file has the same date, so an old list is never noticed, and a new icon stays
+# blank. That hid the privacy shield in 0.4.
+gtk-update-icon-cache --force /usr/share/icons/hicolor
+for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
+    grep -q "$(basename "$icon" .svg)" /usr/share/icons/hicolor/icon-theme.cache
+done
+
 # --- Checks: fail the build here, not on someone's PC -----------------------
 for cmd in scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }

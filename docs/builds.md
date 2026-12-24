@@ -22,7 +22,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.2.1 | 12/23/2026 | [`333ad02`](https://github.com/esoheil-afk/framewraith/tree/333ad025f9009325c02ac75563faa40c4962df41) | No | Installs in the automatic test. No person tried it |
 | 0.2.2 | 12/23/2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
-| 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
+| 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Known bug: the privacy shield is blank. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | Not built yet | branch `next` | No | Planned: the security build. Everything gets measured against 0.4, so it can't slow games down |
 
 ### Why there's a 0.2.1 and a 0.2.2
@@ -106,6 +106,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 10. **Look up an app before listing it.** Two we picked weren't on Flathub.
 11. **Icons go on the desktop, not in a folder there.** KDE asks whether to open or edit icons inside a folder.
 12. **In VMware:** UEFI on, 3D graphics off, outside OneDrive.
+13. **After adding icons, make the icon list again.** Files on an installed system all have the same date, so a stale list is never noticed and new icons stay blank.
 
 ## Rules for the next build
 

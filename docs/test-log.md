@@ -236,5 +236,6 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Welcome, Games page | Opens. Starting Steam at login is off, as it should be |
 | Zoom's AI panel | Zoom shows its own AI panel when it opens. It's part of Zoom, not Framewraith. The Zoom card should say so, for 0.5 |
 | Privacy check | Works. Firewall on, remote access off and updates automatic are good. It points out no disk encryption, privacy mode off, no VPN and Secure Boot off, all true for this virtual machine |
-| Lockdown button | Works. Locks the screen right away and cuts the network: its icon has a red X after signing in. The question "Turn the internet back on?" shows up, and Sam likes it. The open windows were still there. Still to check: that the internet comes back, and the keyboard shortcut |
+| Lockdown button | Works. Locks the screen right away and cuts the network: its icon has a red X after signing in. The question "Turn the internet back on?" shows up, and Sam likes it. The open windows were still there. The network came back after "Turn it on". Still to check: the keyboard shortcut |
 | Lockdown's question window | Has a purple question mark and a generic taskbar icon. A lock would fit better, for 0.5 |
+| Privacy mode | Turns on. **The green shield doesn't show:** there's an empty gap near the clock where it should be. The build adds the picture after the system's icon list was made, so the desktop doesn't find it. The same thing happened in a small copy of that setup, and making the list again fixed it. Fixed in the code, not in this ISO |
