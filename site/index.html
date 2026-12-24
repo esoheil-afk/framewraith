@@ -29,7 +29,8 @@
 <section class="hero">
   <div class="hero-text">
     <h1>Leave Windows.<br>Keep your games.</h1>
-    <p>Framewraith is a free Linux desktop for games, work and everything else you do on a PC. It looks the way you're used to, needs no online account, and stays out of your way.</p>
+    <p>Many Windows games run through Steam. Some online ones, like Call of Duty and Valorant, don't. <a href="/apps">Check yours first</a>.</p>
+    <p>Don't play much? Framewraith is a full PC for work, school and everyday life too. It's free, looks the way you're used to, and needs no online account.</p>
     <p class="actions"><a class="button" href="#look">See the desktop</a><a class="quiet" href="#limits">What it can't do yet</a></p>
     <p class="status">Under development. The final version is planned for February 1, 2027. What you can download today is the 0.2 beta, for testing only. Most pictures here are from 0.3, which isn't out yet.</p>
   </div>
@@ -63,6 +64,15 @@
   </div>
   <div id="shot" class="bracket" role="tabpanel" aria-labelledby="t-panel"><img id="shot-img" src="/img/live-panel.webp" width="1276" height="800" alt="Framewraith 0.3 running in VMware, with a live panel of processor, memory, network and disks" loading="lazy"></div>
   <p class="small under">The live panel is a real screenshot of version 0.3, which is still being tested. One click turns it off.</p>
+</section>
+
+<section id="everyday" class="limits">
+  <div class="section-head"><h2>Not just for gamers</h2><p>You don't have to play anything to use this. If you want to get off Windows, it's for you too.</p></div>
+  <div class="three">
+    <div class="on"><h3>Work and everyday</h3><p>Browse, print, join a Zoom or Teams call, and open Word and Excel files. It does the normal things a PC should do.</p></div>
+    <div class="on"><h3>Making videos</h3><p>Record with OBS, edit with Kdenlive and make a thumbnail in Krita. All three are free. Good for a YouTube channel, but it's no home for Adobe Premiere.</p></div>
+    <div class="on"><h3>Only here for Fortnite?</h3><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and Bazzite, the system under Framewraith, is supported. I'm testing it on Framewraith next.</p></div>
+  </div>
 </section>
 
 <section id="first" class="first">
@@ -111,6 +121,7 @@
       <tr><th scope="row">Your data</th><td data-on="Windows 11">Microsoft counts some <a href="https://support.microsoft.com/en-us/windows/privacy/diagnostics-feedback-and-privacy-in-windows">diagnostic data</a> as required.</td><td data-on="Framewraith" class="ours">I don't collect anything about you. There's no server on my side to send it to.</td></tr>
       <tr><th scope="row">AI</th><td data-on="Windows 11">Comes with <a href="https://www.windowscentral.com/software-apps/windows-11/how-to-disable-windows-copilot-in-windows-11">Copilot</a>. You can remove the app, but AI tools stay in apps like Notepad and Paint.</td><td data-on="Framewraith" class="ours">No Copilot. No assistant of any kind, and the system never suggests one. Want one? You add it yourself.</td></tr>
       <tr><th scope="row">Extra apps</th><td data-on="Windows 11">Comes with app shortcuts you didn't ask for.</td><td data-on="Framewraith" class="ours">No trial versions and no sponsored apps. Steam, a browser and the basics. You choose the rest.</td></tr>
+      <tr><th scope="row">Restarts</th><td data-on="Windows 11">Standard monthly updates <a href="https://support.microsoft.com/en-US/servicing/os/windows/2025/04/understanding-security-updates-that-get-installed-without-a-restart">need a restart</a> at least once a month.</td><td data-on="Framewraith" class="ours">Updates get ready in the background and wait. You restart when it suits you, and the version before stays on your disk.</td></tr>
       <tr><th scope="row">Price</th><td data-on="Windows 11">Paid for with your PC, or with a license.</td><td data-on="Framewraith" class="ours">Free, with no paid version.</td></tr>
     </tbody>
   </table>
@@ -181,6 +192,9 @@
   <div class="section-head"><h2>Common questions</h2></div>
   <div class="qa">
     <details><summary>Do I need to know Linux?</summary><p>No. You use it with a mouse, like Windows. If you ever need a command, type <code>how</code> and ask in plain English.</p></details>
+    <details><summary>Is it only for gamers?</summary><p>No. It's a full desktop for work, school, browsing and light video editing. The gaming parts stay out of your way if you don't use them, and Steam doesn't start by itself.</p></details>
+    <details><summary>What does Linux do better than Windows?</summary><p>You're in charge of it. It won't restart on you, show you ads or ask you to sign in to an online account.</p><p>It also looks after your disk. The file system, called <a href="https://fedoramagazine.org/btrfs-coming-to-fedora-33">Btrfs</a>, checks your files every time it reads them, so it can tell when one went bad. It also compresses files to save space. It can't bring back a damaged file by itself, so keep a backup.</p><p>What Windows still does better is app support. More companies make their programs for it.</p></details>
+    <details><summary>Are games faster than on Windows?</summary><p>Sometimes. In <a href="https://www.makeuseof.com/i-benchmarked-gpu-performance-on-windows-vs-linux-driver-tax-unbelievable/">one test</a> Bazzite was ahead in most games. In <a href="https://www.tech2geek.net/windows-11-vs-bazzite-43-performance-test-rtx-3060-ryzen-5-5600x-which-os-wins-for-gaming-in-2026/">another</a>, Windows was about 7% faster. It depends on the game and your graphics card. My own numbers go here once I've tested on real hardware.</p></details>
     <details><summary>Can I keep Windows?</summary><p>Yes. Today, run Framewraith in a window on Windows. Once the final version is out, you can put it on a second drive and keep both.</p></details>
     <details><summary>Will I lose my files?</summary><p>Not by trying it in a window on Windows: that doesn't touch them. Installing it on a drive erases that drive, so copy your files somewhere else first. <a href="/switch">Here's how to switch, step by step</a>, including how to go back.</p></details>
     <details><summary>Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
