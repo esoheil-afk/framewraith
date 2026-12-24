@@ -25,6 +25,7 @@ declare -A sets=(
     [spotify]="com.spotify.Client"
     [obs]="com.obsproject.Studio"
     [vlc]="org.videolan.VLC"
+    [thunderbird]="org.mozilla.thunderbird"
     [file-transfer]="org.filezillaproject.Filezilla"
 )
 if [[ "${1:-}" == --list ]]; then

@@ -93,6 +93,11 @@
      "install": "onlyoffice"
     },
     {
+     "title": "Email, like Outlook",
+     "text": "Thunderbird handles Gmail, Outlook.com and most other accounts in one window. Work accounts depend on your company.",
+     "install": "thunderbird"
+    },
+    {
      "title": "Run a Windows program",
      "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
      "install": "windows-apps"
@@ -143,6 +148,12 @@
      "text": "Some online games don't allow Linux. Check yours before you switch.",
      "button": "Look it up",
      "run": "xdg-open https://areweanticheatyet.com"
+    },
+    {
+     "title": "Fortnite",
+     "text": "In beta on Linux since December 2026. It needs Secure Boot, TPM 2.0 and a few settings. This checks your PC and changes nothing.",
+     "button": "Check this PC",
+     "run": "/usr/libexec/switchkit/install-window ujust check-anticheat"
     },
     {
      "title": "Frame rate on screen",

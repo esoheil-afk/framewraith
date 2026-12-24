@@ -28,8 +28,12 @@ app "Spotify" spotify system-software-install
 app "OBS Studio" obs system-software-install
 app "VLC" vlc system-software-install
 app "ONLYOFFICE" onlyoffice system-software-install
+app "Thunderbird" thunderbird system-software-install
 site "Microsoft Teams" https://teams.microsoft.com internet-web-browser
 site "WhatsApp" https://web.whatsapp.com internet-web-browser
+site "YouTube" https://www.youtube.com internet-web-browser
+site "YouTube Music" https://music.youtube.com internet-web-browser
+site "Amazon Music" https://music.amazon.com internet-web-browser
 site "TeamViewer" https://web.teamviewer.com internet-web-browser
 
 icon "$AI" "Install Claude" "Anthropic's app, in beta on Linux" system-software-install "/usr/libexec/switchkit/install-window ujust install-claude"

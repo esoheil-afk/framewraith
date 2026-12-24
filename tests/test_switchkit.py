@@ -187,7 +187,7 @@ screens:
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb"
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb\ncheck-anticheat"
         for page in json.loads((share / "pages.json").read_text())["pages"]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:

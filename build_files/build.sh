@@ -164,4 +164,5 @@ if grep -rliE 'claude|chatgpt|copilot|ollama|gemini' /usr/share/applications /et
 fi
 ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"
 ujust --show openrgb > /dev/null
+ujust --show check-anticheat > /dev/null  # the Fortnite button
 python3 -c "import yaml"  # the welcome window reads the tools with it

@@ -95,9 +95,9 @@ From the owner's test of build 2 on December 23:
 ## 0.4: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
-- [ ] **Email that feels like Outlook:** Thunderbird in the apps folder, with a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
-- [ ] **Music and video in the apps folder:** YouTube, YouTube Music and Amazon Music as web apps with their own icons, next to Spotify and VLC
-- [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and Bazzite took part in it. Find out if Framewraith meets the requirements (Secure Boot with the distribution's keys, TPM 2.0, IOMMU), test it on real hardware, and write the setup steps
+- [ ] **Email that feels like Outlook:** Thunderbird is in the apps folder (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
+- [x] **Music and video in the apps folder:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
+- [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, so it should qualify. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
 - [ ] **A help file on the desktop,** in plain words: change how see-through the terminal is, the clock, the wallpaper, the desktop style, and what to do when something breaks
 - [ ] **A faster "Putting the system together" step.** It took 4 of the 12 minutes on the first laptop
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
