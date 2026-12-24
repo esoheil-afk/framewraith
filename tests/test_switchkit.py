@@ -144,6 +144,16 @@ class BootScreen(unittest.TestCase):
         self.assertEqual(theme["boot-up"]["SubTitle"], "Starting Framewraith")
         self.assertEqual(theme["two-step"]["ProgressBarForegroundColor"], "0x2fe39b")
         self.assertNotIn("UseProgressBar", theme["shutdown"])
+        # The text, the spinner and the bar sit above both logos, without touching.
+        at = {key: float(theme["two-step"][key]) for key in
+              ("TitleVerticalAlignment", "VerticalAlignment", "ProgressBarVerticalAlignment")}
+        for logo in (SYS / "usr/share/switchkit/art/boot-logo.png", ROOT / "installer/live/art/boot-logo.png"):
+            tall = int.from_bytes(logo.read_bytes()[20:24], "big")
+            for screen in (768, 800, 1080, 1440):
+                title, spinner, bar = at.values()
+                self.assertGreater((screen - tall) * .96 - screen * bar, 15)
+                self.assertGreater(screen * (bar - spinner), 40)
+                self.assertGreater(screen * (spinner - title), 40)
 
 
 class Steam(unittest.TestCase):

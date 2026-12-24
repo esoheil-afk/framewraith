@@ -16,7 +16,7 @@
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 18, copy: 190, deploy: 147, setup: 7, apps: 75, finish: 34 };
+    const USUAL = { waiting: 12, copy: 205, deploy: 147, setup: 7, apps: 50, finish: 45 };
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", NAME + " costs nothing. No ads, no bloatware, no subscription. You sign in with a name and password that stay on this PC."],
@@ -90,10 +90,11 @@
         let rest;
         if (data.phase === "waiting") return null;
         if (data.phase === "copy") {
-            const part = data.done / data.total;
-            if (here < 10 || part < 0.02) return null;
-            slower = Math.max(0.3, here / part / USUAL.copy);
-            rest = here / part - here;
+            // The copy starts slowly, so go by the last 30 seconds, not all of it.
+            if (rate <= 0) return null;
+            slower = Math.max(0.3, data.total / rate / USUAL.copy);
+            if (here < 35) return null;
+            rest = (data.total - data.done) / rate;
         } else if (data.phase === "apps" && rate > 0) {
             rest = (data.total - data.done) / rate;
         } else {

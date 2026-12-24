@@ -140,6 +140,10 @@ Sam's test in VMware on his laptop, December 24 (in progress):
 | Opening the installer | About 50 seconds with nothing on the screen. For the next build, the window stays open and says it's opening, and Firefox is read from the ISO ahead of time. How much faster that makes it isn't measured yet |
 | Install time | About 7 minutes by the laptop's clock (10:18:44 to 10:25:41), against 12 for build 2 and 1 hour 30 for 0.2. The installer said 7:30 in all: disk 0:12, copy 3:25 (13 GB, 63 MB a second), setup 2:21, apps 1:32 |
 | Clock speed during the install | The virtual machine's clock gained about 35 seconds in 7 minutes. Likely the same bug: after the installer put it 5 hours back, the time service slowly speeds it up to catch up. That also explains 7:30 against 7. To check with the clock fix in |
-| Time left | Too long early on: 13 minutes at 5% and 9 at 16%, when about 6:20 and 5:20 were left. Close from the middle on. To tune: it trusts the slow start of the copy too much |
+| Time left | Too long early on: 13 minutes at 5% and 9 at 16%, when about 6:20 and 5:20 were left. Close from the middle on. It trusted the slow start of the copy too much. Now goes by the last 30 seconds, in the next build |
 | Details list and finish page | Both work, and Sam likes the list |
+| Restart now | Works. The installed system started, not the installer |
+| Black screen after the restart | About 46 seconds, against about 2 minutes in 0.2 |
+| Green bar | Crosses the logo on the ISO and touches it on the installed system. The first fix would still have crossed the ISO's logo, which is taller. Now above both, with a test |
+| Clock on the login screen | Right. It says 10:28 AM while the desktop uses 24-hour time |
 | Start screen text | Said to wait 10 minutes. Now says it usually takes a minute or two, and to restart after 5. In the next build |
