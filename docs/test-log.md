@@ -236,4 +236,5 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Welcome, Games page | Opens. Starting Steam at login is off, as it should be |
 | Zoom's AI panel | Zoom shows its own AI panel when it opens. It's part of Zoom, not Framewraith. The Zoom card should say so, for 0.5 |
 | Privacy check | Works. Firewall on, remote access off and updates automatic are good. It points out no disk encryption, privacy mode off, no VPN and Secure Boot off, all true for this virtual machine |
-| Lockdown button | Locks the screen right away. Still to check: that the network was cut, and that the question to turn it back on shows up after signing in |
+| Lockdown button | Works. Locks the screen right away and cuts the network: its icon has a red X after signing in. The question "Turn the internet back on?" shows up, and Sam likes it. The open windows were still there. Still to check: that the internet comes back, and the keyboard shortcut |
+| Lockdown's question window | Has a purple question mark and a generic taskbar icon. A lock would fit better, for 0.5 |
