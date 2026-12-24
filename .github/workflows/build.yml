@@ -2,7 +2,7 @@ name: Build image
 on:
   push:
     branches: [main, next]
-    paths-ignore: ["**.md", "docs/**", "site/**", "tests/vm/**", ".github/workflows/try-iso.yml", "wrangler.jsonc"]
+    paths-ignore: ["**.md", "docs/**", "site/**", "tests/vm/**", ".github/workflows/try-iso.yml", ".github/workflows/rename-iso.yml", "wrangler.jsonc"]
   pull_request:
   schedule:
     - cron: "17 11 * * 2"  # weekly, to pick up Bazzite and Fedora updates
