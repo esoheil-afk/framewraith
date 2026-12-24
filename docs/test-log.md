@@ -247,3 +247,4 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | System Updater, Start update | Works. A bar for each part: System and Brew finished, Flatpak (the apps) was still going in the screenshot. There was no newer system to install, so updating the system itself is still to test, from 0.3 |
 | Installing an app shows a terminal full of text | It works, but Sam says people new to Linux may think they're being hacked. In the code, the app's card now shows a progress bar instead. If it fails: See why and Try again. Tried with a pretend installer, not with real Flatpak yet |
 | VLC from the Apps page | Installs and opens. No video played yet |
+| Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |

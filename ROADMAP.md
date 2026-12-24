@@ -124,6 +124,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
 - [x] Password managers on the Apps page (written, not seen yet): Bitwarden, KeePassXC and 1Password, one click each, and Proton Pass, which opens Proton's own page because its Flathub version isn't made by Proton. None is installed ahead of time
 - [x] A progress bar on the card when an app installs, no terminal (written, not seen on a real system yet). Closing the window doesn't stop it, and a note says when it's done
+- [ ] Check on a real system: going back from the Updates window asks for the password in KDE's own window, and there's a clear message when there's no older version to go back to
 - [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
 - [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
