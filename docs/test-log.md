@@ -220,3 +220,6 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Clock at the end of the install | Right: 16:28:39, the same second as Windows |
 | Installer window | Can't be moved with the mouse or minimized, and it covers the side panel. The installer runs in Firefox, and its theme hides the title bar. For 0.5 |
 | First restart | A blue "Perform MOK management" screen. Normal: the installer asked to add the Secure Boot key. It waits until someone answers, and nothing explains it. Now on the website's beta page. GitHub's test never sees it, because its virtual PC has no Secure Boot |
+| Starting screen on the installed system | Our name, green bar and logo, nothing overlapping |
+| Welcome window | Opens after signing in, says Version 0.4, and shows the three choices. All text and icons fit |
+| Clock on the installed system | Right: 16:33:39 at 4:33 PM |

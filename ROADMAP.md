@@ -114,6 +114,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] A window you can move and minimize. It runs in Firefox and its theme hides the title bar, so turn on the normal KDE one. No close button: closing it halfway through would leave a PC that can't start
 - [ ] Open it to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
 - [ ] Explain the blue Secure Boot screen on the installer's last page, before the restart: what to pick, and the password when Secure Boot is on
+- [ ] Starting screen: a small Framewraith logo that pulses, in place of the spinning circle
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 
 ## Then: ready for other people
