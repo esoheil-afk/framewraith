@@ -200,3 +200,14 @@ Actions run 51652129442, commit 5f3f52b. Passed. This is the one to test.
 | Help page | Listed in the Welcome window. Not opened in this test |
 
 Not tried yet: Gaming and Work, Help, Lockdown and its shortcut, the privacy switch and shield, the backup, Kdenlive, updating from 0.3 and going back.
+
+## 0.4, VMware Workstation Pro, December 24
+
+On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows). Started from the ISO, not installed yet.
+
+| Check | Result |
+|---|---|
+| Live desktop | Starts. Wallpaper, side panel and the "Welcome to Framewraith" window show up |
+| Name | "Version 0.4 (12242026), live" in the panel. Same as the file |
+| Clock | Right. 16:20:15, the same second as Windows, and the date is right. It was wrong in 0.2.2 and 0.3 |
+| Memory, live desktop | 1.64 GB of 11.7 |
