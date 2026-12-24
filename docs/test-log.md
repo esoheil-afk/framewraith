@@ -228,3 +228,4 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Memory on the installed system, Welcome window minimized | 2.07 GB of 11.7 |
 | Panel, "Using the most" | Works, but shows the programs' real names: kwin_wayland, plasmashell, conky. Plain names would be clearer, for 0.5 |
 | Graphics load and heat | Empty. Expected in a virtual machine. To check on a real PC |
+| Processor heat in the panel | Missing. 0.3 had its own Heat line, which said "hidden in a virtual machine". The new panel puts heat next to the processor's load and leaves it out when there's no sensor, so it looks like it was removed. Sam noticed. Own line again in 0.5 |
