@@ -242,3 +242,4 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Typing "clock" in the start menu | Help comes up first, then the system's own Date & Time. Clicking Help while Welcome is open switches that window to the Help page. No new window opens, so Sam thought nothing had happened. For 0.5. The search inside Help works: "clock" leaves the one right answer |
 | Turning privacy mode off | Works. The switch goes off and the gap near the clock closes |
 | Finding updates | Hard. They're on two pages, Your PC and Manage, and in the start menu. Sam looked in Manage and called it a bit hidden. For 0.5 |
+| Update Now, on the Manage page | **Shows a tip that says "Bazzite Updater" and points to an app that isn't in our menu.** That button comes from Bazzite's own list of tools. Taken out of the code, so updates are only on Your PC and in the start menu. Not fixed in this ISO |

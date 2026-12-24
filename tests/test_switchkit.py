@@ -198,6 +198,15 @@ screens:
         self.assertTrue(found[0]["cards"][0]["tool"].endswith("to stop. ' _; do-it"))
         self.assertEqual(found[0]["cards"][1]["options"][0]["tool"], "ssh on")
         self.assertEqual(window.tool_pages("Testo", "nonsense"), [])
+        # Bazzite's own updater opens with a tip about an app we don't have.
+        found = window.tool_pages("Testo", """
+screens:
+  - title: "Manage Bazzite"
+    actions:
+      - {id: "update-bazzite", title: "Update your system", script: "bazzite-updater"}
+      - {id: "check-anticheat", title: "Check Anti-Cheat", script: "ujust check-anticheat"}
+""")
+        self.assertEqual([c["title"] for c in found[0]["cards"]], ["Check Anti-Cheat"])
 
     def test_icons_open_pages_that_exist(self):
         pages = {p["name"] for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}
