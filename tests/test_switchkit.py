@@ -362,6 +362,11 @@ class NoAi(unittest.TestCase):
         text = (SYS / "usr/share/switchkit/welcome/pages.json").read_text()
         self.assertNotRegex(text, r"(?i)claude|chatgpt|copilot|\bAI\b")
 
+    def test_start_menu_never_mentions_ai(self):
+        """The image build checks this too, but only after ten minutes."""
+        for file in [*SYS.rglob("*.desktop"), *SYS.glob("etc/xdg/autostart/*")]:
+            self.assertNotRegex(file.read_text(), r"(?i)claude|chatgpt|copilot|ollama|gemini", file.name)
+
 
 class GuessZone(unittest.TestCase):
     """The live desktop's clock, from the PC's own clock."""
