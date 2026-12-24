@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Makes a zip with a ready VMware Workstation virtual machine, without the ISO.
 # People unzip it, put the ISO next to it and double-click Framewraith.vmx.
-# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip    Needs qemu-img and zip.
+# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip [LABEL]    Needs qemu-img and zip.
+# LABEL, like "build05", goes in the folder name and the name VMware shows.
 #
 # A folder and not an OVA: importing an OVA can drop settings, and it can't find
 # the ISO by itself. The settings are the same as the steps on /download.
@@ -11,7 +12,9 @@ iso="${1:?ISO file name}" out="$(realpath -m "${2:?output zip}")"
 source "$(dirname "$0")/../distro.env"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-dir="$work/$DISTRO_NAME-VM"
+label="${3:-}"
+folder="$DISTRO_NAME-${label:-VM}"
+dir="$work/$folder"
 mkdir "$dir"
 # 80 GB for the virtual machine, a few MB on the PC until something is in it.
 qemu-img create -q -f vmdk -o subformat=monolithicSparse,adapter_type=lsilogic,hwversion=20 "$dir/$DISTRO_NAME.vmdk" 80G
@@ -19,7 +22,7 @@ cat > "$dir/$DISTRO_NAME.vmx" <<VMX
 .encoding = "UTF-8"
 config.version = "8"
 virtualHW.version = "20"
-displayName = "$DISTRO_NAME"
+displayName = "$DISTRO_NAME${label:+ $label}"
 guestOS = "fedora-64"
 firmware = "efi"
 uefi.secureBoot.enabled = "FALSE"
@@ -82,4 +85,4 @@ VM > Settings > CD/DVD, pick the ISO, and tick "Connect at power on".
 TXT
 sed -i 's/$/\r/' "$dir/$DISTRO_NAME.vmx" "$dir/READ ME FIRST.txt"
 rm -f "$out"
-(cd "$work" && zip -qr "$out" "$DISTRO_NAME-VM")
+(cd "$work" && zip -qr "$out" "$folder")

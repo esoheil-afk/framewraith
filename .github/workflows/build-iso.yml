@@ -68,15 +68,20 @@ jobs:
           # Squeezing the ISO as small as it goes takes over an hour, so tests get
           # a lighter setting: a bit bigger, and ready much sooner.
           if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; level=19; else tag=test; level=9; fi
+          # Tests are named by number, because two can be made on the same day.
+          today="$(date -u +%Y.%m.%d)"
+          if [[ "$tag" == test ]]; then which="build$TEST_BUILD"; else which="$today"; fi
+          iso="$DISTRO_SLUG-$DISTRO_VERSION-$which.iso"
           {
             echo "LEVEL=$level"
             echo "LIVE_IMAGE=$image-live:$tag"
             echo "INSTALL_IMAGE=$image:$tag"
-            echo "ISO=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso"
-            echo "TITLE=$DISTRO_NAME $DISTRO_VERSION ($(date -u +%Y.%m.%d))"
-            echo "TAG=v$DISTRO_VERSION-$(date -u +%Y.%m.%d)"
+            echo "ISO=$iso"
+            echo "TITLE=$DISTRO_NAME $DISTRO_VERSION ($today)"
+            echo "TAG=v$DISTRO_VERSION-$today"
+            if [[ "$tag" == test ]]; then echo "BUILD_TEXT=build $TEST_BUILD"; fi
           } >> "$GITHUB_ENV"
-          echo "iso=$DISTRO_SLUG-$DISTRO_VERSION-$(date -u +%Y.%m.%d).iso" >> "$GITHUB_OUTPUT"
+          echo "iso=$iso" >> "$GITHUB_OUTPUT"
       - name: Get the installer
         run: bash installer/prepare.sh "$RUNNER_TEMP/bazzite"
       - name: Build the live system

@@ -89,6 +89,18 @@ jobs:
     permissions:
       actions: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Stop if this build number was used already
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source distro.env
+          name="$DISTRO_SLUG-$DISTRO_VERSION-build$TEST_BUILD.iso"
+          used="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq .total_count)"
+          if [[ "$used" != 0 ]]; then
+            echo "::error::$name exists already. Raise TEST_BUILD in distro.env."
+            exit 1
+          fi
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run build-iso.yml --repo "$GITHUB_REPOSITORY" --ref next -f publish=false

@@ -69,7 +69,7 @@ open(path, "w").write(text)
 PY
 cp -a "$ROOT/installer/live" "$IN/switchkit"
 gcc -O2 -Wall -Wextra -Werror -static -pthread "$IN/switchkit/fastcopy.c" -o "$IN/switchkit/fastcopy"
-printf 'SUPPORT_URL=%q\nDISTRO_NAME=%q\nVERSION_TEXT=%q\n' "$SUPPORT_URL" "$DISTRO_NAME" "Version $DISTRO_VERSION ($(date -u +%Y.%m.%d))" > "$IN/switchkit/names"
+printf 'SUPPORT_URL=%q\nDISTRO_NAME=%q\nVERSION_TEXT=%q\n' "$SUPPORT_URL" "$DISTRO_NAME" "Version $DISTRO_VERSION (${BUILD_TEXT:-$(date -u +%Y.%m.%d)})" > "$IN/switchkit/names"
 
 # Our image carries every driver, but its name doesn't say "nvidia", which is
 # how these scripts decide. Turn on their Nvidia handling for every ISO.
