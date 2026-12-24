@@ -94,7 +94,20 @@ From the owner's test of 0.2.2 on December 23:
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand. Written (`tools/make-vmware-folder.sh`), not opened in VMware yet. Goes on the beta page once it works
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
-## Next: ready for other people
+## Next, 0.5: harder to break, easy to undo
+
+**The rule for this one: security can't cost you frames.** Nothing here may watch every file or run in the background while you play. Startup time, memory at rest and the frame rate of a real game get measured on 0.4 and again on 0.5, on the same PC. Anything that makes a difference you can notice is changed, turned into a choice, or left out.
+
+- [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
+- [ ] **USB protection:** a new keyboard or network adapter asks before it works, and nothing new works while the screen is locked. What's plugged in when you turn it on keeps working. Only does something at the moment you plug something in
+- [ ] **"Scan this drive?"** a button when you plug in a USB drive. It scans when you say so. No always-on scanner, because that costs memory and slows down opening files
+- [ ] **Firewall made for home and gaming:** closed to the outside unless you open something, with easy choices for playing on your own network
+- [ ] **"How protected am I?" gets a fix button** next to each item
+- [ ] **Quiet while you play:** snapshots, scans and updates wait until the game is closed
+
+Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accepts kernels signed with a key Epic knows, and removing `sudo`, because the tools underneath need it.
+
+## Then: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
@@ -116,7 +129,7 @@ From the owner's test of 0.2.2 on December 23:
   - GParted, disk health, TestDisk and PhotoRec for drives and lost files
 - [x] One ISO file to download, hosted on Cloudflare R2
 
-## Then: privacy dashboard
+## After that: privacy dashboard
 
 - [ ] **Stealth mode:** one click blocks everything but the VPN, connects it, turns on strict privacy mode and opens Tor Browser. It needs careful leak tests first. It can't promise "invisible"
 - [ ] **Full copy of a PC:** clone the whole disk to a USB drive and bring it back, from the Rescue USB. Copying a disk while the system runs from it isn't safe. Backing up personal files is in 0.4
@@ -133,7 +146,7 @@ From the owner's test of 0.2.2 on December 23:
 - [ ] A menu for the security lab, so its tools (Nmap, hashcat and others) open without typing. Also works from the USB stick, for checking a PC that runs Windows
 - [ ] Choose which apps go through the VPN, so games stay fast
 
-## Then as well: developer mode
+## After that as well: developer mode
 
 One switch on the welcome page, off by default, for people who know Linux.
 
@@ -143,7 +156,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] KVM virtual machines ready for labs, with networks between them
 - [ ] Stops completely when switched off, so it never slows down games
 
-## After that: moving from Windows
+## Later: moving from Windows
 
 - [ ] **"Can I switch?"** a small Windows program to run before installing anything. It reads your games, programs and hardware, then says what works, what needs a different app and what won't run
 - [ ] **Install from Windows without a USB stick,** next to Windows. Work with an existing open source project such as iGloo or hop, instead of starting over
