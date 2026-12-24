@@ -18,7 +18,7 @@ REPO=https://downloads.claude.ai/claude-desktop/apt/stable
 sudo apt-get update
 sudo apt-get install -y curl gnupg
 sudo curl -fsSLo "$KEY" https://downloads.claude.ai/claude-desktop/key.asc
-if ! gpg --show-keys --with-colons "$KEY" | grep -q "^fpr:::::::::${FINGERPRINT}:"; then
+if ! gpg --show-keys --with-colons "$KEY" | grep "^fpr:::::::::${FINGERPRINT}:" > /dev/null; then
     echo "The signing key doesn't match Anthropic's published fingerprint. Stopping." >&2
     sudo rm -f "$KEY"
     exit 1

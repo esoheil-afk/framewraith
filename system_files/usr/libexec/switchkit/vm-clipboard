@@ -8,7 +8,8 @@ set -uo pipefail
 if [[ "${1:-}" == --copy ]]; then
     # A copied file is offered as its address, which also counts as text. Passing
     # that on would replace the file with a line like "file:/tmp/VMwareDnD/...".
-    if timeout 2 wl-paste --list-types 2> /dev/null | grep -qE '^(text/uri-list|x-special/|application/vnd\.portal\.file)'; then exit 0; fi
+    types="$(timeout 2 wl-paste --list-types 2> /dev/null)"
+    if [[ "$types" =~ text/uri-list|x-special/|application/vnd\.portal\.file ]]; then exit 0; fi
     text="$(cat; printf x)"; text="${text%x}"
     # Passwords from password managers stay inside the virtual machine.
     [[ "${CLIPBOARD_STATE:-}" != sensitive && -n "$text" ]] || exit 0
