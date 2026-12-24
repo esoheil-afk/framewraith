@@ -229,6 +229,23 @@
      "grid": true
     },
     {
+     "title": "Passwords",
+     "cards": [
+      {
+       "title": "1Password",
+       "text": "Needs an account. To fill in passwords on websites, also add 1Password to your browser. The two unlock separately.",
+       "install": "1password",
+       "icon": "key"
+      },
+      {
+       "title": "Bitwarden",
+       "text": "Has a free plan. To fill in passwords on websites, also add Bitwarden to your browser.",
+       "install": "bitwarden",
+       "icon": "key"
+      }
+     ]
+    },
+    {
      "title": "Music and video",
      "cards": [
       {
