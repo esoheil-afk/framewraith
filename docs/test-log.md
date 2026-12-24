@@ -261,4 +261,6 @@ The first time anyone updated one version to the next.
 | Clock | Right |
 | Password | Not asked for |
 | Wallpaper | **Lost.** 0.4 left out the garage picture that 0.2 and 0.3 use, so the PC fell back to another one. Everyone on 0.2 would have had this. The picture is back in the code, and a test now stops a build that drops a wallpaper |
+| Side panel | Right, and it says 0.4. Choosing All gaming works |
+| Desktop icons | **The Welcome icon is missing.** Sam noticed. New icons only reach new accounts. In the code, each new icon is now added once at the first sign-in after an update, and stays away if someone deletes it. Not in this ISO |
 | Going back to 0.3 | Not tried yet |

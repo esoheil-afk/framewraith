@@ -11,6 +11,7 @@ import os
 import pty
 import re
 import shlex
+import shutil
 import struct
 import subprocess
 import sys
@@ -522,6 +523,27 @@ def build_page(data):
     return outer
 
 
+def desktop_icons(ours, desktop):
+    """New accounts start with these icons on the desktop. An account from before
+    an update doesn't have the newer ones, so each is added once. One that someone
+    has thrown away stays away."""
+    known = CONFIG / "desktop-icons"
+    try:
+        had = known.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        had = []
+    new = [icon for icon in sorted(ours.glob("*.desktop")) if icon.name not in had]
+    if not new or not desktop.is_dir():
+        return
+    for icon in new:
+        # 0.3 had a folder where there is an icon now.
+        if not (desktop / icon.name).exists() and not (desktop / icon.stem).exists():
+            shutil.copy2(icon, desktop / icon.name)
+            (desktop / icon.name).chmod(0o755)   # or KDE asks before opening it
+    CONFIG.mkdir(parents=True, exist_ok=True)
+    known.write_text("\n".join(had + [icon.name for icon in new]) + "\n", encoding="utf-8")
+
+
 class Welcome(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.github.switchkit.Welcome",
@@ -669,6 +691,12 @@ class Welcome(Adw.Application):
 
 
 if __name__ == "__main__":
+    if "--login" in sys.argv:
+        try:
+            place = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)
+            desktop_icons(Path("/etc/skel/Desktop"), Path(place or Path.home() / "Desktop"))
+        except OSError as problem:   # never a reason not to open
+            print(f"Desktop icons: {problem}", file=sys.stderr)
     if "--login" in sys.argv and OFF.exists():
         sys.exit(0)
     sys.exit(Welcome().run(sys.argv))

@@ -205,6 +205,20 @@ screens:
         self.assertAlmostEqual(window.progress(table + "\x1b[2K\rInstalling 2/5\u2026 \u2588\u2588 50%  1.2 MB/s"), 0.3)
         self.assertAlmostEqual(window.progress("Installing\u2026 \u2588 40%"), 0.4)
         self.assertEqual(window.readable("\x1b[1merror:\x1b[0m No network\r\nInstalling 1/2\u2026 5%\r\n"), "error: No network")
+        # Icons that came with an update are added once, and not again after someone deletes one.
+        with tempfile.TemporaryDirectory() as temp:
+            ours, desk, window.CONFIG = Path(temp, "skel"), Path(temp, "desk"), Path(temp, "config")
+            ours.mkdir()
+            desk.mkdir()
+            (ours / "Welcome.desktop").write_text("ours")
+            (ours / "Apps.desktop").write_text("ours")
+            (desk / "Apps").mkdir()
+            window.desktop_icons(ours, desk)
+            self.assertEqual(sorted(p.name for p in desk.iterdir()), ["Apps", "Welcome.desktop"])
+            self.assertTrue(os.access(desk / "Welcome.desktop", os.X_OK))
+            (desk / "Welcome.desktop").unlink()
+            window.desktop_icons(ours, desk)
+            self.assertFalse((desk / "Welcome.desktop").exists())
         # Bazzite's own updater opens with a tip about an app we don't have.
         found = window.tool_pages("Testo", """
 screens:
