@@ -89,7 +89,7 @@ From the owner's test of build 2 on December 23:
   - Google Chrome, Steam, Spotify and OBS
   - VLC and a 7-Zip style archive tool come preinstalled, so they are ready from the start
 - [ ] **First install on real hardware,** next to Windows on a gaming laptop with an Nvidia card: graphics driver, Wi-Fi, sound, sleep, Steam, and one real game
-- [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand
+- [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand. Written (`tools/make-vmware-folder.sh`), not opened in VMware yet. Goes on the beta page once it works
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
 ## 0.4: ready for other people
