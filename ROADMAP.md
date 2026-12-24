@@ -123,6 +123,8 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 - [ ] Updates easy to find: its own line in the Welcome window's list on the left. It opens the real Updates window, with progress bars and no terminal (that part is in the code, not tested yet)
 - [ ] Manage page: plain words, like "Remove added system packages" for "Shed system software layers"
 - [x] Password managers on the Apps page (written, not seen yet): Bitwarden, KeePassXC and 1Password, one click each, and Proton Pass, which opens Proton's own page because its Flathub version isn't made by Proton. None is installed ahead of time
+- [x] A progress bar on the card when an app installs, no terminal (written, not seen on a real system yet). Closing the window doesn't stop it, and a note says when it's done
+- [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
 - [ ] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell

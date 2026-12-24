@@ -5,12 +5,16 @@
   switchkit-welcome --login   open it, unless the person turned that off
   switchkit-welcome --page X  open it on page X, also when it's open already
 """
+import fcntl
 import json
 import os
+import pty
 import re
 import shlex
+import struct
 import subprocess
 import sys
+import termios
 from pathlib import Path
 
 import gi
@@ -69,6 +73,9 @@ picture.shot { border-radius: 10px 10px 0 0; }
 .mark { border: 2px solid #7d919d; border-radius: 12px; min-width: 18px; min-height: 18px; }
 .chosen .mark { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
 switch:checked { background: #1fae76; }
+.job text { color: #d5dfe5; font-size: 13px; opacity: 1; }
+.job trough { background: #1c262c; border: 0; border-radius: 3px; min-height: 6px; }
+.job progress { background: #2fe39b; border: 0; border-radius: 3px; min-height: 6px; }
 """
 APPSTREAM = Path("/var/lib/flatpak/appstream/flathub/x86_64/active/icons")
 FLATPAKS = [Path("/var/lib/flatpak/app"), Path.home() / ".local/share/flatpak/app"]
@@ -132,18 +139,12 @@ def tool_pages(name, text=None):
     return out
 
 
-def command(item):
-    if item.get("install"):
-        return f"/usr/libexec/switchkit/install-window ujust install-set {item['install']}"
-    return item.get("run", "")
-
-
 def start(item):
     if item.get("tool"):
         subprocess.Popen(["/usr/libexec/switchkit/install-window", "bash", "-c", item["tool"]],
                          start_new_session=True)
         return
-    subprocess.Popen(["bash", "-c", command(item)], start_new_session=True)
+    subprocess.Popen(["bash", "-c", item.get("run", "")], start_new_session=True)
 
 
 def label(text, css, wrap=True):
@@ -210,26 +211,136 @@ def button(text, item, name=None):
     return out
 
 
+# Installs that are running or went wrong, by name: {"done": 0 to 1, "log": text,
+# "failed": bool}. Kept here and not in the window, so closing it stops nothing.
+JOBS = {}
+CODES = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[()][A-Z0-9]|\x1b[=>78]")
+STEP = re.compile(r"(?:Installing|Updating)(?: (\d+)/(\d+))?\D*?(\d+)%")
+
+
+def progress(text):
+    """How far Flatpak is, 0 to 1, from the last thing it printed. None if it didn't say."""
+    found = STEP.findall(CODES.sub("", text))
+    if not found:
+        return None
+    step, steps, percent = found[-1]
+    return min(1.0, (int(step or 1) - 1 + int(percent) / 100) / int(steps or 1))
+
+
+def readable(text):
+    """What it printed, without the colors and the bars."""
+    lines = [line.rsplit("\r", 1)[-1].strip() for line in CODES.sub("", text).replace("\r\n", "\n").split("\n")]
+    return "\n".join(line for line in lines if line and not STEP.search(line))
+
+
+def install(name, title, changed):
+    """Installs a set of apps without a terminal. Flatpak only says how far it is
+    when it thinks it has a screen, so it gets one that nobody sees."""
+    job = JOBS[name] = {"done": 0.0, "log": "", "failed": False}
+    ours, theirs = pty.openpty()
+    fcntl.ioctl(theirs, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+    app = Gio.Application.get_default()
+    app.hold()
+    process = subprocess.Popen([str(SETS), name], stdin=subprocess.DEVNULL, stdout=theirs, stderr=theirs,
+                               env={**os.environ, "LC_ALL": "C.UTF-8", "TERM": "xterm"}, start_new_session=True)
+    os.close(theirs)
+
+    def finished():
+        os.close(ours)
+        good = process.wait() == 0
+        if good:
+            del JOBS[name]
+        else:
+            job["failed"] = True
+        changed()
+        window = app.props.active_window
+        if not window or not window.is_active():
+            Gio.Application.send_notification(app, name, note(good))
+        app.release()
+
+    def note(good):
+        out = Gio.Notification.new(f"{title} is installed" if good else f"{title} didn't install")
+        out.set_body("It's in the start menu." if good else "Open Welcome to see why.")
+        return out
+
+    def more(_fd, _condition):
+        try:
+            data = os.read(ours, 65536)
+        except OSError:   # how a pseudo terminal says the program has ended
+            data = b""
+        if not data:
+            finished()
+            return False
+        job["log"] = (job["log"] + data.decode("utf-8", "replace"))[-20000:]
+        now = progress(job["log"][-2000:])
+        if now is not None and now > job["done"]:   # never backwards
+            job["done"] = now
+            changed()
+        return True
+    GLib.io_add_watch(ours, GLib.PRIORITY_DEFAULT, GLib.IOCondition.IN | GLib.IOCondition.HUP, more)
+    changed()
+
+
+def see_why(title, text):
+    window = Gtk.Window(title=f"{title} didn't install", default_width=640, default_height=380, modal=True,
+                        transient_for=Gio.Application.get_default().props.active_window)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.add_css_class("page")
+    box.append(label("Check that you're online, then try again. This is what the installer said:", "card-text"))
+    words = Gtk.Label(label=text or "Nothing.", xalign=0, yalign=0, wrap=True, selectable=True)
+    words.add_css_class("card-text")
+    box.append(Gtk.ScrolledWindow(child=words, vexpand=True))
+    shut = Gtk.Button(label="Close", halign=Gtk.Align.END)
+    shut.add_css_class("go")
+    shut.connect("clicked", lambda _b: window.close())
+    box.append(shut)
+    window.set_child(box)
+    window.set_focus(shut)
+    window.present()
+
+
 def install_button(item):
-    """Says Install, and turns into Open once the app is there."""
-    ids = app_ids(item["install"])
-    if len(ids) != 1:
-        return button("Install", item, item["title"])
-    now = {"item": item}
-    out = Gtk.Button(valign=Gtk.Align.CENTER)
+    """Says Install, shows how far it is, and turns into Open once the app is there."""
+    name, ids = item["install"], app_ids(item["install"])
+    box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+    why = Gtk.Button(label="See why")
+    why.add_css_class("go")
+    why.connect("clicked", lambda _b: see_why(item["title"], readable(JOBS.get(name, {}).get("log", ""))))
+    out = Gtk.Button()
     out.add_css_class("go")
+    bar = Gtk.ProgressBar(show_text=True, valign=Gtk.Align.CENTER)
+    bar.add_css_class("job")
+    bar.set_size_request(150, -1)
+    for part in (why, out, bar):
+        box.append(part)
 
     def refresh():
-        there = installed(ids)
-        now["item"] = {"run": f"flatpak run {ids[0]}"} if there else item
-        text = "Open" if there else "Install"
+        job = JOBS.get(name)
+        there = installed(ids) and not job
+        busy = bool(job) and not job["failed"]
+        why.set_visible(bool(job) and job["failed"])
+        out.set_visible(not busy)
+        bar.set_visible(busy)
+        if busy:
+            bar.set_fraction(job["done"])
+            bar.set_text(f"Installing {job['done']:.0%}" if job["done"] else "Getting ready")
+        text = "Try again" if job and job["failed"] else "Install"
+        if there:
+            text = "Open" if len(ids) == 1 else "Installed"
         out.set_label(text)
+        out.set_sensitive(text != "Installed")
         (out.add_css_class if there else out.remove_css_class)("open")
         out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
+
+    def clicked(_button):
+        if installed(ids) and name not in JOBS:
+            start({"run": f"flatpak run {ids[0]}"})
+        else:
+            install(name, item["title"], refresh)
     refresh()
-    out.connect("clicked", lambda _b: start(now["item"]))
+    out.connect("clicked", clicked)
     WATCHED.append(refresh)
-    return out
+    return box
 
 
 # Things on screen that can change while the window is open.

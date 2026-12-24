@@ -535,8 +535,7 @@
      "title": "Back up your files",
      "text": "Pika Backup copies your home folder to a USB drive, by itself if you like. If this PC breaks, install Framewraith again and get your files back. The system isn't in the backup, because reinstalling it takes minutes.",
      "icon": "backup",
-     "button": "Open",
-     "run": "/usr/libexec/switchkit/backup"
+     "install": "backup"
     },
     {
      "title": "Keep Windows too",

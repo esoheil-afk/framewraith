@@ -198,6 +198,13 @@ screens:
         self.assertTrue(found[0]["cards"][0]["tool"].endswith("to stop. ' _; do-it"))
         self.assertEqual(found[0]["cards"][1]["options"][0]["tool"], "ssh on")
         self.assertEqual(window.tool_pages("Testo", "nonsense"), [])
+        # How far an install is, from what Flatpak prints. The package table above
+        # the bar has numbers that look like steps, and must not count.
+        table = " 2. [-] org.kde.Platform  x86_64/5.15-25.08  18.7 kB / 401.7 MB\r\n"
+        self.assertIsNone(window.progress(table))
+        self.assertAlmostEqual(window.progress(table + "\x1b[2K\rInstalling 2/5\u2026 \u2588\u2588 50%  1.2 MB/s"), 0.3)
+        self.assertAlmostEqual(window.progress("Installing\u2026 \u2588 40%"), 0.4)
+        self.assertEqual(window.readable("\x1b[1merror:\x1b[0m No network\r\nInstalling 1/2\u2026 5%\r\n"), "error: No network")
         # Bazzite's own updater opens with a tip about an app we don't have.
         found = window.tool_pages("Testo", """
 screens:

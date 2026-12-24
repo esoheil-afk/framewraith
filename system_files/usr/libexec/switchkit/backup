@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-# Opens Pika Backup. The first time, installs it.
-set -euo pipefail
-app=org.gnome.World.PikaBackup
-if flatpak info "$app" > /dev/null 2>&1; then exec flatpak run "$app"; fi
-exec /usr/libexec/switchkit/install-window ujust install-set backup
