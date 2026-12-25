@@ -314,3 +314,9 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Check | Result |
 |---|---|
 | Starts from the ISO | Yes. "Booting Start Framewraith" with our loading message under it. Sam wants the name big and in green there too, for 0.6 |
+| Live desktop | Starts. The window says nothing is installed yet and the disk hasn't been touched. The side panel came a little later, within a minute |
+| Name | "Version 0.5 (12242026), live" in the panel and "Version 0.5 (build 12242026)" in the installer. Same as the file |
+| Clock | Right all the way: the same second as Windows at 11:15:52, 11:16:50, 11:18:29 and 11:19:19 |
+| Memory, live desktop | 1.62 GB of 11.7 (0.4: 1.64) |
+| Heat in the side panel | Its own line now, for the processor and the graphics card: "hidden in a virtual machine" |
+| Time left | **Wrong.** "About 87 minutes left" at 50%, in step 3, when about 2 were left. The install itself was fine. Cause found, see the [checklist](next-build.md) |

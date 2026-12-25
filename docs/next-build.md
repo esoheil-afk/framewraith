@@ -97,4 +97,7 @@ Games:
 
 ## Found while testing 0.5
 
-Nothing yet. Testing starts December 25.
+- [ ] **"About 87 minutes left" when about 2 were left.** After the last file, the PC spends a while saving everything to the disk. The copied amount stands still, so the installer thinks the copy got extremely slow and stretches the rest by that much. Keep the last real speed while it's saving, never let one slow moment change the estimate that much, and use the step times from 0.4 and 0.5 instead of the ones from 0.3. Add a test that replays this install
+- [ ] The Welcome window on the ISO still gets a little wider when it says "Opening..."
+- [ ] Side panel: a small gap between the processor's Heat line and "Graphics", so it's clear which heat is which
+- [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer
