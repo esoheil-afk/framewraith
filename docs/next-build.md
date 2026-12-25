@@ -13,17 +13,22 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z. Preview picture first
 - [ ] One Help: ours. KDE's Help Center leaves the menu
 - [ ] Go through every installed app: keep, hide or change
-- [ ] Motherboard tools: ASUS and MSI laptops, lights, fans
 - [ ] No terminal for the rest: privacy check, Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
 - [ ] An installer window that can be moved and minimized
-- [ ] Get deleted files back
-- [ ] USB protection, and "Scan this drive?"
-- [ ] A fix button next to each item in "How protected am I?"
 - [ ] A lock icon on Lockdown's question
 - [ ] A start menu that's less see-through
-- [ ] Music and video studio group
-- [ ] German for our own parts
 - [ ] Faster: startup, memory and install (below)
+
+## Moved to 0.7
+
+Sam agreed to this split on December 25, so his desktop gets a build with fewer new things in it.
+
+- Motherboard tools: ASUS and MSI laptops, lights, fans
+- Get deleted files back
+- USB protection, and "Scan this drive?"
+- Music and video studio group
+- German for our own parts
+- A fix button next to each item in "How protected am I?"
 
 ## The black screen at startup
 
@@ -40,7 +45,10 @@ Today "Keep Windows too" makes the startup menu again and hopes it finds Windows
 - [ ] The menu: a plain framed box like Linux Mint's, in green, with our name on top. Clear names: "Start Framewraith", "Start Windows 11", "Framewraith, the version before". It uses nothing once the PC has started
 - [ ] No picture behind it for now, for the same reason as the black screen
 - [ ] Windows is found and added by itself after the first start, and stays there after updates
-- [ ] **Windows drives locked with BitLocker:** starting Windows from this menu makes it ask for the recovery key ([Fedora's own bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849)). So also add a "Restart into Windows" button in Framewraith, which lets the PC start Windows directly
+- [ ] **A "Restart into Windows" button.** Bazzite already has the tool for it (`boot-windows`), and people use it. It asks the PC's own firmware to start Windows once, so a drive locked with BitLocker opens normally. We add the button and a normal password window
+- [ ] **When the Windows drive is locked with BitLocker, leave Windows out of the startup menu** and say why, with the button in its place. Starting it from that menu makes Windows ask for the recovery key ([Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849), no accepted fix yet). Using both ways in turn makes it ask too ([Bazzite's issue](https://github.com/ublue-os/bazzite/issues/3591)), so each PC gets one way
+- [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
+- [ ] Two drives: Bazzite's guide says the menu may not find Windows on another drive, and recommends the motherboard's own startup menu. Sam's desktop has two drives, so the rehearsal has to cover that
 - [ ] The installer shows clearly which drive has Windows on it before anything is erased
 - [ ] A rehearsal in VMware with Windows 11 on one disk and Framewraith on another, before a real PC
 - [ ] A short guide: save the BitLocker key, back up, and which drive to pick
