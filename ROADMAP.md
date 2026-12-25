@@ -151,6 +151,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] Check on a real system: going back from the Updates window asks for the password in KDE's own window, and there's a clear message when there's no older version to go back to
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
 - [ ] Copy and paste with VMware: files as well as text, and it has to survive suspending the virtual machine. Dragging files depends on VMware. If it can't be fixed, the beta page should say how to move a file
+- [ ] **One Help, and it's ours** (Sam asked on December 25): KDE has its own Help Center in the start menu, full of KDE manuals. Hide it from the menu so "Help" always means our page, and keep it working when an app opens its own manual. "About KDE" stays as it is, because that's their credit
+- [ ] **Go through every app that comes installed** (Sam asked on December 25): list them from a fresh 0.5, then decide for each one: keep, hide from the menu, or change its look or name
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 

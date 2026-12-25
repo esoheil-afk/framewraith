@@ -257,6 +257,7 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
 | Choosing Work | Works. Studio wallpaper, Protection first in the panel, and Steam leaves the taskbar |
 | Clock after suspending the virtual machine and resuming it | Right: 17:44:06, the same second as Windows |
+| KDE's Help Center | Opens next to our own Help, which is confusing: two helps, and this one is about KDE. Sam asked to change it, for 0.6 |
 
 ### Updating 0.3 to 0.4, on the laptop
 
