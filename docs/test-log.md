@@ -386,3 +386,5 @@ December 25. All other virtual machines suspended.
 | ISO, black screen | **Works.** FRAMEWRAITH large and in green, "Loading" and the help line under it. The letters are made of # signs, so up close they look rough |
 | ISO, loading screen | **Works.** One logo that pulses, with a green glow, "Starting Framewraith" and the bar under it. No circle. It was up 24 seconds or less after the picture of the black screen. Sam: "very nice" |
 | ISO, speed | Started. Sam: "seems a little faster". Not measured |
+| ISO, live desktop | **Looks right.** Version 0.6 (12252026) matches the file name, the clock is right (14:26:09), 1.60 GB of memory in use, firewall on |
+| Side panel | **The gap works:** it's clear which Heat belongs to the processor and which to the graphics |
