@@ -128,7 +128,7 @@ Games:
 - [ ] **The blue Secure Boot screen:** its first line, "Continue boot", skips the key, and people pick it. Show the steps on the last install page as a numbered list, with "Don't pick Continue boot". And when Secure Boot is on and the key is missing, or was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
 - [ ] Login screen: take the name out from behind the buttons, and a 24-hour clock like the desktop
 - [ ] **The Welcome window is too tall for a small screen** (1280 x 800): its bottom row, with the Next button, is behind the taskbar. Make it fit the screen it opens on. Many laptops are 1366 x 768
-- [ ] Desktop icons in one column down the left side, like Windows, in place of a row across the top
+- [ ] Desktop icons in one column down the left side, like Windows, in place of a row across the top. In this order: This PC, Documents, Settings, Get your Windows apps, Welcome. New files go below them, and with more files they ran into the side panel (seen with eight icons on December 25). PCs that update keep the order people chose themselves
 - [ ] The file manager is called Dolphin. Show it as "Files" in the start menu and on the taskbar. The window's own title keeps saying Dolphin, because that's the program's name and its makers' credit
 - [ ] The Desktop folder in Files has KDE's pink and blue picture. All the others are our green
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer
