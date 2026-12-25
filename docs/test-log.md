@@ -388,3 +388,5 @@ December 25. All other virtual machines suspended.
 | ISO, speed | Started. Sam: "seems a little faster". Not measured |
 | ISO, live desktop | **Looks right.** Version 0.6 (12252026) matches the file name, the clock is right (14:26:09), 1.60 GB of memory in use, firewall on |
 | Side panel | **The gap works:** it's clear which Heat belongs to the processor and which to the graphics |
+| Welcome window on the ISO, "Opening..." | **Keeps its size.** But nothing moves while it waits, and everything turns gray. Sam: "it feels like something is frozen". The installer was there within 48 seconds |
+| Installer, first page | Version 0.6 (build 12252026), our name and colors. It still can't be minimized or moved, which is on the list for 0.7 |
