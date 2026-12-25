@@ -188,8 +188,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
   3. See what "Putting it together" does for 1 to 2 minutes, and do some of it while the ISO is built
   4. Only if that isn't enough: write a ready-made disk image instead of files. Likely the fastest, but the ISO can't share files with the live system then, so it gets a lot bigger
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
-- [ ] **Check it from the inside on a real PC,** once Framewraith is on Sam's desktop: Claude Code, installed by hand on that PC only, reads the logs, drivers, heat sensors and game problems directly. It runs on the system itself, because the optional Claude app sits in its own Ubuntu container and sees that more than the PC. Look first, change nothing without asking. It never comes with Framewraith
-- [ ] **One full review before the final version,** by a fresh session that didn't write the code: bugs, security, and anything that doesn't match these notes. Someone who knows Bazzite well should look too, if we can find one
+- [ ] **Check it on a real PC,** once Framewraith is on Sam's desktop: logs, drivers, heat sensors and game problems
+- [ ] **One full review before the final version:** bugs, security, and anything that doesn't match these notes. Someone who knows Bazzite well should look too, if we can find one
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
 - [ ] Runs itself: weekly system builds and a monthly ISO without anyone touching them. GitHub pauses scheduled builds after 60 days without a change to the project, so this needs a safeguard and an alert when a build fails
