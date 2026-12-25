@@ -339,4 +339,6 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Desktop icons in a column | Works by hand: right-click, Icons, Arrange, In Rows. Looks like Windows. Six icons fit in a column on this screen (1280 x 800) |
 | Thunderbird, after installing | Opens to its "Add your email address" page. No account added |
 | 1Password from its card | **Works.** "Installing 76%" on the card, no terminal, then the button says Open, and it opens to its sign-in page. Not signed in |
-| A window with KDE's logo next to 1Password | On the taskbar for a moment. Not known yet what it was. KDE's password store (KWallet) asking to be set up is a guess |
+| A window with KDE's logo next to 1Password | It looked like another password manager, says Sam. He closed it, and it didn't come back when he opened 1Password again. Most likely KDE's own password store (KWallet) asking to be set up |
+| Real app icons after closing and opening the Welcome window | Still missing, also for the two installed apps |
+| Welcome window, opened by hand | Fits this time: the steps, "Show at login" and the Next button all show above the taskbar. So it's only too tall when it opens by itself after signing in |

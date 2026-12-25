@@ -127,11 +127,16 @@ Games:
 - [ ] Slide "Stuck? Type a word": change the title to "Need help later?"
 - [ ] **The blue Secure Boot screen:** its first line, "Continue boot", skips the key, and people pick it. Show the steps on the last install page as a numbered list, with "Don't pick Continue boot". And when Secure Boot is on and the key is missing, or was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
 - [ ] Login screen: take the name out from behind the buttons, and a 24-hour clock like the desktop
-- [ ] **The Welcome window is too tall for a small screen** (1280 x 800): its bottom row, with the Next button, is behind the taskbar. Make it fit the screen it opens on. Many laptops are 1366 x 768
+- [ ] **The Welcome window is too tall for a small screen** (1280 x 800): only when it opens by itself after signing in, most likely before the taskbar is there. Opened by hand, it fits. its bottom row, with the Next button, is behind the taskbar. Make it fit the screen it opens on. Many laptops are 1366 x 768
 - [ ] Desktop icons in one column down the left side, like Windows, in place of a row across the top. In this order: This PC, Documents, Settings, Get your Windows apps, Welcome. New files go below them, and with more files they ran into the side panel (seen with eight icons on December 25). PCs that update keep the order people chose themselves
 - [ ] The file manager is called Dolphin. Show it as "Files" in the start menu and on the taskbar. The window's own title keeps saying Dolphin, because that's the program's name and its makers' credit
 - [ ] The Desktop folder in Files has KDE's pink and blue picture. All the others are our green
 - [ ] **Icons on the app cards** (Sam asked on December 25). Today a plus means "installs", a globe means "opens a page", and a key means passwords, so Proton Pass has a globe while its neighbours have keys. Show each app's own icon from Flathub's catalog, the way app stores do. If there isn't one, show what it's for: a speech bubble for chat, a key for passwords, a play sign for video. Web versions get the same kind of icon with a small globe on it
   - Why they don't show today: the Welcome window looks for them in Flathub's catalog on the PC, and a new install doesn't have that catalog yet. Put the few pictures we need into the system while it's built, so they're there from the first minute, without internet
-- [ ] Find out what KDE window opens together with 1Password. If it's KDE's password store asking to be set up, new people won't know what to answer
+- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
+- [ ] **Uninstall, where Windows people look for it** (Sam asked on December 25):
+  - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data
+  - An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. Apps that belong to the system aren't in the list
+  - A right click on an app in the start menu. KDE has that already: check that it works, and that no terminal opens
+  - A Help answer for "uninstall" and "remove"
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer
