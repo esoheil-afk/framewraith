@@ -89,7 +89,7 @@ Added on December 25, when 0.6 was made smaller:
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
 - [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Welcome
-- [ ] A 24-hour clock on the login screen, like on the desktop
+- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. Test the steps with Secure Boot on
 - [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
 - [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work

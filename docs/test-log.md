@@ -397,3 +397,4 @@ December 25. All other virtual machines suspended.
 | Last page | **Works.** "Done in 7 minutes", and the Secure Boot steps as a numbered list with "Don't pick Continue boot" |
 | Installed system, loading screen | **Works.** The same pulsing logo, "Starting Framewraith" and the bar. No circle |
 | Blue Secure Boot screen | **Didn't come up,** while it did with 0.5. Secure Boot is off in both virtual machines. Not known if it wasn't asked for, or if it came and went by itself: it only waits a few seconds. The new steps are not tested yet |
+| Login screen | **Works.** The name is at the top right, clear of the buttons, and the time is right. When the password box shows, KDE blurs the picture, and our name with it. The clock is still 12-hour (0.7) |
