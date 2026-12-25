@@ -188,6 +188,8 @@ I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazz
 
 All of it is public, and nothing gets called final until I've run it on real hardware.
 
+How a version gets planned, built and tested, and what isn't covered yet, is in [How Framewraith gets made and checked](docs/quality.md).
+
 ## Have an idea, or found a problem?
 
 **[Tell me here](https://github.com/esoheil-afk/framewraith/issues/new/choose).** Ask for a feature, ask to remove one, or report something that broke. I can't test every PC and every game myself, so this is how it gets better. You need a free GitHub account, but you don't need to know Linux or write code.

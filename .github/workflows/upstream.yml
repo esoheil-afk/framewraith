@@ -1,0 +1,48 @@
+name: Watch upstream
+# Every morning: is everything we build on still there, under the same name and
+# still getting updates? The Tracker shows the answer. An app that Flathub renamed
+# is changed on "next", the test branch. Nothing here can change "main", which is
+# what PCs get their updates from. See tools/upstream.py.
+on:
+  schedule:
+    - cron: "41 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: upstream
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: next
+          path: next
+      - name: Look at everything
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 main/tools/upstream.py next --fix > found.json
+          echo "UPSTREAM $(python3 -c 'import json; print(json.dumps(json.load(open("found.json"))))')"
+      - name: Save new names on the test branch
+        run: |
+          cd next
+          if git diff --quiet; then echo "No names to change."; exit 0; fi
+          sudo apt-get update && sudo apt-get install -y shellcheck python3-yaml
+          bash tests/run.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "New names of apps that Flathub renamed [skip ci]"
+          git push origin next

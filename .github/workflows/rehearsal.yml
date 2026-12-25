@@ -1,0 +1,44 @@
+name: Rehearse the weekly build
+# Every Sunday: the same build that goes to PCs on Tuesday, but it isn't saved
+# anywhere. Our build stops when Bazzite or Fedora renamed or moved something we
+# use, and this way we hear about it two days early.
+on:
+  schedule:
+    - cron: "23 10 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - base: bazzite-nvidia-open
+            both: "yes"
+          - base: bazzite
+            both: "no"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Free up disk space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: Build, and keep nothing
+        run: |
+          # Three tries, like the real one: Fedora's servers sometimes don't answer.
+          for try in 1 2 3; do
+            podman build --pull=newer \
+              --build-arg BASE_IMAGE="ghcr.io/ublue-os/${{ matrix.base }}:stable" \
+              --build-arg IMAGE_NAME=rehearsal --build-arg IMAGE_VENDOR=rehearsal --build-arg IMAGE_TAG=rehearsal \
+              --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
+              --build-arg BOTH_DRIVERS="${{ matrix.both }}" . && exit 0
+            echo "Try $try didn't work."
+            sleep 60
+          done
+          exit 1

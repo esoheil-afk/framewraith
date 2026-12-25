@@ -18,7 +18,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in build.yml stay-on.yml tracker.yml; do
+          for file in build.yml stay-on.yml tracker.yml upstream.yml rehearsal.yml; do
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$file/enable"
             echo "$file: $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$file" --jq .state)"
           done

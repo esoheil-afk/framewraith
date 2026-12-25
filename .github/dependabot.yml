@@ -1,0 +1,14 @@
+# The tools our GitHub jobs use are pinned to exact versions. Once a month this
+# offers the new ones in a single pull request, for the test branch.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: next
+    schedule:
+      interval: monthly
+    groups:
+      tools:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Build tools"
