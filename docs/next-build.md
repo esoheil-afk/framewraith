@@ -73,8 +73,18 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 - One person keeps it up, and the changes are large. Use one fixed version, check its checksum, and never download "latest"
 - If it doesn't fit a newer Fedora, the build uses Fedora's own version again instead of stopping
 - Our own clipboard helper goes away when this works, so two things don't fight over the clipboard
-- With today's version, text pasted from Windows gets a stray character at the end. Check that it's gone
-- Test: text and a file both ways, dragging, after suspending, and that nothing else changed
+
+**The full test, on 0.6** (Sam's decision on December 25: test the new version, not the one it replaces). Every line gets a result in the test log. Use new text each time, so an old copy can't pass for a new one:
+
+- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5
+- [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
+- [ ] Text from Framewraith to Windows
+- [ ] A picture, both ways
+- [ ] A file and a folder, both ways. A file from Windows already works in 0.5, so this can't get worse
+- [ ] Dragging a file, both ways
+- [ ] All of it again after suspending and resuming, and after a restart
+- [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
+- [ ] A real PC, or a virtual machine without VMware: the service isn't running
 
 ## Faster
 

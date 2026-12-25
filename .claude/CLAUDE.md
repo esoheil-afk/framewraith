@@ -51,7 +51,7 @@ Nobody has clicked through these yet. Log each result in `docs/test-log.md`:
 - The Updates page, and Go back after the first real update (it only works then)
 - Privacy mode and its green shield. Lockdown with Ctrl + Shift + F12
 - Firewall: Open to my network, and Close
-- Copying a file from Windows, and the clipboard after suspending the virtual machine
+- Copying a file from Windows works in 0.5. The rest of copy and paste is tested on 0.6, with the new VMware tools (the owner decided on December 25). The test is in `docs/next-build.md`
 - Drive health and drive speed, Help, the new desktop icons
 - Install time ("Done in..." with the details open): it goes on the home page in place of the 0.4 one, with a new desktop picture
 - Updating the old 0.3 virtual machine to 0.5 (it gets the `test` image): the wallpaper stays, the new desktop icons show up, and Go back works and sticks. Snapshot first

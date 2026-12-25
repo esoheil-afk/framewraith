@@ -333,3 +333,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Copy and paste of text from Windows, before suspending | Works, in Kate. **But a stray character comes along:** a small box after the text. Pasting on the desktop makes a file called "pasted file" with an unknown type, most likely because of that same character |
 | Files (Dolphin) | Opens. The title says "Home - Dolphin". Sam asked what that is, and he won't be the only one |
 | Drives in Files | Confusing. One disk shows up as three: a line without a name and a full red bar (the read-only system), "bazzite_xboot" (startup files), and "framewraith", which opens the system's settings folder (`/etc`) instead of anything useful |
+| Copying a file from Windows | **Works.** `new 3.txt` arrived as the real file, with the right text. In 0.4 it became a file with an address in it |
+| Copying text to Windows, and after suspending | Not tested on purpose. Sam decided: 0.6 replaces this part, so the full test happens there |
