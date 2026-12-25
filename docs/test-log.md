@@ -377,4 +377,10 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 
 ## 0.6, VMware Workstation Pro, Sam's laptop
 
-Starts on December 25.
+December 25. All other virtual machines suspended.
+
+| What | Result |
+|---|---|
+| Download | Checksum and size match. The first try stopped halfway, the second one was fine |
+| The ready VMware folder | Finds the ISO and starts it |
+| ISO, black screen | **Works.** FRAMEWRAITH large and in green, "Loading" and the help line under it. The letters are made of # signs, so up close they look rough |

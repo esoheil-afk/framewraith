@@ -83,6 +83,7 @@ Added on December 25, when 0.6 was made smaller:
 - [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
 - [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
 - [ ] An installer window that can be moved and minimized, with our icon on the taskbar in place of Firefox's
+- [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
 - [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Welcome
 - [ ] A 24-hour clock on the login screen, like on the desktop
 - [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
