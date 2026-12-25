@@ -49,3 +49,18 @@ class Tracker(unittest.TestCase):
         for one in json.loads((ROOT / "docs/reminders.json").read_text()):
             date.fromisoformat(one["date"])
             self.assertFalse(re.search(r"(?i)password|token|2fa", one["text"]))
+
+    def test_notices_a_size_that_is_not_normal(self):
+        old = [{"name": "a-0.5.iso", "kind": "test", "Size": 8_868_835_328, "Install time": 301.0},
+               {"name": "a-0.5.iso", "kind": "public", "Size": 8_358_998_016, "Install time": 252.0}]
+        same = {"name": "a-0.6.iso", "kind": "test", "Size": 8_869_820_416, "Install time": 310.0}
+        self.assertEqual(tracker.unusual(same, old), [])
+        self.assertIn("Size", tracker.unusual({**same, "Size": 9_300_000_000}, old)[0])
+        self.assertIn("free", tracker.unusual({**same, "Size": 9_900_000_000}, old)[1])
+        self.assertIn("Install time", tracker.unusual({**same, "Install time": 600.0}, old)[0])
+
+    def test_reads_numbers(self):
+        self.assertEqual(tracker.number("Size", "8.870 GB (8,869,820,416 bytes)"), 8869820416)
+        self.assertEqual(tracker.number("Install time", "4 min 12 s"), 252)
+        self.assertEqual(tracker.number("Startup", "22.751s"), 22.8)
+        self.assertEqual(tracker.number("Memory in use", "1814 MB"), 1814)
