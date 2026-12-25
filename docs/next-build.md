@@ -7,6 +7,7 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 ## Asked for
 
 - [ ] Starting screen: one logo that pulses, no spinning circle. Was meant for 0.5, so it comes first
+- [ ] The black screen before it: our name big and in green, with "Loading" under it, in place of the small white line (Sam asked on December 25). See below
 - [ ] Copy and paste with VMware, both ways, files too
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z. Preview picture first
 - [ ] One Help: ours. KDE's Help Center leaves the menu
@@ -22,6 +23,14 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 - [ ] Music and video studio group
 - [ ] German for our own parts
 - [ ] Faster: startup, memory and install (below)
+
+## The black screen at startup
+
+It belongs to the startup menu (GRUB), before Linux runs. Nothing can move there: it does one thing at a time, and that's loading the system. So the pulsing logo starts on the next screen.
+
+1. **Safe, for 0.6:** the name drawn with plain characters in green, and "Loading" under it. Needs nothing extra, and works with Secure Boot
+2. **Make it shorter:** 23 seconds in VMware on Sam's laptop, 46 on the first start. The startup file (153 MB) is what loads. How long it takes on a real PC isn't measured
+3. **Real picture of the logo:** only after a test with Secure Boot on. People report that pictures and themes there were ignored, and some that the PC hung after an update. A PC that doesn't start is worse than a plain screen
 
 ## Copy and paste with VMware
 

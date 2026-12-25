@@ -124,6 +124,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
+- [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)
 - [ ] **Close a gap in the naming check:** the build stops when a file name was used before, but the same version with a new date still gets through. It should stop when the version was used at all
 - [ ] **Motherboard and gaming PC tools, asked for by Sam on December 24.** None of the makers' own programs runs here: Armoury Crate (ASUS), MSI Center, Gigabyte Control Center and ASRock's tools are made for Windows. A "Your motherboard" group in the Welcome window, one click each, nothing installed ahead of time, no terminal:
   - ASUS laptops: ROG Control Center (asusctl). Only show it on ASUS laptops. It isn't made for desktop motherboards
