@@ -124,7 +124,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 These need more work, or a look on a real PC first. The same rule about speed counts here.
 
 - [ ] **Plan B for updates: they never depend on one person** (Sam asked for this on December 24). Today every system update goes Fedora, Bazzite, our weekly build on GitHub, then the PC. If our build stops, updates stop. In this order:
-  1. **Keep the weekly build alive.** GitHub pauses it after 60 days without changes, so it has to renew itself, and send Sam an alert when a build fails
+  1. **Keep the weekly build alive.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
   2. **Less waiting.** Look for a new Bazzite every day and build only when there is one, so a security fix doesn't wait up to a week for us
   3. **A "Move to Bazzite" button** on the Updates page. After it, system updates come straight from Bazzite. Files, apps and accounts stay. The Welcome window, side panel and our other additions go
   4. **The PC notices by itself.** When no new Framewraith system came out for about 30 days, it says so and offers that button. This check is on the PC, so it works even if our GitHub is gone
