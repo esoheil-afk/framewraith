@@ -123,6 +123,13 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here.
 
+- [ ] **Plan B for updates: they never depend on one person** (Sam asked for this on December 24). Today every system update goes Fedora, Bazzite, our weekly build on GitHub, then the PC. If our build stops, updates stop. In this order:
+  1. **Keep the weekly build alive.** GitHub pauses it after 60 days without changes, so it has to renew itself, and send Sam an alert when a build fails
+  2. **Less waiting.** Look for a new Bazzite every day and build only when there is one, so a security fix doesn't wait up to a week for us
+  3. **A "Move to Bazzite" button** on the Updates page. After it, system updates come straight from Bazzite. Files, apps and accounts stay. The Welcome window, side panel and our other additions go
+  4. **The PC notices by itself.** When no new Framewraith system came out for about 30 days, it says so and offers that button. This check is on the PC, so it works even if our GitHub is gone
+  5. **Look into updates straight from Bazzite for everyone,** with our parts as a separate layer on top. That would take our build out of the way completely. It's a big change, and nobody would have tested our parts with each new Bazzite, so find out first if it can be done safely
+  - To test before it ships: move a real PC over, restart, update it once from Bazzite, and move it back
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
 - [ ] **USB protection:** a new keyboard or network adapter asks before it works, and nothing new works while the screen is locked. What's plugged in when you turn it on keeps working. Only does something at the moment you plug something in
 - [ ] **"Scan this drive?"** a button when you plug in a USB drive. It scans when you say so. No always-on scanner, because that costs memory and slows down opening files
