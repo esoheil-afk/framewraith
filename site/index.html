@@ -92,14 +92,14 @@
   </div>
   <figure class="edit">
     <div class="bracket"><img src="/img/kdenlive.webp" width="1123" height="738" alt="Kdenlive, a video editor, with a list of clips, two preview screens, a timeline and an audio mixer" loading="lazy"></div>
-    <figcaption>Kdenlive running on Framewraith 0.4, the version I'm testing now. It has a timeline, effects, color tools and an audio mixer, and it's free. You install it with one click from the Welcome window.</figcaption>
+    <figcaption>Kdenlive running on Framewraith 0.4. It has a timeline, effects, color tools and an audio mixer, and it's free. You install it with one click from the Welcome window.</figcaption>
   </figure>
 </section>
 
 <section id="first" class="first">
   <div class="first-text">
     <h2>One window sets it all up</h2>
-    <p>It opens after you sign in. Click what you want and it installs. No commands and no hunting for downloads.</p>
+    <p>It opens after you sign in and asks how you'll use this PC: gaming, a bit of both, or work. Click what you want and it installs. No commands and no hunting for downloads.</p>
     <div class="tabs side-tabs" role="tablist" aria-label="Pages of the welcome window" aria-orientation="vertical">
       <button role="tab" id="w-browsers" aria-controls="win" aria-selected="true" data-shot="welcome05-browsers.webp" data-alt="Browser page with Firefox ad blocking, Brave, Chrome, Tor Browser and Mullvad Browser">Browsers<span>Brave, Chrome, Tor and more</span></button>
       <button role="tab" id="w-apps" aria-controls="win" aria-selected="false" tabindex="-1" data-shot="welcome05-apps.webp" data-alt="Apps page with office, chat, remote help and everyday apps">Apps<span>The ones you used on Windows</span></button>
@@ -114,12 +114,12 @@
 </section>
 
 <section id="speed" class="speed">
-  <div class="section-head"><h2>From an hour and a half to 8 minutes</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
+  <div class="section-head"><h2>From an hour and a half to 6 minutes</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
   <div class="race">
     <div class="lane"><span>0.2 beta</span><b></b><strong>About 90 minutes</strong></div>
-    <div class="lane new"><span>0.3 test build</span><b></b><strong>About 8 minutes</strong></div>
+    <div class="lane new"><span>0.4 test build</span><b></b><strong>About 6 minutes</strong></div>
   </div>
-  <div class="bracket proof"><img src="/img/installed.webp" width="920" height="660" alt="Framewraith is installed. Done in 8 minutes: preparing the disk 0:12, copying 3:25, setting up 2:21, apps and finishing 1:32" loading="lazy"></div>
+  <div class="bracket proof"><img src="/img/installed-04.webp" width="920" height="660" alt="Framewraith 0.4 is installed. Done in 6 minutes: preparing the disk 0:10, copying 3:16, setting up 0:50, apps and finishing 1:34" loading="lazy"></div>
   <p class="small">Real screenshot from December 24, 2026. Same laptop, inside VMware Workstation. That's a PC running inside another PC, with Windows and its Hyper-V layer still running underneath, <a href="https://knowledge.broadcom.com/external/article/417896/">which slows VMware down</a>. I expect a real PC to be faster, and the numbers go here once I've tested on one. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
 </section>
 
@@ -177,10 +177,11 @@
   <table>
     <thead><tr><th><span class="hide">Step</span></th><th>What it does for you</th><th>What it doesn't do</th></tr></thead>
     <tbody>
-      <tr><th scope="row">From the first start</th><td data-on="What it does for you" class="ours">Core system files are locked, so programs can't quietly change them. The firewall is on, remote login is off, SELinux limits what system services can touch, and updates install by themselves.</td><td data-on="What it doesn't do">It can't stop you from installing something bad or typing your password into a fake website.</td></tr>
+      <tr><th scope="row">From the first start</th><td data-on="What it does for you" class="ours">Core system files are locked, so programs can't quietly change them. The firewall keeps other PCs on your network out, remote login is off, SELinux limits what system services can touch, and updates install by themselves.</td><td data-on="What it doesn't do">It can't stop you from installing something bad or typing your password into a fake website.</td></tr>
       <tr><th scope="row">Disk encryption</th><td data-on="What it does for you" class="ours">If someone steals your PC, they can't read your files. You tick it in the installer.</td><td data-on="What it doesn't do">It doesn't help while the PC is on and unlocked. If you forget the password, your files are gone.</td></tr>
       <tr><th scope="row">Secure Boot</th><td data-on="What it does for you" class="ours">Stops the PC from starting tampered startup files. You turn it on in the PC's own settings.</td><td data-on="What it doesn't do">It only covers the start, not what you run afterwards.</td></tr>
-      <tr><th scope="row">Privacy mode</th><td data-on="What it does for you" class="ours">One switch. Encrypts your site lookups when possible and blocks known malware sites. Wi-Fi networks see a made-up hardware address, and your router doesn't get your PC's name.</td><td data-on="What it doesn't do">It doesn't hide your internet address. Your provider can often still tell which sites you use.</td></tr>
+      <tr><th scope="row">Lockdown</th><td data-on="What it does for you" class="ours">One click, or Ctrl + Shift + F12. It cuts the network, clears the clipboard and locks the screen. Or it turns the PC off.</td><td data-on="What it doesn't do">It can't take back what was already sent. It never deletes your files.</td></tr>
+      <tr><th scope="row">Privacy mode</th><td data-on="What it does for you" class="ours">One switch, with a green shield near the clock while it's on. Encrypts your site lookups when possible and blocks known malware sites. Wi-Fi networks see a made-up hardware address, and your router doesn't get your PC's name.</td><td data-on="What it doesn't do">It doesn't hide your internet address. Your provider can often still tell which sites you use.</td></tr>
       <tr><th scope="row">VPN</th><td data-on="What it does for you" class="ours">Hides your internet address from websites, and the sites you use from your provider. Proton VPN's free plan is one click.</td><td data-on="What it doesn't do">You're trusting the VPN company instead of your provider.</td></tr>
       <tr><th scope="row">Tor Browser</th><td data-on="What it does for you" class="ours">The strongest choice here for private browsing. Websites don't see where you are.</td><td data-on="What it doesn't do">It's slow, some sites block it, and only that browser is covered. Games and other apps aren't.</td></tr>
     </tbody>
@@ -189,7 +190,7 @@
 </section>
 
 <section class="ask">
-  <div class="section-head"><h2>Never used Linux? Just ask.</h2><p>Type <code>how</code> and say what you want to do. It gives you the command and explains it. It works offline and never runs anything by itself.</p></div>
+  <div class="section-head"><h2>Never used Linux? Just ask.</h2><p>Type <code>how</code> and say what you want to do. It gives you the command and explains it. It works offline and never runs anything by itself.</p><p>Don't like commands? Open Help in the start menu and type a word, like clock or printer.</p></div>
   <div class="term">
     <div class="chips" aria-label="Try a question">
       <button data-q="0" aria-pressed="true">copy a file to another computer</button><button data-q="1" aria-pressed="false">undo an update</button><button data-q="2" aria-pressed="false">find out which graphics card I have</button><button data-q="3" aria-pressed="false">see how much memory is free</button>
@@ -209,7 +210,9 @@
     <div><dt>Virtual machines</dt><dd>KVM is built in, with everything a Windows 11 virtual machine needs.</dd></div>
     <div><dt>Office</dt><dd>ONLYOFFICE or LibreOffice. Both open Word, Excel and PowerPoint files.</dd></div>
     <div><dt>Security</dt><dd>A virus scanner, plus Kali Linux tools kept in their own container.</dd></div>
-    <div><dt>Hardware</dt><dd>Mission Center, CPU-X, temperature sensors and FurMark.</dd></div>
+    <div><dt>Hardware</dt><dd>Mission Center, CPU-X, temperature sensors and FurMark. A page that shows if a drive is failing, and a speed test for it.</dd></div>
+    <div><dt>Passwords</dt><dd>Bitwarden, Proton Pass, KeePassXC or 1Password. Pick one, or none.</dd></div>
+    <div><dt>Backup</dt><dd>Pika Backup copies your files to a USB drive, by itself if you like.</dd></div>
   </dl>
 </section>
 
@@ -245,7 +248,7 @@
     <details><summary>Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
     <details><summary>What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
     <details><summary>Can I run Windows programs?</summary><p>Many, but not all. Double-click an <code>.exe</code> and Framewraith offers the Linux version or runs it with Wine. If it has to be the real thing, you can run Windows in a virtual machine.</p></details>
-    <details><summary>How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk, so you can go back to it from the startup menu.</p></details>
+    <details><summary>How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk. To go back, click <strong>Go back</strong> on the Updates page. If the desktop won't start, pick the older version from the startup menu. Your files stay as they are, and the PC then waits for a newer version instead of installing the same one again.</p></details>
     <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no subscription, and no key to buy. Linux is free, and I'm not going to charge for something built on it. The code is public.</p></details>
     <details><summary>What if you stop working on it?</summary><p>Fair question, because this is one person's project. Your PC would keep working, but it would stop getting updates. Your files are normal files, so you can copy them to any other system. Framewraith is Bazzite underneath, and I plan to write and test the steps for moving a PC over to Bazzite before the final version.</p></details>
     <details><summary>Who checks that it's secure?</summary><p>Nobody outside the project has checked Framewraith itself. Most of the system comes from Fedora and Bazzite, which many more people work on and look at. My part is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so anyone can read it.</p></details>

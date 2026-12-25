@@ -26,7 +26,8 @@ No ads, no bloatware, no online account, and no paid version. You sign in with a
 - **Helps with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
 - **Privacy tools one click away.** Encrypted DNS, a free VPN, private browsers and a virus scanner.
 - **No AI pushed on you.** No Copilot, no built-in assistant, and nothing nags you to try one.
-- **Updates itself.** If an update breaks something, go back to the previous version.
+- **Lockdown.** One click, or Ctrl + Shift + F12, cuts the network, clears the clipboard and locks the screen. It never deletes your files.
+- **Updates itself.** If an update breaks something, click Go back. Your PC then waits for a newer version.
 
 ## Why this one
 
@@ -56,7 +57,9 @@ $ how do I copy a file to another computer
 | Office | ONLYOFFICE or LibreOffice, both open Word, Excel and PowerPoint files |
 | Hardware and benchmarks | Mission Center, CPU-X, sensors, FurMark |
 | Privacy | Privacy mode, Proton VPN, Tor Browser, Mullvad Browser, LibreWolf, Brave, KeePassXC, Signal, OnionShare |
-| Security | ClamAV scanner, Kali Linux tools in a separate container |
+| Security | A firewall closed to other PCs on your network, Lockdown, ClamAV scanner, Kali Linux tools in a separate container |
+| Passwords | Bitwarden, Proton Pass, KeePassXC or 1Password |
+| Backup | Pika Backup, to a USB drive |
 | File transfer | `scp`, `ssh` and FileZilla |
 
 The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
@@ -68,6 +71,7 @@ The bigger apps aren't preinstalled. The welcome page installs the ones you pick
 | Task Manager | **Mission Center** or System Monitor (Ctrl+Shift+Esc) |
 | HWiNFO, HWMonitor | **Mission Center**, `sensors` |
 | CPU-Z | **CPU-X** |
+| CrystalDiskInfo, CrystalDiskMark | The drive health page, **KDiskMark** |
 | MSI Afterburner overlay | **MangoHud** |
 | Microsoft Office | **ONLYOFFICE** or **LibreOffice** |
 | Epic Games Launcher, GOG Galaxy | **Heroic** |
@@ -87,7 +91,7 @@ ujust install-claude
 ujust install-chatgpt
 ```
 
-Both are on the welcome page too, switched off until you pick them. *Planned for the next build:* Firefox's own AI features turned off from the start. For now, you can block them in Firefox's settings.
+Both are on the welcome page too, switched off until you pick them. Firefox's own AI features are turned off from the start.
 
 ## Privacy mode
 
