@@ -1,0 +1,7 @@
+[
+ {"date": "2026-12-26", "text": "Rename the Cloudflare worker from `paddock-os` to `framewraith`, together. It runs the live website."},
+ {"date": "2026-12-29", "text": "The first automatic weekly build runs this morning. Check that it passed, and that a PC with 0.5 gets the update."},
+ {"date": "2027-01-18", "text": "Two weeks until the final version. Start the full review from the roadmap: every page, every button, the website and the README."},
+ {"date": "2027-02-01", "text": "The planned day for the final version."},
+ {"date": "2027-03-10", "text": "GitHub deletes the oldest test ISOs on March 24. Download any you want to keep."}
+]
