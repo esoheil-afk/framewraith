@@ -414,3 +414,5 @@ December 25. All other virtual machines suspended.
 | Privacy mode off | **Works.** The switch is off, the shield is gone, and a message says so. The message still shows a green shield with a check, which looks like "protected". Now on the list for 0.7 |
 | Lockdown with Ctrl + Shift + F12 | **Works,** and it didn't in 0.5. The screen locked, and after signing in the network was off and the question came up. "Turn it on" brought the network back. Sam: "this time it worked perfectly" |
 | A lock on Lockdown's question | **Only half.** The lock is a small gray one in the title bar. The big picture is still KDE's purple question mark, and the taskbar shows a plain window |
+| Task manager with Ctrl + Shift + Esc | **Works.** Sam: "It looks nice and similar to windows 11". A red bar says the page is missing some sensors. Most likely the graphics card, which is empty in this virtual machine. To check on a real PC. The Welcome window used 306 MB while open |
+| Where Sam stopped on December 25, 15:13 | Next: restart, shut down and sleep, then the rest of the test sheet |

@@ -91,6 +91,8 @@ Added on December 25, when 0.6 was made smaller:
 - [ ] "Privacy mode is off" comes with a gray shield, not the green one with a check
 - [ ] **Lockdown's questions in our own window,** like "Uninstall VLC?", with a big lock. In 0.6 the lock is only in the title bar, next to KDE's purple question mark, and the taskbar shows a plain window
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version, not promised for 0.7): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
+- [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
+- [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] **"Opening..." looks frozen** (Sam, December 25): nothing moves for up to 48 seconds, and the whole window turns gray. Something has to move the whole time, like the pulsing logo or a bar, and the text should stay bright. Also find out what takes so long, and start loading it earlier
