@@ -61,6 +61,7 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 - One person keeps it up, and the changes are large. Use one fixed version, check its checksum, and never download "latest"
 - If it doesn't fit a newer Fedora, the build uses Fedora's own version again instead of stopping
 - Our own clipboard helper goes away when this works, so two things don't fight over the clipboard
+- With today's version, text pasted from Windows gets a stray character at the end. Check that it's gone
 - Test: text and a file both ways, dragging, after suspending, and that nothing else changed
 
 ## Faster
@@ -106,4 +107,6 @@ Games:
 - [ ] Login screen: take the name out from behind the buttons, and a 24-hour clock like the desktop
 - [ ] **The Welcome window is too tall for a small screen** (1280 x 800): its bottom row, with the Next button, is behind the taskbar. Make it fit the screen it opens on. Many laptops are 1366 x 768
 - [ ] Desktop icons in one column down the left side, like Windows, in place of a row across the top
+- [ ] The file manager is called Dolphin. Show it as "Files" in the start menu and on the taskbar. The window's own title keeps saying Dolphin, because that's the program's name and its makers' credit
+- [ ] The Desktop folder in Files has KDE's pink and blue picture. All the others are our green
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer
