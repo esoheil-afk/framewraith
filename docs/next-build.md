@@ -150,7 +150,7 @@ Games:
 - [ ] **Uninstall, where Windows people look for it** (Sam asked on December 25):
   - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data
   - An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. Apps that belong to the system aren't in the list
-  - A right click on an app in the start menu. KDE has that already: check that it works, and that no terminal opens
+  - A right click on an app in the start menu. KDE has that already: check that it works, and that no terminal opens. Tested on December 25: it opens the app's page in Bazaar, after up to 30 seconds of "Refreshing", and the button is a trash can with no word. Too slow and too hidden for someone from Windows, so ours should ask and remove it right there
   - A Help answer for "uninstall" and "remove"
 - [ ] **Shortcuts:** Ctrl + Shift + F12 for Lockdown doesn't work. Put the shortcut in the app's own file and link it into `/usr/share/kglobalaccel`, the way KDE's own apps do. The Windows-style ones are set the same wrong way, so check them too: Ctrl + Shift + Esc (task manager), Windows + Shift + S (screenshot), Windows + I (settings). The automatic test should press Lockdown's
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer

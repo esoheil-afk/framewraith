@@ -346,5 +346,6 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Lockdown's shortcut, Ctrl + Shift + F12 | **Doesn't work.** Most likely ours, not VMware's: KDE only reads an app's shortcut from its own folder (`/usr/share/kglobalaccel`), and ours is in a settings file it ignores |
 | Proton VPN from its card | Installs and opens to its sign-in page. The side panel says VPN off, which is right. Not signed in |
 | Update all your apps | Works. "Getting ready", then "Up to date" within 20 seconds. Everything was already current, so the progress bar during a real update has not been seen yet |
-| Right click on an app in the start menu | The menu opens and has "Uninstall or Manage Add-Ons...". Clicking it is the next test. The words aren't the ones Windows uses |
+| Right click on an app in the start menu | The menu opens and has "Uninstall or Manage Add-Ons...". The words aren't the ones Windows uses |
+| Uninstall or Manage Add-Ons, on Thunderbird | Opens the right page in Bazaar, no terminal. It said "Refreshing" first, and the page was up within about 30 seconds. The uninstall button is only a red trash can with no word on it |
 | Privacy mode in the side panel | Changes to On |
