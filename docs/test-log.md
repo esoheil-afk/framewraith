@@ -390,3 +390,5 @@ December 25. All other virtual machines suspended.
 | Side panel | **The gap works:** it's clear which Heat belongs to the processor and which to the graphics |
 | Welcome window on the ISO, "Opening..." | **Keeps its size.** But nothing moves while it waits, and everything turns gray. Sam: "it feels like something is frozen". The installer was there within 48 seconds |
 | Installer, first page | Version 0.6 (build 12252026), our name and colors. It still can't be minimized or moved, which is on the list for 0.7 |
+| Installer, Review and install | Names the disk (85.9 GB, VMware Virtual NVMe Disk), says "Use entire disk", and the button says "Erase data and install". Time zone found right. Clear with one disk. With two it needs plainer words, see the checklist |
+| "Files" on the taskbar | The file manager shows as Files, seen on the ISO |

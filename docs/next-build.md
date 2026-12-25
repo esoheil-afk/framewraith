@@ -110,7 +110,7 @@ Today "Keep Windows too" makes the startup menu again and hopes it finds Windows
 - [ ] **When the Windows drive is locked with BitLocker, leave Windows out of the startup menu** and say why, with the button in its place. Starting it from that menu makes Windows ask for the recovery key ([Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849), no accepted fix yet). Using both ways in turn makes it ask too ([Bazzite's issue](https://github.com/ublue-os/bazzite/issues/3591)), so each PC gets one way
 - [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
 - [ ] Two drives: Bazzite's guide says the menu may not find Windows on another drive, and recommends the motherboard's own startup menu. Sam's desktop has two drives, so the rehearsal has to cover that
-- [ ] The installer shows clearly which drive has Windows on it before anything is erased
+- [ ] The installer shows clearly which drive has Windows on it before anything is erased. The review page of 0.6 lists `nvme0n1` and its parts, and the button to erase is a friendly green. It should say in one plain sentence what is erased and what stays, like "Everything on the 1 TB Samsung is erased. Windows on the 2 TB WD stays", with the button in a warning color
 - [ ] A rehearsal in VMware with Windows 11 on one disk and Framewraith on another, before a real PC
 - [ ] A short guide: save the BitLocker key, back up, and which drive to pick
 
