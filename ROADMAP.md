@@ -123,13 +123,8 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here.
 
-- [ ] **Plan B for updates: they never depend on one person** (Sam asked for this on December 24). Today every system update goes Fedora, Bazzite, our weekly build on GitHub, then the PC. If our build stops, updates stop. In this order:
-  1. **Keep the weekly build alive.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
-  2. **Less waiting.** Look for a new Bazzite every day and build only when there is one, so a security fix doesn't wait up to a week for us
-  3. **A "Move to Bazzite" button** on the Updates page. After it, system updates come straight from Bazzite. Files, apps and accounts stay. The Welcome window, side panel and our other additions go
-  4. **The PC notices by itself.** When no new Framewraith system came out for about 30 days, it says so and offers that button. This check is on the PC, so it works even if our GitHub is gone
-  5. **Look into updates straight from Bazzite for everyone,** with our parts as a separate layer on top. That would take our build out of the way completely. It's a big change, and nobody would have tested our parts with each new Bazzite, so find out first if it can be done safely
-  - To test before it ships: move a real PC over, restart, update it once from Bazzite, and move it back
+- [ ] **The weekly build looks after itself.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
+- [ ] **The steps for moving to Bazzite by hand,** tested in a virtual machine and written down before the final version, because the website promises them
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
 - [ ] **USB protection:** a new keyboard or network adapter asks before it works, and nothing new works while the screen is locked. What's plugged in when you turn it on keeps working. Only does something at the moment you plug something in
 - [ ] **"Scan this drive?"** a button when you plug in a USB drive. It scans when you say so. No always-on scanner, because that costs memory and slows down opening files
@@ -191,6 +186,26 @@ These need more work, or a look on a real PC first. The same rule about speed co
   - RustDesk and Remmina for remote help, Wireshark and mtr for networks
   - GParted, disk health, TestDisk and PhotoRec for drives and lost files
 - [x] One ISO file to download, hosted on Cloudflare R2
+
+## Plan B for updates: they never depend on one person
+
+Sam's plan from December 24. No rush, and **the stable system isn't touched while this is tested.** It starts once there's a version good enough for everyone.
+
+Today every system update goes Fedora, Bazzite, our weekly build on GitHub, then the PC. If our build stops for good, updates stop. Plan B is the way around that:
+
+- [ ] **A "Move to Bazzite" button** on the Updates page. After it, system updates come straight from Bazzite. Files, apps and accounts stay. The Welcome window, side panel and our other additions go
+- [ ] **The PC notices by itself.** When no new Framewraith system came out for about 30 days, it says so and offers that button. The check is on the PC, so it works even if our GitHub is gone
+
+How it gets tested:
+
+1. A separate test project on GitHub, a copy of Framewraith with its own name and its own system. PCs with the real Framewraith never see it
+2. Install that copy in a virtual machine
+3. Break it on purpose, one way at a time: the build fails, the build is switched off, and the whole test project is gone
+4. Check each time that the PC still starts, notices, and offers the button. To test the 30 days without waiting, set the limit to a day
+5. Press the button, restart, and get a real update from Bazzite. Files and apps have to be there. Then move back
+6. The same on a real PC. Only then does it go into a Framewraith beta, and into the stable version last
+
+To look into later: updates straight from Bazzite for everyone, with our parts as a separate layer on top. It's a big change, and nobody would have tested our parts with each new Bazzite.
 
 ## After that: privacy dashboard
 
