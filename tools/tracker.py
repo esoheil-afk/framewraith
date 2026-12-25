@@ -6,6 +6,9 @@ by email, when an ISO was tested, something failed or a reminder is due.
 
   tools/tracker.py CHECKOUT_OF_NEXT          update the issue
   tools/tracker.py CHECKOUT_OF_NEXT --show   print it instead
+
+After a test ISO passes the automatic test it also opens a test sheet for it, from
+docs/test-plan.md and the finished lines of the checklist.
 """
 import json
 import os
@@ -20,7 +23,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "esoheil-afk/framewraith")
 OWNER = REPO.split("/")[0]
 TITLE = "Tracker: builds, checklist and reminders"
 STATE = re.compile(r"<!-- state (\{.*?\}) -->", re.S)
+SIGNS = {"ok": "✅", "look": "👀", "fixed": "🔧", "problem": "❌", "unknown": "❔"}
 WATCHED = {"build.yml": "System build", "build-iso.yml": "ISO and install test", "single-iso.yml": "Publishing the ISO",
+           "rehearsal.yml": "Rehearsal of the weekly build", "upstream.yml": "Watching what we build on",
            "stay-on.yml": "Keeping the weekly build on"}
 
 
@@ -92,6 +97,27 @@ def due(reminders, today, told):
     return sorted(now), sorted(later)
 
 
+def test_sheet(name, version, plan, checklist_text, rows):
+    """What a person has to try before this version can go out."""
+    part = re.search(rf"^## In {re.escape(version)}\n(.*?)(?=^## |\Z)", checklist_text, re.M | re.S)
+    new = re.findall(r"^- \[x\] (.+)$", part[1], re.M) if part else []
+    return "\n\n".join([
+        f"A person tries every line on **{name}** before version {version} is published. Check a line only after seeing it work. "
+        "Problems get a comment here and a line in the checklist.",
+        "## What the automatic test found", table(rows),
+        f"## New in {version}", "\n".join(f"- [ ] {line}" for line in new) or "Nothing on the checklist for this version.",
+        plan.partition("<!-- sheet -->")[2].strip()])
+
+
+def upstream_report(run):
+    """What tools/upstream.py printed in its own job."""
+    for job in gh(f"actions/runs/{run['id']}/jobs")["jobs"]:
+        found = re.search(r"^UPSTREAM (\[.*\])$", "\n".join(job_log(job)), re.M)
+        if found:
+            return json.loads(found[1])
+    return []
+
+
 def newest(workflow, **more):
     """The last finished run that was ours. Runs from other people's copies don't count."""
     query = "&".join(f"{k}={v}" for k, v in {"status": "completed", "per_page": 20, **more}.items())
@@ -146,21 +172,40 @@ def main(folder, show):
     found = STATE.search(issue["body"] or "") if issue else None
     state = json.loads(found[1]) if found else {"runs": {}, "told": []}
     first = not found
-    comments, builds = [], []
+    comments, builds, sheets = [], [], []
 
+    upstream = []
     for file, name in WATCHED.items():
-        run = newest(file)
+        try:
+            run = newest(file)
+        except subprocess.CalledProcessError:   # a job that isn't on GitHub yet
+            continue
         if not run:
             continue
         builds.append(f"| {name} | {'Passed' if run['conclusion'] == 'success' else '**Failed**'} | {run['created_at'][:10]} | "
                       f"`{run['head_branch']}` | [Open]({run['html_url']}) |")
         if state["runs"].get(file) != run["id"]:
             state["runs"][file] = run["id"]
+            if file == "build-iso.yml" and run["conclusion"] == "success" and run["head_branch"] == "next" and not first:
+                rows = iso(run)
+                named = re.match(r"\[(\w+-([\d.]+)-\d+\.iso)\]", rows.get("File", ""))
+                if named:
+                    sheets.append((f"Test sheet: {named[1]}", test_sheet(named[1], named[2], (folder / "docs/test-plan.md").read_text(),
+                                                                         (folder / "docs/next-build.md").read_text(), rows)))
             if file == "build-iso.yml" and not first:
                 comments.append(f"### An ISO was {'built and tested' if run['conclusion'] == 'success' else 'tried, and it failed'}\n\n" +
                                 table(iso(run)) + ("" if run["conclusion"] == "success" else "\n\n" + failure(run)))
             elif run["conclusion"] != "success" and not first:
                 comments.append(f"### {name} failed\n\n[Open the run]({run['html_url']}). {failure(run)}")
+        if file == "upstream.yml":
+            upstream = upstream_report(run)
+    # Each problem is told once, and again only if it went away in between.
+    bad = [one["text"] for one in upstream if one["kind"] in ("problem", "look", "fixed")]
+    fresh = [text for text in bad if re.sub(r"\d+", "#", text) not in state.get("upstream", [])]
+    if fresh:
+        comments.append("### Something we build on changed\n\n" + "\n".join(f"- {text}" for text in fresh))
+    if upstream:
+        state["upstream"] = [re.sub(r"\d+", "#", text) for text in bad]
     weekly = newest("build.yml", event="schedule")
     weekly = f"Last one: {weekly['created_at'][:10]}, {weekly['conclusion']}." if weekly else "None has run yet."
 
@@ -173,6 +218,7 @@ def main(folder, show):
     parts = [f"Updates itself once a day and after every build. Last time: {today:%B %d, %Y, %H:%M} in New York.",
              "## The newest ISO", table(iso(latest)) if latest else "None yet.",
              "## Jobs", "| Job | Last result | Date | Branch | |\n|---|---|---|---|---|\n" + "\n".join(builds), f"The automatic weekly build: {weekly}",
+             "## What we build on", "\n".join(f"- {SIGNS[one['kind']]} {one['text']}" for one in upstream) or "Not checked yet.",
              "## Reminders", "\n".join(f"- {day:%B %d, %Y}: {text}" for day, text, _ in later) or "None.",
              "## Checklist", f"From [docs/next-build.md](https://github.com/{REPO}/blob/next/docs/next-build.md)."]
     for title, done, still in checklist((folder / "docs/next-build.md").read_text()):
@@ -184,7 +230,7 @@ def main(folder, show):
     body = "\n\n".join(parts)
 
     if show:
-        print(body, *comments, sep="\n\n=====\n\n")
+        print(body, *comments, *(f"{title}\n\n{text}" for title, text in sheets), sep="\n\n=====\n\n")
         return
     if issue:
         gh(f"issues/{issue['number']}", "-X", "PATCH", body={"body": body})
@@ -193,6 +239,8 @@ def main(folder, show):
         number = gh("issues", body={"title": TITLE, "body": body, "labels": ["tracker"], "assignees": [OWNER]})["number"]
     for text in comments:
         gh(f"issues/{number}/comments", body={"body": text})
+    for title, text in sheets:
+        gh("issues", body={"title": title, "body": text, "labels": ["test-sheet"], "assignees": [OWNER]})
 
 
 if __name__ == "__main__":

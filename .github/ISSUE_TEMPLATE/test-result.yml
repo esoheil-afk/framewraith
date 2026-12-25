@@ -1,0 +1,34 @@
+name: Tell how a test went
+description: You tried a beta. Good results help as much as bad ones
+labels: [test-result]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: The ISO's file name, such as framewraith-0.5-12242026.iso
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options: [Virtual machine, Real PC, Real PC next to Windows]
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Processor, graphics card and memory
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked?
+      description: "For example: installing, sound, Wi-Fi, a game and its frame rate"
+  - type: textarea
+    id: failed
+    attributes:
+      label: What didn't, or felt wrong?
+      description: Say what you did and what you expected. A photo or screenshot helps. Everyone can read this, so leave out anything private.
