@@ -154,8 +154,10 @@ def iso(run):
     for file in gh(f"actions/runs/{run['id']}/artifacts")["artifacts"]:
         if file["name"].endswith(".iso"):
             rows["File"] = f"[{file['name']}](https://github.com/{REPO}/actions/runs/{run['id']}/artifacts/{file['id']})"
-            rows["Size"] = f"{file['size_in_bytes'] / 1e9:.2f} GB"
+            rows["Size"] = f"{file['size_in_bytes'] / 1e9:.3f} GB ({file['size_in_bytes']:,} bytes)"
             rows["Deleted on"] = file["expires_at"][:10]
+        elif "-vm-" in file["name"]:
+            rows["VMware folder"] = f"[{file['name']}](https://github.com/{REPO}/actions/runs/{run['id']}/artifacts/{file['id']})"
     if "iso" in jobs:
         found = re.search(r"^([0-9a-f]{64})\s+\S+\.iso$", "\n".join(job_log(jobs["iso"])), re.M)
         if found:
@@ -163,6 +165,57 @@ def iso(run):
     if "try" in jobs:
         rows.update(facts(job_log(jobs["try"])))
     return rows
+
+
+# What is measured on every ISO, and how much more or less than the one before is
+# worth a look, in percent. GitHub's PCs aren't all equally fast, so times get more room.
+MEASURED = {"Size": 2, "Install time": 40, "Startup": 40, "Memory in use": 15}
+FREE = 10e9   # storage on Cloudflare that costs nothing
+
+
+def number(name, text):
+    """The value as a number: bytes, seconds or MB."""
+    if name == "Size":
+        found = re.search(r"([\d,]+) bytes", text)
+        return int(found[1].replace(",", "")) if found else None
+    if name == "Memory in use":
+        found = re.match(r"\d+", text)
+        return int(found[0]) if found else None
+    parts = re.findall(r"([\d.]+)\s*(min|s)", text)
+    return round(sum(float(n) * (60 if unit == "min" else 1) for n, unit in parts), 1) if parts else None
+
+
+def measure(run, rows):
+    named = re.match(r"\[([^\]]+)\]", rows.get("File", ""))
+    if not named:
+        return None
+    return {"name": named[1], "kind": "public" if run["head_branch"] == "main" else "test",
+            **{name: number(name, rows[name]) for name in MEASURED if name in rows}}
+
+
+def unusual(new, history):
+    """What changed more than it should. A test ISO is only compared with test ISOs:
+    public ones are squeezed harder and come out about 500 MB smaller."""
+    out = []
+    before = next((old for old in reversed(history) if old["kind"] == new["kind"] and old["name"] != new["name"]), None)
+    for name, limit in MEASURED.items():
+        if before and new.get(name) and before.get(name):
+            change = 100 * (new[name] - before[name]) / before[name]
+            if abs(change) > limit:
+                out.append(f"**{name}** went {'up' if change > 0 else 'down'} {abs(change):.0f}% since {before['name']}.")
+    if new.get("Size", 0) > FREE * 0.95:
+        out.append(f"**Size** is close to or over the {FREE / 1e9:.0f} GB that's free to store. Look before publishing.")
+    return out
+
+
+def history_table(history):
+    lines = ["| ISO | Kind | Size | Install | Startup | Memory |", "|---|---|---|---|---|---|"]
+    for one in reversed(history[-12:]):
+        install, start, memory = (one.get(n) for n in ("Install time", "Startup", "Memory in use"))
+        lines.append(f"| {one['name']} | {one['kind']} | {one['Size'] / 1e9:.3f} GB | " +
+                     (f"{int(install // 60)}:{int(install % 60):02d}" if install else "") + " | " +
+                     (f"{start:.0f} s" if start else "") + " | " + (f"{memory} MB" if memory else "") + " |")
+    return "\n".join(lines)
 
 
 def failure(run):
@@ -185,6 +238,9 @@ def main(folder, show):
     state = json.loads(found[1]) if found else {"runs": {}, "told": []}
     first = not found
     comments, builds, sheets = [], [], []
+    if "history" not in state:   # the first time: read the ISOs GitHub still has
+        runs = gh("actions/workflows/build-iso.yml/runs?status=success&per_page=50")["workflow_runs"]
+        state["history"] = [one for run in reversed(runs) if (one := measure(run, iso(run)))]
 
     upstream = []
     for file, name in WATCHED.items():
@@ -198,15 +254,22 @@ def main(folder, show):
                       f"`{run['head_branch']}` | [Open]({run['html_url']}) |")
         if state["runs"].get(file) != run["id"]:
             state["runs"][file] = run["id"]
-            if file == "build-iso.yml" and run["conclusion"] == "success" and run["head_branch"] == "next" and not first:
+            strange = []
+            if file == "build-iso.yml":
                 rows = iso(run)
+                if run["conclusion"] == "success" and (one := measure(run, rows)):
+                    strange = unusual(one, state["history"])
+                    if one not in state["history"]:
+                        state["history"].append(one)
+            if file == "build-iso.yml" and run["conclusion"] == "success" and run["head_branch"] == "next" and not first:
                 named = re.match(r"\[(\w+-([\d.]+)-\d+\.iso)\]", rows.get("File", ""))
                 if named:
                     sheets.append((f"Test sheet: {named[1]}", test_sheet(named[1], named[2], (folder / "docs/test-plan.md").read_text(),
                                                                          (folder / "docs/next-build.md").read_text(), rows)))
             if file == "build-iso.yml" and not first:
                 comments.append(f"### An ISO was {'built and tested' if run['conclusion'] == 'success' else 'tried, and it failed'}\n\n" +
-                                table(iso(run)) + ("" if run["conclusion"] == "success" else "\n\n" + failure(run)))
+                                table(rows) + "\n\n" + ("**Worth a look:**\n" + "\n".join(f"- {line}" for line in strange) if strange else
+                                                        "Size, speed and memory are about the same as the last one of its kind.") + ("" if run["conclusion"] == "success" else "\n\n" + failure(run)))
             elif run["conclusion"] != "success" and not first:
                 comments.append(f"### {name} failed\n\n[Open the run]({run['html_url']}). {failure(run)}")
         if file == "upstream.yml":
@@ -229,6 +292,8 @@ def main(folder, show):
     latest = newest("build-iso.yml")
     parts = [f"Updates itself once a day and after every build. Last time: {today:%B %d, %Y, %H:%M} in New York.",
              "## The newest ISO", table(iso(latest)) if latest else "None yet.",
+             "## Size and speed", "GitHub's own numbers, from its virtual machine. A change that's too big gets a comment. "
+             "Test ISOs are about 500 MB larger than public ones, because they're squeezed less to be ready sooner.", history_table(state["history"]),
              "## Jobs", "| Job | Last result | Date | Branch | |\n|---|---|---|---|---|\n" + "\n".join(builds), f"The automatic weekly build: {weekly}",
              "## What we build on", "\n".join(f"- {SIGNS[one['kind']]} {one['text']}" for one in upstream) or "Not checked yet.",
              "## Reminders", "\n".join(f"- {day:%B %d, %Y}: {text}" for day, text, _ in later) or "None.",
