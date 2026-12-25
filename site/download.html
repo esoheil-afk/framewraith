@@ -7,58 +7,122 @@
 <meta name="description" content="A free gaming desktop that feels like Windows or a Mac. AMD, Intel and Nvidia drivers in one download, with privacy tools built in.">
 <meta property="og:title" content="Framewraith">
 <meta property="og:description" content="Leave Windows. Keep your games. A free gaming Linux desktop.">
-<meta property="og:image" content="https://framewraith.com/img/share.jpg">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silver car with green headlights, the Framewraith logo and framewraith.com">
 <meta property="og:url" content="https://framewraith.com/download">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0d14">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/download">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <a class="brand" href="/"><img src="img/logo.svg" alt="" width="34" height="34">Framewraith</a>
-  <nav><a href="/#look">Desktop</a><a href="/#inside">What's inside</a><a href="/#limits">Limits</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></nav>
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download" aria-current="page">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><div><h2>Pages</h2><ul><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/download" aria-current="page">Try the beta</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#look">The desktop</a></li><li><a href="/#everyday">Everyday use</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li><li><a href="/#why">Next to Windows 11</a></li><li><a href="/#light">Lighter on your PC</a></li><li><a href="/#linux">Why Linux</a></li><li><a href="/#secure">Security</a></li><li><a href="/#inside">What's inside</a></li><li><a href="/#bazzite">Built on Bazzite</a></li><li><a href="/#plan">The plan</a></li></ul></div></div></details>
 </header>
 
-<main class="doc">
+<main id="main" class="doc" tabindex="-1">
 <section>
-  <h1>Under development</h1>
-  <p class="lead">The final version of Framewraith is planned for February 1, 2027. Until then, there's only a beta. It's for testing, it isn't finished, and it shouldn't go on a PC you rely on.</p>
+  <h1>Try Framewraith without replacing Windows</h1>
+  <p class="lead">Look around the desktop, install apps and see how it all works, in a window on your Windows PC. Your Windows and your files stay as they are.</p>
+  <p class="status">Under development. This is a beta, for testing only, so don't put it on a PC you rely on. The final version is planned for February 1, 2027. A window can't show you how fast games run.</p>
   <div class="bracket files">
-    <h2 id="build">Framewraith</h2>
-    <p>Beta, for testing only. <a href="https://dl.framewraith.com/framewraith.iso">ISO file<span id="size"></span></a> and <a href="https://dl.framewraith.com/framewraith.iso.sha256">checksum</a>.</p>
+    <h2>Framewraith 0.2 beta</h2>
+    <p>For testing only. <a href="https://dl.framewraith.com/framewraith.iso">Get the ISO file</a></p>
+    <dl class="spec">
+      <div><dt>Built</dt><dd>December 23, 2026</dd></div>
+      <div><dt>Size</dt><dd>8.9 GB (Windows shows 8.3 GB)</dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-0.2-2026.12.23.iso</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e</code></dd></div>
+      <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a>, <a href="#known">known problems</a> and <a href="/history">history</a></dd></div>
+    </dl>
+    <h3>Ready VMware folder</h3>
+    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.2.zip" download>Get the VMware folder</a></p>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>20 KB. The ISO isn't in it</dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.2.zip</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f</code></dd></div>
+    </dl>
   </div>
 </section>
 <section>
-  <h2>Check the download first</h2>
-  <p>Do this before you install. It takes about a minute and tells you the file arrived complete and unchanged.</p>
-  <h3>Windows</h3>
-  <p>Open the folder with the ISO, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste this:</p>
-  <pre>(Get-FileHash .\framewraith-*.iso).Hash -eq (irm https://dl.framewraith.com/framewraith.iso.sha256).Split(' ')[0]</pre>
-  <p><strong>True</strong> means it's good. <strong>False</strong> means delete it and download it again.</p>
-  <h3>Linux</h3>
-  <pre>curl -s https://dl.framewraith.com/framewraith.iso.sha256 | sha256sum -c</pre>
-  <p>It should end with <strong>OK</strong>.</p>
+  <h2>The short version</h2>
+  <ol>
+    <li>Install <a href="#try">VMware Workstation Pro</a>. It's free, and it runs Framewraith in a window on Windows.</li>
+    <li>Download the ISO and the ready VMware folder from the box above.</li>
+    <li><a href="#check">Check both files</a>. It takes about a minute.</li>
+    <li>Follow <a href="#easy">option 1</a>. Want to build it yourself, or learn how VMware works? Use <a href="#manual">option 2</a>, with pictures of each setting.</li>
+  </ol>
 </section>
-<section>
+<section id="check">
+  <h2>Check your downloads first</h2>
+  <p>This takes about a minute and tells you the files arrived complete and unchanged. Both checks are here, so you can do them together.</p>
+  <h3>Windows</h3>
+  <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
+  <p>The ISO:</p>
+  <pre>(Get-FileHash .\framewraith-0.2-2026.12.23.iso).Hash -eq 'a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e'</pre>
+  <p>The VMware folder:</p>
+  <pre>(Get-FileHash .\framewraith-vm-0.2.zip).Hash -eq 'f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f'</pre>
+  <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
+  <h3>Linux</h3>
+  <p>Run this in the folder with both files:</p>
+  <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
+a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e  framewraith-0.2-2026.12.23.iso
+f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f  framewraith-vm-0.2.zip
+END</pre>
+  <p>Each file should say <strong>OK</strong>.</p>
+</section>
+<section id="try">
   <h2>Try the beta without changing your PC</h2>
   <p>You can run it in a window on Windows. Your files and your Windows stay as they are, and you delete it when you're done.</p>
   <p>VMware Workstation Pro does this, and you don't have to pay for it. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
+  <p>Then pick one of these two ways. Both end up with the same settings.</p>
+</section>
+<section id="easy">
+  <h2>Option 1: use the ready folder</h2>
+  <p>For VMware Workstation 17 or newer. I used this folder's settings with a newer test build on my own laptop, and it started up to the desktop. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
+  <ol>
+    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.2.zip" download>VMware folder</a>.</li>
+    <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
+    <li>Move the ISO into the <strong>Framewraith-VM</strong> folder. It has to be called <code>framewraith-0.2-2026.12.23.iso</code>, because the virtual machine looks for that name.</li>
+    <li>Double-click <strong>Framewraith.vmx</strong>. It opens in VMware, but don't start it yet.</li>
+    <li>Check your PC's memory. The folder is set to use 12 GB.
+      <ul>
+        <li><strong>More than 16 GB:</strong> leave it alone.</li>
+        <li><strong>16 GB:</strong> open <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong> and change it to 8 GB.</li>
+        <li><strong>Less than 16 GB:</strong> don't try it this way. Windows and Framewraith would have to share it, and that isn't enough for both.</li>
+      </ul>
+    </li>
+    <li>Click <strong>Power on this virtual machine</strong>. If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
+  </ol>
+</section>
+<section id="manual">
+  <h2>Option 2: set it up yourself</h2>
+  <p>A few minutes longer, with a picture of the pages that matter. It's also a good way to learn VMware Workstation: these steps work much the same for any other system you want to try.</p>
   <h3>Create the virtual machine</h3>
   <p>In VMware Workstation, choose <strong>File</strong>, then <strong>New Virtual Machine</strong>. These are the pages you'll see, in order. If a page isn't listed here, leave it as it is and click <strong>Next</strong>.</p>
   <ol>
     <li><strong>Type of configuration:</strong> choose <strong>Custom (advanced)</strong>, not the recommended one. It shows you every setting below.</li>
     <li><strong>Hardware compatibility:</strong> don't change anything.</li>
     <li><strong>Guest operating system installation:</strong> choose <strong>Installer disc image file (iso)</strong> and browse to the Framewraith file. VMware says it could not detect the operating system. That's normal.</li>
-    <li><strong>Select a guest operating system:</strong> Linux, then <strong>Fedora 64-bit</strong>.</li>
+    <li><strong>Select a guest operating system:</strong> Linux, then <strong>Fedora 64-bit</strong>.<img class="vm" src="/img/vm-system.webp" width="424" height="426" alt="VMware page with Linux and Fedora 64-bit selected" loading="lazy"></li>
     <li><strong>Name and location:</strong> any name you like. If the location has <strong>OneDrive</strong> in it, change it to a normal folder such as <code>C:\VMs\Framewraith</code>, so OneDrive doesn't try to upload the whole virtual machine.</li>
-    <li><strong>Processors:</strong> number of processors <strong>4</strong>, number of cores per processor <strong>1</strong> (4 cores in total).</li>
-    <li><strong>Memory:</strong> 12 GB. Type <strong>12288</strong> in the MB box.</li>
+    <li><strong>Processors:</strong> number of processors <strong>4</strong>, number of cores per processor <strong>1</strong> (4 cores in total).<img class="vm" src="/img/vm-processors.webp" width="424" height="426" alt="VMware page with 4 processors and 1 core per processor" loading="lazy"></li>
+    <li><strong>Memory:</strong> 12 GB. Type <strong>12288</strong> in the MB box.<img class="vm" src="/img/vm-memory.webp" width="424" height="426" alt="VMware page with memory set to 12288 MB" loading="lazy"></li>
     <li><strong>Network type:</strong> Use network address translation (<strong>NAT</strong>).</li>
     <li><strong>I/O controller type:</strong> leave it on <strong>LSI Logic (Recommended)</strong>. The disk type below doesn't use it.</li>
-    <li><strong>Disk type:</strong> leave it on <strong>NVMe (Recommended)</strong>. This is a virtual disk, so it's the right choice whether your PC has an NVMe drive, another kind of SSD or a hard drive.</li>
+    <li><strong>Disk type:</strong> leave it on <strong>NVMe (Recommended)</strong>. This is a virtual disk, so it's the right choice whether your PC has an NVMe drive, another kind of SSD or a hard drive.<img class="vm" src="/img/vm-disk.webp" width="424" height="426" alt="VMware page with NVMe selected" loading="lazy"></li>
     <li><strong>Select a disk:</strong> Create a new virtual disk. Don't choose a physical disk.</li>
-    <li><strong>Disk capacity:</strong> type <strong>80</strong>. Leave <strong>Allocate all disk space now</strong> unticked, so it only takes up space as it fills. Choose <strong>Store virtual disk as a single file</strong>.</li>
+    <li><strong>Disk capacity:</strong> type <strong>80</strong>. Leave <strong>Allocate all disk space now</strong> unticked, so it only takes up space as it fills. Choose <strong>Store virtual disk as a single file</strong>.<img class="vm" src="/img/vm-size.webp" width="424" height="426" alt="VMware page with an 80 GB disk stored as a single file" loading="lazy"></li>
     <li><strong>Disk file:</strong> don't change anything, click <strong>Next</strong>.</li>
     <li><strong>Ready to create:</strong> click <strong>Finish</strong>.</li>
   </ol>
@@ -69,12 +133,30 @@
     <li>Open <strong>VM</strong>, <strong>Settings</strong>, and click the <strong>Options</strong> tab at the top.</li>
     <li>Click <strong>Advanced</strong>, the last item in the list.</li>
     <li>Under <strong>Firmware type</strong>, choose <strong>UEFI</strong>. Leave <strong>Enable secure boot</strong> unticked. The warning there is about systems that are already installed, so you can ignore it.</li>
-    <li>On the same page, <strong>untick Enable side channel mitigations</strong>. It slows virtual machines down, and turning it off only affects this one.</li>
-    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.</li>
+    <li>On the same page, <strong>untick Enable side channel mitigations</strong>. It slows virtual machines down, and turning it off only affects this one. When both are right, the page looks like this:<img class="vm" src="/img/vm-uefi.webp" width="410" height="406" alt="VMware advanced options with UEFI selected, secure boot off and side channel mitigations off" loading="lazy"></li>
+    <li>On the <strong>Hardware</strong> tab, click <strong>Display</strong> and <strong>untick Accelerate 3D graphics</strong>. A bug in Linux's VMware graphics driver slows everything down when it's on.<img class="vm" src="/img/vm-3d.webp" width="410" height="58" alt="VMware display settings with Accelerate 3D graphics off" loading="lazy"></li>
     <li>Click <strong>OK</strong>, then power it on.</li>
   </ol>
-  <h3>Messages you may see</h3>
+</section>
+<section id="blue">
+  <h2>The blue screen after installing</h2>
+  <p>The first time it restarts, you may get a blue screen called <strong>Perform MOK management</strong>. It isn't an error. It's asking about Secure Boot, and it waits until you choose. Use the arrow keys and Enter. The mouse doesn't work there.</p>
+  <img class="vm" src="/img/blue-screen.webp" width="640" height="455" alt="Blue screen titled Perform MOK management, with four choices: Continue boot, Enroll MOK, Enroll key from disk, Enroll hash from disk" loading="lazy">
+  <p><strong>In a virtual machine, or on a PC with Secure Boot off:</strong> leave it on <strong>Continue boot</strong> and press Enter. That's all.</p>
+  <p><strong>On a PC with Secure Boot on:</strong></p>
+  <ol>
+    <li>Choose <strong>Enroll MOK</strong>, then <strong>Continue</strong>, then <strong>Yes</strong>.</li>
+    <li>Type the password <code>universalblue</code> and press Enter. Nothing shows while you type. That's normal.</li>
+    <li>Choose <strong>Reboot</strong>.</li>
+  </ol>
+  <p>This lets your PC trust the system's kernel. The password is the same for everyone and it's public. It comes from Universal Blue, the project behind Bazzite. It isn't your own password.</p>
+  <p><strong>Picked Continue boot with Secure Boot on?</strong> The PC may stop with "bad shim signature". Turn Secure Boot off in your PC's settings, start Framewraith, open the terminal and run <code>ujust enroll-secure-boot-key</code>. Then turn Secure Boot back on, restart, and follow the three steps above.</p>
+  <p class="small">I've seen this screen in VMware, with Secure Boot off. The steps for Secure Boot come from <a href="https://docs.bazzite.gg/General/Installation_Guide/secure_boot/">Bazzite's guide</a>, and I haven't tried them on a real PC yet.</p>
+</section>
+<section id="messages">
+  <h2>Messages you may see</h2>
   <ul>
+    <li><strong>A blue screen, "Perform MOK management":</strong> normal after installing. In a virtual machine, press Enter on <strong>Continue boot</strong>. <a href="#blue">More about it</a>.</li>
     <li><strong>"Booting 'Launch Framewraith Installer'":</strong> it's loading, even if nothing moves. Give it about 5 minutes to reach the desktop.</li>
     <li><strong>"Side channel mitigations":</strong> not an error. Tick <strong>Do not show this hint again</strong> and click <strong>OK</strong>.</li>
     <li><strong>"Removable Devices":</strong> VMware is listing things like your webcam. You don't need them. Tick the same box and click <strong>OK</strong>.</li>
@@ -85,12 +167,31 @@
   <p>It shows you the desktop and the apps. It won't show how games perform, because it can't use your real graphics card.</p>
   <p><strong>Like it?</strong> When the final version is out, a second drive lets you keep Windows and use both.</p>
 </section>
+<section id="known">
+  <h2>Known problems in this beta</h2>
+  <p>This is version 0.2. Most of these are fixed in 0.4, which I'm testing now.</p>
+  <ul>
+    <li><strong>The install is slow.</strong> It took about an hour and a half in VMware on my laptop. The copying step shows nothing while it works, so it can look stuck.</li>
+    <li><strong>A black "Booting" screen after the restart.</strong> It stayed there for about 2 minutes on my laptop.</li>
+    <li><strong>The first start restarts by itself once.</strong> That's normal.</li>
+    <li><strong>The clock can be hours off</strong> while you run it from the ISO. Setting your time zone in the installer fixes the installed system.</li>
+    <li><strong>Some icons are blank, and a few windows still say Bazzite.</strong> That's the project Framewraith is built on.</li>
+    <li><strong>GTX 10-series and older Nvidia cards</strong> don't have a driver in it yet. This one isn't fixed in 0.4.</li>
+  </ul>
+  <p>I haven't tested it on a real AMD or Nvidia PC yet, or with real games.</p>
+</section>
 <section>
   <h2>What's coming</h2>
   <p>See the <a href="https://github.com/esoheil-afk/framewraith/blob/main/ROADMAP.md">roadmap</a> for what's done and what's next. Found a problem in the beta? <a href="https://github.com/esoheil-afk/framewraith/issues">Open an issue</a>.</p>
 </section>
+<section class="talk" id="talk">
+  <h2>Have a question or an idea?</h2>
+  <p>Ask me anything, report a problem, or tell me you'd like to help. You don't have to know Linux: trying it and saying what confused you is real help.</p>
+  <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Talk to me on GitHub</a><a class="quiet" href="https://github.com/esoheil-afk/framewraith/blob/main/CONTRIBUTING.md">Ways to help</a></p>
+  <p class="small">You need a free GitHub account. Everyone can read what you post, so leave out anything private.</p>
+</section>
 </main>
 <footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
-<script src="download.js"></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

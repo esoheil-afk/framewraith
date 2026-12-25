@@ -23,7 +23,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.2.2 | 12/23/2026 | [`d0ef99b`](https://github.com/esoheil-afk/framewraith/tree/d0ef99b1f994701cbfc9e4e2b90d5387e89bcd98) | No | Works in VMware. About 12 minutes to install. Clock wrong during the install |
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
 | 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Updates from 0.3 and goes back. Known bugs: an updated PC loses its old wallpaper and doesn't get the Welcome icon, the privacy shield is blank, and Update Now on the Manage page mentions Bazzite Updater. Lockdown's shortcut changed after this build. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
-| 0.5 | 12/24/2026 | branch `next` | Not yet | Being built. A closed firewall that still lets games work, going back that sticks, one Updates page, app installs with a progress bar, and fixes for everything Sam found in 0.4. Sam approved publishing it as a beta once it passes the automatic test |
+| 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | Being published | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO is built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -70,6 +70,12 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 - **Worked in the automatic test:** the clock is right all the way through, the green bar is clear of the logo, the name is the same everywhere, and nothing fails at startup.
 - **To test by a person:** everything new, updating from 0.3, and going back.
 
+### 0.5
+
+- **New:** a firewall closed to the network, going back that sticks, one Updates page, app installs with a progress bar, password managers, drive health and speed, three more desktop icons, a Heat line in the side panel, and shorter installer slides.
+- **Worked in the automatic test:** all of the install, the name everywhere, the clock, the new firewall, the check that decides about background updates, and all five desktop icons.
+- **To test by a person:** the Updates page and going back, installing apps on the card, opening and closing the firewall, the privacy shield, Lockdown's new shortcut, and copying a file from Windows in VMware.
+
 ## Checksums
 
 | Version | SHA-256 of the ISO |
@@ -80,6 +86,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.2.2 | `55eb7b87e7278d6a066e6aaba268aed4c8e8e9a7f54d20f79cb53dc3be85fbf5` |
 | 0.3 | `da34dc9937c78247484ae6838a4a03e04a0b97805e63831650f06fdffb481b8a` |
 | 0.4 | `515c64490329f9f08f53ab7e80294f7f2388ce7c355f014977ffed665e793c0a` |
+| 0.5, test ISO | `a0f7651140a9ca5421d543ab1259ada589ea1908cf2d8e59de9ad17462c2f877` |
 
 ## Test downloads
 
@@ -91,6 +98,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 | 0.2.2 | [framewraith-0.2.2-12232026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791877079) |
 | 0.3 | [framewraith-0.3-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791434318) |
 | 0.4 | [framewraith-0.4-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51652129442/artifacts/17797297212) |
+| 0.5 | [framewraith-0.5-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51685515453/artifacts/17810051721) |
 
 ## Lessons, also for the next project
 

@@ -273,3 +273,19 @@ The first time anyone updated one version to the next.
 | Side panel | Right, and it says 0.4. Choosing All gaming works |
 | Desktop icons | **The Welcome icon is missing.** Sam noticed. New icons only reach new accounts. In the code, each new icon is now added once at the first sign-in after an update, and stays away if someone deletes it. Not in this ISO |
 | Going back to 0.3 | Works as far as seen: Updates, 2, password, restart, then "Booting Framewraith 0.3". The desktop after it wasn't checked |
+
+## 0.5, automatic test, December 24
+
+Commit 57cac74, 8.87 GB. The install and the first start ran by themselves in a virtual machine on GitHub. Nobody clicked anything, so this proves that it installs and starts, not that every button works.
+
+| Check | Result |
+|---|---|
+| Install | 5 minutes 1 second (0.4 on Sam's laptop: 5:50). Copy 2:40, setup 0:35, apps 1:00, finishing 0:20, rounded |
+| Startup | 29 seconds. The longest part is a help page index that is only made once |
+| Memory at rest | 1.8 GB of 9.7 GB, with the Welcome window open |
+| Services that failed | None |
+| Firewall | Our own closed setting is on, with only the services on our list |
+| Background updates | The new check runs and says yes, as it should on a fresh install |
+| Desktop icons | Documents, Get your Windows apps, Settings, This PC and Welcome |
+| Side panel | Heat has its own line and says "hidden in a virtual machine" |
+| Name and clock | Framewraith 0.5 everywhere, right time in the live session and after the install |

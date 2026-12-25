@@ -6,7 +6,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
-![Framewraith desktop](docs/screenshots/windows.jpg)
+![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
+
+<sub>A real screenshot of test build 0.4, running in VMware. The version to download is still 0.2.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -14,7 +16,7 @@
 
 The name: **frame** as in frame rate, **wraith** as in a ghost. Fast, and hard to track.
 
-No ads, no account needed, and no paid version.
+No ads, no bloatware, no online account, and no paid version. You sign in with a name and password that stay on your PC.
 
 **Also by Sam:** [Rescue USB](https://github.com/esoheil-afk/rescue-usb), a free stick that scans and repairs PCs that won't start.
 
@@ -105,6 +107,8 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
+**Coming in the next beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
+
 ## Status
 
 | | |
@@ -119,7 +123,16 @@ Run it in a virtual machine on Windows. Your files and your Windows stay as they
 
 VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom made it free](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html) for personal, school and business use, with no license key. **[Download it from Broadcom](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)** (needs a free Broadcom account).
 
-**[Follow the page-by-page setup](https://framewraith.com/download)**, or use these settings: Custom; Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 processors with 1 core each; 12 GB (12288 MB) of memory; NAT networking; an 80 GB NVMe disk stored as a single file; side channel mitigations off; and 3D acceleration off, because a Linux driver bug makes it slow. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
+Two ways to set it up:
+
+1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings started a newer test build on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
+2. **[Set it up yourself](https://framewraith.com/download#manual),** page by page.
+
+The checksums for both files are [on the same page](https://framewraith.com/download).
+
+The settings are the same either way: Custom; Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 processors with 1 core each; 12 GB (12288 MB) of memory; NAT networking; an 80 GB NVMe disk stored as a single file; side channel mitigations off; and 3D acceleration off, because a Linux driver bug makes it slow. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
+
+**A blue screen called "Perform MOK management"** after installing is normal. In a virtual machine, press Enter on **Continue boot**. On a PC with Secure Boot on, [follow these steps](https://framewraith.com/download#blue).
 
 **A blue screen called "Perform MOK management"** after installing is normal. In a virtual machine, press Enter on **Continue boot**. On a PC with Secure Boot on, [follow these steps](https://framewraith.com/download#blue).
 
