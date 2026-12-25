@@ -1,0 +1,44 @@
+name: Tracker
+# Keeps one issue up to date with the builds, the checklist and reminders, so
+# nobody has to look through logs. See tools/tracker.py.
+#
+# It runs after other jobs with permission to write issues, so it never runs code
+# or reads files from someone else's copy of the project: only from main and next.
+on:
+  schedule:
+    - cron: "17 14 * * *"  # every morning in New York
+  workflow_run:
+    workflows: ["Build image", "Build installer ISO", "Publish single ISO"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: tracker
+
+permissions: {}
+
+jobs:
+  tracker:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: next
+          path: next
+          persist-credentials: false
+          sparse-checkout: docs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 main/tools/tracker.py next
