@@ -4,6 +4,22 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 
 **Before the build starts,** every line here is either checked off, or marked "moved" with the version it moved to, and Sam has seen the list. New findings from the 0.5 test get added at the bottom.
 
+## A smaller 0.6 (proposed on December 25, waiting for Sam's yes)
+
+Testing 0.5 stops here, because the list got too long for one safe build. Sam's rule: small and easy fixes can come along, big ones only if there's room. Nothing is dropped. The lines below say where each part goes.
+
+**The three big ones that stay in 0.6:**
+
+1. The pulsing logo, and the black screen with our name
+2. Starting Windows or Framewraith on one PC, with the rehearsal in VMware
+3. Copy and paste with VMware
+
+**Small or medium, also in 0.6:** the "minutes left" bug, Welcome too tall for a small screen, the Secure Boot steps, the login screen, desktop icons in a column, "Files" for Dolphin, the pink Desktop folder, the shortcuts, the firewall card like Windows, "How protected am I?" as a real window, Uninstall on the app cards, app icons on the cards, no second password manager, KDE's Help Center out of the menu, the confusing drive lines, the lock icon, the gap in the side panel, the slide title, the icon and logo of the Updates window, tools moved out of Apps, the help index made during the build, and the two checks on the build itself.
+
+**Moves to 0.7, on top of what's there:** the new start menu (together with the right-click menu and the Settings main page, so the Windows feel is one job), no terminal for the other tools, the "Installed apps" page, the "This PC" page with all drives, going through every installed app, an installer window that moves, the words inside the Updates window, and the rest of the speed work.
+
+**Not tested on 0.5, so test on 0.6:** drive speed, Help, Gaming and Work on the Start page, the theme cards, the time of the black screen on a second start, a second install for the time, and updating the old virtual machine with Go back.
+
 ## Asked for
 
 - [ ] Starting screen: one logo that pulses, no spinning circle, on the ISO and on the installed system. Was meant for 0.5, so it comes first
@@ -167,6 +183,7 @@ Games:
   - "Brew" and "Flatpak" mean nothing to someone from Windows: "Command-line tools" and "Apps"
   - When nothing was new, say "You're up to date" and don't offer a restart. "System Updated!" sounds like something changed
   - "Toggle Console" becomes "Show details", and "Reboot System" becomes "Restart". If the app can't be changed safely, do this in our own one Update window instead
+- [ ] **Tools don't belong in Apps** (Sam, December 25). Apps is only for apps people use. "Is my drive failing?" goes to Repair. "How fast is my drive?" and "Hardware monitor" go to Your PC, which has only two cards today. "Run a Windows program" and "Copy files to a server" stay in Apps
 - [ ] **Uninstall, where Windows people look for it** (Sam asked on December 25):
   - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data. Sam liked how Bazaar asks: keep your data (already picked) or delete it all. Do the same, and make sure a double click on the button can't land on something behind it
   - An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. Apps that belong to the system aren't in the list
