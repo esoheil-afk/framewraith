@@ -337,3 +337,6 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Copying text to Windows, and after suspending | Not tested on purpose. Sam decided: 0.6 replaces this part, so the full test happens there |
 | Installing an app from its card (Thunderbird) | **The progress bar works.** "Installing 50%" on the card itself, and no terminal. The end of it, and opening the app, not seen yet |
 | Desktop icons in a column | Works by hand: right-click, Icons, Arrange, In Rows. Looks like Windows. Six icons fit in a column on this screen (1280 x 800) |
+| Thunderbird, after installing | Opens to its "Add your email address" page. No account added |
+| 1Password from its card | **Works.** "Installing 76%" on the card, no terminal, then the button says Open, and it opens to its sign-in page. Not signed in |
+| A window with KDE's logo next to 1Password | On the taskbar for a moment. Not known yet what it was. KDE's password store (KWallet) asking to be set up is a guess |

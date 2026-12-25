@@ -131,4 +131,6 @@ Games:
 - [ ] Desktop icons in one column down the left side, like Windows, in place of a row across the top. In this order: This PC, Documents, Settings, Get your Windows apps, Welcome. New files go below them, and with more files they ran into the side panel (seen with eight icons on December 25). PCs that update keep the order people chose themselves
 - [ ] The file manager is called Dolphin. Show it as "Files" in the start menu and on the taskbar. The window's own title keeps saying Dolphin, because that's the program's name and its makers' credit
 - [ ] The Desktop folder in Files has KDE's pink and blue picture. All the others are our green
+- [ ] **Icons on the app cards** (Sam asked on December 25). Today a plus means "installs", a globe means "opens a page", and a key means passwords, so Proton Pass has a globe while its neighbours have keys. Show each app's own icon from Flathub's catalog, the way app stores do. If there isn't one, show what it's for: a speech bubble for chat, a key for passwords, a play sign for video. Web versions get the same kind of icon with a small globe on it
+- [ ] Find out what KDE window opens together with 1Password. If it's KDE's password store asking to be set up, new people won't know what to answer
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer
