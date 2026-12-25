@@ -121,7 +121,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 ## Next, 0.6: moved here from 0.5
 
-These need more work, or a look on a real PC first. The same rule about speed counts here.
+These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
 - [ ] **Close a gap in the naming check:** the build stops when a file name was used before, but the same version with a new date still gets through. It should stop when the version was used at all
@@ -152,7 +152,7 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
 - [ ] Copy and paste with VMware: files as well as text, and it has to survive suspending the virtual machine. Dragging files depends on VMware. If it can't be fixed, the beta page should say how to move a file
   - Known problem in VMware's own Linux tools with KDE on Wayland, reported by many people: [issue 792](https://github.com/vmware/open-vm-tools/issues/792). It isn't only us
-  - Someone wrote a native fix as patches: [open-vm-tools-wayland](https://github.com/northbymidwest/open-vm-tools-wayland). Look at it: license, who keeps it up, and whether we can ship it without getting in the way of updates
+  - The fix to try first is [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), made for Bazzite and Fedora. The plan is in the checklist
 - [ ] **One Help, and it's ours** (Sam asked on December 25): KDE has its own Help Center in the start menu, full of KDE manuals. Hide it from the menu so "Help" always means our page, and keep it working when an app opens its own manual. "About KDE" stays as it is, because that's their credit
 - [ ] **A start menu organized like Windows** (Sam asked on December 25): opens on a grid of pinned apps with search on top, an "All apps" list from A to Z in place of the groups like Development and Multimedia, and the user name and power button at the bottom. Windows 10 style gets its list on the left. Sam sees a preview first
   - KDE's own menu can't do all of it. Other people's Windows-style menus for KDE exist, but some broke after KDE updates, so whatever we use has to be tested in every build, with KDE's own menu as the way back

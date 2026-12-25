@@ -22,7 +22,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Tone: lead with the owner and what Framewraith does. AI is disclosed calmly in README "Who makes this" and CONTRIBUTING, and nowhere claims AI did less than it did. This repo is public: never write security to-dos or private details in it.
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
-- **When the owner asks for a feature or a fix, write it in ROADMAP.md under the next version right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, read that whole section and tell him what's in and what isn't. If something he was promised has to move to a later version, say so clearly at that moment.
+- **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. If something he was promised has to move to a later version, say so clearly at that moment.
 
 ## Status, evening of 2026-12-24
 
