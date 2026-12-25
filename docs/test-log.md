@@ -357,4 +357,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Waking the locked screen | Clicking the mouse did nothing. The sign-in came up only after typing. Not ours by design. Cause unknown: VMware or KDE |
 | The Updates page | Looks right: Update everything, Go back to the version before, Update only your apps. The buttons are tested next |
 | The window behind Update everything | Opens, and says Framewraith, not Bazzite. Last update December 24. Left over: a purple round icon at the top left that isn't ours. Two ways to start the same update, and words like "System Image" and "Toggle Console" |
+| Start update | **Works.** System, Brew and Flatpak each get a bar and a check mark, done in under 20 seconds after the first picture, with no terminal. Nothing new was out, but it says "System Updated!" |
 | Privacy mode in the side panel | Changes to On |

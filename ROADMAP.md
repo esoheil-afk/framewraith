@@ -112,7 +112,7 @@ Written and tested in parts. Not seen on a real system yet, unless it says so:
 - [x] Going back has to stick. Updates run by themselves in the background, so a PC that went back would get the same version again at a later restart. Hold updates after going back until there's a newer version than the one that was undone, and say so on the screen
 - [x] Going back, in plain words: the button is under "Other Utilities" and says "Rollback". People from Windows look for "Go back to the version before". The Updates page has that button now
 - [x] Drive health and drive speed on the Apps page (written, not seen yet). Health is KDE's own page, which also warns when a drive starts to fail. Speed is KDiskMark. To check on a real PC: a virtual machine hides the drive's health, and see how the Flathub version's numbers compare with CrystalDiskMark in Windows
-- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
+- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.7 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
 - [x] Three more icons on the desktop: This PC, Documents and Settings (written, not seen yet). PCs that update get them too
 - [x] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [x] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
@@ -123,7 +123,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
-**Moved to 0.7** (agreed with Sam on December 25): motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then. New for 0.7: a right-click menu on apps that reads more like the one in Windows, and a main page for Settings that looks like the one in Windows 11 (the rest of Settings stays as it is).
+**Moved to 0.7** (agreed with Sam on December 25): the one Update window for everything, motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then. New for 0.7: a right-click menu on apps that reads more like the one in Windows, and a main page for Settings that looks like the one in Windows 11 (the rest of Settings stays as it is).
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
 - [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)

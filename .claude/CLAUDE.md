@@ -31,7 +31,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - **0.5 is the public beta since the evening of 2026-12-24.** The owner approved it. What was left out is under 0.6 in ROADMAP.md. No person has tried the new parts of 0.5 yet; the owner tests it on December 25.
 - 0.2.1, 0.2.2 and 0.3 were test builds, all called "0.3" at the time. Results and links are in `docs/builds.md` and `docs/test-log.md`.
 - 0.4 was tested on the owner's laptop on December 24 (`docs/test-log.md`). Still to do on real hardware: his desktop's second NVMe drive (Ryzen 3900X, AMD card), heat, Fortnite, one game measured.
-- **0.5 is the security build (the owner decided on 2026-12-24), and it can't cost performance:** no always-on virus scanner, no changed kernel, nothing running during a game. Measure 0.4 first (startup, idle memory, frame rate in a real game), then 0.5 on the same PC. The one Update window moves to 0.6.
+- **0.5 is the security build (the owner decided on 2026-12-24), and it can't cost performance:** no always-on virus scanner, no changed kernel, nothing running during a game. Measure 0.4 first (startup, idle memory, frame rate in a real game), then 0.5 on the same PC. The one Update window moves to 0.7 (Sam agreed on December 25).
 - The welcome window's icons come from `tools/make-welcome-art.py`. Its design came from ChatGPT; code changes are made here only.
 - Never publish a test ISO file as it is: PCs installed from one update from the `test` image. Publishing means merging `next` into `main` and building there.
 - Test pictures are in the `try` job's log as base64, between `PICTURES ... BEGIN` and `END`.
