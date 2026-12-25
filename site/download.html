@@ -36,21 +36,21 @@
   <p class="lead">Look around the desktop, install apps and see how it all works, in a window on your Windows PC. Your Windows and your files stay as they are.</p>
   <p class="status">Under development. This is a beta, for testing only, so don't put it on a PC you rely on. The final version is planned for February 1, 2027. A window can't show you how fast games run.</p>
   <div class="bracket files">
-    <h2>Framewraith 0.2 beta</h2>
+    <h2>Framewraith 0.5 beta</h2>
     <p>For testing only. <a href="https://dl.framewraith.com/framewraith.iso">Get the ISO file</a></p>
     <dl class="spec">
-      <div><dt>Built</dt><dd>December 23, 2026</dd></div>
-      <div><dt>Size</dt><dd>8.9 GB (Windows shows 8.3 GB)</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-0.2-2026.12.23.iso</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e</code></dd></div>
+      <div><dt>Built</dt><dd>December 24, 2026</dd></div>
+      <div><dt>Size</dt><dd>8.4 GB (Windows shows 7.8 GB)</dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-0.5-12242026.iso</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3</code></dd></div>
       <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a>, <a href="#known">known problems</a> and <a href="/history">history</a></dd></div>
     </dl>
     <h3>Ready VMware folder</h3>
-    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.2.zip" download>Get the VMware folder</a></p>
+    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.5.zip" download>Get the VMware folder</a></p>
     <dl class="spec">
       <div><dt>Size</dt><dd>20 KB. The ISO isn't in it</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-vm-0.2.zip</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.5.zip</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f</code></dd></div>
     </dl>
   </div>
 </section>
@@ -69,15 +69,15 @@
   <h3>Windows</h3>
   <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
   <p>The ISO:</p>
-  <pre>(Get-FileHash .\framewraith-0.2-2026.12.23.iso).Hash -eq 'a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e'</pre>
+  <pre>(Get-FileHash .\framewraith-0.5-12242026.iso).Hash -eq 'f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3'</pre>
   <p>The VMware folder:</p>
-  <pre>(Get-FileHash .\framewraith-vm-0.2.zip).Hash -eq 'f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f'</pre>
+  <pre>(Get-FileHash .\framewraith-vm-0.5.zip).Hash -eq 'a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
   <h3>Linux</h3>
   <p>Run this in the folder with both files:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
-a95d95c0dfa6734ca57f2ee30913af6b74c85ebc7cba27ba8842f9a0cff09c2e  framewraith-0.2-2026.12.23.iso
-f9ab52b2df743bc37c69b086de45a35f49d5efc4232961ef11465f971ead480f  framewraith-vm-0.2.zip
+f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3  framewraith-0.5-12242026.iso
+a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f  framewraith-vm-0.5.zip
 END</pre>
   <p>Each file should say <strong>OK</strong>.</p>
 </section>
@@ -89,11 +89,11 @@ END</pre>
 </section>
 <section id="easy">
   <h2>Option 1: use the ready folder</h2>
-  <p>For VMware Workstation 17 or newer. I used this folder's settings with a newer test build on my own laptop, and it started up to the desktop. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
+  <p>For VMware Workstation 17 or newer. I used the same settings with version 0.4 on my own laptop, and it installed and ran. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
   <ol>
-    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.2.zip" download>VMware folder</a>.</li>
+    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.5.zip" download>VMware folder</a>.</li>
     <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
-    <li>Move the ISO into the <strong>Framewraith-VM</strong> folder. It has to be called <code>framewraith-0.2-2026.12.23.iso</code>, because the virtual machine looks for that name.</li>
+    <li>Move the ISO into the <strong>framewraith-0.5-12242026</strong> folder. It has to be called <code>framewraith-0.5-12242026.iso</code>, because the virtual machine looks for that name.</li>
     <li>Double-click <strong>Framewraith.vmx</strong>. It opens in VMware, but don't start it yet.</li>
     <li>Check your PC's memory. The folder is set to use 12 GB.
       <ul>
@@ -169,14 +169,13 @@ END</pre>
 </section>
 <section id="known">
   <h2>Known problems in this beta</h2>
-  <p>This is version 0.2. Most of these are fixed in 0.4, which I'm testing now.</p>
+  <p>This is version 0.5. It passed the automatic test, which installs it and starts it. I tested 0.4 on my own laptop, but I haven't gone through every new part of 0.5 yet. That's what this beta is for.</p>
   <ul>
-    <li><strong>The install is slow.</strong> It took about an hour and a half in VMware on my laptop. The copying step shows nothing while it works, so it can look stuck.</li>
-    <li><strong>A black "Booting" screen after the restart.</strong> It stayed there for about 2 minutes on my laptop.</li>
-    <li><strong>The first start restarts by itself once.</strong> That's normal.</li>
-    <li><strong>The clock can be hours off</strong> while you run it from the ISO. Setting your time zone in the installer fixes the installed system.</li>
-    <li><strong>Some icons are blank, and a few windows still say Bazzite.</strong> That's the project Framewraith is built on.</li>
-    <li><strong>GTX 10-series and older Nvidia cards</strong> don't have a driver in it yet. This one isn't fixed in 0.4.</li>
+    <li><strong>Dragging files from Windows into the VMware window</strong> doesn't work. Copy and paste of files is new in 0.5 and not tested by a person yet. If it fails, send the file to yourself through a website or a USB stick.</li>
+    <li><strong>The clipboard can stop working</strong> after you suspend the virtual machine.</li>
+    <li><strong>The installer window</strong> can't be moved or minimized yet.</li>
+    <li><strong>A few tools still open a black text window,</strong> like the privacy check. That's normal. A few places still say Bazzite, the project Framewraith is built on.</li>
+    <li><strong>GTX 10-series and older Nvidia cards</strong> don't have a driver in it yet.</li>
   </ul>
   <p>I haven't tested it on a real AMD or Nvidia PC yet, or with real games.</p>
 </section>

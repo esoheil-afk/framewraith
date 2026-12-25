@@ -8,7 +8,7 @@
 
 ![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
 
-<sub>A real screenshot of test build 0.4, running in VMware. The version to download is still 0.2.</sub>
+<sub>A real screenshot of version 0.4, running in VMware. The beta to download is 0.5.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -107,7 +107,7 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
-**Coming in the next beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
+**New in the 0.5 beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
 
 ## Status
 
@@ -125,7 +125,7 @@ VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom ma
 
 Two ways to set it up:
 
-1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings started a newer test build on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
+1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings ran version 0.4 on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
 2. **[Set it up yourself](https://framewraith.com/download#manual),** page by page.
 
 The checksums for both files are [on the same page](https://framewraith.com/download).

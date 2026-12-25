@@ -289,3 +289,16 @@ Commit 57cac74, 8.87 GB. The install and the first start ran by themselves in a 
 | Desktop icons | Documents, Get your Windows apps, Settings, This PC and Welcome |
 | Side panel | Heat has its own line and says "hidden in a virtual machine" |
 | Name and clock | Framewraith 0.5 everywhere, right time in the live session and after the install |
+
+### The public 0.5, automatic test, December 24
+
+Built again from `main`, squeezed smaller: 8.36 GB. It went onto the website after this test.
+
+| Check | Result |
+|---|---|
+| Install | 4 minutes 12 seconds |
+| Startup | 23 seconds |
+| Memory at rest | 1.8 GB |
+| Services that failed | None |
+| Firewall | Closed |
+| Updates come from | The normal channel (`latest`) |
