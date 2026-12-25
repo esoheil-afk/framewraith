@@ -123,7 +123,7 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
-**Moved to 0.7** (agreed with Sam on December 25): motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then.
+**Moved to 0.7** (agreed with Sam on December 25): motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then. New for 0.7: a right-click menu on apps that reads more like the one in Windows.
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
 - [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)

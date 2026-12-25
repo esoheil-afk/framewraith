@@ -29,6 +29,10 @@ Sam agreed to this split on December 25, so his desktop gets a build with fewer 
 - Music and video studio group
 - German for our own parts
 - A fix button next to each item in "How protected am I?"
+- **Right click on an app, more like Windows** (Sam asked on December 25). KDE's menu for Thunderbird today: Write New Message, Open the Address Book, Add to Favorites, Add to Desktop, Pin to Task Manager, Add to Steam, Edit Application, Uninstall or Manage Add-Ons. Ideas to check with him first:
+  - Windows words: Pin to Start, Pin to taskbar, Uninstall
+  - Add to Steam only on games, Edit Application out of the way
+  - Check what KDE lets us change without patching it, so an update can't break it
 
 ## The black screen at startup
 
