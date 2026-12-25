@@ -345,4 +345,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Privacy mode | **Works, and the green shield shows near the clock.** In 0.4 there was only an empty gap |
 | Lockdown's shortcut, Ctrl + Shift + F12 | **Doesn't work.** Most likely ours, not VMware's: KDE only reads an app's shortcut from its own folder (`/usr/share/kglobalaccel`), and ours is in a settings file it ignores |
 | Proton VPN from its card | Installs and opens to its sign-in page. The side panel says VPN off, which is right. Not signed in |
+| Update all your apps | Works. "Getting ready", then "Up to date" within 20 seconds. Everything was already current, so the progress bar during a real update has not been seen yet |
 | Privacy mode in the side panel | Changes to On |
