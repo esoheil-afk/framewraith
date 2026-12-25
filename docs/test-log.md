@@ -352,4 +352,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | The Thunderbird card in Welcome after that | **Works.** It went back to Install by itself, with Welcome only minimized, not reopened |
 | Firewall, Open to my network | The message says it's open. After OK, **nothing on the screen shows it**: the card looks the same, and the side panel says On either way. Sam thought nothing had happened |
 | "How protected am I?" | **Right on every line that can be checked here**, and it says the firewall is open, so the button worked. It opens in a terminal, which Sam says looks like hacking |
+| Firewall, Close | Sam says it closed. The card still shows "Open to my network" and "Close" as before, and he read that as still open. Not confirmed with the check yet |
 | Privacy mode in the side panel | Changes to On |
