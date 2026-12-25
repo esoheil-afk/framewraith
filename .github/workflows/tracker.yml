@@ -11,6 +11,10 @@ on:
     workflows: ["Build image", "Build installer ISO", "Publish single ISO", "Rehearse the weekly build", "Watch upstream"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      after:
+        description: "The number of a run to wait for"
+        default: ""
 
 concurrency:
   group: tracker
@@ -41,4 +45,13 @@ jobs:
           sparse-checkout: docs
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 main/tools/tracker.py next
+          AFTER: ${{ inputs.after }}
+        run: |
+          # The run that asked for this is still closing. Wait until it's done.
+          if [[ "$AFTER" =~ ^[0-9]+$ ]]; then
+            for _ in 1 2 3 4 5 6; do
+              [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AFTER" --jq .status)" == completed ]] && break
+              sleep 15
+            done
+          fi
+          python3 main/tools/tracker.py next
