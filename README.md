@@ -134,8 +134,6 @@ The settings are the same either way: Custom; Linux, Fedora 64-bit; UEFI with Se
 
 **A blue screen called "Perform MOK management"** after installing is normal. In a virtual machine, press Enter on **Continue boot**. On a PC with Secure Boot on, [follow these steps](https://framewraith.com/download#blue).
 
-**A blue screen called "Perform MOK management"** after installing is normal. In a virtual machine, press Enter on **Continue boot**. On a PC with Secure Boot on, [follow these steps](https://framewraith.com/download#blue).
-
 **Like it?** When the final version is out, a second drive lets you keep Windows and use both.
 
 ## How updates work
