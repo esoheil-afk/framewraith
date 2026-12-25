@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -129,11 +130,18 @@ def newest(workflow, **more):
 
 
 def job_log(job):
-    try:
-        return clean(gh(f"actions/jobs/{job['id']}/logs", text=True))
-    except subprocess.CalledProcessError:   # GitHub deletes old ones
-        return []
-
+    """A finished job's log. GitHub needs a moment to have it ready."""
+    for wait in (0, 10, 20, 30):
+        time.sleep(wait)
+        try:
+            lines = clean(gh(f"actions/jobs/{job['id']}/logs", text=True))
+        except subprocess.CalledProcessError as problem:
+            if "410" in problem.stderr:   # old logs get deleted
+                return []
+            continue
+        if lines:
+            return lines
+    return []
 
 def iso(run):
     """Everything about one ISO build, as rows."""
