@@ -335,3 +335,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Drives in Files | Confusing. One disk shows up as three: a line without a name and a full red bar (the read-only system), "bazzite_xboot" (startup files), and "framewraith", which opens the system's settings folder (`/etc`) instead of anything useful |
 | Copying a file from Windows | **Works.** `new 3.txt` arrived as the real file, with the right text. In 0.4 it became a file with an address in it |
 | Copying text to Windows, and after suspending | Not tested on purpose. Sam decided: 0.6 replaces this part, so the full test happens there |
+| Installing an app from its card (Thunderbird) | **The progress bar works.** "Installing 50%" on the card itself, and no terminal. The end of it, and opening the app, not seen yet |
+| Desktop icons in a column | Works by hand: right-click, Icons, Arrange, In Rows. Looks like Windows. Six icons fit in a column on this screen (1280 x 800) |
