@@ -257,6 +257,9 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
 | Choosing Work | Works. Studio wallpaper, Protection first in the panel, and Steam leaves the taskbar |
 | Clock after suspending the virtual machine and resuming it | Right: 17:44:06, the same second as Windows |
+| Copy and paste of text from Windows, December 25 | Still doesn't work. A known problem in VMware's Linux tools, see issue 792 above. To test on a fresh 0.5, before and after suspending |
+| Start menu | Works. Sam wants it organized like Windows, for 0.6 |
+| Update in the background, December 25 | The updater (`bootc`) was busy at 10:24 and gone by 10:35. Not restarted yet, so what it fetched isn't checked |
 | KDE's Help Center | Opens next to our own Help, which is confusing: two helps, and this one is about KDE. Sam asked to change it, for 0.6 |
 
 ### Updating 0.3 to 0.4, on the laptop
