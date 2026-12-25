@@ -136,7 +136,8 @@ def job_log(job):
         try:
             lines = clean(gh(f"actions/jobs/{job['id']}/logs", text=True))
         except subprocess.CalledProcessError as problem:
-            if "410" in problem.stderr:   # old logs get deleted
+            print(f"Log of job {job['id']}: {problem.stderr.strip()[:300]}", file=sys.stderr)
+            if "410" in problem.stderr or "403" in problem.stderr:   # deleted, or not allowed
                 return []
             continue
         if lines:
