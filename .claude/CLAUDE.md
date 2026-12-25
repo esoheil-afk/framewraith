@@ -42,16 +42,36 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
 
-## Not verified yet
+## What to test on 0.5 (the owner starts on December 25, in VMware)
 
-- 0.4 on the owner's laptop: first start, Welcome window, every button in it
-- The installer's own pages in the automatic test, which skips them
-- Update and rollback
-- `kglobalshortcutsrc` and `kde-mimeapps.list` defaults on a fresh account
-- `switchkit layout undo` (needs a systemd user session)
-- Global menu in the Mac layout with real apps
-- The Claude and ChatGPT containers, WinBoat with Podman, `setup-vms`
-- Real hardware, Nvidia cards and real games
+Nobody has clicked through these yet. Log each result in `docs/test-log.md`:
+
+- Installing an app from its card, with the progress bar. Update all your apps
+- The Updates page, and Go back after the first real update (it only works then)
+- Privacy mode and its green shield. Lockdown with Ctrl + Shift + F12
+- Firewall: Open to my network, and Close
+- Copying a file from Windows, and the clipboard after suspending the virtual machine
+- Drive health and drive speed, Help, the new desktop icons
+- Install time ("Done in..." with the details open): it goes on the home page in place of the 0.4 one, with a new desktop picture
+- German: the installer offers it. Our own parts are English only. The owner's cousin may try it
+
+Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
+
+## To do soon
+
+- Check the first automatic weekly build on Tuesday, December 29. It goes to every PC without being started first, so testing it before release is on the roadmap
+- `stay-on.yml` switches the weekly build on every Friday. CodeQL is on (default setup, 0 findings on December 24)
+- The Cloudflare worker still has the old name `paddock-os`. Rename it with the owner, not alone: it runs the live website
+- Plan B for updates has its own section in ROADMAP.md. It's tested in a separate project later. Don't build it into Framewraith now
+- The owner wants no big additions after 1.0. It should stay stable and keep updating
+
+## How to publish a version
+
+1. The test ISO passes, and the owner says yes
+2. Bring `next` and `main` together, push, wait for "Build image" on `main`
+3. Run "Build installer ISO" on `main` with publish on. About 1 hour 40. "Publish single ISO" then swaps the file on Cloudflare
+4. Right after: `site/download.html` (version, date, size, file name, both checksums), a new VMware folder, `site/history.html`, the version numbers on the home page, README, `docs/builds.md` and `docs/test-log.md`
+5. Read the live page and `dl.framewraith.com/framewraith.iso.sha256`. Add `?v=` and the version, or you may get an old copy
 
 ## Next
 
