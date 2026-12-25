@@ -148,6 +148,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
   - To check before it ships: every plugin loads in Ardour, LMMS and Carla, recording works, and the delay with a real audio interface is low enough
   - Say on the cards that Ardour's makers only support the version from their own site, and that Natron's last release is from 2022
 
+- [ ] **Other languages, German first:** the installer already offers German with a German keyboard, and the KDE desktop comes with translations. Our own parts are English only: the Welcome window, Help, the side panel, the install slides, the desktop icons and our messages. To do: check a full German install, then make our texts translatable. Have a native speaker read them
+
 ## Then: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
