@@ -76,6 +76,7 @@ Sam agreed to this split on December 25, so his desktop gets a build with fewer 
 
 Added on December 25, when 0.6 was made smaller:
 
+- [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] Go through every installed app: keep, hide or change
 - [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair

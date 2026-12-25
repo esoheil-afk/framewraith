@@ -142,6 +142,7 @@ These need more work, or a look on a real PC first. The same rule about speed co
   - Bazzite's CoolerControl recipe runs in the background all the time, with full access to the PC. That's how it controls fans, but our rule is that nothing slows a game down. So it's opt-in, the card says it, and it gets measured
   - Add rows for these programs to the website's app page, after testing
   - Needs real PCs: a virtual machine has no motherboard lights or fans
+- [x] **The project watches itself** (Sam asked on December 25): a [Tracker](https://github.com/esoheil-afk/framewraith/issues/1), a morning check that everything we build on still exists under the same name, a rehearsal of the weekly build every Sunday, and a test sheet for each test ISO. How it fits together: [docs/quality.md](docs/quality.md)
 - [ ] **The weekly build looks after itself.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
 - [ ] **The steps for moving to Bazzite by hand,** tested in a virtual machine and written down before the final version, because the website promises them
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
