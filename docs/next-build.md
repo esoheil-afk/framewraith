@@ -8,6 +8,7 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 
 - [ ] Starting screen: one logo that pulses, no spinning circle. Was meant for 0.5, so it comes first
 - [ ] The black screen before it: our name big and in green, with "Loading" under it, in place of the small white line (Sam asked on December 25). See below
+- [ ] A startup menu with "Start Framewraith" and "Start Windows 11", in our style (Sam asked on December 25). He wants to dual boot his desktop with 0.6. See below
 - [ ] Copy and paste with VMware, both ways, files too
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z. Preview picture first
 - [ ] One Help: ours. KDE's Help Center leaves the menu
@@ -31,6 +32,18 @@ It belongs to the startup menu (GRUB), before Linux runs. Nothing can move there
 1. **Safe, for 0.6:** the name drawn with plain characters in green, and "Loading" under it. Needs nothing extra, and works with Secure Boot
 2. **Make it shorter:** 23 seconds in VMware on Sam's laptop, 46 on the first start. The startup file (153 MB) is what loads. How long it takes on a real PC isn't measured
 3. **Real picture of the logo:** only after a test with Secure Boot on. People report that pictures and themes there were ignored, and some that the PC hung after an update. A PC that doesn't start is worse than a plain screen
+
+## Windows and Framewraith on one PC
+
+Today "Keep Windows too" makes the startup menu again and hopes it finds Windows. Nobody has tested it, and it opens a terminal.
+
+- [ ] The menu: a plain framed box like Linux Mint's, in green, with our name on top. Clear names: "Start Framewraith", "Start Windows 11", "Framewraith, the version before". It uses nothing once the PC has started
+- [ ] No picture behind it for now, for the same reason as the black screen
+- [ ] Windows is found and added by itself after the first start, and stays there after updates
+- [ ] **Windows drives locked with BitLocker:** starting Windows from this menu makes it ask for the recovery key ([Fedora's own bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849)). So also add a "Restart into Windows" button in Framewraith, which lets the PC start Windows directly
+- [ ] The installer shows clearly which drive has Windows on it before anything is erased
+- [ ] A rehearsal in VMware with Windows 11 on one disk and Framewraith on another, before a real PC
+- [ ] A short guide: save the BitLocker key, back up, and which drive to pick
 
 ## Copy and paste with VMware
 
