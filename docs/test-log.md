@@ -320,3 +320,6 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Memory, live desktop | 1.62 GB of 11.7 (0.4: 1.64) |
 | Heat in the side panel | Its own line now, for the processor and the graphics card: "hidden in a virtual machine" |
 | Time left | **Wrong.** "About 87 minutes left" at 50%, in step 3, when about 2 were left. The install itself was fine. Cause found, see the [checklist](next-build.md) |
+| Install time | **7 minutes 43 seconds,** slower than 0.4 on the same laptop (5:50). Disk 0:11 (0:10), copy 3:41 (3:16), setup 1:49 (0:50), apps and finishing 2:02 (1:34). Not known why yet. The 0.4 virtual machine was suspended about a minute before, and one run each isn't proof |
+| Slides | Shorter, and nothing is cut off. "Stuck? Type a word" is a bad title on an install screen: it looks like the install is stuck |
+| Last page | "Done in 8 minutes", the step list, and what to pick on the blue Secure Boot screen |
