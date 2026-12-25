@@ -103,7 +103,8 @@ def due(reminders, today, told):
 def test_sheet(name, version, plan, checklist_text, rows):
     """What a person has to try before this version can go out."""
     part = re.search(rf"^## In {re.escape(version)}\n(.*?)(?=^## |\Z)", checklist_text, re.M | re.S)
-    new = re.findall(r"^- \[x\] (.+)$", part[1], re.M) if part else []
+    # What only the build itself does isn't something a person can try.
+    new = re.findall(r"^- \[x\] (.+)$", part[1].partition("\nThe build itself:")[0], re.M) if part else []
     return "\n\n".join([
         f"A person tries every line on **{name}** before version {version} is published. Check a line only after seeing it work. "
         "Problems get a comment here and a line in the checklist.",
