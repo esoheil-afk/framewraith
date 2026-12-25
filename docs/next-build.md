@@ -148,7 +148,7 @@ Games:
 - [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
 - [ ] **Theme cards in Settings, Quick Settings:** they show KDE's own Breeze, Breeze Dark and Automatic, with KDE's pictures. Not tested: does clicking one lose Framewraith's green, wallpaper or taskbar? If it does, add our own dark and light themes there
 - [ ] **Uninstall, where Windows people look for it** (Sam asked on December 25):
-  - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data
+  - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data. Sam liked how Bazaar asks: keep your data (already picked) or delete it all. Do the same, and make sure a double click on the button can't land on something behind it
   - An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. Apps that belong to the system aren't in the list
   - A right click on an app in the start menu. KDE has that already: check that it works, and that no terminal opens. Tested on December 25: it opens the app's page in Bazaar, after up to 30 seconds of "Refreshing", and the button is a trash can with no word. Too slow and too hidden for someone from Windows, so ours should ask and remove it right there
   - A Help answer for "uninstall" and "remove"

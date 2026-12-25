@@ -348,4 +348,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Update all your apps | Works. "Getting ready", then "Up to date" within 20 seconds. Everything was already current, so the progress bar during a real update has not been seen yet |
 | Right click on an app in the start menu | The menu opens and has "Uninstall or Manage Add-Ons...". The words aren't the ones Windows uses |
 | Uninstall or Manage Add-Ons, on Thunderbird | Opens the right page in Bazaar, no terminal. It said "Refreshing" first, and the page was up within about 30 seconds. The uninstall button is only a red trash can with no word on it |
+| Removing Thunderbird in Bazaar | **Works.** It asks first, with Keep User Data (already picked) or Delete All Data, and the page goes back to Install. Right after Remove, a large picture of Thunderbird opened over the page and had to be closed. That picture sits right behind the Remove button, so most likely a second click landed on it. That is Bazaar's own window, not ours |
 | Privacy mode in the side panel | Changes to On |
