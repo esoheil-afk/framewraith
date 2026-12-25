@@ -326,3 +326,7 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Blue Secure Boot screen | Came up. Sam most likely picked the first line, "Continue boot", which skips adding the key. The last install page said to pick Enroll MOK, but in a paragraph that's easy to forget after the restart. No harm in this virtual machine |
 | Restart to the login screen | Under 1 minute 45 seconds. The black screen was about 30 of them (0.3: 46 on the first start) |
 | Login screen | Our picture, right time and date. The blurred name in the picture sits behind Restart and Shut Down, and the clock is 12-hour while the desktop uses 24-hour |
+| Desktop after signing in | Right. Five icons (Documents, Get your Windows apps, Settings, This PC, Welcome), version 0.5 in the panel, firewall on, updates automatic, Steam closed |
+| Clock on the installed system | Right: 11:31:20 and 11:31:35, the same second as Windows |
+| Memory, Welcome window minimized | 1.97 GB of 11.7 (0.4: 2.07) |
+| Welcome window | Opens by itself, says Version 0.5, and shows the three choices. **Too tall for this screen (1280 x 800): the bottom is behind the taskbar,** and only a strip of the Next button shows |
