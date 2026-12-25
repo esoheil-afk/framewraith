@@ -40,6 +40,7 @@ Sam agreed to this split on December 25, so his desktop gets a build with fewer 
   - Likely way: our own window in front, like Welcome, that opens KDE's pages behind each item. Changing KDE's own Settings app would mean patching it, and every update could break that. Check this before promising more
   - Our own icons and colors, not Microsoft's. KDE's full Settings stays reachable for everything else
   - "Installed apps" (on the 0.6 list) goes under Apps here
+  - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
 
 ## The black screen at startup
 
