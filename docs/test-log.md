@@ -342,3 +342,4 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | A window with KDE's logo next to 1Password | It looked like another password manager, says Sam. He closed it, and it didn't come back when he opened 1Password again. Most likely KDE's own password store (KWallet) asking to be set up |
 | Real app icons after closing and opening the Welcome window | Still missing, also for the two installed apps |
 | Welcome window, opened by hand | Fits this time: the steps, "Show at login" and the Next button all show above the taskbar. So it's only too tall when it opens by itself after signing in |
+| Privacy mode | **Works, and the green shield shows near the clock.** In 0.4 there was only an empty gap |
