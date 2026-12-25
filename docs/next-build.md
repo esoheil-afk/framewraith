@@ -13,6 +13,11 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z. Preview picture first
 - [ ] One Help: ours. KDE's Help Center leaves the menu
 - [ ] Go through every installed app: keep, hide or change
+- [ ] **"How protected am I?" as a real window, first of these** (Sam asked again on December 25: a terminal looks like hacking):
+  - It opens inside Welcome, in our own look. One line at the top that sums it up, then a row for each item with a green check or a yellow mark, and the plain words we have now
+  - Things that are fine for most people (no VPN) aren't shown as a warning, only as information
+  - A "Check again" button. The fix buttons stay in 0.7
+  - "Turn it on: sudo systemctl..." is a terminal command: say it in plain words instead
 - [ ] No terminal for the rest: privacy check, Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
 - [ ] An installer window that can be moved and minimized
 - [ ] A lock icon on Lockdown's question

@@ -351,4 +351,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Removing Thunderbird in Bazaar | **Works.** It asks first, with Keep User Data (already picked) or Delete All Data, and the page goes back to Install. Right after Remove, a large picture of Thunderbird opened over the page and had to be closed. That picture sits right behind the Remove button, so most likely a second click landed on it. That is Bazaar's own window, not ours |
 | The Thunderbird card in Welcome after that | **Works.** It went back to Install by itself, with Welcome only minimized, not reopened |
 | Firewall, Open to my network | The message says it's open. After OK, **nothing on the screen shows it**: the card looks the same, and the side panel says On either way. Sam thought nothing had happened |
+| "How protected am I?" | **Right on every line that can be checked here**, and it says the firewall is open, so the button worked. It opens in a terminal, which Sam says looks like hacking |
 | Privacy mode in the side panel | Changes to On |
