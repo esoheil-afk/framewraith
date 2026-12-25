@@ -82,6 +82,8 @@ Added on December 25, when 0.6 was made smaller:
 - [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
 - [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
 - [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
+- [ ] **Minutes left: too high at the start.** 0.6 said 13 minutes with 6 to go. The copy runs at 43 MB a second at first and gets to 68 on average. Start from the usual time and move to this PC's own speed as more is copied. Replay the 0.6 install in the test: 1.6 GB after 37 seconds, 2.9 GB after 59, all 13.0 saved after 191, then 87 and 122 seconds
+- [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] **"Opening..." looks frozen** (Sam, December 25): nothing moves for up to 48 seconds, and the whole window turns gray. Something has to move the whole time, like the pulsing logo or a bar, and the text should stay bright. Also find out what takes so long, and start loading it earlier
 - [ ] An installer window that can be moved and minimized, with our icon on the taskbar in place of Firefox's
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop

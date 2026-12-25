@@ -392,3 +392,6 @@ December 25. All other virtual machines suspended.
 | Installer, first page | Version 0.6 (build 12252026), our name and colors. It still can't be minimized or moved, which is on the list for 0.7 |
 | Installer, Review and install | Names the disk (85.9 GB, VMware Virtual NVMe Disk), says "Use entire disk", and the button says "Erase data and install". Time zone found right. Clear with one disk. With two it needs plainer words, see the checklist |
 | "Files" on the taskbar | The file manager shows as Files, seen on the ISO |
+| Install time | **6 minutes 51 seconds.** Disk 0:11, copy 3:11 (68 MB a second), setup 1:27, apps and finishing 2:02. 0.5 took 7:43 and 0.4 took 5:50 on the same laptop. Faster than 0.5 in the copy and the setup, still slower than 0.4 in the setup and the apps. Three runs between 5:50 and 7:43, so call it about 7 minutes |
+| Minutes left | **No jump anymore.** From the setup step on it was right: it said 4 with 3:28 to go, and 2 with 2:15 and with 2:00 to go. **At the start it was twice too high:** 13 with 6:02 to go, and 12 with 5:41 to go, because the copy starts slowly. The moment where everything is saved to the disk isn't in a screenshot |
+| Last page | **Works.** "Done in 7 minutes", and the Secure Boot steps as a numbered list with "Don't pick Continue boot" |
