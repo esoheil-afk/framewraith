@@ -306,3 +306,11 @@ Built again from `main`, squeezed smaller: 8.36 GB. It went onto the website aft
 | Services that failed | None |
 | Firewall | Closed |
 | Updates come from | The normal channel (`latest`) |
+
+## 0.5, VMware Workstation Pro, December 25
+
+On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
+
+| Check | Result |
+|---|---|
+| Starts from the ISO | Yes. "Booting Start Framewraith" with our loading message under it. Sam wants the name big and in green there too, for 0.6 |

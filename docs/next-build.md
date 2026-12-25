@@ -6,8 +6,8 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 
 ## Asked for
 
-- [ ] Starting screen: one logo that pulses, no spinning circle. Was meant for 0.5, so it comes first
-- [ ] The black screen before it: our name big and in green, with "Loading" under it, in place of the small white line (Sam asked on December 25). See below
+- [ ] Starting screen: one logo that pulses, no spinning circle, on the ISO and on the installed system. Was meant for 0.5, so it comes first
+- [ ] The black screen before it: our name big and in green, with "Loading" under it, in place of the small white line. **On the ISO and on the installed system** (Sam asked on December 25). See below
 - [ ] A startup menu with "Start Framewraith" and "Start Windows 11", in our style (Sam asked on December 25). He wants to dual boot his desktop with 0.6. See below
 - [ ] Copy and paste with VMware, both ways, files too
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z. Preview picture first
