@@ -102,4 +102,6 @@ Games:
 - [ ] Side panel: a small gap between the processor's Heat line and "Graphics", so it's clear which heat is which
 - [ ] **0.5 installed slower than 0.4** on the same laptop: 7:43 against 5:50, and the setup step took twice as long. Do a second run with nothing else going on, then compare what changed
 - [ ] Slide "Stuck? Type a word": change the title to "Need help later?"
+- [ ] **The blue Secure Boot screen:** its first line, "Continue boot", skips the key, and people pick it. Show the steps on the last install page as a numbered list, with "Don't pick Continue boot". And when Secure Boot is on and the key is missing, or was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
+- [ ] Login screen: take the name out from behind the buttons, and a 24-hour clock like the desktop
 - [ ] Small: the installer shows up as Firefox on the taskbar. Our logo would be clearer

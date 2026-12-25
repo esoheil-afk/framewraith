@@ -323,3 +323,6 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Install time | **7 minutes 43 seconds,** slower than 0.4 on the same laptop (5:50). Disk 0:11 (0:10), copy 3:41 (3:16), setup 1:49 (0:50), apps and finishing 2:02 (1:34). Not known why yet. The 0.4 virtual machine was suspended about a minute before, and one run each isn't proof |
 | Slides | Shorter, and nothing is cut off. "Stuck? Type a word" is a bad title on an install screen: it looks like the install is stuck |
 | Last page | "Done in 8 minutes", the step list, and what to pick on the blue Secure Boot screen |
+| Blue Secure Boot screen | Came up. Sam most likely picked the first line, "Continue boot", which skips adding the key. The last install page said to pick Enroll MOK, but in a paragraph that's easy to forget after the restart. No harm in this virtual machine |
+| Restart to the login screen | Under 1 minute 45 seconds. The black screen was about 30 of them (0.3: 46 on the first start) |
+| Login screen | Our picture, right time and date. The blurred name in the picture sits behind Restart and Shut Down, and the clock is 12-hour while the desktop uses 24-hour |
