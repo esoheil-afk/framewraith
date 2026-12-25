@@ -114,6 +114,8 @@ class First(Adw.Application):
         box.append(logo)
         box.append(label(f"Welcome to {distro}", "title"))
         note = label("It's running from the ISO. Nothing has been installed, and your disk hasn't been touched.", "note")
+        # Always as wide as its longest line may be, so a new text doesn't make the window wider.
+        note.set_width_chars(52)
         box.append(note)
         box.append(label("Installing lets you choose the disk, and you confirm before anything is erased. "
                          "Games and speed are better once it's installed.", "text"))

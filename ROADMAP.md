@@ -123,6 +123,8 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
+**0.6 got smaller on December 25,** so it can be tested the same day: the fixes from the 0.5 test, the pulsing logo and the black screen. Dual boot, copy and paste with VMware, the start menu, the drives page, the app review and the speed work moved to 0.7, which is the one for a real desktop. The exact list is in [the checklist](docs/next-build.md).
+
 **Moved to 0.7** (agreed with Sam on December 25): the one Update window for everything, motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then. New for 0.7: a right-click menu on apps that reads more like the one in Windows, and a main page for Settings that looks like the one in Windows 11 (the rest of Settings stays as it is).
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it

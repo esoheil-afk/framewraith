@@ -34,6 +34,8 @@ swap "$ART/logo-f.svg" "$icons"/scalable/places/{bazzite,distributor}-logo*.svg 
 for size in 16 22 24 32 36 48 96 256; do
     swap "$BRAND/icon-$size.png" "$icons/${size}x${size}/bazzite-logo-icon.png" "$icons/${size}x${size}"/*/bazzite-logo*.png
 done
+# The Updates window's own icon. The app itself is credited on its About page.
+swap "$ART/logo-f.svg" "$icons"/scalable/apps/io.github.rfrench3.bazzite-updater.svg
 swap "$BRAND/icon-256.png" "$ROOT"/usr/share/pixmaps/{system-logo-white,fedora-logo-sprite}.png
 swap "$BRAND/wide.png" "$ROOT"/usr/share/pixmaps/{fedora-gdm-logo,fedora-logo-small,fedora-logo,fedora_logo_med,fedora_whitelogo_med}.png
 swap "$BRAND/logo.txt" "$ROOT/usr/share/ublue-os/bazzite/logo.txt"

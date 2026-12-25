@@ -82,6 +82,10 @@ class Machine:
             self.command("send-key", keys=[{"type": "qcode", "data": code}])
             time.sleep(0.15)
 
+    def press(self, *keys):
+        """A shortcut: all keys at once."""
+        self.command("send-key", keys=[{"type": "qcode", "data": key} for key in keys])
+
     def log(self):
         return self.serial.read_text(errors="replace") if self.serial.exists() else ""
 
@@ -152,7 +156,8 @@ def main(iso, disk, results):
 
     machine = Machine("installed", "guest-check.sh", None, disk, results, tools)
     machine.watch_start(24)
-    machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n")})
+    machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
+                                "TEST press-lockdown": lambda: machine.press("ctrl", "shift", "f12")})
     show_pictures(results, "startup")
     show_pictures(results, "installed")
     log = machine.log()

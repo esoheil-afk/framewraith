@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
 # "How protected am I?" Reads settings on this PC and explains them in plain
-# words. Changes nothing and contacts no server.
+# words. Changes nothing and contacts no server. With --lines, the Welcome window
+# reads the answers: what kind, the answer, and what to do about it.
 set -u
-good() { printf '  \e[32mGOOD\e[0m   %s\n' "$1"; }
-look() { printf '  \e[33mLOOK\e[0m   %s\n         %s\n' "$1" "$2"; }
-
-echo "Checking this PC. Nothing is changed or sent anywhere."
-echo
+if [[ "${1:-}" == --lines ]]; then
+    good() { printf 'good\t%s\t\n' "$1"; }
+    look() { printf 'look\t%s\t%s\n' "$1" "$2"; }
+    info() { printf 'info\t%s\t%s\n' "$1" "$2"; }
+else
+    good() { printf '  \e[32mGOOD\e[0m   %s\n' "$1"; }
+    look() { printf '  \e[33mLOOK\e[0m   %s\n         %s\n' "$1" "$2"; }
+    info() { printf '  INFO   %s\n         %s\n' "$1" "$2"; }
+    echo "Checking this PC. Nothing is changed or sent anywhere."
+    echo
+fi
 
 case "$(/usr/libexec/switchkit/firewall status)" in
     closed) good "The firewall is on, and closed to other PCs." ;;
-    open) look "The firewall is open to your network." "Fine at home. Close it in Privacy & Security before you use public Wi-Fi." ;;
-    off) look "The firewall is off." "Turn it on: sudo systemctl enable --now firewalld" ;;
+    open) look "The firewall is set to Private network, so other PCs can connect to this one." "Fine at home. Pick Public network in Privacy & Security before you use Wi-Fi somewhere else." ;;
+    off) look "The firewall is off." "It should always be on. Restart the PC. If it is still off, go back to the version before on the Updates page." ;;
     *) good "The firewall is on, with your own settings." ;;
 esac
 
@@ -26,11 +33,11 @@ if [[ "$(/usr/libexec/switchkit/privacy status)" == on ]]; then good "Privacy mo
 else look "Privacy mode is off." "Your internet provider can see which sites you look up. Turn it on in Privacy & Security."; fi
 
 if nmcli -t -f TYPE connection show --active 2> /dev/null | grep -E '^(vpn|wireguard|tun)$' > /dev/null; then good "A VPN is connected."
-else look "No VPN is connected." "Websites can see your internet address. That is normal for most people."; fi
+else info "No VPN is connected." "Websites can see your internet address. That is normal for most people."; fi
 
 if mokutil --sb-state 2> /dev/null | grep enabled > /dev/null; then good "Secure Boot is on."
 else look "Secure Boot is off." "It blocks tampered startup files. You can turn it on in your PC's firmware settings."; fi
 
 if systemctl is-enabled --quiet uupd.timer 2> /dev/null; then good "Updates install by themselves."
-else look "Automatic updates look turned off." "Use Updates on the Your PC page now and then."; fi
-echo
+else look "Automatic updates look turned off." "Open Updates in the Welcome window now and then."; fi
+[[ "${1:-}" == --lines ]] || echo

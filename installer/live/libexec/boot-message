@@ -6,13 +6,12 @@
 # it reads custom.cfg every time, so this keeps working after updates.
 set -euo pipefail
 # shellcheck source=/dev/null
-source /usr/libexec/switchkit-live/names   # DISTRO_NAME
+source "$(dirname "$0")/names"   # DISTRO_NAME
 mkdir -p "$1"
-cat > "$1/custom.cfg" <<CFG
-# Written by the $DISTRO_NAME installer.
-function load_video {
-  insmod all_video
-  echo
-  echo '  Starting $DISTRO_NAME. This screen can stay like this for a minute or two.'
-}
-CFG
+{
+    echo "# Written by the $DISTRO_NAME installer."
+    echo "function load_video {"
+    echo "  insmod all_video"
+    "$(dirname "$0")/boot-name" "$DISTRO_NAME" "Loading. This screen can stay like this for a minute."
+    echo "}"
+} > "$1/custom.cfg"

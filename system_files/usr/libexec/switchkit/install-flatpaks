@@ -40,6 +40,10 @@ if [[ "${1:-}" == --list ]]; then
     exit 0
 fi
 if [[ "${1:-}" == --update ]]; then exec flatpak update -y; fi
+if [[ "${1:-}" == --remove ]]; then   # --remove APP [--delete-data]
+    [[ " ${sets[*]} " == *" ${2:-} "* ]] || { echo "Not one of ours: ${2:-}" >&2; exit 2; }
+    exec flatpak uninstall -y ${3:+--delete-data} "$2"
+fi
 if [[ -z "${1:-}" || -z "${sets[$1]:-}" ]]; then
     echo "Choose one: ${!sets[*]}" >&2
     exit 2

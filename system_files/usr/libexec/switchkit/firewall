@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# How open this PC is to other PCs on the same network.
-#   firewall closed   the normal state (zone "switchkit")
-#   firewall open     Fedora's own desktop zone, for hosting a game at home
+# How open this PC is to other PCs on the same network. The names are the ones
+# Windows uses for a network.
+#   firewall closed   public network, the normal state (zone "switchkit")
+#   firewall open     private network, for hosting a game at home (Fedora's desktop zone)
 #   firewall status   closed | open | off | other
-# Asks for the password in a normal window, because firewalld asks for it.
+# The PC's owner isn't asked for a password: the Welcome window and the side panel
+# show which one is on. Someone without administrator rights is asked for one.
 set -uo pipefail
-ask() {
-    if firewall-cmd --set-default-zone="$1" > /dev/null; then kdialog --title Firewall --msgbox "$2"
-    else kdialog --title Firewall --error "Nothing was changed."; fi
+pick() {
+    firewall-cmd --set-default-zone="$1" > /dev/null || { kdialog --title Firewall --error "Nothing was changed."; exit 1; }
 }
 case "${1:-}" in
-    closed) ask switchkit "Closed. Other PCs can't connect to this one, except through Steam streaming, KDE Connect or remote login (SSH), if you turned those on." ;;
-    open) ask FedoraWorkstation "Open to your own network, so others can join a game you host. Close it again when you're done, and don't use this on public Wi-Fi." ;;
+    closed) pick switchkit ;;
+    open) pick FedoraWorkstation ;;
     status)
         case "$(firewall-cmd --get-default-zone 2> /dev/null)" in
             switchkit) echo closed ;;

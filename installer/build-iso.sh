@@ -9,6 +9,9 @@ dnf install -y squashfs-tools xorriso yq mtools dosfstools
 
 config=/rootfs/usr/lib/bootc-image-builder/iso.yaml
 label="$(yq '.label' "$config")"
+live=/rootfs/usr/libexec/switchkit-live
+# shellcheck source=/dev/null
+source "$live/names"   # DISTRO_NAME
 mkdir -p /work/iso/{boot/grub2,images/pxeboot,LiveOS}
 cd /work
 
@@ -44,9 +47,8 @@ CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
         # Loading takes a while and GRUB shows nothing by itself. It looks broken.
-        echo "  echo"
-        echo "  echo '  Loading. This usually takes a minute or two, longer on a slow PC.'"
-        echo "  echo '  Still here after 5 minutes? Restart and pick the basic graphics choice.'"
+        "$live/boot-name" "$DISTRO_NAME" "Loading. This usually takes a minute or two, longer on a slow PC." \
+            "Still here after 5 minutes? Restart and pick the basic graphics choice."
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"
         if [[ "$initrd" != null ]]; then echo "  initrd $initrd"; fi

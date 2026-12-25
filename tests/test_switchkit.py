@@ -29,6 +29,7 @@ def load(name, path):
 
 openexe = load("openexe", SYS / "usr/bin/switchkit-open-exe")
 portal = load("portal", ROOT / "build_files/patch-portal.py")
+os.environ["SWITCHKIT_SHARE"] = str(SYS / "usr/share/switchkit")
 os.environ["SWITCHKIT_LAYOUTS"] = str(SYS / "usr/share/switchkit/layouts")
 switchkit = load("switchkit", SYS / "usr/bin/switchkit")
 APPS = json.loads((SYS / "usr/share/switchkit/apps.json").read_text())["apps"]
@@ -126,34 +127,60 @@ class Branding(unittest.TestCase):
 
 
 class BootScreen(unittest.TestCase):
-    def test_bar_only_changes_normal_starts(self):
-        text = ("[two-step]\nTitleVerticalAlignment=.382\nProgressBarBackgroundColor=0x606060\n"
-                "ProgressBarForegroundColor=0xffffff\n\n[boot-up]\nUseEndAnimation=false\n\n"
-                "[shutdown]\nUseEndAnimation=false\n")
+    def test_one_pulsing_logo_and_a_bar(self):
+        text = ("[two-step]\nImageDir=/usr/share/plymouth/themes/spinner\nTitleVerticalAlignment=.382\nVerticalAlignment=.7\n"
+                "ProgressBarBackgroundColor=0x606060\nProgressBarForegroundColor=0xffffff\n\n[boot-up]\nUseEndAnimation=false\n"
+                "UseFirmwareBackground=true\n\n[shutdown]\nUseEndAnimation=false\n")
         with tempfile.TemporaryDirectory() as root:
             for name in ("spinner", "bgrt"):
                 folder = Path(root) / "usr/share/plymouth/themes" / name
                 folder.mkdir(parents=True)
                 (folder / f"{name}.plymouth").write_text(text)
+            circle = folder.parent / "spinner"
+            for old in ("throbber-0001.png", "throbber-0099.png", "watermark.png"):
+                (circle / old).write_text("old")
             subprocess.run(["bash", str(ROOT / "build_files/boot-screen.sh")], check=True,
                            env={**os.environ, "ROOT": root, "ENV_FILE": str(ROOT / "distro.env")})
             theme = configparser.ConfigParser(strict=True)
             theme.optionxform = str
             theme.read(folder / "bgrt.plymouth")
+            self.assertEqual(sorted(p.name for p in circle.glob("*.png")), [f"throbber-{n:04d}.png" for n in range(1, 46)])
         self.assertEqual(theme["boot-up"]["UseProgressBar"], "true")
+        self.assertEqual(theme["boot-up"]["UseFirmwareBackground"], "false")
         self.assertEqual(theme["boot-up"]["SubTitle"], "Starting Framewraith")
         self.assertEqual(theme["two-step"]["ProgressBarForegroundColor"], "0x2fe39b")
         self.assertNotIn("UseProgressBar", theme["shutdown"])
-        # The text, the spinner and the bar sit above both logos, without touching.
-        at = {key: float(theme["two-step"][key]) for key in
-              ("TitleVerticalAlignment", "VerticalAlignment", "ProgressBarVerticalAlignment")}
-        for logo in (SYS / "usr/share/switchkit/art/boot-logo.png", ROOT / "installer/live/art/boot-logo.png"):
-            tall = int.from_bytes(logo.read_bytes()[20:24], "big")
-            for screen in (768, 800, 1080, 1440):
-                title, spinner, bar = at.values()
-                self.assertGreater((screen - tall) * .96 - screen * bar, 15)
-                self.assertGreater(screen * (bar - spinner), 40)
-                self.assertGreater(screen * (spinner - title), 40)
+        # From top to bottom: the logo, the text, the bar, and on the ISO a note. None of them touch.
+        at = {key: float(theme["two-step"][key]) for key in ("VerticalAlignment", "TitleVerticalAlignment", "ProgressBarVerticalAlignment")}
+        tall = {f: int.from_bytes(f.read_bytes()[20:24], "big") for f in
+                (ROOT / "build_files/brand/pulse/throbber-0001.png", ROOT / "installer/live/art/boot-logo.png")}
+        logo, note = tall.values()
+        for screen in (768, 800, 1080, 1440):
+            middle, title, bar = (screen * value for value in at.values())
+            self.assertGreater(title - (middle + logo / 2), 15)
+            self.assertGreater(bar - title, 40)
+            self.assertGreater((screen - note) * .96 - bar, 15)
+
+    def test_black_screen_draws_the_name(self):
+        out = subprocess.run(["bash", str(ROOT / "installer/live/libexec/boot-name"), "Framewraith", "Loading."],
+                             check=True, capture_output=True, text=True).stdout
+        drawn = [line for line in out.splitlines() if "#" in line]
+        self.assertEqual(len(drawn), 5)
+        for line in out.splitlines():
+            self.assertRegex(line, r"^  (clear|set color_normal=[a-z-]+/black|echo( '[^']{0,79}')?)$")   # fits the smallest screen
+
+
+class MinutesLeft(unittest.TestCase):
+    """The 0.5 install on Sam's laptop said "87 minutes left" two minutes before the end."""
+    def test_stays_close_even_while_everything_is_saved(self):
+        code = """let t = 0; const say = require(process.argv[1])(() => t), G = 13e9, end = 463, off = [];
+            const at = s => s < 11 ? {phase: "waiting"} : s < 232 ? {phase: "copy", total: G, done: Math.min(G, G * (s - 11) / 160)} :
+                s < 334 ? {phase: "deploy"} : s < 341 ? {phase: "setup"} :
+                s < 418 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 1e8 * (s - 341))} : {phase: "finish"};
+            for (; t < end; t++) { const rest = say(at(t)).rest; if (rest !== null) off.push(Math.abs(rest - (end - t))); }
+            console.log(Math.max(...off));"""
+        worst = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True)
+        self.assertLess(float(worst.stdout), 60)
 
 
 class Steam(unittest.TestCase):
@@ -282,11 +309,23 @@ screens:
             self.assertTrue(f"--page {page}" in text or f'"--page", "{page}"' in text, file)
             self.assertIn(page, pages)
 
+    def test_protection_check_speaks_the_windows_language(self):
+        out = subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/privacy-check"), "--lines"], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            kind, answer, _advice = line.split("\t")
+            self.assertIn(kind, ("good", "look", "info"))
+            self.assertTrue(answer)
+
+    def test_only_our_own_apps_can_be_uninstalled_from_a_card(self):
+        script = SYS / "usr/libexec/switchkit/install-flatpaks"
+        self.assertEqual(subprocess.run(["bash", str(script), "--remove", "org.kde.Platform"], capture_output=True).returncode, 2)
+
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
         recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb\ncheck-anticheat"
-        for page in json.loads((share / "pages.json").read_text())["pages"]:
+        everything = json.loads((share / "pages.json").read_text())
+        for page in everything["pages"] + [{"cards": c} for c in everything["extra"].values()]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
@@ -304,6 +343,11 @@ screens:
                 elif "buttons" in item:
                     for one in item["buttons"]:
                         self.assertTrue((SYS / one["run"].split()[0].lstrip("/")).exists(), one["run"])
+                elif "choices" in item:
+                    for command in [item["status"], *(one["run"] for one in item["choices"])]:
+                        self.assertTrue((SYS / command.split()[0].lstrip("/")).exists(), command)
+                elif "check" in item:
+                    self.assertTrue((SYS / item["check"].split()[0].lstrip("/")).exists(), item["check"])
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])
                 for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):

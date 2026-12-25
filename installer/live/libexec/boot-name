@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Prints the lines that draw a name in large green letters on the startup menu's
+# black screen, with "Loading" under it. Usage: boot-name NAME [LINE...]
+# Only plain characters: a picture needs files that Secure Boot may refuse, and a
+# PC that doesn't start is worse than a plain screen.
+set -euo pipefail
+declare -A font=(
+    [A]=" ###  #   # ##### #   # #   #" [B]="####  #   # ####  #   # #### " [C]=" #### #     #     #      ####"
+    [D]="####  #   # #   # #   # #### " [E]="##### #     ####  #     #####" [F]="##### #     ####  #     #    "
+    [G]=" #### #     #  ## #   #  ####" [H]="#   # #   # ##### #   # #   #" [I]="#####   #     #     #   #####"
+    [J]="  ###    #     #  #  #   ##  " [K]="#   # #  #  ###   #  #  #   #" [L]="#     #     #     #     #####"
+    [M]="#   # ## ## # # # #   # #   #" [N]="#   # ##  # # # # #  ## #   #" [O]=" ###  #   # #   # #   #  ### "
+    [P]="####  #   # ####  #     #    " [Q]=" ###  #   # # # # #  #   ## #" [R]="####  #   # ####  #  #  #   #"
+    [S]=" #### #      ###      # #### " [T]="#####   #     #     #     #  " [U]="#   # #   # #   # #   #  ### "
+    [V]="#   # #   # #   #  # #    #  " [W]="#   # #   # # # # ## ## #   #" [X]="#   #  # #    #    # #  #   #"
+    [Y]="#   #  # #    #     #     #  " [Z]="#####    #    #    #    #####"
+)
+name="${1^^}"; shift
+echo "  clear"
+echo "  set color_normal=light-green/black"
+for _ in 1 2 3; do echo "  echo"; done
+for (( row = 0; row < 5; row++ )); do
+    line="      "
+    for (( i = 0; i < ${#name}; i++ )); do
+        letter="${font[${name:i:1}]:-}"
+        [[ -n "$letter" ]] || continue
+        line+="${letter:row*6:5} "
+    done
+    echo "  echo '$line'"
+done
+echo "  set color_normal=light-gray/black"
+echo "  echo"
+for line in "$@"; do echo "  echo '      $line'"; done

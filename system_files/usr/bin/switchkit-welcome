@@ -59,6 +59,10 @@ button.go.open { background: #11392b; border-color: #28624a; color: #2fe39b; }
 .amber button.go:first-child { background: #f0cf95; border-color: #f0cf95; color: #17130a; }
 button.next { background: #2fe39b; color: #07130e; border-radius: 9px; padding: 9px 22px; font-weight: 700; font-size: 15px; }
 button.next:hover, button.next:focus-visible { background: #6bf0bb; }
+button.remove { background: transparent; color: #9fb0ba; font-weight: 600; box-shadow: none; padding: 6px 10px; }
+button.remove:hover, button.remove:focus-visible { color: #f4f7f9; background: #1c262c; }
+checkbutton { color: #d5dfe5; }
+checkbutton radio:checked { background: #1fae76; color: #ffffff; }
 button.later { background: transparent; color: #c2ccd4; font-weight: 600; box-shadow: none; }
 .foot { border-top: 1px solid #222c33; padding: 12px 0; margin: 0 28px; }
 .bit { background: #39444c; border-radius: 3px; min-height: 6px; min-width: 28px; }
@@ -87,6 +91,11 @@ USUAL = {"layout": "windows", "desktop": "command"}
 
 def pages():
     return json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8"))["pages"]
+
+
+def extra(name):
+    """Our own cards for a page that's made from Bazzite's tools."""
+    return json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8")).get("extra", {}).get(name, [])
 
 
 # Bazzite's tools, shown in our window: their tab, our name for it, our words.
@@ -146,7 +155,7 @@ def tool_pages(name, text=None):
                     entry["tool"] = (f"echo {shlex.quote(entry['title'])}; echo {shlex.quote(entry['text'])}; echo; "
                                      f"read -rp 'Press Enter to go ahead, or close this window to stop. ' _; {entry['tool']}")
             cards.append(entry)
-        out.append({"icon": TOOL_ICONS.get(short, "gear"), "search": short in ("More apps", "Streaming"), "name": short, "title": title.format(name=name), "text": lead.format(name=name), "cards": cards})
+        out.append({"icon": TOOL_ICONS.get(short, "gear"), "search": short in ("More apps", "Streaming"), "name": short, "title": title.format(name=name), "text": lead.format(name=name), "cards": extra(short) + cards})
     return out
 
 
@@ -198,8 +207,9 @@ def icon(item, size=26):
     """The app's own icon when the PC knows it, or one of our line icons."""
     out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER)
     ids = app_ids(item["install"]) if item.get("install") else []
-    for folder in ("128x128", "64x64"):
-        picture = APPSTREAM / folder / f"{ids[0] if ids else ''}.png"
+    # Ours come with the system. A new PC doesn't have Flathub's own list yet.
+    for folder in (SHARE / "welcome/apps", APPSTREAM / "128x128", APPSTREAM / "64x64"):
+        picture = folder / f"{ids[0] if ids else ''}.png"
         if len(ids) == 1 and picture.is_file():
             out.set_from_file(str(picture))
             out.set_pixel_size(34)
@@ -318,6 +328,120 @@ def see_why(title, text):
     window.present()
 
 
+def ask(command, answer):
+    """Runs something in the background and hands over what it printed."""
+    try:
+        process = Gio.Subprocess.new(command, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+    except GLib.Error as problem:
+        answer(False, problem.message)
+        return
+
+    def done(source, result):
+        _ok, text, _err = source.communicate_utf8_finish(result)
+        answer(source.get_successful(), text or "")
+    process.communicate_utf8_async(None, None, done)
+
+
+def small_window(title, width=560):
+    window = Gtk.Window(title=title, default_width=width, modal=True, resizable=False,
+                        transient_for=Gio.Application.get_default().props.active_window)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=14)
+    box.add_css_class("page")
+    window.set_child(box)
+    return window, box
+
+
+def plain_button(text, clicked, css="go"):
+    out = Gtk.Button(label=text)
+    out.add_css_class(css)
+    out.connect("clicked", lambda _b: clicked())
+    return out
+
+
+def protection_window(item):
+    """The answers of "How protected am I?", one row each."""
+    window, box = small_window(item["title"], 640)
+    summary = label("Checking this PC...", "section")
+    rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    box.append(summary)
+    # As tall as its rows, and it scrolls when that's too much for a small screen.
+    box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                  propagate_natural_height=True, max_content_height=480))
+    pictures = {"good": "check-on", "look": "shield-amber", "info": "bulb"}
+
+    def show(_good, text):
+        while rows.get_first_child():
+            rows.remove(rows.get_first_child())
+        found = [line.split("\t") for line in text.splitlines() if line.split("\t")[0] in pictures]
+        count = sum(kind == "look" for kind, *_ in found)
+        summary.set_label("The check didn't work. Try again." if not found else
+                          "Everything is as it should be" if not count else
+                          "One thing to look at" if count == 1 else f"{count} things to look at")
+        # What needs a look comes first.
+        for kind, words, *more in sorted(found, key=lambda one: ("look", "info", "good").index(one[0])):
+            row = Gtk.Box(spacing=14)
+            row.add_css_class("card")
+            if kind == "look":
+                row.add_css_class("amber")
+            picture = Gtk.Image(pixel_size=24, valign=Gtk.Align.CENTER)
+            picture.set_from_file(str(SHARE / f"welcome/icons/{pictures[kind]}.svg"))
+            row.append(picture)
+            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+            for one, css in ((words, "card-title"), (more[0] if more else "", "card-text")):
+                if one:
+                    line = label(one, css)
+                    line.set_max_width_chars(64)
+                    texts.append(line)
+            row.append(texts)
+            rows.append(row)
+        again.set_sensitive(True)
+
+    def look():
+        again.set_sensitive(False)
+        ask(item["check"].split(), show)
+    foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+    again = plain_button("Check again", look)
+    foot.append(again)
+    foot.append(plain_button("Close", window.close))
+    box.append(foot)
+    look()
+    window.present()
+
+
+def uninstall_window(app, title, changed):
+    """Asks before an app goes, and what should happen to its own data."""
+    window, box = small_window(f"Uninstall {title}?")
+    box.append(label(f"Uninstall {title}?", "section"))
+    said = label("You can install it again any time.", "card-text")
+    box.append(said)
+    keep = Gtk.CheckButton(label="Keep its settings and data, in case you install it again", active=True)
+    delete = Gtk.CheckButton(label="Delete its settings and data too. This can't be undone", group=keep)
+    box.append(keep)
+    box.append(delete)
+
+    def done(good, text):
+        changed()
+        if good:
+            window.close()
+            return
+        said.set_label("That didn't work: " + (readable(text).splitlines() or ["no reason given"])[-1])
+        foot.set_sensitive(True)
+
+    # The window stays until the app is gone, so a second click can't land on
+    # something behind it.
+    def go():
+        foot.set_sensitive(False)
+        said.set_label("Uninstalling...")
+        ask([str(SETS), "--remove", app, *(["--delete-data"] if delete.get_active() else [])], done)
+    foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+    stop = plain_button("Cancel", window.close)
+    foot.append(stop)
+    foot.append(plain_button("Uninstall", go))
+    box.append(foot)
+    window.set_focus(stop)
+    window.present()
+
+
 def job_box(name, title):
     """The parts a job needs on a card: See why, the button itself, and the bar."""
     box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
@@ -372,13 +496,22 @@ def install_button(item):
     """Says Install, shows how far it is, and turns into Open once the app is there."""
     name, ids = item["install"], app_ids(item["install"])
     box, out, show = job_box(name, f"{item['title']} didn't install")
+    title = item.get("app_name", item["title"])
+    remove = plain_button("Uninstall", lambda: uninstall_window(ids[0], title, refresh), "remove")
+    remove.update_property([Gtk.AccessibleProperty.LABEL], [f"Uninstall: {title}"])
+    whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER, hexpand=False)
+    whole.append(box)
+    whole.append(remove)
 
     def refresh():
         text = "Try again" if show("Installing") else "Install"
         there = installed(ids) and name not in JOBS
         if there:
             text = "Open" if len(ids) == 1 else "Installed"
+        remove.set_visible(text == "Open")
         out.set_label(text)
+        out.set_halign(Gtk.Align.FILL)
+        out.set_hexpand(True)
         out.set_sensitive(text != "Installed")
         (out.add_css_class if there else out.remove_css_class)("open")
         out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
@@ -391,14 +524,61 @@ def install_button(item):
     refresh()
     out.connect("clicked", clicked)
     WATCHED.append(refresh)
-    return box
+    return whole
 
 
 # Things on screen that can change while the window is open.
 WATCHED = []
 
 
+def choice_card(item):
+    """A setting with a few choices, and the one that's on is marked. Something else
+    knows which one that is, so it's asked when the card shows and after a change."""
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.add_css_class("card")
+    top = Gtk.Box(spacing=16)
+    top.append(icon(item))
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+    title = label(item["title"], "card-title")
+    words.append(title)
+    words.append(label(item["text"], "card-text"))
+    top.append(words)
+    box.append(top)
+    now, picks = {"value": None}, {}
+
+    def show(_good, text):
+        now["value"] = text.strip()
+        title.set_label(item.get("titles", {}).get(now["value"], item["title"]))
+        for value, pick in picks.items():
+            pick.set_sensitive(now["value"] != "off")
+            pick.set_active(value == now["value"])
+
+    def look(*_):
+        ask(item["status"].split(), show)
+
+    def picked(pick, value, command):
+        if pick.get_active() and now["value"] not in (None, value):
+            now["value"] = value
+            ask(command.split(), look)
+    none = Gtk.CheckButton()   # never shown: lets the group start with nothing picked
+    for one in item["choices"]:
+        pick = Gtk.CheckButton(group=none, margin_start=42)
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=6, hexpand=True)
+        texts.append(label(one["label"], "card-title"))
+        texts.append(label(one["text"], "card-text"))
+        pick.set_child(texts)
+        pick.update_property([Gtk.AccessibleProperty.LABEL], [f"{one['label']}. {one['text']}"])
+        pick.connect("toggled", picked, one["value"], one["run"])
+        picks[one["value"]] = pick
+        box.append(pick)
+    box.group = none
+    box.connect("map", look)
+    return box
+
+
 def card(item):
+    if item.get("choices"):
+        return choice_card(item)
     box = Gtk.Box(spacing=16)
     box.add_css_class("card")
     if item.get("tone"):
@@ -433,6 +613,10 @@ def card(item):
         box.append(menu)
     elif item.get("install"):
         box.append(update_button(item) if item["install"] == UPDATE else install_button(item))
+    elif item.get("check"):
+        out = plain_button(text, lambda: protection_window(item))
+        out.set_valign(Gtk.Align.CENTER)
+        box.append(out)
     elif text:
         box.append(button(text, item, item["title"]))
     return box
@@ -583,8 +767,14 @@ class Welcome(Adw.Application):
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         name, version = names()
+        # Right after signing in the taskbar isn't there yet, so the desktop can't
+        # keep the window above it. Leave room for it and the window's own title.
+        screens = Gdk.Display.get_default().get_monitors()
+        sizes = [screens.get_item(i).get_geometry() for i in range(screens.get_n_items())] if screens else []
+        height = min([754] + [size.height - 100 for size in sizes])
+        width = min([1200] + [size.width - 20 for size in sizes])
         window = Gtk.ApplicationWindow(application=self, title=f"{name} Welcome",
-                                       default_width=1200, default_height=754)
+                                       default_width=width, default_height=max(height, 480))
         stack = Gtk.Stack(hexpand=True, vexpand=True)
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         side.add_css_class("side")

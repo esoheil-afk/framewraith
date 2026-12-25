@@ -27,6 +27,17 @@ firewall-cmd --list-all
 systemctl cat uupd.service --no-pager | grep -E '^(#|Exec)'
 systemd-analyze verify uupd.service
 /usr/libexec/switchkit/update-wanted; echo "update-wanted: $?"
+# New in 0.6
+find /usr/share/switchkit/welcome/apps -name '*.png' | wc -l
+udevadm info --export-db | grep -A40 'ID_FS_LABEL=bazzite_xboot' | grep UDISKS_IGNORE
+/usr/libexec/switchkit/privacy-check --lines
+grep -h -A2 'lockdown\|systemmonitor' /var/home/tester/.config/kglobalshortcutsrc
+grep -n arrangement /var/home/tester/.config/plasma-org.kde.plasma.desktop-appletsrc
+busctl call org.fedoraproject.FirewallD1 /org/fedoraproject/FirewallD1 org.fedoraproject.FirewallD1 getDefaultZone
+nmcli networking
+echo "TEST press-lockdown"; sleep 40
+nmcli networking   # "disabled" means the shortcut works
+nmcli networking on
 df -h / /boot /var/home
 flatpak list --columns=application,size
 ls -Z /var/lib/flatpak | head -3

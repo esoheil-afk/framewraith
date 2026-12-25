@@ -24,6 +24,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
 | 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Updates from 0.3 and goes back. Known bugs: an updated PC loses its old wallpaper and doesn't get the Welcome icon, the privacy shield is blank, and Update Now on the Manage page mentions Bazzite Updater. Lockdown's shortcut changed after this build. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
+| 0.6 | 12/25/2026 | On the `next` branch | No | Being built. The small fixes from the 0.5 test. Not tried yet |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -75,6 +76,11 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 - **New:** a firewall closed to the network, going back that sticks, one Updates page, app installs with a progress bar, password managers, drive health and speed, three more desktop icons, a Heat line in the side panel, and shorter installer slides.
 - **Worked in the automatic test:** all of the install, the name everywhere, the clock, the new firewall, the check that decides about background updates, and all five desktop icons.
 - **To test by a person:** the Updates page and going back, installing apps on the card, opening and closing the firewall, the privacy shield, Lockdown's new shortcut, and copying a file from Windows in VMware.
+
+### 0.6
+
+- **New:** one pulsing logo while starting, the name on the black screen, a time-left estimate that holds, Secure Boot steps, a firewall like Windows, the protection check as a window, Uninstall on the cards, real app icons, tools out of Apps, desktop icons down the side, and shortcuts where KDE looks for them.
+- **Left out on purpose:** dual boot, copy and paste with VMware, the new start menu. They're in [the list for 0.7](next-build.md).
 
 ## Checksums
 

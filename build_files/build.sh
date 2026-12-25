@@ -96,6 +96,9 @@ desktops().forEach(function (d) {
     d.wallpaperPlugin = "org.kde.image"
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]
     d.writeConfig("Image", "file://$WALLPAPER")
+    // Icons go down the left side, like in Windows.
+    d.currentConfigGroup = ["General"]
+    d.writeConfig("arrangement", 1)
 })
 JS
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
@@ -139,6 +142,37 @@ test -x /usr/libexec/uupd-update
 grep -q '^Name=Virtual Machine Manager$' /usr/share/applications/virt-manager.desktop
 sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /usr/share/applications/virt-manager.desktop
 
+# One Help: ours. KDE's own book is about KDE, and most of it isn't installed.
+{ grep -rlZ '^Exec=khelpcenter' /usr/share/applications || true; } |
+    xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+# "Files" says what it does. The program's own window keeps saying Dolphin.
+files=/usr/share/applications/org.kde.dolphin.desktop
+grep -q '^Name=Dolphin$' "$files"
+sed -i -e '/^Name\[/d' -e 's/^Name=Dolphin$/Name=Files/' "$files"
+# The Desktop folder had a pink picture between green ones.
+for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
+    desk="${folder%folder.svg}user-desktop.svg"
+    if [[ -f "$folder" && -f "$desk" && ! -L "$desk" ]]; then cat "$folder" > "$desk"; fi
+done
+
+# KDE reads a program's shortcut from the program's own file. The other ones from
+# Windows are KDE's own already: Windows + Shift + S and Windows + I.
+ln -s ../applications/switchkit-lockdown.desktop /usr/share/kglobalaccel/switchkit-lockdown.desktop
+for f in /usr/share/{applications,kglobalaccel}/org.kde.plasma-systemmonitor.desktop; do
+    if [[ -f "$f" && ! -L "$f" ]]; then sed -i 's/^X-KDE-Shortcuts=Meta+Esc$/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "$f"; fi
+    grep -qx 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' "$f"
+done
+
+# The apps' own pictures for the cards in the Welcome window. A new PC doesn't have
+# Flathub's list yet, and the card shows a plain sign when a picture is missing.
+mkdir -p /usr/share/switchkit/welcome/apps
+for app in $(/usr/libexec/switchkit/install-flatpaks --list | sort -u); do
+    picture="/usr/share/switchkit/welcome/apps/$app.png"
+    curl -fsS --retry 3 --max-time 30 -o "$picture" "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/$app.png" ||
+        { rm -f "$picture"; echo "No picture for $app"; }
+done
+find /usr/share/switchkit/welcome/apps -name "*.png" | wc -l
+
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh
 DISTRO_NAME="$DISTRO_NAME" bash -x /ctx/build_files/debrand.sh
@@ -146,7 +180,6 @@ DISTRO_NAME="$DISTRO_NAME" bash -x /ctx/build_files/debrand.sh
 # Loading screen. It lives in the initramfs, which has to be built again.
 # Same options as Bazzite's build-initramfs.sh. The live image skips this: the
 # ISO build makes its own.
-install -m 0644 /usr/share/switchkit/art/boot-logo.png /usr/share/plymouth/themes/spinner/watermark.png
 bash /ctx/build_files/boot-screen.sh
 # The PC loads the whole startup file on the black "Booting" screen, so smaller
 # is quicker. These are for server storage and network drives. They stay on the
@@ -176,6 +209,7 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
         sort -rn | sed -n 1,25p
     # Without this a system can't find its own files and never starts.
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
+    lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep spinner/throbber-0045.png > /dev/null  # our pulsing logo
 fi
 
 # The terminal is barely see-through. The owner likes it that way: keep it. It

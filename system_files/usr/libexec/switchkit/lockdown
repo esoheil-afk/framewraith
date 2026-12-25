@@ -27,10 +27,10 @@ case "${1:-}" in
         sleep 5
         while [[ "$(busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver GetActive 2> /dev/null)" == "b true" ]]; do sleep 1; done
         [[ -e "$STATE" ]] || exit 0
-        if kdialog --title Lockdown --yesno "This PC is still off the network. Turn the internet back on?" --yes-label "Turn it on" --no-label "Not yet"; then "$0" undo; fi
+        if kdialog --icon system-lock-screen --title Lockdown --yesno "This PC is still off the network. Turn the internet back on?" --yes-label "Turn it on" --no-label "Not yet"; then "$0" undo; fi
         ;;
     shutdown)
-        kdialog --title Lockdown --warningcontinuecancel "This turns the PC off now. Anything you haven't saved is lost. Your files stay as they are." --continue-label "Turn off" || exit 0
+        kdialog --icon system-lock-screen --title Lockdown --warningcontinuecancel "This turns the PC off now. Anything you haven't saved is lost. Your files stay as they are." --continue-label "Turn off" || exit 0
         clear_clipboard
         # Only until the PC is off. "networking off" would still be off tomorrow.
         nmcli -t -f DEVICE,STATE device | awk -F: '$2 ~ /^connected/ {print $1}' | xargs -r -n1 nmcli device disconnect

@@ -8,15 +8,16 @@
 
     // What the person sees, and which of the installer's phases belong to it.
     // USUAL is how long each phase takes compared to the others, from Sam's
-    // laptop. The copy shows how fast this PC is, and the rest follows from it.
-    // Faster PCs finish "deploy" much sooner than this. Better early than late.
+    // laptop with 0.4 and 0.5. The copy shows how fast this PC is, and the rest
+    // follows from it. Better early than late.
     const STEPS = [
         { text: "Preparing your disk", phases: ["waiting"] },
         { text: "Copying " + NAME, phases: ["copy"] },
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 12, copy: 205, deploy: 147, setup: 7, apps: 50, finish: 45 };
+    const USUAL = { waiting: 11, copy: 165, deploy: 95, setup: 7, apps: 65, finish: 45 };
+    const SAVING = 45;   // after the last file, until everything is on the disk
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
@@ -30,15 +31,15 @@
         ["No Copilot. No AI unless you ask", NAME + " comes with no AI assistant. If you want one, you add it yourself."],
         ["Pick your look", "Windows 11, Windows 10 or Mac style, for gaming, work or a bit of both. Switch any time."],
         ["See your PC at work", "Command Center shows your processor, memory, disks and network on the desktop. One click turns it off."],
-        ["Stuck? Type a word", "Open Help in the start menu and type a word like clock, printer or internet."],
+        ["Need help later?", "Open Help in the start menu and type a word like clock, printer or internet."],
         ["Virtual machines built in", "Run another system in a window, at close to full speed."],
         ["Linux is already around you", "Android phones, the Steam Deck and all 500 of the world's fastest supercomputers run on Linux."],
         ["Where the name comes from", "A wraith is a ghost. " + NAME + " stays out of your way: quiet in the background, fast when you play."],
     ];
 
     let box = null, slide = -1, slideAt = 0, finished = false;
-    let begun = 0, phase = null, phaseAt = 0, slower = 1, lastPercent = 0, shownMinutes = 0;
-    let samples = [], times = [], copied = "";
+    let begun = 0, phase = null, phaseAt = 0, lastPercent = 0, shownMinutes = 0;
+    let times = [], copied = "";
     const el = id => document.getElementById(id);
     const size = n => (n / 1e9).toFixed(1);
     // Seconds since the page opened. The clock itself can jump during an
@@ -56,6 +57,10 @@
             '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="sk-bar"><i id="sk-fill"></i></div>' +
             '<div class="note" id="sk-step"></div></div>' +
             '<div id="sk-done" hidden><button class="main" id="sk-restart">Restart now</button><button id="sk-stay">Not yet</button></div>' +
+            '<div id="sk-key" hidden><b>A blue screen may come up once. It\'s for Secure Boot, and it waits only a few seconds.</b>' +
+            '<ol><li>Press any key, then pick <b>Enroll MOK</b>. Don\'t pick Continue boot: that skips it.</li>' +
+            '<li>Pick <b>Continue</b>, then <b>Yes</b></li><li>Type <b>universalblue</b> and press Enter. Nothing shows while you type</li>' +
+            '<li>Pick <b>Reboot</b></li></ol></div>' +
             '<button id="sk-more" aria-expanded="false" aria-controls="sk-list">Show details</button><ol id="sk-list" hidden></ol></div>';
         document.body.appendChild(box);
         el("sk-name").textContent = "Installing " + NAME;
@@ -79,35 +84,52 @@
         box = null;
     }
 
-    // Bytes per second over the last 30 seconds, or 0 when it's too early to say.
-    function speed(data) {
-        samples.push([now(), data.done]);
-        while (samples.length > 2 && now() - samples[0][0] > 30) samples.shift();
-        const seconds = now() - samples[0][0];
-        return seconds < 8 ? 0 : (data.done - samples[0][1]) / seconds;
-    }
-
     // Seconds left for the whole install, or null when it's too early to say.
-    function left(data, rate) {
-        const here = now() - phaseAt;
-        let rest;
-        if (data.phase === "waiting") return null;
-        if (data.phase === "copy") {
-            // The copy starts slowly, so go by the last 30 seconds, not all of it.
-            if (rate <= 0) return null;
-            slower = Math.max(0.3, data.total / rate / USUAL.copy);
-            if (here < 35) return null;
-            rest = (data.total - data.done) / rate;
-        } else if (data.phase === "apps" && rate > 0) {
-            rest = (data.total - data.done) / rate;
-        } else {
-            rest = USUAL[data.phase] * slower - here;
-        }
-        // A step can always take a bit longer than expected.
-        rest = Math.max(rest, 4);
-        for (const later of ORDER.slice(ORDER.indexOf(data.phase) + 1)) rest += USUAL[later] * slower;
-        return rest;
+    // After the last file, the PC still saves everything to the disk for a while.
+    // The amount stands still then, and that must not count as a slow copy: 0.5
+    // said "87 minutes left" two minutes before the end.
+    function estimator(now) {
+        let phase = null, phaseAt = 0, fullAt = 0, slower = 0, samples = [];
+        return function (data) {
+            if (data.phase !== phase) {
+                phase = data.phase;
+                phaseAt = now();
+                fullAt = 0;
+                samples = [];
+            }
+            const here = now() - phaseAt, copying = data.total > 0;
+            let rate = 0;
+            if (copying && data.done < data.total) {
+                samples.push([now(), data.done]);
+                while (samples.length > 2 && now() - samples[0][0] > 90) samples.shift();
+            } else if (copying && !fullAt) {
+                fullAt = now();
+            }
+            if (samples.length > 1) {
+                const [first, last] = [samples[0], samples[samples.length - 1]];
+                if (last[0] - first[0] >= 8) rate = (last[1] - first[1]) / (last[0] - first[0]);
+            }
+            if (phase === "waiting") return { rest: null, rate };
+            if (phase === "copy" && rate > 0 && !fullAt) {
+                const seen = Math.max(0.3, data.total / rate / USUAL.copy);
+                // One slow moment only moves it a little.
+                slower = slower ? slower + (seen - slower) * 0.05 : seen;
+            }
+            if (phase === "copy" && here < 35) return { rest: null, rate };
+            const pace = slower || 1;
+            let rest;
+            if (fullAt) rest = (phase === "copy" ? SAVING : 10) * pace - (now() - fullAt);
+            else if (phase === "copy") rest = (USUAL.copy * (1 - data.done / data.total) + SAVING) * pace;
+            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 3 * USUAL[phase] * pace);
+            else rest = USUAL[phase] * pace - here;
+            // A step can always take a bit longer than expected.
+            rest = Math.max(rest, 4);
+            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * pace;
+            return { rest, rate };
+        };
     }
+    if (typeof module !== "undefined") { module.exports = estimator; return; }   // for the tests
+    const estimate = estimator(now);
 
     function words(seconds) {
         if (seconds === null) return "Working out how long this takes";
@@ -138,15 +160,13 @@
         if (data.phase !== phase) {
             phase = data.phase;
             phaseAt = now();
-            samples = [];
             if (!times[current]) {
                 const before = times[times.length - 1];
                 if (before) before.end = now();
                 times[current] = { start: now() };
             }
         }
-        const rate = data.total ? speed(data) : 0;
-        const rest = left(data, rate);
+        const { rest, rate } = estimate(data);
         const spent = now() - begun;
         const percent = rest === null ? 1 : Math.min(99, Math.floor(100 * spent / (spent + rest)));
         lastPercent = Math.max(lastPercent, percent);
@@ -184,10 +204,10 @@
         el("sk-name").textContent = NAME + " is installed";
         el("sk-h").textContent = "Done in " + (minutes < 2 ? "about a minute" : minutes + " minutes");
         el("sk-p").textContent = "Restart when you're ready, then sign in with the name and password you picked. " +
-            "If a blue screen asks to enroll a key, that's Secure Boot: pick Enroll MOK, Continue, Yes, and type universalblue. " +
             "If this installer comes up again, disconnect the ISO or the USB stick and restart once more.";
         el("sk-work").hidden = true;
         el("sk-done").hidden = false;
+        el("sk-key").hidden = false;
         rows(STEPS.length, "");
         el("sk-restart").addEventListener("click", () => {
             el("sk-restart").disabled = true;

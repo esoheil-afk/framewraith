@@ -213,7 +213,8 @@ def protection():
     """Colors are for the panel. Off isn't a warning: it's the normal state."""
     on, off, look = "${color1}", "${color2}", "${color3}"
     vpn = re.search(r"^(vpn|wireguard|tun)$", run("nmcli", "-t", "-f", "TYPE", "connection", "show", "--active"), re.M)
-    wall = run("systemctl", "is-active", "firewalld").strip() == "active"
+    wall = run("busctl", "call", "org.fedoraproject.FirewallD1", "/org/fedoraproject/FirewallD1",
+               "org.fedoraproject.FirewallD1", "getDefaultZone")   # empty when it's off
     try:
         waiting = any(d.get("staged") for d in json.loads(run("rpm-ostree", "status", "--json"))["deployments"])
     except (ValueError, KeyError):
@@ -221,7 +222,7 @@ def protection():
     auto = run("systemctl", "is-enabled", "uupd.timer").strip() == "enabled"
     rows = [("Privacy mode", on + "On" if PRIVACY.exists() else off + "Off"),
             ("VPN", on + "On" if vpn else off + "Off"),
-            ("Firewall", on + "On" if wall else look + "Off"),
+            ("Firewall", look + "Off" if not wall else look + "Private network" if "FedoraWorkstation" in wall else on + "On"),
             ("Updates", look + "Restart to finish" if waiting else on + "Automatic" if auto else off + "By hand")]
     return ["${color2}" + label + "${alignr}" + value + "${color}" for label, value in rows]
 

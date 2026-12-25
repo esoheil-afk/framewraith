@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mapfile -t ours < <(grep -l '^#!/usr/bin/env bash' system_files/usr/libexec/switchkit/*)
 shellcheck build_files/*.sh tools/*.sh installer/*.sh tests/run.sh "${ours[@]}" \
-    installer/live/*.sh installer/live/libexec/{boot-message,copy-apps,deploy,phase,set-zone} tests/vm/*.sh
+    installer/live/*.sh installer/live/libexec/{boot-message,boot-name,copy-apps,deploy,phase,set-zone} tests/vm/*.sh
 python3 -m py_compile system_files/usr/libexec/switchkit/{privacy-icon,update-wanted} tests/vm/try.py installer/live/patch-anaconda.py installer/live/libexec/{guess-zone,watch-installer,welcome}
 node --check installer/live/webui/switchkit.js
 python3 -m unittest discover -s tests -v

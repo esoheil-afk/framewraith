@@ -105,10 +105,14 @@ jobs:
             echo "::error::Add a row for $DISTRO_VERSION to docs/builds.md first."
             exit 1
           fi
-          name="$DISTRO_SLUG-$DISTRO_VERSION-$(TZ=America/New_York date +%m%d%Y).iso"
-          used="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq .total_count)"
-          if [[ "$used" != 0 ]]; then
-            echo "::error::$name exists already. Raise DISTRO_VERSION in distro.env."
+          if awk '/^## /{moved = /[Mm]oved to/} /^ *- \[ \]/ && !moved' docs/next-build.md | grep .; then
+            echo "::error::docs/next-build.md still has open lines. Check them off, or move them to a later version."
+            exit 1
+          fi
+          # On any date: two builds of one version would be mixed up.
+          if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[].name' |
+              grep "^$DISTRO_SLUG-$DISTRO_VERSION-[0-9]*\.iso"; then
+            echo "::error::Version $DISTRO_VERSION exists already. Raise DISTRO_VERSION in distro.env."
             exit 1
           fi
       - env:

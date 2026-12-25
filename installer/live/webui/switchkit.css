@@ -60,3 +60,7 @@
 #sk li.now i { border-color: #2fe39b; background: radial-gradient(#2fe39b 40%, transparent 45%); }
 #sk li.done i { width: 8px; height: 14px; margin: -3px 0 0 3px; border: solid #2fe39b; border-width: 0 2.5px 2.5px 0;
                 border-radius: 0; transform: rotate(45deg); }
+#sk #sk-key { background: #16211f; border: 1px solid #28624a; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px; }
+#sk #sk-key b { color: #eef3f5; }
+#sk #sk-key ol { list-style: decimal; background: none; margin: 8px 0 0; padding: 0 0 0 22px; }
+#sk #sk-key li { display: list-item; padding: 3px 0; border: 0; color: #d5dfe5; }

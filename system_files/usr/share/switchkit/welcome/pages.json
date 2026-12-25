@@ -173,7 +173,8 @@
        "title": "Email, like Outlook",
        "text": "Thunderbird handles Gmail, Outlook.com and most other accounts in one window. Work accounts depend on your company.",
        "install": "thunderbird",
-       "icon": "app"
+       "icon": "app",
+       "app_name": "Thunderbird"
       }
      ],
      "grid": true
@@ -242,7 +243,7 @@
        "text": "Free for all your passwords and devices, with an account. Opens Proton's page, where you add it to your browser.",
        "button": "Open",
        "run": "xdg-open https://proton.me/pass/download",
-       "icon": "globe"
+       "icon": "key"
       },
       {
        "title": "KeePassXC",
@@ -335,38 +336,21 @@
      "grid": true
     },
     {
-     "title": "Tools",
+     "title": "Windows programs and files",
      "cards": [
       {
        "title": "Run a Windows program",
        "text": "Bottles runs many .exe programs. After this, double-click an .exe to open it.",
        "install": "windows-apps",
-       "icon": "windows"
-      },
-      {
-       "title": "Hardware monitor",
-       "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
-       "install": "hardware",
-       "icon": "gauge"
-      },
-      {
-       "title": "Is my drive failing?",
-       "text": "Shows the health of your SSDs and hard drives. This PC also warns you by itself when one shows signs of failing.",
-       "button": "Open",
-       "run": "kinfocenter kcm_disks",
-       "icon": "shield"
-      },
-      {
-       "title": "How fast is my drive?",
-       "text": "KDiskMark, which looks and works like CrystalDiskMark. The test writes to the drive, so don't run it all day.",
-       "install": "disk-speed",
-       "icon": "gauge"
+       "icon": "windows",
+       "app_name": "Bottles"
       },
       {
        "title": "Copy files to a server",
        "text": "FileZilla, for SFTP and FTP.",
        "install": "file-transfer",
-       "icon": "app"
+       "icon": "app",
+       "app_name": "FileZilla"
       }
      ],
      "grid": true
@@ -468,9 +452,9 @@
      "title": "How protected am I?",
      "text": "Checks your firewall, disk encryption, VPN, updates and more, and explains each one in plain words. Nothing is sent anywhere.",
      "button": "Run check",
-     "run": "/usr/libexec/switchkit/install-window /usr/libexec/switchkit/privacy-check",
      "icon": "check",
-     "tone": "green"
+     "tone": "green",
+     "check": "/usr/libexec/switchkit/privacy-check --lines"
     },
     {
      "title": "Privacy mode",
@@ -500,17 +484,25 @@
      ]
     },
     {
-     "title": "Firewall",
-     "text": "Keeps other PCs on your network out. It doesn't limit what you play or open. Hosting a game for others at home? Open it, and close it again after.",
+     "title": "Firewall is on",
+     "text": "It doesn't limit what you play or open. Tell it which kind of network you're on.",
      "icon": "shield",
-     "buttons": [
+     "status": "/usr/libexec/switchkit/firewall status",
+     "titles": {
+      "off": "Firewall is off"
+     },
+     "choices": [
       {
-       "label": "Open to my network",
-       "run": "/usr/libexec/switchkit/firewall open"
+       "value": "closed",
+       "label": "Public network (recommended)",
+       "text": "Other PCs can't connect to this one, except through Steam streaming, KDE Connect or remote login (SSH), if you turned those on. Right for most people, also at home.",
+       "run": "/usr/libexec/switchkit/firewall closed"
       },
       {
-       "label": "Close",
-       "run": "/usr/libexec/switchkit/firewall closed"
+       "value": "open",
+       "label": "Private network",
+       "text": "Others on your home network can connect, to join a game you host. Not for Wi-Fi somewhere else.",
+       "run": "/usr/libexec/switchkit/firewall open"
       }
      ]
     }
@@ -523,7 +515,8 @@
        "title": "Free VPN",
        "text": "Proton VPN hides your internet address from websites. The free plan needs an account.",
        "install": "vpn",
-       "icon": "globe"
+       "icon": "globe",
+       "app_name": "Proton VPN"
       },
       {
        "title": "Block ads and trackers",
@@ -542,7 +535,8 @@
        "title": "Virus scanner",
        "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
        "install": "antivirus",
-       "icon": "scan"
+       "icon": "scan",
+       "app_name": "ClamTk"
       },
       {
        "title": "Security lab",
@@ -564,7 +558,8 @@
      "title": "Back up your files",
      "text": "Pika Backup copies your home folder to a USB drive, by itself if you like. If this PC breaks, install Framewraith again and get your files back. The system isn't in the backup, because reinstalling it takes minutes.",
      "icon": "backup",
-     "install": "backup"
+     "install": "backup",
+     "app_name": "Pika Backup"
     },
     {
      "title": "Keep Windows too",
@@ -572,6 +567,19 @@
      "button": "Add Windows",
      "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub",
      "icon": "windows"
+    },
+    {
+     "title": "How fast is my drive?",
+     "text": "KDiskMark, which looks and works like CrystalDiskMark. The test writes to the drive, so don't run it all day.",
+     "install": "disk-speed",
+     "icon": "gauge",
+     "app_name": "KDiskMark"
+    },
+    {
+     "title": "Hardware monitor",
+     "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
+     "install": "hardware",
+     "icon": "gauge"
     }
    ],
    "icon": "pc",
@@ -772,5 +780,16 @@
     }
    ]
   }
- ]
+ ],
+ "extra": {
+  "Repair": [
+   {
+    "title": "Is my drive failing?",
+    "text": "Shows the health of your SSDs and hard drives. This PC also warns you by itself when one shows signs of failing.",
+    "button": "Open",
+    "run": "kinfocenter kcm_disks",
+    "icon": "shield"
+   }
+  ]
+ }
 }
