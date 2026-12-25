@@ -395,6 +395,7 @@ December 25. All other virtual machines suspended.
 | Install time | **6 minutes 51 seconds.** Disk 0:11, copy 3:11 (68 MB a second), setup 1:27, apps and finishing 2:02. 0.5 took 7:43 and 0.4 took 5:50 on the same laptop. Faster than 0.5 in the copy and the setup, still slower than 0.4 in the setup and the apps. Three runs between 5:50 and 7:43, so call it about 7 minutes |
 | Minutes left | **No jump anymore.** From the setup step on it was right: it said 4 with 3:28 to go, and 2 with 2:15 and with 2:00 to go. **At the start it was twice too high:** 13 with 6:02 to go, and 12 with 5:41 to go, because the copy starts slowly. The moment where everything is saved to the disk isn't in a screenshot |
 | Last page | **Works.** "Done in 7 minutes", and the Secure Boot steps as a numbered list with "Don't pick Continue boot" |
+| Installed system, black screen | **Works.** Sam saw FRAMEWRAITH large and in green. The seconds were not counted |
 | Installed system, loading screen | **Works.** The same pulsing logo, "Starting Framewraith" and the bar. No circle |
 | Blue Secure Boot screen | **Didn't come up,** while it did with 0.5. Secure Boot is off in both virtual machines. Not known if it wasn't asked for, or if it came and went by itself: it only waits a few seconds. The new steps are not tested yet |
 | Login screen | **Works.** The name is at the top right, clear of the buttons, and the time is right. When the password box shows, KDE blurs the picture, and our name with it. The clock is still 12-hour (0.7) |
