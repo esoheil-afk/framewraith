@@ -412,5 +412,5 @@ December 25. All other virtual machines suspended.
 | Back to Public network | **Works.** The side panel says On again, and "How protected am I?" says the firewall is on, and closed to other PCs. Still to test: that someone without administrator rights is asked for a password |
 | Privacy mode on | **Works.** The switch is on, the green shield is near the clock, and a message says "Privacy mode is on". Sam: "This one looks great". The side panel still said Off in the picture, which was taken right after. A minute and a half later it said On |
 | Privacy mode off | **Works.** The switch is off, the shield is gone, and a message says so. The message still shows a green shield with a check, which looks like "protected". Now on the list for 0.7 |
-| Lockdown with Ctrl + Shift + F12 | **Works,** and it didn't in 0.5. The screen locked, and after signing in the network was off and the question came up. Sam: "this time it worked perfectly" |
+| Lockdown with Ctrl + Shift + F12 | **Works,** and it didn't in 0.5. The screen locked, and after signing in the network was off and the question came up. "Turn it on" brought the network back. Sam: "this time it worked perfectly" |
 | A lock on Lockdown's question | **Only half.** The lock is a small gray one in the title bar. The big picture is still KDE's purple question mark, and the taskbar shows a plain window |
