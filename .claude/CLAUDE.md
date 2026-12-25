@@ -22,6 +22,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Tone: lead with the owner and what Framewraith does. AI is disclosed calmly in README "Who makes this" and CONTRIBUTING, and nowhere claims AI did less than it did. This repo is public: never write security to-dos or private details in it.
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
+- **When the owner asks for a feature or a fix, write it in ROADMAP.md under the next version right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, read that whole section and tell him what's in and what isn't. If something he was promised has to move to a later version, say so clearly at that moment.
 
 ## Status, evening of 2026-12-24
 
@@ -53,6 +54,9 @@ Nobody has clicked through these yet. Log each result in `docs/test-log.md`:
 - Copying a file from Windows, and the clipboard after suspending the virtual machine
 - Drive health and drive speed, Help, the new desktop icons
 - Install time ("Done in..." with the details open): it goes on the home page in place of the 0.4 one, with a new desktop picture
+- Updating the old 0.3 virtual machine to 0.5 (it gets the `test` image): the wallpaper stays, the new desktop icons show up, and Go back works and sticks. Snapshot first
+- 1Password from its card. The Heat line in the side panel. The blue Secure Boot screen explained at the end of the install
+- Not in 0.5, so not a bug: the spinning circle on the starting screen (the pulsing logo is first for 0.6)
 - German: the installer offers it. Our own parts are English only. The owner's cousin may try it
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.

@@ -123,6 +123,18 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 These need more work, or a look on a real PC first. The same rule about speed counts here.
 
+- [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
+- [ ] **Close a gap in the naming check:** the build stops when a file name was used before, but the same version with a new date still gets through. It should stop when the version was used at all
+- [ ] **Motherboard and gaming PC tools, asked for by Sam on December 24.** None of the makers' own programs runs here: Armoury Crate (ASUS), MSI Center, Gigabyte Control Center and ASRock's tools are made for Windows. A "Your motherboard" group in the Welcome window, one click each, nothing installed ahead of time, no terminal:
+  - ASUS laptops: ROG Control Center (asusctl). Only show it on ASUS laptops. It isn't made for desktop motherboards
+  - MSI laptops: look at MControlCenter. Check that it works with our kernel and Secure Boot before promising it
+  - Desktop boards of any brand: OpenRGB for the lights (already on the Games page) and CoolerControl for fans and pumps
+  - Bazzite has install recipes for asusctl, CoolerControl and OpenRGB. Use those, and test each one
+  - Say on the cards that it depends on the board. Some fan chips, on many Gigabyte and newer MSI boards, need a driver that may not be in our kernel. Without it the fans don't show up, and the BIOS is the place to set them
+  - OpenRGB's own notes say it once damaged the light controller on some MSI boards, and that they've guarded against it since. Read the current state before pointing MSI owners to it
+  - Bazzite's CoolerControl recipe runs in the background all the time, with full access to the PC. That's how it controls fans, but our rule is that nothing slows a game down. So it's opt-in, the card says it, and it gets measured
+  - Add rows for these programs to the website's app page, after testing
+  - Needs real PCs: a virtual machine has no motherboard lights or fans
 - [ ] **The weekly build looks after itself.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
 - [ ] **The steps for moving to Bazzite by hand,** tested in a virtual machine and written down before the final version, because the website promises them
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
@@ -134,7 +146,6 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] A window you can move and minimize. It runs in Firefox and its theme hides the title bar, so turn on the normal KDE one. No close button: closing it halfway through would leave a PC that can't start
 - [ ] Open the Welcome window to the left too, so people see the side panel change when they pick a style
 - [ ] Open the installer to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
-- [ ] Starting screen: one Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom (Sam picked this one from two previews)
 - [ ] Start menu and the small notes over the taskbar icons (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
 - [ ] Check on a real system: going back from the Updates window asks for the password in KDE's own window, and there's a clear message when there's no older version to go back to
@@ -151,6 +162,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
   - Say on the cards that Ardour's makers only support the version from their own site, and that Natron's last release is from 2022
 
 - [ ] **Other languages, German first:** the installer already offers German with a German keyboard, and the KDE desktop comes with translations. Our own parts are English only: the Welcome window, Help, the side panel, the install slides, the desktop icons and our messages. To do: check a full German install, then make our texts translatable. Have a native speaker read them
+
+- [ ] **Loose ends from December 24:** a way to get help without a GitHub account (needs a contact address from Sam), measure what a fresh PC sends out before the website claims anything, and check EA and Battle.net before listing them. A forum is undecided
 
 ## Then: ready for other people
 
