@@ -385,3 +385,4 @@ December 25. All other virtual machines suspended.
 | The ready VMware folder | Finds the ISO and starts it |
 | ISO, black screen | **Works.** FRAMEWRAITH large and in green, "Loading" and the help line under it. The letters are made of # signs, so up close they look rough |
 | ISO, loading screen | **Works.** One logo that pulses, with a green glow, "Starting Framewraith" and the bar under it. No circle. It was up 24 seconds or less after the picture of the black screen. Sam: "very nice" |
+| ISO, speed | Started. Sam: "seems a little faster". Not measured |
