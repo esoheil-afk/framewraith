@@ -401,3 +401,4 @@ December 25. All other virtual machines suspended.
 | Login screen | **Works.** The name is at the top right, clear of the buttons, and the time is right. When the password box shows, KDE blurs the picture, and our name with it. The clock is still 12-hour (0.7) |
 | First desktop | The icons go down the left side. The clock is right. The Welcome window opens by itself and fits with its bottom row, but this screen is larger than the 1280 x 800 of the 0.5 test, so the small screen is still to try |
 | Side panel after signing in | **Works, a little late.** Missing in the first picture (14:43:53) and there by itself in the next one, about a minute later (14:44:56). Version 0.6, 1.98 GB of memory in use (0.5: 1.97), firewall on, updates automatic |
+| Speed in daily use, 0.5 and 0.6 | Sam: "pretty snappy and fast", with 3D graphics off in VMware. Only playing a video is laggy. To check on a real PC, where the graphics card does that work |

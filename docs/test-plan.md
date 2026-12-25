@@ -39,6 +39,7 @@ Updating:
 ## On a real PC, before a final version
 
 - [ ] Sound, Wi-Fi, Bluetooth, a second screen
+- [ ] A full screen video plays smoothly, on YouTube and in VLC
 - [ ] Heat and fan noise at rest and in a game
 - [ ] A Steam game plays for an hour. Frame rate: ______
 - [ ] Windows still starts, from its own drive
