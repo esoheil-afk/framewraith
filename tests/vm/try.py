@@ -148,7 +148,7 @@ def main(iso, disk, results):
     machine.watch(45 * 60)
     show_pictures(results, "install")
     log = machine.log()
-    print(log[-15000:])
+    print(log[-40000:])
     end = re.search(r"TEST install-end status=(\d+) seconds=(\d+)", log)
     if not end or end.group(1) != "0":
         sys.exit("The install did not finish.")
@@ -161,7 +161,7 @@ def main(iso, disk, results):
     show_pictures(results, "startup")
     show_pictures(results, "installed")
     log = machine.log()
-    print(log[-15000:])
+    print(log[-40000:])
     if "TEST installed-system-up" not in log:
         sys.exit("The installed system did not start.")
     print("The installed system started.")

@@ -24,7 +24,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.3 | 12/24/2026 | [`6f3abd5`](https://github.com/esoheil-afk/framewraith/tree/6f3abd5134b70f84dbd4e41f8cdfcb2ee7f37f52) | No | Works in VMware. About 7 minutes to install. Clock still wrong in the installer |
 | 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Updates from 0.3 and goes back. Known bugs: an updated PC loses its old wallpaper and doesn't get the Welcome icon, the privacy shield is blank, and Update Now on the Manage page mentions Bazzite Updater. Lockdown's shortcut changed after this build. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
-| 0.6 | 12/25/2026 | On the `next` branch | No | Being built. The small fixes from the 0.5 test. Not tried yet |
+| 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. No person has tried it yet |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -94,6 +94,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.4 | `515c64490329f9f08f53ab7e80294f7f2388ce7c355f014977ffed665e793c0a` |
 | 0.5, the public one | `f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3` |
 | 0.5, test ISO | `a0f7651140a9ca5421d543ab1259ada589ea1908cf2d8e59de9ad17462c2f877` |
+| 0.6, test ISO | `efa01efbdee9c7d08c2cf380b0abfffa2c637c558d241697583f4b8ad4d7de55` |
 
 ## Test downloads
 
@@ -106,6 +107,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 | 0.3 | [framewraith-0.3-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51644731697/artifacts/17791434318) |
 | 0.4 | [framewraith-0.4-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51652129442/artifacts/17797297212) |
 | 0.5 | [framewraith-0.5-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51685515453/artifacts/17810051721) |
+| 0.6 | [framewraith-0.6-12252026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51827160490/artifacts/17865503890), deleted on March 25 |
 
 ## Lessons, also for the next project
 

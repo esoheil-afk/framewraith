@@ -360,3 +360,21 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Start update | **Works.** System, Brew and Flatpak each get a bar and a check mark, done in under 20 seconds after the first picture, with no terminal. Nothing new was out, but it says "System Updated!" |
 | Is my drive failing? | **Works.** Opens KDE's drive health page, which says VMware's disk works as expected. Sam: it's in the wrong place, tools don't belong in Apps |
 | Privacy mode in the side panel | Changes to On |
+
+## 0.6, automatic test on GitHub, December 25
+
+| What | Result |
+|---|---|
+| Install | 4 minutes 12 seconds. Nothing failed at startup |
+| Black screen | Our name large and in green, "Loading" under it |
+| Loading screen | One logo that gets lighter and darker, "Starting Framewraith", the green bar. No circle |
+| Login screen | The name is at the top right. The clock is still 12-hour, on the list for 0.7 |
+| Desktop | Icons in a column on the left, the Welcome window fits |
+| Lockdown's shortcut, Ctrl + Shift + F12 | Works: the network was off and the screen locked after pressing it. It didn't in 0.5 |
+| App pictures on the cards | 34 of them are in the system |
+| Startup files' drive | Marked as hidden |
+| Startup time | Missing from the log, which was cut too short. Fixed for the next build |
+
+## 0.6, VMware Workstation Pro, Sam's laptop
+
+Starts on December 25.
