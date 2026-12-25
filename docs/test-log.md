@@ -399,3 +399,5 @@ December 25. All other virtual machines suspended.
 | Installed system, loading screen | **Works.** The same pulsing logo, "Starting Framewraith" and the bar. No circle |
 | Blue Secure Boot screen | **Didn't come up,** while it did with 0.5. Secure Boot is off in both virtual machines. Not known if it wasn't asked for, or if it came and went by itself: it only waits a few seconds. The new steps are not tested yet |
 | Login screen | **Works.** The name is at the top right, clear of the buttons, and the time is right. When the password box shows, KDE blurs the picture, and our name with it. The clock is still 12-hour (0.7) |
+| First desktop | The icons go down the left side. The clock is right. The Welcome window opens by itself and fits with its bottom row, but this screen is larger than the 1280 x 800 of the 0.5 test, so the small screen is still to try |
+| Side panel right after signing in | **Not there** in the first picture (14:43:53). Only a small dark square near the top right, which may be the panel starting. To check again |
