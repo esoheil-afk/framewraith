@@ -355,4 +355,5 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Firewall, Close | **Works.** The message says Closed, and the check after it says "The firewall is on, and closed to other PCs". On an earlier try the check still said open. No message was seen that time, so most likely the click hit something else. If it happens again, look into it |
 | Lockdown, from its button | **Works from start to end.** The screen locks, the network icon shows it's off, and the clipboard icon near the clock is gone. After signing in it asks to turn the internet back on, and Google opens in Firefox after that |
 | Waking the locked screen | Clicking the mouse did nothing. The sign-in came up only after typing. Not ours by design. Cause unknown: VMware or KDE |
+| The Updates page | Looks right: Update everything, Go back to the version before, Update only your apps. The buttons are tested next |
 | Privacy mode in the side panel | Changes to On |
