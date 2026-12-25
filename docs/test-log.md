@@ -332,3 +332,4 @@ On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
 | Welcome window | Opens by itself, says Version 0.5, and shows the three choices. **Too tall for this screen (1280 x 800): the bottom is behind the taskbar,** and only a strip of the Next button shows |
 | Copy and paste of text from Windows, before suspending | Works, in Kate. **But a stray character comes along:** a small box after the text. Pasting on the desktop makes a file called "pasted file" with an unknown type, most likely because of that same character |
 | Files (Dolphin) | Opens. The title says "Home - Dolphin". Sam asked what that is, and he won't be the only one |
+| Drives in Files | Confusing. One disk shows up as three: a line without a name and a full red bar (the read-only system), "bazzite_xboot" (startup files), and "framewraith", which opens the system's settings folder (`/etc`) instead of anything useful |

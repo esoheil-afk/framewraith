@@ -53,6 +53,18 @@ Today "Keep Windows too" makes the startup menu again and hopes it finds Windows
 - [ ] A rehearsal in VMware with Windows 11 on one disk and Framewraith on another, before a real PC
 - [ ] A short guide: save the BitLocker key, back up, and which drive to pick
 
+## Drives, the way Windows people expect them
+
+Sam asked on December 25, after opening Files on 0.5. A known problem of Fedora's read-only desktops ([Fedora KDE](https://pagure.io/fedora-kde/SIG/issue/624)).
+
+- [ ] One line for the disk: "This PC (Framewraith)", with the space that's really free. It opens your own files, not system folders
+- [ ] Hide the line without a name and its red "full" bar. It's the read-only system, 45 MB, and always 100% full
+- [ ] Hide "bazzite_xboot". Only startup files are in it, and the name confuses people
+- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
+- [ ] "This PC" on the desktop opens a page with your folders and all drives, like in Windows
+- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
+- [ ] Hiding is only in Files. The drives still work, and tools for experts still see them
+
 ## Copy and paste with VMware
 
 The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt open-vm-tools with builds for Fedora 45 and Bazzite. It says text, pictures, files and dragging work both ways on KDE.
