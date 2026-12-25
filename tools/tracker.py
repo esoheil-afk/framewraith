@@ -24,6 +24,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "esoheil-afk/framewraith")
 OWNER = REPO.split("/")[0]
 TITLE = "Tracker: builds, checklist and reminders"
 STATE = re.compile(r"<!-- state (\{.*?\}) -->", re.S)
+COLORS = ["--allow-escape-sequences"] if "--allow-escape-sequences" in subprocess.run(
+    ["gh", "api", "--help"], capture_output=True, text=True, check=False).stdout else []
 SIGNS = {"ok": "✅", "look": "👀", "fixed": "🔧", "problem": "❌", "unknown": "❔"}
 WATCHED = {"build.yml": "System build", "build-iso.yml": "ISO and install test", "single-iso.yml": "Publishing the ISO",
            "rehearsal.yml": "Rehearsal of the weekly build", "upstream.yml": "Watching what we build on",
@@ -134,7 +136,8 @@ def job_log(job):
     for wait in (0, 10, 20, 30):
         time.sleep(wait)
         try:
-            lines = clean(gh(f"actions/jobs/{job['id']}/logs", text=True))
+            # The logs have color codes. Newer versions of gh want to hear that's fine.
+            lines = clean(gh(f"actions/jobs/{job['id']}/logs", *COLORS, text=True))
         except subprocess.CalledProcessError as problem:
             print(f"Log of job {job['id']}: {problem.stderr.strip()[:300]}", file=sys.stderr)
             if "410" in problem.stderr or "403" in problem.stderr:   # deleted, or not allowed
