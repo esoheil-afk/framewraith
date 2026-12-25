@@ -159,6 +159,11 @@ Games:
   - The side panel and "How protected am I?" use the same two names
 - [ ] **Firewall: show whether it's open.** After "Open to my network" and OK, nothing changes on the screen. The card should say "Closed to other PCs" or "Open to your network", with one button that fits (Open or Close), like Privacy mode's switch. The side panel should say "Open" in yellow instead of a green On while it's open. The message window also has a generic icon in the taskbar: use ours. Sam read the "Open to my network" button as the state it was in, right after closing it, so never show both buttons at once. No password for the PC's owner, decided by Sam on December 25: nobody should be bothered with it each time. The comment in `libexec/switchkit/firewall` says it asks, so correct it
 - [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
+- [ ] **The Updates window** (seen on December 25):
+  - Use the wide logo with the name Framewraith in place of the square one (Sam's idea). Check it's still sharp at that size and reads well on the dark background
+  - The purple round icon at the top left is from the app it's based on: put ours there
+  - One clear button, "Check for updates", like Windows. Now there are two for the same thing: "Start update" and "Click to update System Image and Software"
+  - "Toggle Console" becomes "Show details", and "Reboot System" becomes "Restart". If the app can't be changed safely, do this in our own one Update window instead
 - [ ] **Uninstall, where Windows people look for it** (Sam asked on December 25):
   - On each installed app's card: Open, and a small Uninstall next to it. It asks first, and says what happens to the app's own data. Sam liked how Bazaar asks: keep your data (already picked) or delete it all. Do the same, and make sure a double click on the button can't land on something behind it
   - An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. Apps that belong to the system aren't in the list
