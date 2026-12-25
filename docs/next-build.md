@@ -33,6 +33,13 @@ Sam agreed to this split on December 25, so his desktop gets a build with fewer 
   - Windows words: Pin to Start, Pin to taskbar, Uninstall
   - Add to Steam only on games, Edit Application out of the way
   - Check what KDE lets us change without patching it, so an update can't break it
+- **Settings that looks like the one in Windows 11** (Sam asked on December 25, with a screenshot of the Windows one):
+  - The same order on the left: Home, System, Bluetooth & devices, Network & internet, Personalization, Apps, Accounts, Time & language, Gaming, Accessibility, Privacy & security, Updates. A search box above it
+  - A Home page with the PC's name and model, network, updates, Bluetooth devices with their battery, and wallpapers
+  - No cloud storage box, no account to sign in to, no ads
+  - Likely way: our own window in front, like Welcome, that opens KDE's pages behind each item. Changing KDE's own Settings app would mean patching it, and every update could break that. Check this before promising more
+  - Our own icons and colors, not Microsoft's. KDE's full Settings stays reachable for everything else
+  - "Installed apps" (on the 0.6 list) goes under Apps here
 
 ## The black screen at startup
 
