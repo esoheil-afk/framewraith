@@ -6,6 +6,12 @@ What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md
 
 Sam's plan from December 25: 0.6 gets the small fixes that belong together, so he can test it the same day. 0.7 gets the big ones, dual boot first, and that's the one for his desktop.
 
+## Suggested split for 0.7 and 0.8 (December 25, waiting for Sam's yes)
+
+**0.7, the one for his desktop:** dual boot with its rehearsal in VMware first, and an installer that shows clearly which drive has Windows. From the 0.6 test: the firewall switch, its messages and its icon, the gray shield, Lockdown's own window, "Show my addresses", logos for the website cards, "Opening..." that moves, and a better guess of the minutes left.
+
+**0.8, the look and the larger pieces:** the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the drives page, the Installed apps page, and copy and paste with VMware.
+
 ## In 0.6
 
 Starting up:
