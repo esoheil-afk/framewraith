@@ -42,7 +42,7 @@ The build itself:
 - [x] The automatic test has a second drive with a pretend Windows. The install has to leave it unchanged to the last byte, and it has to start from the menu and from the button
 - [x] The Tracker puts lines nobody has checked on the last test sheet on the next one, for every version (Sam asked on December 25)
 
-**Found while writing it:** many PCs, and VMware, only wake the drive they start from, so the startup menu can't see Windows on another one ([Red Hat's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2189087)). Our line wakes the other drives first.
+**Found while writing it:** many PCs, and VMware, only wake the drive they start from, so the startup menu can't see Windows on another one ([Red Hat's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2189087)). Our line wakes the other drives first. 0.7 did that and still failed, because the menu remembered the old drive numbers. 0.7.1 waits until it has forgotten them.
 
 **Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on.
 

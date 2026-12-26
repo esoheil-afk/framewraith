@@ -53,6 +53,10 @@ class Tracker(unittest.TestCase):
         self.assertEqual(tracker.left_open(new), ["Dual boot (new in 0.7)", *left])
         self.assertNotIn("Still to try", tracker.test_sheet("x-0.7.iso", "0.7", "", "", {}, tracker.left_open("")))
 
+    def test_a_second_try_has_the_same_list(self):
+        sheet = tracker.test_sheet("x-0.7.1.iso", "0.7.1", "", "## In 0.7\n- [x] Dual boot\n", {})
+        self.assertIn("## New in 0.7.1\n\n- [ ] Dual boot", sheet)
+
     def test_our_reminders_are_readable(self):
         for one in json.loads((ROOT / "docs/reminders.json").read_text()):
             date.fromisoformat(one["date"])

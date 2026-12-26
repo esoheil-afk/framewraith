@@ -118,7 +118,9 @@ def left_open(body):
 
 def test_sheet(name, version, plan, checklist_text, rows, earlier=()):
     """What a person has to try before this version can go out."""
-    part = re.search(rf"^## In {re.escape(version)}\n(.*?)(?=^## |\Z)", checklist_text, re.M | re.S)
+    # 0.7.1 is a second try at 0.7, so it has the same list unless it has its own.
+    part = next(filter(None, (re.search(rf"^## In {re.escape(one)}\n(.*?)(?=^## |\Z)", checklist_text, re.M | re.S)
+                              for one in (version, ".".join(version.split(".")[:2])))), None)
     # What only the build itself does isn't something a person can try.
     new = re.findall(r"^- \[x\] (.+)$", part[1].partition("\nThe build itself:")[0], re.M) if part else []
     return "\n\n".join([

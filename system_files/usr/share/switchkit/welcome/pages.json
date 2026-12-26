@@ -226,7 +226,7 @@
        "button": "Open",
        "run": "xdg-open https://web.whatsapp.com",
        "icon": "chat",
-       "site": "web.whatsapp.com"
+       "site": "www.whatsapp.com"
       }
      ],
      "grid": true

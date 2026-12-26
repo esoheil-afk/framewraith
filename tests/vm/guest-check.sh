@@ -34,6 +34,19 @@ udevadm info --export-db | grep -A40 'ID_FS_LABEL=bazzite_xboot' | grep UDISKS_I
 grep -h -A2 'lockdown\|systemmonitor' /var/home/tester/.config/kglobalshortcutsrc
 grep -n arrangement /var/home/tester/.config/plasma-org.kde.plasma.desktop-appletsrc
 busctl call org.fedoraproject.FirewallD1 /org/fedoraproject/FirewallD1 org.fedoraproject.FirewallD1 getDefaultZone
+# Our windows, as the person who is signed in. Before Lockdown locks the screen.
+tester() { runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus systemd-run --quiet --user --collect "$@"; }
+tester switchkit addresses on
+tester /usr/libexec/switchkit/firewall open
+sleep 5; tester dolphin; sleep 25
+grep -B3 -A6 'fstab/overlay' /var/home/tester/.local/share/user-places.xbel
+ls -l /run/user/1000/switchkit-changed
+tester switchkit-welcome --page "Your PC"; sleep 25
+tester switchkit-welcome --page "Privacy & Security"; sleep 20
+tester switchkit-welcome --page Apps; sleep 20
+tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the internet back on?" "This PC is still off the network." "Turn it on" "Not yet"; sleep 18
+runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --no-pager --plain list-units 'switchkit*'
+/usr/libexec/switchkit/firewall closed
 nmcli networking
 echo "TEST press-lockdown"; sleep 40
 nmcli networking   # "disabled" means the shortcut works
@@ -60,18 +73,6 @@ done
 cat /run/udev/rules.d/99-switchkit-disk.rules
 udisksctl info -b "$(findmnt -no SOURCE /sysroot | cut -d[ -f1)" | grep -E 'HintName|MountPoints'
 ls -l /usr/share/switchkit/welcome/sites
-tester() { systemd-run --quiet --machine=tester@.host --user --collect "$@"; }
-tester switchkit addresses on
-tester /usr/libexec/switchkit/firewall open
-sleep 5; tester dolphin; sleep 25
-grep -B3 -A6 'fstab/overlay' /var/home/tester/.local/share/user-places.xbel
-ls -l /run/user/1000/switchkit-changed
-tester switchkit-welcome --page "Your PC"; sleep 25
-tester switchkit-welcome --page "Privacy & Security"; sleep 20
-tester switchkit-welcome --page Apps; sleep 20
-tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the internet back on?" "This PC is still off the network." "Turn it on" "Not yet"; sleep 18
-systemctl --machine=tester@.host --user --no-pager --plain list-units 'switchkit*'
-/usr/libexec/switchkit/firewall closed
 df -h / /boot /var/home
 flatpak list --columns=application,size
 ls -Z /var/lib/flatpak | head -3

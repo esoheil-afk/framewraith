@@ -25,7 +25,8 @@ The Code link opens the project exactly as it was for that build.
 | 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Updates from 0.3 and goes back. Known bugs: an updated PC loses its old wallpaper and doesn't get the Welcome icon, the privacy shield is blank, and Update Now on the Manage page mentions Bazzite Updater. Lockdown's shortcut changed after this build. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
 | 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. Sam tested it in VMware the same day: most of it works, and what didn't is in the [test log](test-log.md) and on the list for 0.7 |
-| 0.7 | 12/25/2026 | [`5d726ec`](https://github.com/esoheil-afk/framewraith/tree/5d726ec) | No | The ISO was built on the first try. The first automatic test never started: the test's own virtual PC had two drives on one slot. That was the test, not the ISO, so the same ISO gets tested again. Dual boot with Windows, the firewall switch, and the fixes from the 0.6 test |
+| 0.7 | 12/25/2026 | [`5d726ec`](https://github.com/esoheil-afk/framewraith/tree/5d726ec) | No | Failed the automatic test, and was never given to a person. The install works in 4 minutes 12 seconds and leaves the Windows drive unchanged, and Windows starts from the button. **Windows didn't start from the startup menu.** A first run of the test never began, because the test's own virtual PC had two drives on one slot |
+| 0.7.1 | 12/2026 | `next` | No | Being built. 0.7 with the startup menu fixed, and WhatsApp's logo |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -87,6 +88,12 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 
 - **New:** Windows found by itself and put in the startup menu, a button that restarts into it, a safe way for drives locked with BitLocker, an installer that says which drive has Windows and what gets erased, an on/off switch for the firewall with its own icon, messages when a setting changes, Lockdown's own window, addresses in the side panel as a choice, logos for websites, a tidier list of drives, and a better guess of the minutes left.
 - **Found before the build:** the startup menu can't see a second drive on many PCs. The pretend Windows in our own test showed it.
+- **Worked in the automatic test:** the install, the unchanged Windows drive, the button into Windows, the clock, the firewall's switch in every position, our disk's name, the hidden line in Files, and six of seven website logos.
+- **Didn't work:** "Start Windows" in the startup menu said it couldn't find Windows. Waking the second drive gives the drives other numbers, and the menu still remembered what it had read under the old ones.
+
+### 0.7.1
+
+- **Fix:** the menu waits 3 seconds after waking the drives, until it has forgotten the old numbers. If Windows still isn't there, the PC restarts, because the menu's other lines may not work then either. Tried with a copy of Fedora's code on a SATA and an NVMe drive before this build.
 
 ## Checksums
 
@@ -131,6 +138,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 12. **In VMware:** UEFI on, 3D graphics off, outside OneDrive.
 13. **After adding icons, make the icon list again.** Files on an installed system all have the same date, so a stale list is never noticed and new icons stay blank.
 14. **Never take out a file that people's settings point to,** like a wallpaper. A fresh install looks fine without it. Only an update shows the problem, so test one before every release.
+15. **Test the whole way, not the pieces.** The menu line was correct, the command existed and ran without an error, and Windows still didn't start. Only a test that really picks the line showed it.
 
 ## Rules for the next build
 

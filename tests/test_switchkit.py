@@ -275,6 +275,8 @@ class Windows(unittest.TestCase):
         self.assertTrue(once.startswith(before))
         self.assertIn("search --no-floppy --fs-uuid --set=root NVME0N1-1", once)
         self.assertIn("menuentry 'Start Windows' ", once)
+        self.assertRegex(once, r"connectefi pciroot\n    sleep [3-9]\n    search")   # without the pause it finds nothing
+        self.assertNotRegex(once, r"echo '[^']{80}")   # fits the smallest screen
         self.assertEqual(self.tool.menu(once, found), once)
         self.assertEqual(self.tool.menu(once, []), before)
         if shutil.which("grub-script-check"):

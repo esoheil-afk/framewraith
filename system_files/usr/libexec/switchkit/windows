@@ -157,13 +157,17 @@ def menu(before, found):
                   # Many PCs, and VMware, only wake the drive they start from, so Windows on
                   # another one isn't there yet. "connectefi" is Fedora's own command for that:
                   # https://bugzilla.redhat.com/show_bug.cgi?id=2189087
+                  # The drives can get other numbers then, and GRUB still remembers what it
+                  # read under the old ones. It forgets that after 2 seconds without reading.
                   f"  if search --no-floppy --fs-uuid --set=root {part['uuid']}; then true; else",
-                  "    connectefi pciroot",
+                  "    echo 'Waking up the other drives. This takes a few seconds.'",
+                  "    connectefi pciroot", "    sleep 3",
                   f"    search --no-floppy --fs-uuid --set=root {part['uuid']}", "  fi",
                   f"  if [ -f /{BOOT_FILE} ]; then chainloader /{BOOT_FILE}; else",
-                  "    echo 'Windows was not found from here. Turn the PC off and on, and press F8, F11 or F12'",
-                  "    echo 'for its own startup list. Or pick the first line and open Your PC in Welcome.'",
-                  "    sleep 15", "  fi", "}"]
+                  "    echo 'Windows was not found from here. To start it, press F8, F11 or F12 right'",
+                  "    echo 'after the PC turns on. Or start the first line, and open Your PC in Welcome.'",
+                  # Not back to the menu: with other numbers, its first line may not start either.
+                  "    echo 'This PC restarts in 15 seconds.'", "    sleep 15", "    reboot", "  fi", "}"]
     return text + BEGIN + "\n".join(lines) + "\n" + END
 
 

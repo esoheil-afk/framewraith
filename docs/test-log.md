@@ -419,3 +419,17 @@ December 25. All other virtual machines suspended.
 | Restart | **Works.** The countdown from 30 with Restart Now and Cancel came up, then about 10 to 12 seconds of black by Sam's rough count, then the pulsing logo. After signing in, the icons, the clock and the side panel are there, the Welcome window opens by itself and fits the screen, and memory is at 1.76 GB. Sam: "it looks right to me". Shut down and sleep are still to test |
 | Tools moved to Repair and Your PC | **Works.** "Is my drive failing?" is the first card on the Repair page, and Open shows the disk with a green check. "How fast is my drive?" and "Hardware monitor" are on the Your PC page. The rest of this page comes from upstream and is hard to read for most people: "kernel panics", "prior deployment", "kill signal" |
 | Where Sam stopped on December 25, 21:26 | Next: shut down and sleep, then the rest of the test sheet, on 0.7 |
+
+## 0.7, automatic test on GitHub, December 25
+
+| What | Result |
+|---|---|
+| Install next to a pretend Windows drive | 4 minutes 12 seconds. The Windows drive is the same to the last byte |
+| Finding Windows | On the ISO and on the installed system |
+| Startup menu | Shows, in green, with "Start Windows". **Picking it failed:** "Windows was not found from here". Fixed in 0.7.1 |
+| Restart into Windows | **Works.** The firmware started the pretend Windows |
+| The PC's clock | Keeps local time now, like Windows |
+| Firewall | Off, on, off until turned back on, and on again: right each time |
+| Files | Our disk is "This PC (Framewraith)", and the line with the red bar is hidden |
+| Website logos | Six of seven. WhatsApp's was missing, fixed in 0.7.1 |
+| Not seen | The new windows on the installed system: the test couldn't open them. Fixed in the test |
