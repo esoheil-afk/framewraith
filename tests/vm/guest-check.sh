@@ -7,6 +7,9 @@ sleep 45; echo "TEST login"
 sleep 150
 set -x
 cat /proc/cmdline
+{ set +x; } 2> /dev/null
+bash "$(dirname "$0")/drivers.sh"
+set -x
 # What the TPM measured on the way here. The startup file must not be in it.
 measured=/sys/kernel/security/tpm0/binary_bios_measurements
 ls -l $measured

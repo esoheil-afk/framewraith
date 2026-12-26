@@ -187,7 +187,7 @@ def main(iso, disk, results):
     shutil.copy(firmware / "OVMF_VARS_4M.fd", tools / "vars.fd")
     for label, script in (("install", "guest-install.sh"), ("installed", "guest-check.sh")):
         subprocess.run(["genisoimage", "-quiet", "-V", "SKTEST", "-R", "-J", "-o", tools / f"{label}.iso",
-                        HERE / script], check=True)
+                        HERE / script, HERE / "drivers.sh", HERE / "drivers.txt"], check=True)
     subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, "80G"], check=True)
 
     windows = Path(disk).with_name("windows.raw")

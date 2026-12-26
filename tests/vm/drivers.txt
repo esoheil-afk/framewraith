@@ -1,0 +1,77 @@
+# The network and graphics chips people have, and does our system know them?
+# guest-check.sh looks each one up. Counts come from linux-hardware.org, December 2025.
+# kind | id | name
+wifi | 8086:2723 | Intel AX200
+wifi | 8086:2725 | Intel AX210
+wifi | 8086:272b | Intel BE200 (Wi-Fi 7)
+wifi | 8086:a840 | Intel BE201 (Wi-Fi 7, newest laptops)
+wifi | 8086:7a70 | Intel built into 700 boards
+wifi | 8086:51f0 | Intel AX211 laptops
+wifi | 8086:a0f0 | Intel AX201 laptops
+wifi | 8086:24fd | Intel 8265
+wifi | 8086:24f3 | Intel 8260
+wifi | 8086:095a | Intel 7265
+wifi | 8086:24fb | Intel 3168
+wifi | 8086:2526 | Intel 9260
+wifi | 14c3:7961 | MediaTek MT7921
+wifi | 14c3:0616 | MediaTek MT7922 (AMD RZ616)
+wifi | 14c3:7902 | MediaTek MT7902
+wifi | 14c3:7925 | MediaTek MT7925 (Wi-Fi 7)
+wifi | 14c3:7927 | MediaTek MT7927 (Wi-Fi 7, new ASUS and Gigabyte boards)
+wifi | 10ec:c821 | Realtek RTL8821CE
+wifi | 10ec:c822 | Realtek RTL8822CE
+wifi | 10ec:b852 | Realtek RTL8852BE
+wifi | 10ec:8852 | Realtek RTL8852AE
+wifi | 10ec:c852 | Realtek RTL8852CE
+wifi | 10ec:b851 | Realtek RTL8851BE
+wifi | 10ec:8922 | Realtek RTL8922AE (Wi-Fi 7)
+wifi | 10ec:d723 | Realtek RTL8723DE (HP laptops)
+wifi | 10ec:b723 | Realtek RTL8723BE (older HP laptops)
+wifi | 168c:003e | Qualcomm QCA6174
+wifi | 168c:0042 | Qualcomm QCA9377 (Dell laptops)
+wifi | 168c:0036 | Qualcomm QCA9565
+wifi | 168c:0032 | Atheros AR9485
+wifi | 17cb:1103 | Qualcomm WCN6855
+wifi | 17cb:1107 | Qualcomm WCN7850 (Wi-Fi 7)
+wifi | 14e4:43b1 | Broadcom BCM4352
+wifi | 14e4:43a0 | Broadcom BCM4360 (Macs)
+wifi | 14e4:4365 | Broadcom BCM43142 (older HP and Dell)
+wifi | 14e4:4727 | Broadcom BCM4313 (older HP and Dell)
+wifi | 14e4:43ba | Broadcom BCM43602
+wifi | 14e4:43a3 | Broadcom BCM4350
+cable | 10ec:8168 | Realtek RTL8111/8168
+cable | 10ec:8125 | Realtek RTL8125 2.5G
+cable | 10ec:8126 | Realtek RTL8126 5G
+cable | 10ec:8127 | Realtek RTL8127 10G
+cable | 10ec:8136 | Realtek RTL810x
+cable | 8086:1539 | Intel I211
+cable | 8086:15f3 | Intel I225-V
+cable | 8086:125c | Intel I226-V
+cable | 8086:15b8 | Intel I219-V
+cable | 8086:1502 | Intel 82579LM
+cable | 1969:e0b1 | Killer E2500
+cable | 1969:1091 | Atheros AR8161
+cable | 1d6a:07b1 | Aquantia AQC107 10G
+cable | 1d6a:04c0 | Aquantia AQC113 10G
+cable | 14e4:16b4 | Broadcom BCM57765
+usb | 0bda:8153 | Realtek RTL8153 cable adapter
+usb | 0b95:1790 | ASIX AX88179 cable adapter
+usb | 0bda:8812 | Realtek RTL8812AU Wi-Fi stick
+usb | 0bda:b812 | Realtek RTL8812BU Wi-Fi stick
+usb | 0bda:c811 | Realtek RTL8811CU Wi-Fi stick
+usb | 0bda:8179 | Realtek RTL8188EU Wi-Fi stick
+usb | 0bda:b832 | Realtek RTL8832BU Wi-Fi stick
+usb | 0e8d:7961 | MediaTek MT7921U Wi-Fi stick
+gpu | 8086:0166 | Intel HD 4000
+gpu | 8086:5917 | Intel UHD 620
+gpu | 8086:9a49 | Intel Iris Xe
+gpu | 8086:a780 | Intel UHD 770
+gpu | 8086:e20b | Intel Arc B580
+gpu | 8086:64a0 | Intel Lunar Lake
+gpu | 1002:6779 | AMD Radeon HD 6450
+gpu | 1002:67df | AMD RX 580
+gpu | 1002:73ff | AMD RX 6600
+gpu | 1002:7550 | AMD RX 9070
+gpu | 1002:1638 | AMD Ryzen 5000 built-in
+gpu | 1002:15bf | AMD Ryzen 7040 built-in
+gpu | 1002:150e | AMD Ryzen AI 300 built-in
