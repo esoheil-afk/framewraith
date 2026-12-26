@@ -8,9 +8,9 @@ Sam's plan from December 25: 0.6 gets the small fixes that belong together, so h
 
 ## Suggested split for 0.7 and 0.8 (December 25, waiting for Sam's yes)
 
-**0.7, the one for his desktop:** dual boot with its rehearsal in VMware first, and an installer that shows clearly which drive has Windows. From the 0.6 test: the firewall switch, its messages and its icon, the gray shield, Lockdown's own window, "Show my addresses", logos for the website cards, "Opening..." that moves, and a better guess of the minutes left.
+**0.7, the one for his desktop:** dual boot with its rehearsal in VMware first, and an installer that shows clearly which drive has Windows. From the 0.6 test: the firewall switch, its messages and its icon, the gray shield, Lockdown's own window, "Show my addresses", logos for the website cards, the small part of the drives work (hide the line with the red bar, and call our disk "This PC (Framewraith)"), "Opening..." that moves, and a better guess of the minutes left.
 
-**0.8, the look and the larger pieces:** the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the drives page, the Installed apps page, and copy and paste with VMware.
+**0.8, the look and the larger pieces:** the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware.
 
 ## In 0.6
 
@@ -142,6 +142,7 @@ Today "Keep Windows too" makes the startup menu again and hopes it finds Windows
 
 Sam asked on December 25, after opening Files on 0.5. A known problem of Fedora's read-only desktops ([Fedora KDE](https://pagure.io/fedora-kde/SIG/issue/624)).
 
+- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
 - [ ] One line for the disk: "This PC (Framewraith)", with the space that's really free. It opens your own files, not system folders
 - [ ] Hide the line without a name and its red "full" bar. It's the read-only system, 45 MB, and always 100% full
 - [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
