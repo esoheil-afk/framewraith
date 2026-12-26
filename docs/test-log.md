@@ -469,3 +469,5 @@ December 25. All other virtual machines suspended.
 | Framewraith's install | **6:48 by its own clock,** started at about 11:00:12, "Done in 7 minutes". Disk 0:11, copying 3:16 (13.0 GB, 66 MB a second), startup and account 1:20, apps 2:01. The times on the pictures fit. The time to the desktop comes after the restart |
 | Minutes left | Better than 0.6, still too high: 7 with 6 to go (11:01:07), 6 with 3 and a half to go (11:03:23), 3 with 2 to go (11:05:01) |
 | Framewraith's pages before installing | The button in the live welcome window, then welcome, date and time, drive (with its own small window), storage, account, review |
+| Blue Secure Boot screen after the restart | Came up by 11:09:05, with Secure Boot off. The steps work: Enroll MOK, Continue, Yes, the password, Reboot at about 11:11. Sam read "View key 0" as zero keys, and asked at each page what to pick. It counts in our time |
+| First start | A startup menu showed only for a moment, then the black screen, up by about 11:12 |
