@@ -136,9 +136,17 @@ jobs:
           sudo apt-get update && sudo apt-get install -y qemu-utils zip
           bash tools/make-vmware-folder.sh "$ISO" "$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION.zip"
           echo "VM=$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION.zip" >> "$GITHUB_ENV"
+          # The same with two drives, to try it next to Windows.
+          bash tools/make-vmware-folder.sh "$ISO" "$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION-with-windows.zip" windows
+          echo "VM_WINDOWS=$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION-with-windows.zip" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: ${{ env.VM }}
+          archive: false
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.VM_WINDOWS }}
           archive: false
           retention-days: 90
       - name: Publish on the Releases page

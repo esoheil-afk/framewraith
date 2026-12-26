@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Makes a zip with a ready VMware Workstation virtual machine, without the ISO.
 # People unzip it, put the ISO next to it and double-click Framewraith.vmx.
-# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip    Needs qemu-img and zip.
+# Usage: make-vmware-folder.sh ISO_FILE_NAME OUTPUT.zip [windows]    Needs qemu-img and zip.
+# With "windows" it has two drives, to try Windows 11 and our system on one PC.
 # The folder, and the name VMware shows, match the ISO: framewraith-0.4-12242026.
 #
 # A folder and not an OVA: importing an OVA can drop settings, and it can't find
@@ -12,11 +13,13 @@ iso="${1:?ISO file name}" out="$(realpath -m "${2:?output zip}")"
 source "$(dirname "$0")/../distro.env"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-folder="${iso%.iso}"
+kind="${3:-}"
+[[ -z "$kind" || "$kind" == windows ]] || { echo "The third word can only be: windows" >&2; exit 2; }
+folder="${iso%.iso}${kind:+-with-windows}"
 dir="$work/$folder"
 mkdir "$dir"
 # 80 GB for the virtual machine, a few MB on the PC until something is in it.
-qemu-img create -q -f vmdk -o subformat=monolithicSparse,adapter_type=lsilogic,hwversion=20 "$dir/$DISTRO_NAME.vmdk" 80G
+qemu-img create -q -f vmdk -o subformat=monolithicSparse,adapter_type=lsilogic,hwversion=20 "$dir/$DISTRO_NAME.vmdk" "$([[ "$kind" ]] && echo 100G || echo 80G)"
 cat > "$dir/$DISTRO_NAME.vmx" <<VMX
 .encoding = "UTF-8"
 config.version = "8"
@@ -82,6 +85,62 @@ lower it to 8 GB first: VM > Settings > Memory.
 If you see "Network boot", VMware didn't find the ISO. Go to
 VM > Settings > CD/DVD, pick the ISO, and tick "Connect at power on".
 TXT
+if [[ "$kind" ]]; then
+    # Two drives of different sizes, so nobody mixes them up in an installer. Each on
+    # its own controller, like two NVMe drives in a real PC.
+    qemu-img create -q -f vmdk -o subformat=monolithicSparse,adapter_type=lsilogic,hwversion=20 "$dir/Windows.vmdk" 80G
+    vmx="$dir/$DISTRO_NAME.vmx"
+    # Windows 11 wants Secure Boot and a TPM, and has no driver for vmxnet3. The TPM
+    # line is VMware's own: https://knowledge.broadcom.com/external/article/315650
+    sed -i -e 's/^guestOS = .*/guestOS = "windows11-64"/' \
+        -e 's/^uefi.secureBoot.enabled = .*/uefi.secureBoot.enabled = "TRUE"/' \
+        -e 's/^ethernet0.virtualDev = .*/ethernet0.virtualDev = "e1000e"/' \
+        -e 's/^nvme0:0.fileName = .*/nvme0:0.fileName = "Windows.vmdk"/' \
+        -e 's/^sata0:1.fileName = .*/sata0:1.fileName = "Windows11.iso"/' "$vmx"
+    cat >> "$vmx" <<VMX
+nvme1.present = "TRUE"
+nvme1:0.present = "TRUE"
+nvme1:0.fileName = "$DISTRO_NAME.vmdk"
+sata0:2.present = "TRUE"
+sata0:2.deviceType = "cdrom-image"
+sata0:2.fileName = "$iso"
+sata0:2.startConnected = "FALSE"
+managedVM.autoAddVTPM = "software"
+VMX
+    cat > "$dir/READ ME FIRST.txt" <<TXT
+Windows 11 and $DISTRO_NAME on one virtual PC
+
+It has two empty drives: 80 GB for Windows, 100 GB for $DISTRO_NAME.
+Both start small and grow. Have about 80 GB free on your PC.
+
+FIRST, WINDOWS
+1. Move this folder somewhere outside OneDrive, like C:\\VMs.
+2. Put the Windows 11 ISO in this folder and rename it to:
+   Windows11.iso
+3. Put the $DISTRO_NAME ISO in this folder too. Keep its name:
+   $iso
+4. Double-click $DISTRO_NAME.vmx and power it on. When it says "Press any key
+   to boot from CD or DVD", click in the window and press a key right away.
+5. Install Windows on the 80 GB drive. Leave the 100 GB drive empty.
+6. In Windows: Settings > Privacy & security > Device encryption. Turn it off
+   and wait until it's done.
+7. Hold Shift and click Shut down. Take a snapshot named "Windows only".
+
+THEN, $DISTRO_NAME
+1. VM > Settings > Options > Advanced: untick "Enable secure boot".
+2. VM > Settings > Hardware: on the CD/DVD with Windows11.iso, untick "Connect
+   at power on". On the CD/DVD with the $DISTRO_NAME ISO, tick it.
+3. VM > Power > Power On to Firmware. Pick the CD/DVD drive.
+4. Install on the 100 GB drive. The installer says Windows is on the other one.
+
+If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
+virtual PC off. VM > Settings > Options > Access Control > Encrypt, and then
+Hardware > Add > Trusted Platform Module.
+
+It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less,
+lower it to 8 GB first: VM > Settings > Memory.
+TXT
+fi
 sed -i 's/$/\r/' "$dir/$DISTRO_NAME.vmx" "$dir/READ ME FIRST.txt"
 rm -f "$out"
 (cd "$work" && zip -qr "$out" "$folder")

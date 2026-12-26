@@ -185,7 +185,7 @@ def iso(run):
             rows["Size"] = f"{file['size_in_bytes'] / 1e9:.3f} GB ({file['size_in_bytes']:,} bytes)"
             rows["Deleted on"] = file["expires_at"][:10]
         elif "-vm-" in file["name"]:
-            rows["VMware folder"] = f"[{file['name']}](https://github.com/{REPO}/actions/runs/{run['id']}/artifacts/{file['id']})"
+            rows["VMware folder" + (", two drives" if "with-windows" in file["name"] else "")] = f"[{file['name']}](https://github.com/{REPO}/actions/runs/{run['id']}/artifacts/{file['id']})"
     if "iso" in jobs:
         found = re.search(r"^([0-9a-f]{64})\s+\S+\.iso$", "\n".join(job_log(jobs["iso"])), re.M)
         if found:
