@@ -79,6 +79,11 @@ Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, De
 - [ ] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
 - [ ] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
 - [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
+- [ ] **A good-looking startup menu, with our logo** (Sam asked on December 26, with a picture of 0.7.1's plain green one). A still picture behind it, the logo, the name, and clear lines: Framewraith, Windows, PC settings (now "UEFI Firmware Settings"). No GRUB version on top, and the countdown stays. In this order:
+  1. The automatic test lists what's inside our signed startup file: `gfxmenu`, `gfxterm`, `png`, `jpeg` and `font`. A theme needs them. Nothing can be added with Secure Boot on
+  2. Try the theme in the virtual machine with Secure Boot off and on, and with an update in between. Fonts from outside were refused with Secure Boot in [Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2144113), so the words may have to be part of the picture
+  3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
+  4. Then Sam's laptop and desktop: real screens have other sizes than VMware
 - [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
 ## Moved to after the new look: drivers, so it works right away
