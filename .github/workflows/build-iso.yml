@@ -188,7 +188,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf genisoimage imagemagick ntfs-3g dosfstools grub-common grub-efi-amd64-bin fdisk
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf swtpm binutils genisoimage imagemagick ntfs-3g dosfstools grub-common grub-efi-amd64-bin fdisk
           sudo chmod 666 /dev/kvm
           sudo mkdir -p /mnt/try && sudo chown "$USER" /mnt/try
       - name: Get the ISO

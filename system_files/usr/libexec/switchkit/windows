@@ -28,6 +28,9 @@ RULE = Path("/run/udev/rules.d/99-switchkit-disk.rules")
 BOOT_FILE = "EFI/Microsoft/Boot/bootmgfw.efi"
 ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
 BEGIN, END = "# Windows: begin. Written again at every start.\n", "# Windows: end\n"
+# The same three lines as in installer/live/libexec/boot-message.
+TPM_BEGIN, TPM_END = "# Faster start: begin\n", "# Faster start: end\n"
+TPM_LINE = 'if [ "$grub_platform" = "efi" ]; then rmmod tpm; fi'
 
 
 def run(*command, check=False):
@@ -106,6 +109,8 @@ def drives(tree, has=has):
     """For the installer: which drive has Windows, and on which of its parts."""
     out = []
     for disk in real_disks(tree):
+        if disk.get("fstype") == "iso9660":   # the USB stick with the installer itself
+            continue
         locked = [p["name"] for p in partitions(disk) if p["fstype"] == "BitLocker"]
         windows = [p["name"] for p in partitions(disk)
                    if (p["fstype"] == "vfat" and p["parttype"] == ESP and has(p, BOOT_FILE)) or
@@ -141,6 +146,15 @@ def state(found, locked, line):
     return ("locked" if locked else "menu") + ("" if line else "-only")
 
 
+def without_tpm_wait(text):
+    """The startup menu has the TPM measure every file it loads. In VMware that kept the
+    black screen up for 3 minutes at every start, and for 5 on the ISO. This leaves it out
+    of the startup menu only: the TPM itself stays on, for Linux and for Windows. Secure
+    Boot is checked by something else, and isn't touched. New installs already have it."""
+    text = re.sub(re.escape(TPM_BEGIN) + ".*?" + re.escape(TPM_END), "", text, flags=re.S)
+    return f"{TPM_BEGIN}{TPM_LINE}\n{TPM_END}{text}"
+
+
 def menu(before, found):
     """The text for custom.cfg: what was there, and our part at the end."""
     text = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END), "", before, flags=re.S)
@@ -159,8 +173,13 @@ def menu(before, found):
                   # https://bugzilla.redhat.com/show_bug.cgi?id=2189087
                   # The drives can get other numbers then, and GRUB still remembers what it
                   # read under the old ones. It forgets that after 2 seconds without reading.
-                  f"  if search --no-floppy --fs-uuid --set=root {part['uuid']}; then true; else",
-                  "    echo 'Waking up the other drives. This takes a few seconds.'",
+                  # The first look prints an error then, which people take for a failure. So it's
+                  # black on black, and wiped right after.
+                  "  set color_normal=black/black",
+                  f"  if search --no-floppy --fs-uuid --set=root {part['uuid']}; then",
+                  "    set color_normal=light-gray/black", "    clear", "    echo 'Starting Windows'", "  else",
+                  "    set color_normal=light-gray/black", "    clear",
+                  "    echo 'Starting Windows. Waking up its drive takes a few seconds.'",
                   "    connectefi pciroot", "    sleep 3",
                   f"    search --no-floppy --fs-uuid --set=root {part['uuid']}", "  fi",
                   f"  if [ -f /{BOOT_FILE} ]; then chainloader /{BOOT_FILE}; else",
@@ -175,7 +194,7 @@ def write_menu(found):
     if not MENU.parent.is_dir():
         return
     before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
-    after = menu(before, found)
+    after = without_tpm_wait(menu(before, found))
     if after == before:
         return
     if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
@@ -192,7 +211,7 @@ def write_menu(found):
         raise RuntimeError(f"The startup menu stays as it was: {checked.stderr.strip()}")
     os.replace(fresh, MENU)
     os.sync()
-    print("The startup menu", "has Windows now" if found else "has no Windows anymore")
+    print("The startup menu was updated,", "with Windows in it" if found else "without Windows")
 
 
 def set_clock(found):

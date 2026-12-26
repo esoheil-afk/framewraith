@@ -26,7 +26,8 @@ The Code link opens the project exactly as it was for that build.
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
 | 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. Sam tested it in VMware the same day: most of it works, and what didn't is in the [test log](test-log.md) and on the list for 0.7 |
 | 0.7 | 12/25/2026 | [`5d726ec`](https://github.com/esoheil-afk/framewraith/tree/5d726ec) | No | Failed the automatic test, and was never given to a person. The install works in 4 minutes 12 seconds and leaves the Windows drive unchanged, and Windows starts from the button. **Windows didn't start from the startup menu.** A first run of the test never began, because the test's own virtual PC had two drives on one slot |
-| 0.7.1 | 12/25/2026 | [`9b46594`](https://github.com/esoheil-afk/framewraith/tree/9b46594) | No | Passed the automatic test. Windows starts from the startup menu and from the button, and its drive is unchanged after the install. 8 minutes 52 seconds to install, on a slower GitHub machine than the one that took 4:12. Still open: WhatsApp's logo is missing again. No person has tried it yet |
+| 0.7.1 | 12/25/2026 | [`9b46594`](https://github.com/esoheil-afk/framewraith/tree/9b46594) | No | Passed the automatic test. Windows starts from the startup menu and from the button, and its drive is unchanged after the install. 8 minutes 52 seconds to install, on a slower GitHub machine than the one that took 4:12. Still open: WhatsApp's logo is missing again. Sam tested it on December 26 with a real Windows 11 in VMware: about 16 minutes from the start of the install to the desktop, Windows from the startup menu works, the clock is right in both. The black screen takes 3 to 5 minutes with a TPM, and Windows stood still once after Restart into Windows |
+| 0.7.2 | 12/26/2026 | This commit | No | Being built. Only fixes from the dual boot test. The automatic test has a TPM from now on, and fails when the startup file still gets measured |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -94,6 +95,11 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 ### 0.7.1
 
 - **Fix:** the menu waits 3 seconds after waking the drives, until it has forgotten the old numbers. If Windows still isn't there, the PC restarts, because the menu's other lines may not work then either. Tried with a copy of Fedora's code on a SATA and an NVMe drive before this build, and it works in the automatic test.
+
+### 0.7.2
+
+- **New:** a startup menu that leaves the TPM out of it, no error line before Windows starts, the drives shown on the installer's page, an erase button that is always orange, and clearer words on the black screen and for the blue one.
+- **Tried before the build:** in a virtual PC with a TPM, a copy of the startup menu measured each of ten files. With the new line it measured none. Fedora's own signed one and VMware's speed can only be seen in the real test.
 
 ## Checksums
 

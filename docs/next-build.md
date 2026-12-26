@@ -54,19 +54,19 @@ The build itself:
 
 ## In 0.7.2
 
-**Sam decided the order on December 26: dual boot and a faster start first, looks after that.** "We need to nail the dual boot before we move into the cosmetic and looks." So this build only has the problems from his dual boot test, and small builds are better than one with everything.
+**Sam decided the order on December 26: dual boot and a faster start first, looks after that.** "We need to nail the dual boot before we move into the cosmetic and looks." So this build only has the problems from his dual boot test.
 
-- [ ] **The black loading screen took more than 5 minutes with a TPM** (Sam, December 26: 10:49:53 to after 10:55:03 in VMware. With 0.6 and no TPM it was 24 seconds or less after his picture). It did go on by itself. Ubuntu has the same report for VMware with a TPM, its ISO included: [bug 2118825](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2118825). Likely cause, not proven: everything that loads gets measured by the TPM, and our startup file is large. Both GRUB and Linux's own first step can do that, so `rmmod tpm` in the ISO's menu may fix all of it or only a part. Time it with and without, on a test ISO. See how large the startup file is and if it can be smaller. Check that turning it off changes nothing for disk encryption or Secure Boot. **The installed system has it too:** about 3 minutes on the first start and on the second, so it's at every start. Time it on Sam's desktop too, because every Windows 11 PC has a TPM. Until it's fixed, the text on that screen shouldn't send people to basic graphics after 5 minutes
-- [ ] **The button "Erase data and install" is still green** in 0.7.1 (Sam's picture, December 26). It should be orange. Our rule doesn't reach it: check the button's real class or variant in the installer, and let the automatic test look at its colour
-- [ ] **With two drives, the installer looks like it can't find any** (Sam, December 26). It only says "No disks selected", and the drives are behind a small "Change destination" link. Every dual boot PC gets this page. Show the drives right there, with what's on each, or a clear button "Choose a drive" and a sentence that says how many were found
-- [ ] "Start Windows" on a second drive first shows a line about a missing device and may wait a few seconds. Find a way to look for the drive without that line
-
-- [ ] **Show that it's working** (Sam, December 26: "it does not tell the end user if its working or not"). We wrote before that nothing can move there. That was too strong: GRUB has its own `progress` part that prints how much of a file is loaded, in percent, while it reads. To find out: is it in Fedora's signed GRUB, because with Secure Boot on nothing can be added to it? Does it fit under our name? And does it keep moving with a TPM, or stop at 100% while the TPM does its part? If it stops there, fix the wait first. At least write a line before each step ("Loading 1 of 2", "Loading 2 of 2")
-- [ ] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal, and to go down to Continue. Sam read it as zero keys
+- [x] The black screen with a TPM: the startup menu doesn't have the TPM measure every file anymore, on the ISO, on new installs and on PCs that update. It took more than 5 minutes on the ISO and about 3 at every start in VMware. The TPM itself stays on for Linux and Windows, and Secure Boot isn't touched
+- [x] "Start Windows" doesn't show the error line about a missing device first. It says "Starting Windows"
+- [x] With two drives, the installer shows them on the page itself, with what's on each one and a button "Choose a drive"
+- [x] The button "Erase data and install" is always orange. In 0.7.1 it was only orange when the drive had something on it, and Sam's was empty
+- [x] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal
+- [x] The black screen says that nothing moves there, and no longer sends people to basic graphics after 5 minutes
 
 ## Before dual boot goes public
 
 - [ ] **Windows stood still after "Restart into Windows"** (December 26, once: 4 minutes on its logo). From our startup menu it started twice without a problem. Try the button again first. If it stops again, start Windows from VMware's own firmware menu to see if our button has anything to do with it. Then with VMware's guest type back on Windows 11
+- [ ] **The black screen, after 0.7.2:** how long is it now, in VMware and on his desktop? Sam: "it does not tell the end user if its working or not". A percentage isn't likely: GRUB has a part for it, but it draws by itself when it's there, and nothing showed on Sam's screen in 3 minutes, so Fedora's signed GRUB most likely comes without it. With Secure Boot on, nothing can be added. What helps is getting to the pulsing logo sooner. The startup file is 153 MB. The AMD graphics driver is the largest thing in it (52 MB before packing), and could load from the disk a moment later like Nvidia's does. Only try that on his desktop, which has an AMD card
 - [ ] Round two of the test: device encryption on in Windows, see "Sam tests in 0.7"
 - [ ] His desktop, on its second drive. Time the start there too
 

@@ -3,6 +3,11 @@
 # anyone clicking, using the same steps as the install window.
 exec > /dev/ttyS0 2>&1
 echo "TEST live-ready"
+# What the TPM measured on the way here. The startup file must not be in it.
+measured=/sys/kernel/security/tpm0/binary_bios_measurements
+ls -l $measured
+strings -n 5 $measured | grep -iE 'rmmod|initr|vmlinuz|linux ' | cut -c1-160 | tail -n 12
+if strings -n 5 $measured | grep -qE '^(\(.*\))?/.*(initrd|initramfs)[^ ]*$|^Linux initrd'; then echo "TEST tpm-measured-startup-file"; fi
 sleep 100   # time for the desktop and the first window to appear in pictures
 # try.py sets this PC's clock 5 hours back, like a Windows PC in New York.
 echo "TEST first-clock $(timedatectl show -p Timezone --value) $(date)"

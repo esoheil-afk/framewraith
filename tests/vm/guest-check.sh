@@ -7,6 +7,11 @@ sleep 45; echo "TEST login"
 sleep 150
 set -x
 cat /proc/cmdline
+# What the TPM measured on the way here. The startup file must not be in it.
+measured=/sys/kernel/security/tpm0/binary_bios_measurements
+ls -l $measured
+strings -n 5 $measured | grep -iE 'rmmod|initr|vmlinuz|linux ' | cut -c1-160 | tail -n 12
+if strings -n 5 $measured | grep -qE '^(\(.*\))?/.*(initrd|initramfs)[^ ]*$|^Linux initrd'; then echo "TEST tpm-measured-startup-file"; fi
 cat /boot/grub2/custom.cfg
 grep -n 'custom.cfg\|load_video' /boot/grub2/grub.cfg
 timedatectl show -p Timezone

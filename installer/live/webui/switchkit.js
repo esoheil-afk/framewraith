@@ -59,7 +59,7 @@
             '<div id="sk-done" hidden><button class="main" id="sk-restart">Restart now</button><button id="sk-stay">Not yet</button></div>' +
             '<div id="sk-key" hidden><b>A blue screen may come up once. It\'s for Secure Boot, and it waits only a few seconds.</b>' +
             '<ol><li>Press any key, then pick <b>Enroll MOK</b>. Don\'t pick Continue boot: that skips it.</li>' +
-            '<li>Pick <b>Continue</b>, then <b>Yes</b></li><li>Type <b>universalblue</b> and press Enter. Nothing shows while you type</li>' +
+            '<li>"View key 0" is normal. Go down to <b>Continue</b>, then pick <b>Yes</b></li><li>Type <b>universalblue</b> and press Enter. Nothing shows while you type</li>' +
             '<li>Pick <b>Reboot</b></li></ol></div>' +
             '<button id="sk-more" aria-expanded="false" aria-controls="sk-list">Show details</button><ol id="sk-list" hidden></ol></div>';
         document.body.appendChild(box);
@@ -159,7 +159,13 @@
         }
         return out;
     }
-    if (typeof module !== "undefined") { module.exports = { estimator, driveWords }; return; }   // for the tests
+    // What's on a drive, in a few words.
+    function driveHolds(drive) {
+        if (drive.windows.length) return ["windows", "Windows is on this drive"];
+        if (drive.locked.length) return ["windows", "Locked with BitLocker, most likely Windows"];
+        return drive.parts.length ? ["other", "Has something on it"] : ["empty", "Empty"];
+    }
+    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds }; return; }   // for the tests
     const estimate = estimator(now);
 
     // Which drive has Windows, and what happens to each one. Our own look at the
@@ -183,9 +189,48 @@
         }
     }
 
+    // With two drives the installer picks none, and only says "No disks selected".
+    // People read that as "it can't find a drive". This shows them, with a real button.
+    function offerDrives() {
+        const link = el("anaconda-screen-method-change-destination-button");
+        let offer = el("sk-pick");
+        const picked = document.querySelector('[id^="anaconda-screen-method-target-disk-"]');
+        const group = link && link.closest(".pf-v6-c-form__group");
+        if (!group || picked || drives.length < 2) {
+            if (offer) offer.remove();
+            return;
+        }
+        if (offer) return;
+        offer = document.createElement("div");
+        offer.id = "sk-pick";
+        const title = document.createElement("b");
+        title.textContent = "This PC has " + drives.length + " drives. Choose the one for " + NAME + ".";
+        offer.appendChild(title);
+        for (const drive of drives) {
+            const row = document.createElement("p");
+            row.textContent = drive.name;
+            const what = document.createElement("span");
+            const [kind, text] = driveHolds(drive);
+            what.className = kind;
+            what.textContent = text;
+            row.appendChild(what);
+            offer.appendChild(row);
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Choose a drive";
+        button.addEventListener("click", () => link.click());
+        offer.appendChild(button);
+        group.parentNode.insertBefore(offer, group);
+    }
+
     function reviewDrives() {
         const place = el("anaconda-screen-review-target-storage");
         let note = el("sk-drives");
+        // "Erase data and install" is only orange by itself when there is data to lose.
+        // It says "erase", so ours always is.
+        const install = el("installation-next-btn");
+        if (install) install.classList.toggle("sk-erase", !!place && /erase/i.test(install.textContent));
         if (!place) {
             if (note) note.remove();
             return;
@@ -310,6 +355,7 @@
         findDrives();
         if (drives) {
             markDrives();
+            offerDrives();
             reviewDrives();
         }
         const good = document.querySelector(".anaconda-screen-progress-status-success");

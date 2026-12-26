@@ -36,6 +36,8 @@ set default=0
 function load_video { insmod all_video; }
 load_video
 set gfxpayload=keep
+# The TPM measures every file that loads here. That took 5 minutes in VMware.
+if [ "\$grub_platform" = "efi" ]; then rmmod tpm; fi
 insmod gzio
 insmod part_gpt
 insmod chain
@@ -47,8 +49,8 @@ CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
         # Loading takes a while and GRUB shows nothing by itself. It looks broken.
-        "$live/boot-name" "$DISTRO_NAME" "Loading. This usually takes a minute or two, longer on a slow PC." \
-            "Still here after 5 minutes? Restart and pick the basic graphics choice."
+        "$live/boot-name" "$DISTRO_NAME" "Loading. This can take a minute or two, and nothing moves here." \
+            "Black screen after this one? Restart and pick basic graphics."
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"
         if [[ "$initrd" != null ]]; then echo "  initrd $initrd"; fi

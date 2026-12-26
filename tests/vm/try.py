@@ -54,6 +54,9 @@ class Machine:
                 "-device", "ide-hd,drive=w0,bus=ide.5,serial=windows",
                 "-device", "virtio-vga,xres=1600,yres=900", "-display", "none",
                 "-device", "virtio-tablet-pci", "-nic", "user,model=virtio-net-pci",
+                # Every Windows 11 PC has a TPM, and it changes how the startup menu loads files.
+                "-chardev", f"socket,id=tpm,path={tools}/tpm.sock", "-tpmdev", "emulator,id=tpm0,chardev=tpm",
+                "-device", "tpm-crb,tpmdev=tpm0",
                 "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
         if iso:
             args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
@@ -65,6 +68,11 @@ class Machine:
                      "-device", "ide-cd,drive=cd1,bus=ide.1"]
             args += credential("systemd.extra-unit.sktest.service", UNIT % script)
             args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
+        (tools / "tpm").mkdir(exist_ok=True)
+        # It stops by itself together with the virtual machine, and keeps its state for the next one.
+        self.tpm = subprocess.Popen(["swtpm", "socket", "--tpm2", "--terminate", "--tpmstate", f"dir={tools}/tpm",
+                                     "--ctrl", f"type=unixio,path={tools}/tpm.sock"])
+        time.sleep(1)
         self.process = subprocess.Popen(args)
         time.sleep(3)
         if self.process.poll() is not None:
@@ -211,6 +219,8 @@ def main(iso, disk, results):
     if "TEST installed-system-up" not in log:
         sys.exit("The installed system did not start.")
     print("The installed system started.")
+    slow = "TEST tpm-measured-startup-file" in log or "TEST tpm-measured-startup-file" in (results / "install.log").read_text(errors="replace")
+    print(f"Startup file measured by the TPM: {'YES, so VMware is slow' if slow else 'no'}")
     button = STARTED in log
 
     machine = Machine("menu", None, None, disk, results, tools, windows)
@@ -222,6 +232,8 @@ def main(iso, disk, results):
     print(f"Windows drive: {'unchanged' if same else 'CHANGED'}")
     if not (menu and button and same):
         sys.exit("Something about Windows next to it isn't right.")
+    if slow:
+        sys.exit("The TPM still measures the startup file. That's what kept the black screen up for minutes.")
 
 
 if __name__ == "__main__":

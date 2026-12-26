@@ -279,8 +279,25 @@ class Windows(unittest.TestCase):
         self.assertNotRegex(once, r"echo '[^']{80}")   # fits the smallest screen
         self.assertEqual(self.tool.menu(once, found), once)
         self.assertEqual(self.tool.menu(once, []), before)
+        fast = self.tool.without_tpm_wait(once)
+        self.assertEqual(self.tool.without_tpm_wait(fast), fast)   # not once more at every start
+        self.assertTrue(fast.endswith(once))
+        # The error line from the first look stays out of sight.
+        self.assertRegex(once, r"color_normal=black/black\n  if search .*\n    set color_normal=light-gray/black\n    clear")
         if shutil.which("grub-script-check"):
             subprocess.run(["grub-script-check"], input=once, text=True, check=True)
+
+
+    def test_the_installer_writes_the_same_tpm_lines(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for name in ("boot-message", "boot-name"):
+                shutil.copy(ROOT / "installer/live/libexec" / name, temp)
+            Path(temp, "names").write_text('DISTRO_NAME="Framewraith"\n')
+            subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True)
+            text = Path(temp, "grub/custom.cfg").read_text()
+        self.assertEqual(self.tool.without_tpm_wait(text), text)
+        if shutil.which("grub-script-check"):
+            subprocess.run(["grub-script-check"], input=text, text=True, check=True)
 
 
 class Drives(unittest.TestCase):
