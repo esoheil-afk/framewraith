@@ -92,10 +92,20 @@ What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Tr
 - PC makers: ASUS 18%, Lenovo 14%, HP 11%, Dell 9%, Gigabyte and MSI 8% each, ASRock 4%
 - Linux keeps drivers in the kernel, so a new kernel matters more than a large ISO. Ours was 7.3.9 on December 26. MediaTek MT7902 (many ASUS laptops) needs 7.1, MT7927 (new ASUS and Gigabyte boards) needs 7.2
 
-- [ ] **See what our own system knows.** The automatic test now looks up about 70 chips (`tests/vm/drivers.txt`) on the installed system. Go through every line that isn't "ok"
+**What our own system said (0.7.2, kernel 7.3.9, December 26).** This looks up each chip in the installed system. It doesn't prove that a chip works, only that its driver is there:
+
+- Network cable: a driver for all 15 chips we looked up, 10 Gbit included
+- Wi-Fi: a driver for the Realtek, MediaTek and Qualcomm chips, and Intel from 3168 to Wi-Fi 7. MT7902 and MT7927 are covered, with their firmware files
+- Graphics: Intel and AMD, old and new. Nvidia's driver 620.85.02 is in
+- **Broadcom Wi-Fi: the drivers are there, but both kinds are switched off.** Broadcom's own package blocks the free ones (`brcmfmac`, `bcma`, `b43`), and Bazzite blocks Broadcom's (`wl`). So no Broadcom Wi-Fi card works by itself. The first test said "ok" there, and that was wrong
+- Intel 7265 and 8265 and the ASIX AX88179 cable adapter came out without a driver. That was the test: those drivers only list exact cards. Checked again in the next run
+- Printing: CUPS, the search on the network, USB printers without a driver, HP's drivers, brlaser for Brother lasers, Gutenprint and Samsung's are in and ready. 10,787 printer models in the list. Scanning over the network is in too
+- Not in: Epson's own driver (`epson-inkjet-printer-escpr`) and KDE's scan app (Skanpage)
+
+- [ ] **See what our own system knows.** Read the second run, with the mistakes in the test fixed. Is KDE's Printers page in (`plasma-print-manager`)? The first run asked for the wrong name
 - [ ] **Sam's desktop:** board model and Wi-Fi chip from Device Manager, checked against our system before he installs. Then start the ISO on it without installing, and see if Wi-Fi, sound and Bluetooth work
 - [ ] **Try before installing:** a check in the live welcome window that says what works on this PC: Wi-Fi, cable, Bluetooth, sound, graphics. In plain words, before anything is erased
-- [ ] **Older Broadcom Wi-Fi** (older HP and Dell laptops, and Macs). It needs a driver that isn't free software. Bazzite has a switch for it, off because it can break other cards. Find out if we can turn it on by itself, only on PCs with that chip
+- [ ] **Older Broadcom Wi-Fi** (older HP and Dell laptops, and Macs). Every Broadcom driver is switched off, see above. Bazzite's command `ujust configure-broadcom-wl` should turn one on, but people report that it didn't help on some Macs. Turn on the right one by itself, only on PCs with that chip. Then try it on a real one
 - [ ] **Older Nvidia cards: GTX 900 and 10 series.** Our image has Nvidia's new driver, for GTX 16 and RTX and up. Bazzite has another image for the older ones. Decide: a second image, or say it clearly before installing
 - [ ] **"Get drivers" page, like Windows Update:** looks at the PC, says what's missing, and offers what can be added. Linux can't fetch any driver from the web the way Windows does, because most are already in the kernel. What can be fetched: firmware updates for the PC and its parts (fwupd, Dell, HP and Lenovo take part), the Broadcom driver, printer drivers. Never from an unknown website
 - [ ] **Bluetooth as easy as on Windows** (Sam, December 26): mice, keyboards, headsets, controllers. It's in the system already (Bazzite turns it on, and KDE has the window for it), but no person has tried it on Framewraith. Test on a real PC: pair, restart, sleep and wake, and type the password on the login screen with a Bluetooth keyboard. Then an "Add a device" button in the Hub and near the clock
@@ -104,7 +114,7 @@ What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Tr
 - [ ] **A "Mice, keyboards and headsets" page:** show the right app for what's plugged in. Logitech: Solaar. Many gaming mice (Logitech G, SteelSeries, ASUS and others): Piper. Razer: OpenRazer, Bazzite has a recipe. Lights: OpenRGB, already on the Games page. Headset battery and sidetone: HeadsetControl. The makers' own apps (G Hub, Synapse, iCUE) don't exist for Linux. Check each app and its list of devices before adding it
 - [ ] Bluetooth sound: LDAC and AAC come with Fedora, aptX doesn't. The microphone lowers the sound quality on most Bluetooth headsets, and Bazzite has a switch for that. Put it in plain words on the page
 - [ ] **Printing over Wi-Fi, without looking for drivers** (Sam, December 26): HP, Brother, Canon, Epson. Printers from about 2010 on that can do AirPrint, Mopria or IPP Everywhere need no driver: the PC finds them by itself on the network. Our firewall lets that through on a public network too (it allows "mdns"). Test it with a real printer: print, scan, and after a restart. Help already says how to add one
-- [ ] **Older printers,** mostly Brother lasers like the HL-L2300D: people on Bazzite had to install Brother's own file by hand. See which free drivers we have, and which small ones are worth adding (brlaser for Brother, Epson's, HP's). It has to work without a terminal
+- [ ] **Older printers,** mostly Brother lasers like the HL-L2300D: people on Bazzite had to install Brother's own file by hand. brlaser is already in (0.7.2), and it's made for lasers like that, so try that first. Worth adding: Epson's driver and a scan app. It has to work without a terminal
 - [ ] **No internet at all?** Say so and offer the way out: a phone by USB cable shares its internet, and works like a network card
 - [ ] Fingerprint readers: the second most common thing without a driver in those numbers. See which ones work, and say it honestly
 - [ ] A page on the website: what works, what doesn't, tested by whom

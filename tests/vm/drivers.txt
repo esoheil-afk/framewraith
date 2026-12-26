@@ -1,6 +1,6 @@
 # The network and graphics chips people have, and does our system know them?
 # guest-check.sh looks each one up. Counts come from linux-hardware.org, December 2025.
-# kind | id | name
+# kind | id | name (a third part in the id is for drivers that only list exact cards)
 wifi | 8086:2723 | Intel AX200
 wifi | 8086:2725 | Intel AX210
 wifi | 8086:272b | Intel BE200 (Wi-Fi 7)
@@ -8,9 +8,9 @@ wifi | 8086:a840 | Intel BE201 (Wi-Fi 7, newest laptops)
 wifi | 8086:7a70 | Intel built into 700 boards
 wifi | 8086:51f0 | Intel AX211 laptops
 wifi | 8086:a0f0 | Intel AX201 laptops
-wifi | 8086:24fd | Intel 8265
+wifi | 8086:24fd:0010 | Intel 8265
 wifi | 8086:24f3 | Intel 8260
-wifi | 8086:095a | Intel 7265
+wifi | 8086:095a:5010 | Intel 7265
 wifi | 8086:24fb | Intel 3168
 wifi | 8086:2526 | Intel 9260
 wifi | 14c3:7961 | MediaTek MT7921
@@ -55,7 +55,7 @@ cable | 1d6a:07b1 | Aquantia AQC107 10G
 cable | 1d6a:04c0 | Aquantia AQC113 10G
 cable | 14e4:16b4 | Broadcom BCM57765
 usb | 0bda:8153 | Realtek RTL8153 cable adapter
-usb | 0b95:1790 | ASIX AX88179 cable adapter
+usb | 0b95:1790:00 | ASIX AX88179 cable adapter
 usb | 0bda:8812 | Realtek RTL8812AU Wi-Fi stick
 usb | 0bda:b812 | Realtek RTL8812BU Wi-Fi stick
 usb | 0bda:c811 | Realtek RTL8811CU Wi-Fi stick

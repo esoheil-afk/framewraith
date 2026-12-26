@@ -1,21 +1,29 @@
 #!/usr/bin/env bash
 # Looks up the driver for each chip in drivers.txt on the system it runs on, and
 # whether that driver's firmware files are there. Changes nothing.
-#   DRIVER ok|part|NONE  kind  name  driver  firmware there/listed
+#   DRIVER ok|off|NONE  kind  name  driver  firmware there/listed
+# "off" means the driver is there but a setting keeps it from starting by itself.
 here="$(cd "$(dirname "$0")" && pwd)"
+blocked=" $(modprobe --showconfig 2> /dev/null | awk '$1 == "blacklist" {print $2}' | sort -u | paste -sd' ') "
 while IFS='|' read -r kind id name; do
     kind="${kind// /}"; id="${id// /}"; name="${name# }"
     [[ -n "$id" && "$kind" != \#* ]] || continue
-    vendor="${id%:*}" device="${id#*:}"
+    # Some drivers only list exact cards. The third part is the card's own number.
+    IFS=: read -r vendor device card <<< "$id"
     vendor="${vendor^^}" device="${device^^}"
     case "$kind" in
-        wifi)  alias="pci:v0000${vendor}d0000${device}sv00000000sd00000000bc02sc80i00" ;;
+        wifi)  alias="pci:v0000${vendor}d0000${device}sv00000000sd0000${card:-0000}bc02sc80i00" ;;
         cable) alias="pci:v0000${vendor}d0000${device}sv00000000sd00000000bc02sc00i00" ;;
         gpu)   alias="pci:v0000${vendor}d0000${device}sv00000000sd00000000bc03sc00i00" ;;
-        usb)   alias="usb:v${vendor}p${device}d0000dc00dsc00dp00icFFiscFFipFFin00" ;;
+        usb)   alias="usb:v${vendor}p${device}d0000dc00dsc00dp00icFFiscFFip${card:-FF}in00" ;;
     esac
     drivers="$(modprobe --resolve-alias "$alias" 2> /dev/null | sort -u | paste -sd,)"
-    usable="$(modprobe --use-blacklist --resolve-alias "$alias" 2> /dev/null | sort -u | paste -sd,)"
+    # Broadcom's "wl" says yes to every Wi-Fi card, so it only counts for Broadcom.
+    [[ "$vendor" == 14E4 ]] || drivers="$(tr , '\n' <<< "$drivers" | grep -vx wl | paste -sd,)"
+    usable=""
+    for driver in ${drivers//,/ }; do
+        [[ "$blocked" == *" $driver "* ]] || usable+="$driver "
+    done
     there=0 listed=0
     for driver in ${drivers//,/ }; do
         while read -r file; do
@@ -34,7 +42,7 @@ du -sh /usr/lib/firmware /usr/lib/modules | sed 's/^/DRIVER size /'
 cat /etc/modprobe.d/*broadcom* /usr/lib/modprobe.d/*broadcom* 2> /dev/null | sed 's/^/DRIVER setting /'
 find /usr/lib/firmware/mediatek -name '*7902*' -o -name '*7927*' -o -name '*6639*' | sed 's/^/DRIVER file /'
 # Printing and scanning: the parts that find and use a printer without a driver, then the older drivers.
-for package in cups cups-filters cups-browsed avahi nss-mdns ipp-usb sane-airscan print-manager system-config-printer \
+for package in cups cups-filters cups-browsed avahi nss-mdns ipp-usb sane-airscan plasma-print-manager plasma-print-manager-libs system-config-printer \
     hplip hplip-common gutenprint-cups splix foomatic-db printer-driver-brlaser epson-inkjet-printer-escpr cups-printerapp skanpage; do
     echo "PRINT $(rpm -q "$package" 2>&1 | head -n 1)"
 done
