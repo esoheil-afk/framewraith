@@ -12,5 +12,6 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `06-windows-drive-wrong-one-marked.png` | Both drives in Windows Setup. The 100 GB one is marked here, and Windows belongs on the 80 GB one. Use a picture with Disk 0 marked on the website |
 | `07-windows-update-23-minutes.png` | For the time comparison, not a step: Windows Setup wants to update first and says "About 23 minutes". "Update later" skips it |
 | `08-windows-wants-an-account.png` | Windows Setup asks for a Microsoft account, and says that device encryption then turns on by itself. That matters for dual boot: a locked Windows drive is left out of the startup menu |
+| `09-windows-privacy-switches.png` | For the comparison, not a step: the end of the privacy page. All five switches were on |
 
 Still to come: the 80 GB drive marked in Windows Setup, Secure Boot off, switching the CD drives, what the installer says about each drive, the startup menu with "Start Windows", and the button in Welcome.
