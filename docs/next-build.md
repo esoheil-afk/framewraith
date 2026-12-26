@@ -98,11 +98,11 @@ What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Tr
 - Wi-Fi: a driver for the Realtek, MediaTek and Qualcomm chips, and Intel from 3168 to Wi-Fi 7. MT7902 and MT7927 are covered, with their firmware files
 - Graphics: Intel and AMD, old and new. Nvidia's driver 620.85.02 is in
 - **Broadcom Wi-Fi: the drivers are there, but both kinds are switched off.** Broadcom's own package blocks the free ones (`brcmfmac`, `bcma`, `b43`), and Bazzite blocks Broadcom's (`wl`). So no Broadcom Wi-Fi card works by itself. The first test said "ok" there, and that was wrong
-- Intel 7265 and 8265 and the ASIX AX88179 cable adapter came out without a driver. That was the test: those drivers only list exact cards. Checked again in the next run
-- Printing: CUPS, the search on the network, USB printers without a driver, HP's drivers, brlaser for Brother lasers, Gutenprint and Samsung's are in and ready. 10,787 printer models in the list. Scanning over the network is in too
+- Intel 7265 and 8265 and the ASIX AX88179 cable adapter have their drivers too. The first run said no, because the test asked in the wrong way
+- Printing: CUPS, the search on the network, USB printers without a driver, HP's drivers, brlaser for Brother lasers, Gutenprint and Samsung's are in and ready. 10,787 printer models in the list. Scanning over the network is in too, and so is KDE's Printers page (`plasma-print-manager`)
 - Not in: Epson's own driver (`epson-inkjet-printer-escpr`) and KDE's scan app (Skanpage)
 
-- [ ] **See what our own system knows.** Read the second run, with the mistakes in the test fixed. Is KDE's Printers page in (`plasma-print-manager`)? The first run asked for the wrong name
+- [x] **See what our own system knows.** The second run is the one that counts: 74 chips looked up, 68 with a driver that starts by itself. The other 6 are all Broadcom Wi-Fi, switched off
 - [ ] **Sam's desktop:** board model and Wi-Fi chip from Device Manager, checked against our system before he installs. Then start the ISO on it without installing, and see if Wi-Fi, sound and Bluetooth work
 - [ ] **Try before installing:** a check in the live welcome window that says what works on this PC: Wi-Fi, cable, Bluetooth, sound, graphics. In plain words, before anything is erased
 - [ ] **Older Broadcom Wi-Fi** (older HP and Dell laptops, and Macs). Every Broadcom driver is switched off, see above. Bazzite's command `ujust configure-broadcom-wl` should turn one on, but people report that it didn't help on some Macs. Turn on the right one by itself, only on PCs with that chip. Then try it on a real one
