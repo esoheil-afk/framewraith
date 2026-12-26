@@ -121,7 +121,8 @@ FIRST, WINDOWS
    $iso
 4. Double-click $DISTRO_NAME.vmx, but don't power it on yet. Windows 11 needs a
    TPM, and this adds a virtual one. Your PC's own BIOS doesn't matter for it.
-   VM > Settings > Options > Access Control > Encrypt. Pick "Only the files
+   VM > Settings > Options > Encryption (in older versions: Access Control) >
+   Encrypt. Pick "Only the files
    needed to support a TPM", and write the password down. Then Hardware > Add >
    Trusted Platform Module.
 5. Power it on. When it says "Press any key
