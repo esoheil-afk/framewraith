@@ -14,5 +14,7 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `08-windows-wants-an-account.png` | Windows Setup asks for a Microsoft account, and says that device encryption then turns on by itself. That matters for dual boot: a locked Windows drive is left out of the startup menu |
 | `09-windows-privacy-switches.png` | For the comparison, not a step: the end of the privacy page. All five switches were on |
 | `10-encryption-turning-off.png` | Settings > Privacy & security > Device encryption, turned off for the first round. Windows had turned it on by itself |
+| `11-secure-boot-off.png` | VM > Settings > Options > Advanced: "Enable secure boot" unticked, with the virtual machine off |
+| `12-framewraith-cd-on.png` | VM > Settings > Hardware: the CD/DVD drive with the Framewraith ISO, "Connect at power on" ticked. The one with Windows11.iso gets unticked |
 
-Still to come: the 80 GB drive marked in Windows Setup, Secure Boot off, switching the CD drives, what the installer says about each drive, the startup menu with "Start Windows", and the button in Welcome.
+Still to come: the 80 GB drive marked in Windows Setup, what the installer says about each drive, the startup menu with "Start Windows", and the button in Welcome.
