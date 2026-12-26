@@ -81,6 +81,27 @@ Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, De
 - [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
 - [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
+## Moved to after the new look: drivers, so it works right away
+
+Sam, December 26: people shouldn't have to worry about drivers when they switch. Dual boot first, then looks, then this. The one exception is his own desktop: its Wi-Fi has to work before he dual boots there.
+
+What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Trends), about 7,100 Linux PCs, December 2025). Windows users aren't in it, so it's a guide, not the whole market:
+
+- Wi-Fi: Intel 44%, Realtek 18%, MediaTek 12%, Qualcomm 9%, Broadcom 7%
+- Network cable: Realtek 55%, Intel 28%
+- PC makers: ASUS 18%, Lenovo 14%, HP 11%, Dell 9%, Gigabyte and MSI 8% each, ASRock 4%
+- Linux keeps drivers in the kernel, so a new kernel matters more than a large ISO. Ours was 7.3.9 on December 26. MediaTek MT7902 (many ASUS laptops) needs 7.1, MT7927 (new ASUS and Gigabyte boards) needs 7.2
+
+- [ ] **See what our own system knows.** The automatic test now looks up about 70 chips (`tests/vm/drivers.txt`) on the installed system. Go through every line that isn't "ok"
+- [ ] **Sam's desktop:** board model and Wi-Fi chip from Device Manager, checked against our system before he installs. Then start the ISO on it without installing, and see if Wi-Fi, sound and Bluetooth work
+- [ ] **Try before installing:** a check in the live welcome window that says what works on this PC: Wi-Fi, cable, Bluetooth, sound, graphics. In plain words, before anything is erased
+- [ ] **Older Broadcom Wi-Fi** (older HP and Dell laptops, and Macs). It needs a driver that isn't free software. Bazzite has a switch for it, off because it can break other cards. Find out if we can turn it on by itself, only on PCs with that chip
+- [ ] **Older Nvidia cards: GTX 900 and 10 series.** Our image has Nvidia's new driver, for GTX 16 and RTX and up. Bazzite has another image for the older ones. Decide: a second image, or say it clearly before installing
+- [ ] **"Get drivers" page, like Windows Update:** looks at the PC, says what's missing, and offers what can be added. Linux can't fetch any driver from the web the way Windows does, because most are already in the kernel. What can be fetched: firmware updates for the PC and its parts (fwupd, Dell, HP and Lenovo take part), the Broadcom driver, printer drivers. Never from an unknown website
+- [ ] **No internet at all?** Say so and offer the way out: a phone by USB cable shares its internet, and works like a network card
+- [ ] Fingerprint readers: the second most common thing without a driver in those numbers. See which ones work, and say it honestly
+- [ ] A page on the website: what works, what doesn't, tested by whom
+
 ## In 0.6
 
 Starting up:

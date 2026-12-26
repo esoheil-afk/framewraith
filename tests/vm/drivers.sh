@@ -32,4 +32,4 @@ echo "DRIVER kernel $(uname -r)"
 rpm -qa | grep -iE 'firmware|broadcom|kmod-|fwupd|^mesa-dri|sof' | sort | sed 's/^/DRIVER package /'
 du -sh /usr/lib/firmware /usr/lib/modules | sed 's/^/DRIVER size /'
 cat /etc/modprobe.d/*broadcom* /usr/lib/modprobe.d/*broadcom* 2> /dev/null | sed 's/^/DRIVER setting /'
-ls /usr/lib/firmware/mediatek/mt7927 /usr/lib/firmware/mediatek/mt7902 2>&1 | sed 's/^/DRIVER file /'
+find /usr/lib/firmware/mediatek -name '*7902*' -o -name '*7927*' -o -name '*6639*' | sed 's/^/DRIVER file /'
