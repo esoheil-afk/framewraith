@@ -18,5 +18,6 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `12-framewraith-cd-on.png` | VM > Settings > Hardware: the CD/DVD drive with the Framewraith ISO, "Connect at power on" ticked. The one with Windows11.iso gets unticked |
 | `13-installer-windows-marked.png` | The installer, behind "Change destination": "Windows is on this drive" on the 80 GB one, and the 100 GB one ticked. It shows them as 85.9 and 107 GB, which is the same size counted another way |
 | `14-installer-what-gets-erased.png` | Review and install: what stays and what gets erased. Cut above the account name |
+| `15-welcome-found-windows.png` | Welcome > Your PC: "Windows on this PC. Found, and it's in the startup menu", with the Restart into Windows button |
 
 Still to come: the 80 GB drive marked in Windows Setup, the startup menu with "Start Windows", and the button in Welcome.
