@@ -451,3 +451,4 @@ December 25. All other virtual machines suspended.
 | What | Result |
 |---|---|
 | The folder with two drives | Starts, and Windows Setup opens from its ISO. Setup stopped at "The PC must support TPM 2.0", and named nothing else. VMware's setting that should add a TPM by itself didn't. The folder's steps now add it by hand |
+| Adding the TPM by hand | **Works.** Encrypt first, then add it on the Hardware tab. Windows Setup then goes on and shows both drives, 80 GB and 100 GB |
