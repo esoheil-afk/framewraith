@@ -48,6 +48,8 @@ The build itself:
 
 **Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on.
 
+**After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
+
 ## In 0.6
 
 Starting up:
