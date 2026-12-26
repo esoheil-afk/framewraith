@@ -466,6 +466,7 @@ December 25. All other virtual machines suspended.
 | Choosing a drive | **Not clear enough.** With two drives it picks none, says "No disks selected", and Sam read it as "it can't find a drive" (10:57:40). They're behind "Change destination" |
 | The installer marks the Windows drive | **Works, seen by Sam at 10:58:03 with a real Windows 11.** "Windows is on this drive" in orange on the 80 GB one, nothing on the empty 100 GB one. The sizes read 85.9 and 107 GB, so they don't match what VMware and Windows call them |
 | The installer says what gets erased | **Works, seen by Sam at 10:59:48.** "Windows on the 86 GB VMware Virtual NVMe Disk stays as it is. Nothing on that drive changes." and "Everything on the 107 GB VMware Virtual NVMe Disk is erased." The list under it only has the 100 GB drive |
+| The orange erase button | **Doesn't work.** "Erase data and install" was still green in Sam's picture (10:59:48). Found when checking the test sheet |
 | Framewraith's install | **6:48 by its own clock,** started at about 11:00:12, "Done in 7 minutes". Disk 0:11, copying 3:16 (13.0 GB, 66 MB a second), startup and account 1:20, apps 2:01. The times on the pictures fit. The time to the desktop comes after the restart |
 | Minutes left | Better than 0.6, still too high: 7 with 6 to go (11:01:07), 6 with 3 and a half to go (11:03:23), 3 with 2 to go (11:05:01) |
 | Framewraith's pages before installing | The button in the live welcome window, then welcome, date and time, drive (with its own small window), storage, account, review |
