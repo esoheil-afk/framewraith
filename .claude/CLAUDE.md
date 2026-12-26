@@ -63,7 +63,7 @@ Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claud
 
 - Dual boot, round one, in the two-drive virtual machine. Windows desktop reached from our menu twice. **Next step for him:** in Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it), start Framewraith, then Welcome > Your PC > Restart into Windows a second time. The first time Windows stood still on its logo
 - Then round two: device encryption on in Windows, recovery key saved first
-- `docs/next-build.md`, "For the next build", has the problems found and the new design. The version and split need his yes, and so does the new name for Welcome
+- **His order (December 26): dual boot and a faster start first, in small builds. No looks before that works.** 0.7.2 has only the problems from the dual boot test. The new design and the name Framewraith Hub (approved) come after, see `docs/next-build.md`
 
 ## To do soon
 

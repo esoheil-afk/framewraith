@@ -52,26 +52,34 @@ The build itself:
 
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
-## For the next build
+## In 0.7.2
 
-Asked for or found on December 26. The version and the split still need Sam's yes.
-
-The problems from the dual boot test:
+**Sam decided the order on December 26: dual boot and a faster start first, looks after that.** "We need to nail the dual boot before we move into the cosmetic and looks." So this build only has the problems from his dual boot test, and small builds are better than one with everything.
 
 - [ ] **The black loading screen took more than 5 minutes with a TPM** (Sam, December 26: 10:49:53 to after 10:55:03 in VMware. With 0.6 and no TPM it was 24 seconds or less after his picture). It did go on by itself. Ubuntu has the same report for VMware with a TPM, its ISO included: [bug 2118825](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2118825). Likely cause, not proven: everything that loads gets measured by the TPM, and our startup file is large. Both GRUB and Linux's own first step can do that, so `rmmod tpm` in the ISO's menu may fix all of it or only a part. Time it with and without, on a test ISO. See how large the startup file is and if it can be smaller. Check that turning it off changes nothing for disk encryption or Secure Boot. **The installed system has it too:** about 3 minutes on the first start and on the second, so it's at every start. Time it on Sam's desktop too, because every Windows 11 PC has a TPM. Until it's fixed, the text on that screen shouldn't send people to basic graphics after 5 minutes
-- [ ] **Windows stood still after "Restart into Windows"** (December 26, once: 4 minutes on its logo). From our startup menu it started twice without a problem. Try the button again first. If it stops again, start Windows from VMware's own firmware menu to see if our button has anything to do with it. Then with VMware's guest type back on Windows 11
 - [ ] **The button "Erase data and install" is still green** in 0.7.1 (Sam's picture, December 26). It should be orange. Our rule doesn't reach it: check the button's real class or variant in the installer, and let the automatic test look at its colour
 - [ ] **With two drives, the installer looks like it can't find any** (Sam, December 26). It only says "No disks selected", and the drives are behind a small "Change destination" link. Every dual boot PC gets this page. Show the drives right there, with what's on each, or a clear button "Choose a drive" and a sentence that says how many were found
 - [ ] "Start Windows" on a second drive first shows a line about a missing device and may wait a few seconds. Find a way to look for the drive without that line
 
-The new design for Welcome (Sam had ChatGPT make it, December 26):
+- [ ] **Show that it's working** (Sam, December 26: "it does not tell the end user if its working or not"). We wrote before that nothing can move there. That was too strong: GRUB has its own `progress` part that prints how much of a file is loaded, in percent, while it reads. To find out: is it in Fedora's signed GRUB, because with Secure Boot on nothing can be added to it? Does it fit under our name? And does it keep moving with a TPM, or stop at 100% while the TPM does its part? If it stops there, fix the wait first. At least write a line before each step ("Loading 1 of 2", "Loading 2 of 2")
+- [ ] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal, and to go down to Continue. Sam read it as zero keys
+
+## Before dual boot goes public
+
+- [ ] **Windows stood still after "Restart into Windows"** (December 26, once: 4 minutes on its logo). From our startup menu it started twice without a problem. Try the button again first. If it stops again, start Windows from VMware's own firmware menu to see if our button has anything to do with it. Then with VMware's guest type back on Windows 11
+- [ ] Round two of the test: device encryption on in Windows, see "Sam tests in 0.7"
+- [ ] His desktop, on its second drive. Time the start there too
+
+## After dual boot: the new look
+
+Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, December 26):
 
 - [ ] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
 - [ ] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
 - [ ] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
 - [ ] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
 - [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
-- [ ] **A better name than Welcome?** Sam: "I think we went beyond welcome screen". To decide with him. Then it changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. Searching for "Welcome" still finds it
+- [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
 ## In 0.6
 
@@ -248,7 +256,6 @@ Games:
 
 It belongs to the startup menu (GRUB), before Linux runs. It does one thing at a time, and that's loading the system, so an animation can't run next to it. The pulsing logo starts on the next screen.
 
-- [ ] **Show that it's working** (Sam, December 26: "it does not tell the end user if its working or not"). We wrote before that nothing can move there. That was too strong: GRUB has its own `progress` part that prints how much of a file is loaded, in percent, while it reads. To find out: is it in Fedora's signed GRUB, because with Secure Boot on nothing can be added to it? Does it fit under our name? And does it keep moving with a TPM, or stop at 100% while the TPM does its part? If it stops there, fix the wait first. At least write a line before each step ("Loading 1 of 2", "Loading 2 of 2")
 
 1. **Done in 0.6:** the name drawn with plain characters in green, and "Loading" under it. Needs nothing extra, and works with Secure Boot
 2. **Make it shorter:** 23 seconds in VMware on Sam's laptop, 46 on the first start. The startup file (153 MB) is what loads. How long it takes on a real PC isn't measured
