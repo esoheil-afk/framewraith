@@ -59,11 +59,12 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
 
-## Stopped here on December 26, 11:43. Sam goes on the same evening
+## Where Sam goes on, evening of December 26
 
-- Dual boot, round one, in the two-drive virtual machine. Windows desktop reached from our menu twice. **Next step for him:** in Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it), start Framewraith, then Welcome > Your PC > Restart into Windows a second time. The first time Windows stood still on its logo
+- **0.7.2 passed the automatic test.** His virtual machine has 0.7.1. It can update to 0.7.2 from inside (the `test` image), and then the first start is still slow: the line that leaves the TPM out is written during that start. The one after it should be fast. The installer's fixes need the ISO
+- One test per message, in this order: Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it). Then update, start twice and time the black screen. Then Restart into Windows again: the first time Windows stood still on its logo, cause unknown
 - Then round two: device encryption on in Windows, recovery key saved first
-- **His order (December 26): dual boot and a faster start first, in small builds. No looks before that works.** 0.7.2 has only the problems from the dual boot test. The new design and the name Framewraith Hub (approved) come after, see `docs/next-build.md`
+- **His order (December 26): dual boot and a faster start first, in small builds. No looks before that works.** The new design and the name Framewraith Hub (approved) come after, see `docs/next-build.md`
 
 ## To do soon
 

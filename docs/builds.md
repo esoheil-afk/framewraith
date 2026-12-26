@@ -27,7 +27,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. Sam tested it in VMware the same day: most of it works, and what didn't is in the [test log](test-log.md) and on the list for 0.7 |
 | 0.7 | 12/25/2026 | [`5d726ec`](https://github.com/esoheil-afk/framewraith/tree/5d726ec) | No | Failed the automatic test, and was never given to a person. The install works in 4 minutes 12 seconds and leaves the Windows drive unchanged, and Windows starts from the button. **Windows didn't start from the startup menu.** A first run of the test never began, because the test's own virtual PC had two drives on one slot |
 | 0.7.1 | 12/25/2026 | [`9b46594`](https://github.com/esoheil-afk/framewraith/tree/9b46594) | No | Passed the automatic test. Windows starts from the startup menu and from the button, and its drive is unchanged after the install. 8 minutes 52 seconds to install, on a slower GitHub machine than the one that took 4:12. Still open: WhatsApp's logo is missing again. Sam tested it on December 26 with a real Windows 11 in VMware: about 16 minutes from the start of the install to the desktop, Windows from the startup menu works, the clock is right in both. The black screen takes 3 to 5 minutes with a TPM, and Windows stood still once after Restart into Windows |
-| 0.7.2 | 12/26/2026 | This commit | No | Being built. Only fixes from the dual boot test. The automatic test has a TPM from now on, and fails when the startup file still gets measured |
+| 0.7.2 | 12/26/2026 | [`5c8a174`](https://github.com/esoheil-afk/framewraith/tree/5c8a174) | No | Passed the automatic test, which has a TPM from now on. The startup file isn't measured anymore, on the ISO and on the installed system: "rmmod tpm" is the last thing in the TPM's list. Windows starts from the menu and the button, and its drive is unchanged. Installed in 7 minutes 13 seconds. How long the black screen takes in VMware is for Sam to see. No person has tried it yet. The first try stopped before the ISO, because later lists in the checklist didn't say "Moved to" |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -116,6 +116,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.6, test ISO | `efa01efbdee9c7d08c2cf380b0abfffa2c637c558d241697583f4b8ad4d7de55` |
 | 0.7, failed | `b2265986afea9d3256ad8d7ca482e6da518c8b38e99dc8d1ff441a219cb32bf5` |
 | 0.7.1, test ISO | `778195edb05430559a7dc061ec808e922933ae31f6541ec846bfba992d1452c0` |
+| 0.7.2, test ISO | `31356660851c33ee2684d5d6b985d6587267aa21f97220f727af2187871da652` |
 
 ## Test downloads
 
@@ -130,6 +131,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 | 0.5 | [framewraith-0.5-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51685515453/artifacts/17810051721) |
 | 0.6 | [framewraith-0.6-12252026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51827160490/artifacts/17865503890), deleted on March 25 |
 | 0.7.1 | [framewraith-0.7.1-12252026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51898606875/artifacts/17893333593) and its [VMware folder](https://github.com/esoheil-afk/framewraith/actions/runs/51898606875/artifacts/17893399107), deleted on March 26 |
+| 0.7.2 | [framewraith-0.7.2-12262026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51982738474/artifacts/17926127609), its [VMware folder](https://github.com/esoheil-afk/framewraith/actions/runs/51982738474/artifacts/17925923669) and the one [with two drives](https://github.com/esoheil-afk/framewraith/actions/runs/51982738474/artifacts/17925414466), deleted on March 26 |
 
 ## Lessons, also for the next project
 
