@@ -135,6 +135,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)
 - [ ] **A new look for Welcome,** starting with [the Your PC page](docs/design/your-pc.png), a search field and maybe a new name (Sam, December 26)
 - [ ] **Drivers: it should just work** (Sam, December 26), after dual boot and the new look: a check of Wi-Fi, Bluetooth, sound and graphics before installing, older Broadcom Wi-Fi, older Nvidia cards, a "Get drivers" page, Bluetooth mice, keyboards and headsets that work in both systems, and printing over Wi-Fi. Details are in [the checklist](docs/next-build.md)
+- [ ] **Framewraith from the Rescue USB** (Sam, December 26): when a PC can't be saved, get the newest ISO, check it, and start our installer from the same stick. Plan in [the checklist](docs/next-build.md)
+- [ ] **More testers** (Sam, December 26): a ten-minute test from the stick without installing, and a list of tested PCs
 - [ ] **Windows apps in their own windows** (Sam, December 26), like VMware's Unity: make WinBoat one click, start it only when needed, and test it with Outlook and Acrobat. Later than 0.8. What we found is in [the checklist](docs/next-build.md)
 - [ ] **A Cancel button in the installer** (Sam, December 26): it warns, stops, cleans the drive and goes back to the live desktop
 - [ ] **A faster start on PCs with a TPM.** In VMware with a virtual TPM, the black loading screen of the ISO took more than 5 minutes on December 26. Find the cause and test it with another ISO. Details are in [the checklist](docs/next-build.md)

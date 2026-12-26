@@ -146,6 +146,27 @@ What we found that day:
   - Not needed: GitHub Desktop and Visual Studio Code have Linux versions (GitHub's is made by volunteers, on Flathub). VS Code is already on our list. Add GitHub Desktop there
 - [ ] Say it honestly on the website: which apps work which way, tested by us
 
+## Moved to a later version: Framewraith on the Rescue USB
+
+Sam, December 26: someone whose Windows can't be saved, or who doesn't want it anymore, should be able to go to Framewraith from the same stick. The work is in the [Rescue USB](https://github.com/esoheil-afk/rescue-usb) project. Its own hardware test comes first, and Framewraith's first tested final version.
+
+The safest way we see: the Rescue USB doesn't install anything itself. It gets the ISO, checks it and puts it on the stick. Then the PC restarts into Framewraith's own installer, the one that gets tested. People make the Rescue USB with Ventoy, so a second ISO on the same stick shows up in its menu.
+
+- [ ] **A menu entry on the Rescue USB: "Replace this system with Framewraith (free Linux)".** One page: what it is, what it can't do, the website. An entry from the same author, no pop-up and no banner, because the Rescue USB promises no ads
+- [ ] **Before that, in this order:** is the drive healthy? Offer to copy the files off first. Say plainly that installing erases the drive, or can go next to Windows once dual boot is public
+- [ ] **Get the newest version by itself:** one small file on framewraith.com with the version, size, link and SHA-256. Signed, like the Rescue USB's online scripts: a checksum from the same website only finds a broken download, not a swapped one
+- [ ] Is there room? The ISO is almost 9 GB and the Rescue USB about 2 GB, so a 16 GB stick is close to full. Check before the download, go on after a lost connection, and clean up a failed one
+- [ ] **Try Framewraith's ISO from a Ventoy stick on a real PC,** with Secure Boot on and off. Never tried. Everything above depends on it
+
+## Moved to a later version: more testers
+
+Sam tests alone, December 26. More PCs find more bugs.
+
+- [ ] **"Test it on your PC" page on the website:** start from the stick without installing, look at five things (Wi-Fi, sound, Bluetooth, screen, sleep), send the result. Ten minutes, nothing gets erased
+- [ ] A button in the live system that fills in the report: PC model and chips, no names, serial numbers or addresses. The person reads it before sending
+- [ ] A list on the website: which PCs were tested, by whom, what worked. Good and bad
+- [ ] Ask for testers when 0.7 is public, and start small, with 5 to 10 people
+
 ## In 0.6
 
 Starting up:
