@@ -53,6 +53,9 @@ def facts(lines):
                           ("Startup", r"^Startup finished in .*= (.+?)\s*$"),
                           ("Memory in use", r"^Mem:\s+\d+\s+(\d+)"),
                           ("Firewall", r"^\+ /usr/libexec/switchkit/firewall status\n(\w+)$"),
+                          ("Windows from the startup menu", r"^Windows from the startup menu: (\w+)$"),
+                          ("Windows from the button", r"^Windows from the button: (\w+)$"),
+                          ("Windows drive after the install", r"^Windows drive: (\w+)$"),
                           ("App pictures", r"^\+ find /usr/share/switchkit/welcome/apps.*\n(?:\+ wc -l\n)?(\d+)$")):
         found = re.search(pattern, text, re.M)
         if found:
@@ -100,7 +103,20 @@ def due(reminders, today, told):
     return sorted(now), sorted(later)
 
 
-def test_sheet(name, version, plan, checklist_text, rows):
+def left_open(body):
+    """The lines about new things that nobody has checked on a test sheet, with the version
+    they came with. "What every version gets" is on each new sheet anyway."""
+    out = []
+    for part in re.split(r"^## ", body or "", flags=re.M)[1:]:
+        title = part.splitlines()[0].strip()
+        from_new = re.fullmatch(r"New in ([\d.]+)", title)
+        if from_new or title == "Still to try from earlier versions":
+            for line in re.findall(r"^- \[ \] (.+?)\s*$", part, re.M):
+                out.append(line if not from_new else f"{line} (new in {from_new[1]})")
+    return out
+
+
+def test_sheet(name, version, plan, checklist_text, rows, earlier=()):
     """What a person has to try before this version can go out."""
     part = re.search(rf"^## In {re.escape(version)}\n(.*?)(?=^## |\Z)", checklist_text, re.M | re.S)
     # What only the build itself does isn't something a person can try.
@@ -110,7 +126,16 @@ def test_sheet(name, version, plan, checklist_text, rows):
         "Problems get a comment here and a line in the checklist.",
         "## What the automatic test found", table(rows),
         f"## New in {version}", "\n".join(f"- [ ] {line}" for line in new) or "Nothing on the checklist for this version.",
+        *(["## Still to try from earlier versions", "\n".join(f"- [ ] {line}" for line in dict.fromkeys(earlier))] if earlier else []),
         plan.partition("<!-- sheet -->")[2].strip()])
+
+
+def last_sheet():
+    """The newest test sheet, open or closed. Its open lines go on the next one."""
+    for one in gh("issues?labels=test-sheet&state=all&sort=created&direction=desc&per_page=10"):
+        if "pull_request" not in one and one["title"].startswith("Test sheet: "):
+            return one["body"]
+    return ""
 
 
 def upstream_report(run):
@@ -266,7 +291,7 @@ def main(folder, show):
                 named = re.match(r"\[(\w+-([\d.]+)-\d+\.iso)\]", rows.get("File", ""))
                 if named:
                     sheets.append((f"Test sheet: {named[1]}", test_sheet(named[1], named[2], (folder / "docs/test-plan.md").read_text(),
-                                                                         (folder / "docs/next-build.md").read_text(), rows)))
+                                                                         (folder / "docs/next-build.md").read_text(), rows, left_open(last_sheet()))))
             if file == "build-iso.yml" and not first:
                 comments.append(f"### An ISO was {'built and tested' if run['conclusion'] == 'success' else 'tried, and it failed'}\n\n" +
                                 table(rows) + "\n\n" + ("**Worth a look:**\n" + "\n".join(f"- {line}" for line in strange) if strange else

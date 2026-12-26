@@ -45,6 +45,14 @@ class Tracker(unittest.TestCase):
         text = "# x\n## In 0.6\n- [x] a\n- [ ] **b.** more\n## Moved to 0.7\n  - [ ] c\n"
         self.assertEqual(tracker.checklist(text), [("In 0.6", 1, ["**b.** more"]), ("Moved to 0.7", 0, ["c"])])
 
+    def test_unchecked_lines_move_to_the_next_sheet(self):
+        old = "## New in 0.6\n\n- [x] seen\n- [ ] A lock\n- [ ] Files\n\n## Still to try from earlier versions\n\n- [ ] Old one (new in 0.5)\n\n## Every version\n\n- [ ] Starts\n"
+        left = tracker.left_open(old.replace("\n", "\r\n"))
+        self.assertEqual(left, ["A lock (new in 0.6)", "Files (new in 0.6)", "Old one (new in 0.5)"])
+        new = tracker.test_sheet("x-0.7.iso", "0.7", "<!-- sheet -->\n## Every version\n- [ ] Starts", "## In 0.7\n- [x] Dual boot\n", {}, left)
+        self.assertEqual(tracker.left_open(new), ["Dual boot (new in 0.7)", *left])
+        self.assertNotIn("Still to try", tracker.test_sheet("x-0.7.iso", "0.7", "", "", {}, tracker.left_open("")))
+
     def test_our_reminders_are_readable(self):
         for one in json.loads((ROOT / "docs/reminders.json").read_text()):
             date.fromisoformat(one["date"])
