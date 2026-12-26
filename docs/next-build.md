@@ -138,6 +138,7 @@ What we found that day:
 - [ ] Windows apps in the start menu and a double click on a file that opens in them
 - [ ] It stops by itself when no Windows app is open, so it costs nothing during a game
 - [ ] **One "Open this Windows app" helper** that picks the way: a Linux version when there is one, then the website, then Bottles, and WinBoat only when nothing else works
+- [ ] **Ready-made Windows apps, like ThinApp did it** (Sam, December 26): install an app once on a clean system, pack it with its DLLs and settings, and it opens on other PCs without an installer. ThinApp itself is no help: it needs Windows underneath, and its newer packages didn't run in Wine (reports from 2010 and 2011). The Linux way is a Wine folder with the app in it, packed with the exact Wine version it was tested with. CrossOver does this as .rpm and .deb, and flatpak-wine-runtime as a Flatpak. It only helps for apps that Wine can run, so not for Microsoft 365. First try: one free app, packed on one PC and opened on another. Only pack what the maker allows us to pass on, or let the package fetch the maker's own installer
 - [ ] Say it honestly on the website: which apps work which way, tested by us
 
 ## In 0.6
