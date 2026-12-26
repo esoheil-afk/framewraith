@@ -46,7 +46,7 @@ The build itself:
 
 **Found while writing it:** many PCs, and VMware, only wake the drive they start from, so the startup menu can't see Windows on another one ([Red Hat's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2189087)). Our line wakes the other drives first. 0.7 did that and still failed, because the menu remembered the old drive numbers. 0.7.1 waits until it has forgotten them.
 
-**Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on.
+**Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on, before dual boot goes public (Sam pointed out on December 26 that many people have it on, and in his test Windows did turn it on by itself). Round two, on the same virtual machine: save the recovery key, turn device encryption back on in Windows, then check that the menu leaves Windows out, that Your PC says why, and that Restart into Windows opens it without asking for the key. So far our code has only seen a pretend locked drive.
 
 **On the website after the dual boot test has passed, not before:** the steps to try Windows 11 and Framewraith together in VMware, with Sam's own pictures, and the folder with two drives as a download (Sam asked on December 26). The pictures are in [screenshots/dual-boot-vmware](screenshots/dual-boot-vmware). The folder needs the version that's on the website: 0.5 can't do this yet, so this goes up together with the first public version that has it.
 
