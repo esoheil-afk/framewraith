@@ -109,6 +109,27 @@ What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Tr
 - [ ] Fingerprint readers: the second most common thing without a driver in those numbers. See which ones work, and say it honestly
 - [ ] A page on the website: what works, what doesn't, tested by whom
 
+## Moved to a later version: Windows apps in their own windows, like VMware's Unity
+
+Sam's idea, December 26: Outlook, Acrobat and other apps that don't exist for Linux, next to Linux apps on the same desktop. "Then it really makes it compelling for people to switch."
+
+What we found that day:
+
+- It exists, and we already offer it: [WinBoat](https://github.com/winboat-org/winboat) on the Virtual machines page. A real Windows runs hidden in a virtual machine, and each app gets its own window through Microsoft's own remote app feature. Still a beta. [WinApps](https://github.com/winapps-org/winapps) does the same with more to set up by hand
+- **Nobody has tried it on Framewraith.** It's also on the list of things never tested
+- VMware took Unity out of Workstation with version 17.6
+- Kubernetes and OpenShift can run a Windows virtual machine too, but with the same KVM underneath that WinBoat uses. They're made to run many machines on servers. On one PC they only add memory use and moving parts
+- Wine doesn't cover it: Microsoft 365 doesn't run in it reliably, and CrossOver stopped supporting Office with version 26. Wine and Bottles stay the first choice for smaller programs, because they need no Windows and no license
+- The limits: a Windows license, WinBoat asks for at least 4 GB of memory, and 32 GB of disk, no real graphics card inside it, so no games and no heavy 3D or video work
+
+- [ ] **Try WinBoat on a real PC:** install it from our page, then Outlook, Acrobat Reader and Word. Time the first start, see how it feels, how much memory it takes, and if printing, copy and paste and files work
+- [ ] Our WinBoat card doesn't say that it needs a Windows license. Only the page in More apps does
+- [ ] **One click for the whole thing,** if it's good enough: check if the PC can do it, say what it needs, set it up in our own window without a terminal
+- [ ] Windows apps in the start menu and a double click on a file that opens in them
+- [ ] It stops by itself when no Windows app is open, so it costs nothing during a game
+- [ ] **One "Open this Windows app" helper** that picks the way: a Linux version when there is one, then the website, then Bottles, and WinBoat only when nothing else works
+- [ ] Say it honestly on the website: which apps work which way, tested by us
+
 ## In 0.6
 
 Starting up:
