@@ -57,15 +57,18 @@ class Machine:
                 "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
         if iso:
             args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
-                     "-device", "ide-cd,drive=cd0,bootindex=1",
+                     "-device", "ide-cd,drive=cd0,bus=ide.0,bootindex=1",
                      # Windows PCs keep local time in the PC's clock. This is New York in winter.
                      "-rtc", "base=" + time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 5 * 3600))]
         if script:
-            args += ["-drive", f"file={tools}/{label}.iso,media=cdrom,readonly=on"]
+            args += ["-drive", f"file={tools}/{label}.iso,if=none,id=cd1,media=cdrom,readonly=on",
+                     "-device", "ide-cd,drive=cd1,bus=ide.1"]
             args += credential("systemd.extra-unit.sktest.service", UNIT % script)
             args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
         self.process = subprocess.Popen(args)
         time.sleep(3)
+        if self.process.poll() is not None:
+            sys.exit("The virtual machine itself didn't start. The message above says why. This says nothing about the ISO.")
         self.qmp = socket.socket(socket.AF_UNIX)
         self.qmp.connect(str(self.sock))
         self.reader = self.qmp.makefile()
