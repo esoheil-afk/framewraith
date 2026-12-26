@@ -51,10 +51,10 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 ## Where things stand, late on 2026-12-25
 
 - **The owner approved the split for 0.7 and 0.8 on the evening of December 25.** `docs/next-build.md` on `next` has both lists. 0.8 needs its own yes before it starts
-- **0.7 is written.** `docs/builds.md` says if its ISO passed. Next is the owner's test: Windows 11 and Framewraith on two disks in VMware, then his desktop. `docs/dual-boot.md` is the guide
+- **0.7 failed the automatic test (Windows from the startup menu), 0.7.1 has the fix.** `docs/builds.md` says if its ISO passed. Next is the owner's test: Windows 11 and Framewraith on two disks in VMware, then his desktop. `docs/dual-boot.md` is the guide
 - 0.6 was tested in VMware on December 25 and isn't published. The public version is still 0.5
 - Give him one test per message. Log each result, and check the line on the test sheet when he has seen it work. The Tracker puts unchecked "New in" lines on the next sheet by itself
-- `libexec/switchkit/windows` finds Windows, writes the menu line in `/boot/grub2/custom.cfg` and only ever reads Windows drives. The startup menu needs `connectefi pciroot` before it can see a second drive: many PCs and VMware only wake the one they start from
+- `libexec/switchkit/windows` finds Windows, writes the menu line in `/boot/grub2/custom.cfg` and only ever reads Windows drives. The startup menu needs `connectefi pciroot` and then `sleep 3` before it can see a second drive (its cache keeps the old drive numbers for 2 seconds): many PCs and VMware only wake the one they start from
 - "Tools and tests only" changes on `main` need `[skip ci]`, or PCs get a new build
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
