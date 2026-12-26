@@ -48,6 +48,8 @@ The build itself:
 
 **Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on.
 
+**On the website after the dual boot test has passed, not before:** the steps to try Windows 11 and Framewraith together in VMware, with Sam's own pictures, and the folder with two drives as a download (Sam asked on December 26). The pictures are in [screenshots/dual-boot-vmware](screenshots/dual-boot-vmware). The folder needs the version that's on the website: 0.5 can't do this yet, so this goes up together with the first public version that has it.
+
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
 ## In 0.6
