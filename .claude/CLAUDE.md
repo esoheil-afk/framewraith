@@ -50,26 +50,10 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Where things stand, night of 2026-12-25
 
-<<<<<<< HEAD
-Nobody has clicked through these yet. Log each result in `docs/test-log.md`:
-
-- Installing an app from its card, with the progress bar. Update all your apps
-- The Updates page, and Go back after the first real update (it only works then)
-- Privacy mode and its green shield. Lockdown with Ctrl + Shift + F12
-- Firewall: Open to my network, and Close
-- Copying a file from Windows works in 0.5. The rest of copy and paste is tested on 0.6, with the new VMware tools (the owner decided on December 25). The test is in `docs/next-build.md`
-- Drive health and drive speed, Help, the new desktop icons
-- Install time ("Done in..." with the details open): it goes on the home page in place of the 0.4 one, with a new desktop picture
-- Updating the old 0.3 virtual machine to 0.5 (it gets the `test` image): the wallpaper stays, the new desktop icons show up, and Go back works and sticks. Snapshot first
-- 1Password from its card. The Heat line in the side panel. The blue Secure Boot screen explained at the end of the install
-- Not in 0.5, so not a bug: the spinning circle on the starting screen (the pulsing logo is first for 0.6)
-- German: the installer offers it. Our own parts are English only. The owner's cousin may try it
-=======
 - **0.6 was tested in VMware on the owner's laptop on December 25.** Results are in `docs/test-log.md`, and what's still open is on the test sheet (label `test-sheet`, issue #2). It isn't approved and isn't published. The public version is still 0.5
 - What isn't tested on 0.6 can be tested on 0.7, which has the same parts. Restart, shut down and sleep come first
 - **0.7 isn't started.** `docs/next-build.md` on `next` has "Suggested split for 0.7 and 0.8" at the top. Show it to the owner and wait for his yes before building
 - Give him one test per message. Log each result, and check the line on the test sheet when he has seen it work
->>>>>>> origin/main
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
 
