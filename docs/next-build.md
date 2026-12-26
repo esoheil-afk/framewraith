@@ -63,14 +63,14 @@ The build itself:
 - [x] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal
 - [x] The black screen says that nothing moves there, and no longer sends people to basic graphics after 5 minutes
 
-## Before dual boot goes public
+## Moved to the tests before dual boot goes public
 
 - [ ] **Windows stood still after "Restart into Windows"** (December 26, once: 4 minutes on its logo). From our startup menu it started twice without a problem. Try the button again first. If it stops again, start Windows from VMware's own firmware menu to see if our button has anything to do with it. Then with VMware's guest type back on Windows 11
 - [ ] **The black screen, after 0.7.2:** how long is it now, in VMware and on his desktop? Sam: "it does not tell the end user if its working or not". A percentage isn't likely: GRUB has a part for it, but it draws by itself when it's there, and nothing showed on Sam's screen in 3 minutes, so Fedora's signed GRUB most likely comes without it. With Secure Boot on, nothing can be added. What helps is getting to the pulsing logo sooner. The startup file is 153 MB. The AMD graphics driver is the largest thing in it (52 MB before packing), and could load from the disk a moment later like Nvidia's does. Only try that on his desktop, which has an AMD card
 - [ ] Round two of the test: device encryption on in Windows, see "Sam tests in 0.7"
 - [ ] His desktop, on its second drive. Time the start there too
 
-## After dual boot: the new look
+## Moved to after dual boot: the new look
 
 Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, December 26):
 
