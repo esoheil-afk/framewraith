@@ -90,8 +90,9 @@ if [[ "$kind" ]]; then
     # its own controller, like two NVMe drives in a real PC.
     qemu-img create -q -f vmdk -o subformat=monolithicSparse,adapter_type=lsilogic,hwversion=20 "$dir/Windows.vmdk" 80G
     vmx="$dir/$DISTRO_NAME.vmx"
-    # Windows 11 wants Secure Boot and a TPM, and has no driver for vmxnet3. The TPM
-    # line is VMware's own: https://knowledge.broadcom.com/external/article/315650
+    # Windows 11 wants Secure Boot and a TPM, and has no driver for vmxnet3. A TPM can't
+    # come ready in the folder: VMware makes it on each PC. Its "managedVM.autoAddVTPM"
+    # line didn't add one on the owner's PC (0.7.1, December 26), so the steps do.
     sed -i -e 's/^guestOS = .*/guestOS = "windows11-64"/' \
         -e 's/^uefi.secureBoot.enabled = .*/uefi.secureBoot.enabled = "TRUE"/' \
         -e 's/^ethernet0.virtualDev = .*/ethernet0.virtualDev = "e1000e"/' \
@@ -105,7 +106,6 @@ sata0:2.present = "TRUE"
 sata0:2.deviceType = "cdrom-image"
 sata0:2.fileName = "$iso"
 sata0:2.startConnected = "FALSE"
-managedVM.autoAddVTPM = "software"
 VMX
     cat > "$dir/READ ME FIRST.txt" <<TXT
 Windows 11 and $DISTRO_NAME on one virtual PC
@@ -119,12 +119,17 @@ FIRST, WINDOWS
    Windows11.iso
 3. Put the $DISTRO_NAME ISO in this folder too. Keep its name:
    $iso
-4. Double-click $DISTRO_NAME.vmx and power it on. When it says "Press any key
+4. Double-click $DISTRO_NAME.vmx, but don't power it on yet. Windows 11 needs a
+   TPM, and this adds a virtual one. Your PC's own BIOS doesn't matter for it.
+   VM > Settings > Options > Access Control > Encrypt. Pick "Only the files
+   needed to support a TPM", and write the password down. Then Hardware > Add >
+   Trusted Platform Module.
+5. Power it on. When it says "Press any key
    to boot from CD or DVD", click in the window and press a key right away.
-5. Install Windows on the 80 GB drive. Leave the 100 GB drive empty.
-6. In Windows: Settings > Privacy & security > Device encryption. Turn it off
+6. Install Windows on the 80 GB drive. Leave the 100 GB drive empty.
+7. In Windows: Settings > Privacy & security > Device encryption. Turn it off
    and wait until it's done.
-7. Hold Shift and click Shut down. Take a snapshot named "Windows only".
+8. Hold Shift and click Shut down. Take a snapshot named "Windows only".
 
 THEN, $DISTRO_NAME
 1. VM > Settings > Options > Advanced: untick "Enable secure boot".
@@ -134,8 +139,7 @@ THEN, $DISTRO_NAME
 4. Install on the 100 GB drive. The installer says Windows is on the other one.
 
 If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
-virtual PC off. VM > Settings > Options > Access Control > Encrypt, and then
-Hardware > Add > Trusted Platform Module.
+virtual PC off and do step 4.
 
 It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less,
 lower it to 8 GB first: VM > Settings > Memory.

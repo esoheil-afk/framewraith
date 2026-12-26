@@ -446,3 +446,8 @@ December 25. All other virtual machines suspended.
 | Not seen in the pictures | The Privacy & Security page, the drives in Files, and what the installer says about each drive |
 | WhatsApp's logo | Still missing. The card shows a speech bubble |
 
+## 0.7.1, Windows 11 next to it in VMware, December 26
+
+| What | Result |
+|---|---|
+| The folder with two drives | Starts, and Windows Setup opens from its ISO. Setup stopped at "The PC must support TPM 2.0", and named nothing else. VMware's setting that should add a TPM by itself didn't. The folder's steps now add it by hand |
