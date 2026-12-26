@@ -477,3 +477,6 @@ December 25. All other virtual machines suspended.
 | Start Windows from the startup menu | The menu has it as the last line (11:21:21). It showed "no such device" and "Waking up the other drives" (11:21:51), and the Windows logo was there at 11:22:11, 20 seconds later. Sam took the error for a failure. **Works: on the Windows desktop at 11:23:24,** no recovery key, no repair screen, his files there |
 | Clock in Windows after Framewraith ran | **Right.** 11:23 AM in Windows, 11:23:24 on the laptop |
 | Back to Framewraith after a restart from Windows | **The menu works:** Framewraith is on top, it counts down from 10 (9 seconds left at 11:26:26) and starts by itself. The black screen then took a bit more than 3 minutes, from about 11:26:36 to about 11:29:47. The first start took about the same |
+| Clock in Framewraith after Windows ran | **Right.** 11:30:50 in both |
+| The button Restart into Windows | **Works.** It asks first ("Save your work first. The start after that is Framewraith again."), at 11:32:22. The Windows logo was there at 11:32:39, 17 seconds later, with no menu and no error line. Sam: "that worked so good" |
+| Round one, encryption off | **Dual boot works in VMware, both ways and back.** Next is round two, with device encryption on |
