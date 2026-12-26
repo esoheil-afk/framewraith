@@ -133,6 +133,7 @@ These need more work, or a look on a real PC first. The same rule about speed co
 
 - [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
 - [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)
+- [ ] **A Cancel button in the installer** (Sam, December 26): it warns, stops, cleans the drive and goes back to the live desktop
 - [ ] **A faster start on PCs with a TPM.** In VMware with a virtual TPM, the black loading screen of the ISO took more than 5 minutes on December 26. Find the cause and test it with another ISO. Details are in [the checklist](docs/next-build.md)
 - [ ] **A startup menu for Framewraith and Windows 11,** in our style, tested in VMware before it goes on Sam's desktop. The parts are in [the checklist](docs/next-build.md)
 - [ ] **Uninstall like in Windows:** on the app cards and on an "Installed apps" page
