@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Windows on the same PC.
+
+  windows setup    at every start: find Windows, put it in the startup menu, or
+                   leave it out when its drive is locked with BitLocker
+  windows status   none | menu | menu-only | locked | locked-only
+                   "only" means the PC's own firmware has no line for Windows, so
+                   the button that restarts into it can't work
+  windows next     start Windows once, right now
+  windows drives   every drive and what's on it, for the installer
+
+Windows drives are only ever read. The menu line goes in custom.cfg, which the
+startup menu (GRUB) reads by itself, so its real settings are never touched.
+"""
+import contextlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+STATE = Path("/run/switchkit/windows")
+CLOCK_DONE = Path("/var/lib/switchkit/windows-clock")
+MENU = Path("/boot/grub2/custom.cfg")
+RULE = Path("/run/udev/rules.d/99-switchkit-disk.rules")
+BOOT_FILE = "EFI/Microsoft/Boot/bootmgfw.efi"
+ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+BEGIN, END = "# Windows: begin. Written again at every start.\n", "# Windows: end\n"
+
+
+def run(*command, check=False):
+    return subprocess.run(command, check=check, capture_output=True, text=True)
+
+
+def lsblk():
+    return json.loads(run("lsblk", "--json", "--bytes", "--output",
+                          "NAME,PATH,SIZE,TYPE,FSTYPE,UUID,PARTTYPE,PARTUUID,MODEL,RM,TRAN,MOUNTPOINTS", check=True).stdout)["blockdevices"]
+
+
+@contextlib.contextmanager
+def opened(part):
+    """A folder with this partition's files, or None. Never changes anything on it."""
+    there = next((m for m in part.get("mountpoints") or [] if m), None)
+    if there:
+        yield Path(there)
+        return
+    loop, source, kind = None, part["path"], "vfat"
+    if part["fstype"] == "ntfs":
+        # Windows often leaves its drive half open (Fast Startup). A read-only loop
+        # device makes sure that not even the driver can write to it.
+        loop = source = run("losetup", "--read-only", "--find", "--show", part["path"]).stdout.strip()
+        kind = "ntfs3"
+    with tempfile.TemporaryDirectory(prefix="switchkit-") as folder:
+        good = bool(source) and run("mount", "-t", kind, "-o", "ro,nosuid,nodev,noexec", source, folder).returncode == 0
+        try:
+            yield Path(folder) if good else None
+        finally:
+            if good:
+                run("umount", folder)
+            if loop:
+                run("losetup", "--detach", loop)
+
+
+def has(part, file):
+    """Windows doesn't care about capital letters in names, so neither does this."""
+    with opened(part) as folder:
+        for step in file.split("/"):
+            if folder is None:
+                return False
+            try:
+                folder = next((one for one in folder.iterdir() if one.name.lower() == step.lower()), None)
+            except OSError:
+                return False
+        return folder is not None
+
+
+def partitions(disk):
+    return [part for part in disk.get("children") or [] if part["type"] == "part"]
+
+
+def size(n):
+    for unit, name in ((1e12, "TB"), (1e9, "GB")):
+        if n >= unit * .95:
+            return f"{round(n / unit, 1 if n < unit * 9.5 and name == 'TB' else None):g} {name}"
+    return f"{round(n / 1e6)} MB"
+
+
+def called(disk):
+    """What people call a drive: "1 TB Samsung SSD 980"."""
+    model = re.sub(r"[^\w .+-]", " ", disk.get("model") or "")
+    model = re.sub(r"\s+", " ", re.sub(r"\b\d+(\.\d+)? ?[TG]B\b", "", model, flags=re.I)).strip()
+    return f"{size(disk['size'])} {model or 'drive'}"
+
+
+def real_disks(tree):
+    return [d for d in tree if d["type"] == "disk" and d["size"] and not re.match(r"zram|loop|ram|nbd", d["name"])]
+
+
+def outside(disk):
+    return bool(disk.get("rm")) or disk.get("tran") == "usb"
+
+
+def drives(tree, has=has):
+    """For the installer: which drive has Windows, and on which of its parts."""
+    out = []
+    for disk in real_disks(tree):
+        locked = [p["name"] for p in partitions(disk) if p["fstype"] == "BitLocker"]
+        windows = [p["name"] for p in partitions(disk)
+                   if (p["fstype"] == "vfat" and p["parttype"] == ESP and has(p, BOOT_FILE)) or
+                   (p["fstype"] == "ntfs" and has(p, "Windows/System32/ntoskrnl.exe"))]
+        out.append({"id": disk["name"], "name": called(disk), "parts": [p["name"] for p in partitions(disk)],
+                    "windows": windows, "locked": locked})
+    names = [one["name"] for one in out]
+    for one in out:   # two drives of the same kind need something to tell them apart
+        if names.count(one["name"]) > 1:
+            one["name"] += f" ({one['id']})"
+    return out
+
+
+def firmware_line(text, partuuids):
+    """The number of Windows in the PC's own list, from what efibootmgr says."""
+    found = re.findall(r"^Boot([0-9A-Fa-f]{4})\*? (.*)$", text, re.M)
+    windows = [(n, rest) for n, rest in found if re.search(r"Windows Boot Manager|bootmgfw\.efi", rest, re.I)]
+    ours = [n for n, rest in windows if any(u and u.lower() in rest.lower() for u in partuuids)]
+    return next(iter(ours + [n for n, _ in windows]), None)
+
+
+def look(tree, has=has):
+    """The Windows startup partitions inside this PC, and whether a drive is locked."""
+    inside = [d for d in real_disks(tree) if not outside(d)]
+    found = [(d, p) for d in inside for p in partitions(d)
+             if p["fstype"] == "vfat" and p["parttype"] == ESP and p["uuid"] and has(p, BOOT_FILE)]
+    return found, any(p["fstype"] == "BitLocker" for d in inside for p in partitions(d))
+
+
+def state(found, locked, line):
+    if not found:
+        return "none"
+    return ("locked" if locked else "menu") + ("" if line else "-only")
+
+
+def menu(before, found):
+    """The text for custom.cfg: what was there, and our part at the end."""
+    text = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END), "", before, flags=re.S)
+    if not found:
+        return text
+    if text and not text.endswith("\n"):
+        text += "\n"
+    lines = ["set menu_color_normal=light-green/black", "set menu_color_highlight=black/light-green",
+             "set timeout_style=menu", "set timeout=10"]
+    for disk, part in found:
+        name = "Start Windows" + (f" ({called(disk)})" if len(found) > 1 else "")
+        lines += [f"menuentry '{name}' --class windows --id 'switchkit-windows-{part['uuid']}' {{",
+                  "  insmod part_gpt", "  insmod fat",
+                  # Many PCs, and VMware, only wake the drive they start from, so Windows on
+                  # another one isn't there yet. "connectefi" is Fedora's own command for that:
+                  # https://bugzilla.redhat.com/show_bug.cgi?id=2189087
+                  f"  if search --no-floppy --fs-uuid --set=root {part['uuid']}; then true; else",
+                  "    connectefi pciroot",
+                  f"    search --no-floppy --fs-uuid --set=root {part['uuid']}", "  fi",
+                  f"  if [ -f /{BOOT_FILE} ]; then chainloader /{BOOT_FILE}; else",
+                  "    echo 'Windows was not found from here. Turn the PC off and on, and press F8, F11 or F12'",
+                  "    echo 'for its own startup list. Or pick the first line and open Your PC in Welcome.'",
+                  "    sleep 15", "  fi", "}"]
+    return text + BEGIN + "\n".join(lines) + "\n" + END
+
+
+def write_menu(found):
+    if not MENU.parent.is_dir():
+        return
+    before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
+    after = menu(before, found)
+    if after == before:
+        return
+    if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
+        run("mount", "-o", "remount,rw", "/boot", check=True)
+    fresh = MENU.with_name("custom.cfg.new")
+    with open(fresh, "w", encoding="utf-8") as file:
+        file.write(after)
+        file.flush()
+        os.fsync(file.fileno())
+    # A mistake in here must never reach a PC's startup menu.
+    checked = run("grub2-script-check", str(fresh))
+    if checked.returncode != 0:
+        fresh.unlink()
+        raise RuntimeError(f"The startup menu stays as it was: {checked.stderr.strip()}")
+    os.replace(fresh, MENU)
+    os.sync()
+    print("The startup menu", "has Windows now" if found else "has no Windows anymore")
+
+
+def set_clock(found):
+    """Windows keeps local time in the PC's clock. Does the same, once, so nobody who
+    changes it back gets it changed again."""
+    if not found or CLOCK_DONE.exists():
+        return
+    # The time has to be right before it's written to the PC's clock.
+    if run("chronyc", "-n", "waitsync", "60", "0.5", "0", "10").returncode != 0:
+        print("No exact time yet. The PC's clock is left for the next start.")
+        return
+    run("timedatectl", "set-local-rtc", "1", check=True)
+    CLOCK_DONE.parent.mkdir(parents=True, exist_ok=True)
+    CLOCK_DONE.touch()
+    print("The PC's clock keeps local time now, like Windows")
+
+
+def name_our_disk():
+    """Files shows our disk under the name of its file system. This gives it a better one."""
+    with open("/etc/os-release", encoding="utf-8") as file:
+        name = re.search(r'^NAME="?([^"\n]+)', file.read(), re.M)[1]
+    source = run("findmnt", "--noheadings", "--output", "SOURCE", "/sysroot", check=True).stdout.split("[")[0].strip()
+    uuid = run("blkid", "--match-tag", "UUID", "--output", "value", source).stdout.strip()
+    if not re.fullmatch(r"[\w-]+", uuid):
+        return
+    RULE.parent.mkdir(parents=True, exist_ok=True)
+    RULE.write_text(f'SUBSYSTEM=="block", ENV{{ID_FS_UUID}}=="{uuid}", ENV{{UDISKS_NAME}}="This PC ({name})"\n', encoding="utf-8")
+    run("udevadm", "control", "--reload", check=True)
+    run("udevadm", "trigger", "--action=change", f"--name-match={source}", check=True)
+
+
+def setup():
+    found, locked = look(lsblk())
+    line = firmware_line(run("efibootmgr").stdout, [part["partuuid"] for _, part in found])
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(state(found, locked, line) + "\n", encoding="utf-8")
+    failed = False
+    # One that goes wrong doesn't hold up the others.
+    for step in (lambda: write_menu([] if locked else found), name_our_disk, lambda: set_clock(found)):
+        try:
+            step()
+        except (OSError, RuntimeError, TypeError, subprocess.CalledProcessError) as problem:
+            print(problem, file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+def start_next():
+    found, _locked = look(lsblk())
+    line = firmware_line(run("efibootmgr").stdout, [part["partuuid"] for _, part in found])
+    if not found or not line:
+        print("This PC's firmware has no line for Windows.", file=sys.stderr)
+        return 1
+    run("efibootmgr", "--bootnext", line, check=True)
+    run("systemctl", "reboot", check=True)
+    return 0
+
+
+def main(what):
+    if what == "setup":
+        return setup()
+    if what == "next":
+        return start_next()
+    if what == "status":
+        print(STATE.read_text(encoding="utf-8").strip() if STATE.exists() else "none")
+        return 0
+    if what == "drives":
+        print(json.dumps(drives(lsblk())))
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) == 2 else ""))

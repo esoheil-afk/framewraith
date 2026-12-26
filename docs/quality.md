@@ -9,7 +9,7 @@ Framewraith is run by one person. A team would split this work over several peop
 | Developer | The code is written with an AI assistant from Sam's decisions, and he is responsible for it. See [Using AI](../CONTRIBUTING.md#using-ai) |
 | Code checks | Automatic: [`tests/run.sh`](../tests/run.sh) before every build, CodeQL for security |
 | Build engineer | Automatic: [Build image](../.github/workflows/build.yml) every week, [Build installer ISO](../.github/workflows/build-iso.yml) for each version |
-| Tester, first pass | Automatic: every ISO is installed in a virtual machine, started, signed in to and checked, with pictures |
+| Tester, first pass | Automatic: every ISO is installed in a virtual machine, started, signed in to and checked, with pictures. Next to a second drive with a pretend Windows, which has to stay unchanged and still start |
 | Tester, second pass | Sam, by hand, with a test sheet for each version. Results are in the [test log](test-log.md), good and bad |
 | Watching what we depend on | Automatic: [Watch upstream](../.github/workflows/upstream.yml) every morning |
 | Early warning for updates | Automatic: [a rehearsal](../.github/workflows/rehearsal.yml) every Sunday, two days before the real build |

@@ -11,8 +11,10 @@ DNS=/etc/systemd/resolved.conf.d/90-switchkit-privacy.conf
 switch() { # on|off
     if systemctl start "switchkit-privacy-$1.service"; then
         echo "Privacy mode is $1."
-        [[ "$1" == on ]] && note="Look for the green shield near the clock." || note="The shield is gone from the taskbar."
-        notify-send -a Privacy -i switchkit-privacy "Privacy mode is $1" "$note" 2> /dev/null || true
+        "$(dirname "$0")/changed"
+        icon=switchkit-privacy note="Look for the green shield near the clock."
+        [[ "$1" == on ]] || { icon=switchkit-privacy-off; note="The shield is gone from the taskbar."; }
+        notify-send -a Privacy -i "$icon" "Privacy mode is $1" "$note" 2> /dev/null || true
     else
         notify-send -a Privacy -i dialog-warning "Privacy mode didn't change" "It is still $("$0" status)." 2> /dev/null || true
         exit 1

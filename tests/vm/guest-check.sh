@@ -38,6 +38,40 @@ nmcli networking
 echo "TEST press-lockdown"; sleep 40
 nmcli networking   # "disabled" means the shortcut works
 nmcli networking on
+# New in 0.7: Windows on the second drive
+lsblk -o NAME,SIZE,FSTYPE,PARTTYPENAME,MODEL
+journalctl -b -u switchkit-windows.service --no-pager
+grep -n 'grep -vi' /etc/grub.d/30_os-prober
+grep -c osprober /boot/grub2/grub.cfg
+/usr/libexec/switchkit/windows status   # "menu-only": no line in the firmware yet
+efibootmgr --create-only --disk /dev/sda --part 1 --label "Windows Boot Manager" --loader '\EFI\Microsoft\Boot\bootmgfw.efi'
+systemctl restart switchkit-windows.service; sleep 20
+/usr/libexec/switchkit/windows status   # "menu"
+/usr/libexec/switchkit/windows drives
+timedatectl show -p LocalRTC -p NTPSynchronized
+grep -A20 'Windows: begin' /boot/grub2/custom.cfg
+findmnt -no OPTIONS /boot
+# The firewall's switch
+for way in off on off-stay on; do
+    systemctl start "switchkit-firewall-$way.service"
+    echo "firewall after $way: $(/usr/libexec/switchkit/firewall status)"
+done
+# Files, and the logos of websites
+cat /run/udev/rules.d/99-switchkit-disk.rules
+udisksctl info -b "$(findmnt -no SOURCE /sysroot | cut -d[ -f1)" | grep -E 'HintName|MountPoints'
+ls -l /usr/share/switchkit/welcome/sites
+tester() { systemd-run --quiet --machine=tester@.host --user --collect "$@"; }
+tester switchkit addresses on
+tester /usr/libexec/switchkit/firewall open
+sleep 5; tester dolphin; sleep 25
+grep -B3 -A6 'fstab/overlay' /var/home/tester/.local/share/user-places.xbel
+ls -l /run/user/1000/switchkit-changed
+tester switchkit-welcome --page "Your PC"; sleep 25
+tester switchkit-welcome --page "Privacy & Security"; sleep 20
+tester switchkit-welcome --page Apps; sleep 20
+tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the internet back on?" "This PC is still off the network." "Turn it on" "Not yet"; sleep 18
+systemctl --machine=tester@.host --user --no-pager --plain list-units 'switchkit*'
+/usr/libexec/switchkit/firewall closed
 df -h / /boot /var/home
 flatpak list --columns=application,size
 ls -Z /var/lib/flatpak | head -3
@@ -47,4 +81,5 @@ ps -eo user,rss,pcpu,args --sort=-rss | grep -E "conky|yafti|plasmashell" | grep
 journalctl -b -p err --no-pager | tail -n 40
 set +x
 echo "TEST done"
-systemctl poweroff
+# Ends in the pretend Windows, which says so and turns the PC off.
+systemctl start switchkit-boot-windows.service

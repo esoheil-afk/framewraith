@@ -10,32 +10,39 @@ Sam said yes to this split on the evening of December 25. 0.7 is the one for his
 
 Windows and Framewraith on one PC:
 
-- [ ] Windows is found by itself at every start, on any drive in the PC, and gets its own line in the startup menu. When Windows is gone, so is the line. It stays there after updates
-- [ ] The startup menu shows for 10 seconds when there's a Windows to pick, in our green. Framewraith starts when nobody picks. Without Windows it stays hidden, as before
-- [ ] A "Restart into Windows" button on the Your PC page. It asks the PC's own firmware to start Windows once, so a drive locked with BitLocker opens normally
-- [ ] When a drive is locked with BitLocker, Windows stays out of the startup menu, because starting it from there makes it ask for the recovery key ([Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849), [Bazzite's issue](https://github.com/ublue-os/bazzite/issues/3591)). The card says why, and has the button in its place
-- [ ] The clock in Windows stays right after using Framewraith. Windows keeps local time in the PC's clock and Linux doesn't, so without this it's 5 hours off in New York
-- [ ] The installer says which drive has Windows on it, in the list of drives and before anything is erased, in one sentence: what is erased and what stays. The button that erases is orange, not green
-- [ ] A short guide: save the BitLocker key, back up, and which drive to pick
+- [x] Windows is found by itself at every start, on any drive in the PC, and gets its own line in the startup menu. When Windows is gone, so is the line. It stays there after updates
+- [x] The startup menu shows for 10 seconds when there's a Windows to pick, in our green. Framewraith starts when nobody picks. Without Windows it stays hidden, as before
+- [x] A "Restart into Windows" button on the Your PC page. It asks the PC's own firmware to start Windows once, so a drive locked with BitLocker opens normally
+- [x] When a drive is locked with BitLocker, Windows stays out of the startup menu, because starting it from there makes it ask for the recovery key ([Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849), [Bazzite's issue](https://github.com/ublue-os/bazzite/issues/3591)). The card says why, and has the button in its place
+- [x] The clock in Windows stays right after using Framewraith. Windows keeps local time in the PC's clock and Linux doesn't, so without this it's 5 hours off in New York
+- [x] The installer says which drive has Windows on it, in the list of drives and before anything is erased, in one sentence: what is erased and what stays. The button that erases is orange, not green
+- [x] A short guide: save the BitLocker key, back up, and which drive to pick. It's in [dual-boot.md](dual-boot.md), and in Help in a few words
 
 Protection:
 
-- [ ] An on/off switch for the firewall at the top of its card, with Public and Private under it. Turning it off asks "Until I restart" (already picked) or "Until I turn it back on". While it's off, the card and the side panel say so in yellow, "How protected am I?" lists it, and one click turns it back on with the same network as before
-- [ ] A message when a setting changed: the firewall both ways, privacy mode, Steam and the addresses. The side panel changes right away too
-- [ ] A firewall icon, our own brick wall, on the card and in its messages. Near the clock it shows in yellow only while the network is Private or the firewall is off
-- [ ] "Privacy mode is off" comes with a gray shield
-- [ ] Lockdown's questions in our own window with a big lock, also on the taskbar
+- [x] An on/off switch for the firewall at the top of its card, with Public and Private under it. Turning it off asks "Until I restart" (already picked) or "Until I turn it back on". While it's off, the card and the side panel say so in yellow, "How protected am I?" lists it, and one click turns it back on with the same network as before. Turning it off asks for the password, so no program can do it unseen
+- [x] A message when a setting changed: the firewall both ways, privacy mode, Steam and the addresses. The side panel changes right away too
+- [x] A firewall icon, our own brick wall, on the card and in its messages. Near the clock it shows in yellow only while the network is Private or the firewall is off
+- [x] "Privacy mode is off" comes with a gray shield
+- [x] Lockdown's questions in our own window with a big lock, also on the taskbar
 
 Desktop:
 
-- [ ] "Show my addresses" for the side panel, off by default: the local address, the VPN's address and the MAC. The address websites see is a second switch, because it asks a server, and it says which one
-- [ ] The websites' own logos on their cards, with a small globe in the corner. When one is missing, the card shows what it's for
-- [ ] Files: the line with the red bar is gone, and our disk is called "This PC (Framewraith)"
+- [x] "Show my addresses" for the side panel, off by default: the local address, the VPN's address and the MAC. The address websites see is a second switch, because it asks a server, and it says which one
+- [x] The websites' own logos on their cards, with a small globe in the corner. When one is missing, the card shows what it's for
+- [x] Files: the line with the red bar is gone, and our disk is called "This PC (Framewraith)"
 
 Installer:
 
-- [ ] "Opening..." moves the whole time, and the text stays bright
-- [ ] Minutes left starts from the usual time and moves to this PC's own speed as more is copied. The 0.6 install replayed: it said 13 with 6 to go
+- [x] "Opening..." moves the whole time, and the text stays bright
+- [x] Minutes left starts from the usual time and moves to this PC's own speed as more is copied. The 0.6 install replayed: it said 13 with 6 to go
+
+The build itself:
+
+- [x] The automatic test has a second drive with a pretend Windows. The install has to leave it unchanged to the last byte, and it has to start from the menu and from the button
+- [x] The Tracker puts lines nobody has checked on the last test sheet on the next one, for every version (Sam asked on December 25)
+
+**Found while writing it:** many PCs, and VMware, only wake the drive they start from, so the startup menu can't see Windows on another one ([Red Hat's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2189087)). Our line wakes the other drives first.
 
 **Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on.
 

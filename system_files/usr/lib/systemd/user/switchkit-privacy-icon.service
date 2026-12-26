@@ -4,4 +4,4 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
-ExecStart=/usr/libexec/switchkit/privacy-icon
+ExecStart=/usr/libexec/switchkit/tray-icon privacy

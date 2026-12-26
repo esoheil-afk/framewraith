@@ -89,7 +89,7 @@
     // The amount stands still then, and that must not count as a slow copy: 0.5
     // said "87 minutes left" two minutes before the end.
     function estimator(now) {
-        let phase = null, phaseAt = 0, fullAt = 0, slower = 0, samples = [];
+        let phase = null, phaseAt = 0, fullAt = 0, slower = 1, samples = [];
         return function (data) {
             if (data.phase !== phase) {
                 phase = data.phase;
@@ -111,12 +111,15 @@
             }
             if (phase === "waiting") return { rest: null, rate };
             if (phase === "copy" && rate > 0 && !fullAt) {
-                const seen = Math.max(0.3, data.total / rate / USUAL.copy);
-                // One slow moment only moves it a little.
-                slower = slower ? slower + (seen - slower) * 0.05 : seen;
+                // Every copy starts slowly, so begin with the usual time and trust this
+                // PC's own speed more as more is copied. 0.6 said 13 minutes with 6 to go.
+                const share = data.done / data.total;
+                const seen = Math.max(0.3, here / share / USUAL.copy);
+                // The further it is from usual, the sooner it counts.
+                slower = 1 + (seen - 1) * share ** Math.max(0.6, 2.4 - 0.6 * seen);
             }
             if (phase === "copy" && here < 35) return { rest: null, rate };
-            const pace = slower || 1;
+            const pace = slower;
             let rest;
             if (fullAt) rest = (phase === "copy" ? SAVING : 10) * pace - (now() - fullAt);
             else if (phase === "copy") rest = (USUAL.copy * (1 - data.done / data.total) + SAVING) * pace;
@@ -128,8 +131,92 @@
             return { rest, rate };
         };
     }
-    if (typeof module !== "undefined") { module.exports = estimator; return; }   // for the tests
+    // One plain sentence per drive: what is erased, and what stays. "plan" has the
+    // drives picked for the install, with the parts that get deleted or smaller.
+    function driveWords(all, plan) {
+        if (!Object.keys(plan).length) return [];
+        const out = [];
+        for (const drive of all) {
+            const theirs = drive.windows.concat(drive.locked);
+            const system = !!theirs.length, sure = !!drive.windows.length;
+            const lost = sure ? "Windows" : "a part locked with BitLocker, most likely Windows";
+            const kept = sure ? "Windows on it" : "The part locked with BitLocker";
+            if (!(drive.id in plan)) {
+                if (system) out.push(["stays", (sure ? "Windows on the " + drive.name : "The " + drive.name + ", locked with BitLocker,") + " stays as it is. Nothing on that drive changes."]);
+                continue;
+            }
+            const { gone, smaller } = plan[drive.id];
+            const left = drive.parts.filter(part => !gone.includes(part));
+            const hit = theirs.some(part => gone.includes(part));
+            if (!left.length) {
+                out.push([system ? "windows" : "erased", "Everything on the " + drive.name + " is erased" + (system ? ", and that includes " + lost + ". You can't undo this." : ".")]);
+            } else if (gone.length) {
+                out.push([hit ? "windows" : "erased", "Part of the " + drive.name + " is erased: " + gone.join(", ") + "." + (hit ? " That includes " + lost + ". You can't undo this." : system ? " " + kept + " stays." : " The rest stays.")]);
+            } else {
+                out.push(["stays", "Nothing on the " + drive.name + " is erased." + (system ? " " + kept + " stays, next to " + NAME + "." : "")]);
+            }
+            if (smaller.length) out.push(["erased", "These parts of the " + drive.name + " get smaller: " + smaller.join(", ") + "."]);
+        }
+        return out;
+    }
+    if (typeof module !== "undefined") { module.exports = { estimator, driveWords }; return; }   // for the tests
     const estimate = estimator(now);
+
+    // Which drive has Windows, and what happens to each one. Our own look at the
+    // drives comes from "switchkit-drives.json", what gets deleted from the
+    // installer's own list on the review page. Without both, it says nothing.
+    let drives = null, asked = 0;
+    function findDrives() {
+        if (drives || asked++ > 30) return;
+        fetch("switchkit-drives.json", { cache: "no-store" }).then(reply => reply.json())
+            .then(all => { drives = all; }).catch(() => { /* not there yet */ });
+    }
+
+    function markDrives() {
+        for (const drive of drives) {
+            const text = drive.windows.length ? "Windows is on this drive"
+                : drive.locked.length ? "Locked with BitLocker, most likely Windows" : "";
+            for (const start of ["anaconda-screen-method-disk-selection-menu-item-", "anaconda-screen-method-target-disk-"]) {
+                const row = el(start + drive.id);
+                if (row && text) row.setAttribute("data-sk-drive", text);
+            }
+        }
+    }
+
+    function reviewDrives() {
+        const place = el("anaconda-screen-review-target-storage");
+        let note = el("sk-drives");
+        if (!place) {
+            if (note) note.remove();
+            return;
+        }
+        const plan = {};
+        for (const drive of drives) {
+            const table = el("storage-review-table-" + drive.id);
+            if (!el("disk-" + drive.id) || !table) continue;
+            const marked = kind => [...table.querySelectorAll(".storage-review-table-column-action-" + kind)]
+                .map(cell => cell.closest("tr").getAttribute("data-device"));
+            plan[drive.id] = { gone: marked("destroy"), smaller: marked("resize") };
+        }
+        const lines = driveWords(drives, plan);
+        const text = JSON.stringify(lines);
+        if (note && note.dataset.text === text) return;
+        if (note) note.remove();
+        if (!lines.length) return;
+        note = document.createElement("div");
+        note.id = "sk-drives";
+        note.dataset.text = text;
+        note.setAttribute("role", "status");
+        for (const [kind, words] of lines) {
+            const line = document.createElement("p");
+            line.className = kind;
+            line.textContent = words;
+            note.appendChild(line);
+        }
+        // Right under the page's title, where it can't be missed.
+        const page = place.closest(".pf-v6-l-stack");
+        if (page) page.insertBefore(note, page.children[1] || null);
+    }
 
     function words(seconds) {
         if (seconds === null) return "Working out how long this takes";
@@ -220,6 +307,11 @@
     }
 
     async function tick() {
+        findDrives();
+        if (drives) {
+            markDrives();
+            reviewDrives();
+        }
         const good = document.querySelector(".anaconda-screen-progress-status-success");
         const over = document.querySelector(".anaconda-screen-progress-status-danger, #critical-error-bz-report-modal, .pf-v6-c-modal-box");
         const installing = document.querySelector("[class*=anaconda-screen-progress-status]");

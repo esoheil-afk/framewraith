@@ -12,6 +12,8 @@
   switchkit desktop clean    plain dark wallpaper, nothing else
   switchkit desktop map      world map wallpaper with the live info panel
   switchkit panel on|off     show or hide the info panel
+  switchkit addresses on|off show this PC's own addresses in the info panel
+  switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
 """
 import json
@@ -135,6 +137,40 @@ def set_use(use: str) -> None:
     desktop("command")
 
 
+def say(title: str, text: str = "") -> None:
+    """The small message at the bottom right."""
+    try:
+        subprocess.run(["notify-send", "-a", "Welcome", "-i", str(ART / "logo-f.svg"), title, text],
+                       check=False, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+
+
+def addresses_shown() -> str:
+    """What the info panel gets to show: nothing, "local" or "public"."""
+    if (STATE / "public-address").exists():
+        return "public"
+    return "local" if (STATE / "addresses").exists() else ""
+
+
+def addresses(which: str, choice: str) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    if choice == "on":
+        (STATE / which).touch()
+    else:
+        (STATE / which).unlink(missing_ok=True)
+    name = "This PC's addresses" if which == "addresses" else "The address websites see"
+    if choice == "off":
+        text = "They're out of the side panel." if which == "addresses" else "It's no longer asked for."
+    elif panel_wanted():
+        text = "Look at the bottom of Network in the side panel."
+    else:
+        text = "The side panel is hidden. Pick Command Center on the Appearance page to see it."
+    if panel_wanted():
+        panel_start()
+    say(f"{name}: {choice}", text)
+
+
 def panel_wanted() -> bool:
     return not (STATE / "panel-off").exists()
 
@@ -150,7 +186,7 @@ def panel_start() -> None:
     subprocess.run(
         ["systemd-run", "--user", "--quiet", "--collect", "--unit=switchkit-panel",
          "--property=MemoryMax=200M", "--property=CPUQuota=10%", "--property=Nice=15",
-         f"--setenv=SWITCHKIT_USE={used_for()}",
+         f"--setenv=SWITCHKIT_USE={used_for()}", f"--setenv=SWITCHKIT_ADDRESSES={addresses_shown()}",
          "conky", "-c", PANEL_CONF], check=True)
 
 
@@ -171,11 +207,13 @@ def steam(choice: str) -> None:
     entry = CONFIG / "autostart/steam.desktop"
     if choice == "off":
         entry.unlink(missing_ok=True)
+        say("Steam starts when you open it")
         return
     entry.parent.mkdir(parents=True, exist_ok=True)
     # -silent: it signs in and waits in the tray, without opening a window.
     entry.write_text("[Desktop Entry]\nType=Application\nName=Steam\nIcon=steam\n"
                      "Exec=steam -silent\nTerminal=false\n", encoding="utf-8")
+    say("Steam starts with the PC", "It signs in and waits near the clock.")
 
 
 def desktop(choice: str) -> None:
@@ -192,6 +230,9 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])
+        return 0
+    if len(argv) == 2 and argv[0] in ("addresses", "public-address") and argv[1] in ("on", "off"):
+        addresses(argv[0], argv[1])
         return 0
     if len(argv) == 2 and argv[0] == "use" and argv[1] in USES:
         set_use(argv[1])

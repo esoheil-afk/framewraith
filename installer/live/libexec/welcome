@@ -22,6 +22,8 @@ button.main { background: #2fe39b; color: #06140e; }
 button.main:hover { background: #6df0ba; }
 button.quiet { background: transparent; color: #8fa1ab; font-weight: 400; font-size: 14px; padding: 6px; }
 button.quiet:hover { color: #eef3f5; }
+progressbar trough { background: #1c2a30; border: 0; border-radius: 4px; min-height: 8px; }
+progressbar progress { background: #2fe39b; border: 0; border-radius: 4px; min-height: 8px; }
 """
 LOGO = os.environ.get("SWITCHKIT_LOGO", "/usr/share/switchkit/art/logo-f.svg")
 
@@ -81,13 +83,23 @@ def preload():
 
 
 class First(Adw.Application):
-    def wait_for_installer(self, button, box, note):
+    def wait_for_installer(self, button, others, bar, note):
         """Without this, nothing shows for most of a minute and it looks broken."""
         # Keep the button's text short: a long one makes the whole window wider.
         button.set_label("Opening...")
         note.set_label("Opening the installer. This can take a minute. Your disk hasn't been touched.")
-        box.set_sensitive(False)
+        # Only the buttons stop working. The words stay bright, and something moves
+        # the whole time, so it doesn't look frozen.
+        for one in others:
+            one.set_sensitive(False)
+        bar.set_opacity(1)
+        bar.set_pulse_step(.04)
         self.waited = 0
+
+        def move():
+            bar.pulse()
+            return True
+        GLib.timeout_add(50, move)
 
         def look():
             self.waited += 1
@@ -120,6 +132,10 @@ class First(Adw.Application):
         box.append(label("Installing lets you choose the disk, and you confirm before anything is erased. "
                          "Games and speed are better once it's installed.", "text"))
 
+        # Takes up its room from the start, so the window never changes its size.
+        bar = Gtk.ProgressBar(opacity=0)
+        others = []
+
         def button(text, css, command):
             out = Gtk.Button(label=text)
             if css:
@@ -129,10 +145,11 @@ class First(Adw.Application):
                 if command:
                     subprocess.Popen(command, start_new_session=True)
                 if command == ["liveinst"]:
-                    self.wait_for_installer(out, box, note)
+                    self.wait_for_installer(out, others, bar, note)
                 else:
                     self.quit()
             out.connect("clicked", clicked)
+            others.append(out)
             return out
 
         row = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
@@ -140,6 +157,7 @@ class First(Adw.Application):
         row.append(install)
         row.append(button("Try it first", None, None))
         box.append(row)
+        box.append(bar)
         box.append(clock_row())
         box.append(button("Repair the startup menu of an installed system", "quiet", ["/usr/bin/bootloader_restore"]))
         window.set_child(box)

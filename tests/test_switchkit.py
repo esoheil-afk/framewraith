@@ -11,6 +11,7 @@ import tempfile
 import types
 import unittest
 import unittest.mock
+import xml.dom.minidom
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
@@ -99,8 +100,7 @@ class Portal(unittest.TestCase):
 
     def test_portal_only_calls_recipes_that_exist(self):
         recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text()
-        # Bazzite's own command. build.sh checks that it is still there.
-        for name in set(re.findall(r"ujust ([a-z-]+)", self.ours)) - {"regenerate-grub"}:
+        for name in set(re.findall(r"ujust ([a-z-]+)", self.ours)):
             self.assertRegex(recipes, rf"(?m)^{name}\b")
 
 
@@ -173,7 +173,7 @@ class BootScreen(unittest.TestCase):
 class MinutesLeft(unittest.TestCase):
     """The 0.5 install on Sam's laptop said "87 minutes left" two minutes before the end."""
     def test_stays_close_even_while_everything_is_saved(self):
-        code = """let t = 0; const say = require(process.argv[1])(() => t), G = 13e9, end = 463, off = [];
+        code = """let t = 0; const say = require(process.argv[1]).estimator(() => t), G = 13e9, end = 463, off = [];
             const at = s => s < 11 ? {phase: "waiting"} : s < 232 ? {phase: "copy", total: G, done: Math.min(G, G * (s - 11) / 160)} :
                 s < 334 ? {phase: "deploy"} : s < 341 ? {phase: "setup"} :
                 s < 418 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 1e8 * (s - 341))} : {phase: "finish"};
@@ -181,6 +181,178 @@ class MinutesLeft(unittest.TestCase):
             console.log(Math.max(...off));"""
         worst = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True)
         self.assertLess(float(worst.stdout), 60)
+
+
+    def test_the_start_is_not_twice_too_high(self):
+        """The 0.6 install on the same laptop: slow at first, then faster. And a PC three times as slow."""
+        code = """const { estimator } = require(process.argv[1]), G = 13e9;
+            const points = [[0, 0], [37, 1.6e9], [59, 2.9e9], [165, G], [191, G]];
+            const copied = s => { const i = points.findIndex(p => p[0] > s); if (i < 0) return G;
+                const [a, b] = [points[i - 1], points[i]]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
+            for (const slow of [1, 3]) { let t = 0; const say = estimator(() => t), end = 411 * slow, off = [];
+                const at = s => s < 11 ? {phase: "waiting"} : s < 202 ? {phase: "copy", total: G, done: copied(s - 11)} :
+                    s < 283 ? {phase: "deploy"} : s < 289 ? {phase: "setup"} :
+                    s < 354 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 6e9 * (s - 289) / 60)} : {phase: "finish"};
+                for (; t < end; t++) { const rest = say(at(t / slow)).rest; if (rest !== null) off.push([Math.abs(rest - (end - t)) / slow, t]); }
+                console.log(Math.max(...off.map(o => o[0]))); }"""
+        out = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True).stdout.split()
+        self.assertLess(float(out[0]), 75)
+        self.assertLess(float(out[1]), 200)
+
+
+class WhichDrive(unittest.TestCase):
+    """The installer's sentence about each drive. A wrong one could cost someone their Windows."""
+    WINDOWS = {"id": "nvme0n1", "name": "2 TB WD", "parts": ["nvme0n1p1", "nvme0n1p2", "nvme0n1p3"], "windows": ["nvme0n1p1", "nvme0n1p3"], "locked": []}
+    EMPTY = {"id": "nvme1n1", "name": "1 TB Samsung", "parts": [], "windows": [], "locked": []}
+    LOCKED = {"id": "sda", "name": "500 GB Drive", "parts": ["sda1"], "windows": [], "locked": ["sda1"]}
+
+    def say(self, drives, plan):
+        code = "console.log(JSON.stringify(require(process.argv[1]).driveWords(JSON.parse(process.argv[2]), JSON.parse(process.argv[3]))))"
+        return json.loads(subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js"), json.dumps(drives), json.dumps(plan)],
+                                         check=True, capture_output=True, text=True).stdout)
+
+    def test_the_other_drive_keeps_windows(self):
+        self.assertEqual(self.say([self.WINDOWS, self.EMPTY], {"nvme1n1": {"gone": [], "smaller": []}}),
+                         [["stays", "Windows on the 2 TB WD stays as it is. Nothing on that drive changes."],
+                          ["erased", "Everything on the 1 TB Samsung is erased."]])
+
+    def test_says_it_loudly_when_windows_goes(self):
+        gone = {"nvme0n1": {"gone": self.WINDOWS["parts"], "smaller": []}}
+        self.assertEqual(self.say([self.WINDOWS], gone), [["windows", "Everything on the 2 TB WD is erased, and that includes Windows. You can't undo this."]])
+        some = self.say([self.WINDOWS], {"nvme0n1": {"gone": ["nvme0n1p3"], "smaller": []}})
+        self.assertEqual(some[0][0], "windows")
+        locked = self.say([self.LOCKED], {"sda": {"gone": ["sda1"], "smaller": []}})
+        self.assertEqual(locked[0][0], "windows")
+        self.assertIn("most likely Windows", locked[0][1])
+
+    def test_next_to_windows_and_nothing_known(self):
+        beside = self.say([self.WINDOWS], {"nvme0n1": {"gone": [], "smaller": ["nvme0n1p3"]}})
+        self.assertEqual([kind for kind, _ in beside], ["stays", "erased"])
+        self.assertEqual(self.say([self.WINDOWS], {}), [])
+
+
+class Windows(unittest.TestCase):
+    """Windows on the same PC."""
+    tool = load("windows_tool", SYS / "usr/libexec/switchkit/windows")
+    E = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+
+    def disk(self, name, *parts, **more):
+        kids = [{"name": f"{name}p{n}", "path": f"/dev/{name}p{n}", "type": "part", "fstype": f, "parttype": self.E if f == "vfat" else "x",
+                 "uuid": f"{name.upper()}-{n}", "partuuid": f"part-{name}-{n}"} for n, f in enumerate(parts, 1)]
+        return {"name": name, "type": "disk", "size": 1000204886016, "model": "Samsung SSD 980 1TB", "rm": False, "tran": "nvme", "children": kids, **more}
+
+    @staticmethod
+    def has(*names):
+        return lambda part, _file: part["name"] in names
+
+    def test_names_people_recognize(self):
+        two = self.tool.drives([self.disk("nvme0n1", "vfat", "ntfs"), self.disk("nvme1n1")], self.has("nvme0n1p1"))
+        self.assertEqual([d["name"] for d in two], ["1 TB Samsung SSD 980 (nvme0n1)", "1 TB Samsung SSD 980 (nvme1n1)"])
+        self.assertEqual([d["windows"] for d in two], [["nvme0n1p1"], []])
+        self.assertEqual(self.tool.size(85899345920), "86 GB")
+        self.assertEqual(self.tool.size(2000398934016), "2 TB")
+
+    def test_states(self):
+        see = self.has("nvme0n1p1")
+        open_one, locked = self.disk("nvme0n1", "vfat", "ntfs"), self.disk("nvme0n1", "vfat", "BitLocker")
+        stick = self.disk("sdb", "vfat", "BitLocker", tran="usb")
+        for tree, line, expected in ([[open_one], "0001", "menu"], [[open_one], None, "menu-only"], [[locked], "0001", "locked"],
+                                     [[locked], None, "locked-only"], [[self.disk("nvme1n1", "vfat", "btrfs")], "0001", "none"],
+                                     [[open_one, stick], "0001", "menu"], [[self.disk("nvme1n1", "BitLocker")], None, "none"]):
+            self.assertEqual(self.tool.state(*self.tool.look(tree, see), line), expected)
+
+    def test_firmware_line(self):
+        text = ("BootCurrent: 0001\nBootOrder: 0001,0000,0003\nBoot0000* Windows Boot Manager\tHD(1,GPT,AAAA-1,0x800,0x32000)/\\EFI\\Microsoft\\Boot\\bootmgfw.efi\n"
+                "Boot0001* Framewraith\tHD(1,GPT,BBBB,0x800)/\\EFI\\fedora\\shimx64.efi\nBoot0003* Windows Boot Manager\tHD(1,GPT,part-nvme0n1-1,0x800)\n")
+        self.assertEqual(self.tool.firmware_line(text, ["PART-nvme0n1-1"]), "0003")
+        self.assertEqual(self.tool.firmware_line(text, []), "0000")
+        self.assertIsNone(self.tool.firmware_line("Boot0001* Framewraith\n", []))
+
+    def test_menu_keeps_what_was_there_and_comes_off_again(self):
+        before = "function load_video {\n  insmod all_video\n}\n"
+        found, _ = self.tool.look([self.disk("nvme0n1", "vfat", "ntfs")], self.has("nvme0n1p1"))
+        once = self.tool.menu(before, found)
+        self.assertTrue(once.startswith(before))
+        self.assertIn("search --no-floppy --fs-uuid --set=root NVME0N1-1", once)
+        self.assertIn("menuentry 'Start Windows' ", once)
+        self.assertEqual(self.tool.menu(once, found), once)
+        self.assertEqual(self.tool.menu(once, []), before)
+        if shutil.which("grub-script-check"):
+            subprocess.run(["grub-script-check"], input=once, text=True, check=True)
+
+
+class Drives(unittest.TestCase):
+    """The read-only system leaves the list of drives in Files."""
+    def test_hidden_once_and_never_again(self):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window2", SYS / "usr/bin/switchkit-welcome")
+        ours = SYS / "etc/skel/.local/share/user-places.xbel"
+        old = ours.read_text().replace("    <IsHidden>true</IsHidden>\n", "")
+        for start in (None, old, old.replace("fstab/overlay/", "something-else")):
+            with tempfile.TemporaryDirectory() as temp:
+                window.CONFIG, places = Path(temp, "config"), Path(temp, "share/user-places.xbel")
+                if start:
+                    places.parent.mkdir()
+                    places.write_text(start)
+                window.hide_system_drive(ours, places)
+                text = places.read_text()
+                xml.dom.minidom.parseString(text)
+                self.assertRegex(text, r"fstab/overlay/</UDI>\s*(<isSystemItem>true</isSystemItem>\s*)?<IsHidden>true")
+                places.write_text("mine")
+                window.hide_system_drive(ours, places)
+                self.assertEqual(places.read_text(), "mine")
+
+
+class Addresses(unittest.TestCase):
+    info = load("info2", SYS / "usr/bin/switchkit-info")
+
+    def test_card_and_vpn_but_no_bridges(self):
+        def link(name, address, kind=None, flags=()):
+            return {"ifname": name, "address": "aa:bb", "flags": list(flags), "linkinfo": {"info_kind": kind} if kind else {},
+                    "addr_info": [{"family": "inet", "local": address, "scope": "global"}]}
+        rows = self.info.own_addresses([link("lo", "127.0.0.1"), link("proton0", "10.2.0.2", "wireguard"), link("virbr0", "192.168.122.1", "bridge"),
+                                        link("enp1s0", "192.168.1.5"), link("docker0", "172.17.0.1", "bridge")], {"enp1s0"})
+        self.assertEqual(rows, [("This PC", "192.168.1.5"), ("MAC", "aa:bb"), ("VPN", "10.2.0.2")])
+
+    def test_websites_address_is_asked_only_when_something_changed(self):
+        asked = []
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(self.info, "run", lambda *a: asked.append(a) or "203.0.113.9\n"):
+            home, vpn = [("This PC", "192.168.1.5")], [("This PC", "192.168.1.5"), ("VPN", "10.2.0.2")]
+            for rows, now in ((home, 0), (home, 300), (vpn, 310), (vpn, 320), (vpn, 1000)):
+                self.assertEqual(self.info.public_address(rows, now, temp), "203.0.113.9")
+        self.assertEqual(len(asked), 3)
+
+    def test_off_unless_someone_turns_it_on(self):
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)):
+            self.assertEqual(switchkit.addresses_shown(), "")
+        self.assertIn("os.getenv('SWITCHKIT_ADDRESSES')", (SYS / "usr/share/switchkit/panel/panel.conf").read_text())
+
+
+class FirewallScript(unittest.TestCase):
+    def status(self, active, zone="", masked=False):
+        text = (SYS / "usr/libexec/switchkit/firewall").read_text()
+        with tempfile.TemporaryDirectory() as temp:
+            mask = Path(temp, "mask")
+            if masked:
+                mask.symlink_to("/dev/null")
+            Path(temp, "firewall").write_text(text.replace("/etc/systemd/system/firewalld.service", str(mask)))
+            for name, code in {"systemctl": f"exit {0 if active else 3}", "firewall-cmd": f"echo {zone}"}.items():
+                Path(temp, name).write_text(f"#!/usr/bin/env bash\n{code}\n")
+                Path(temp, name).chmod(0o755)
+            return subprocess.run(["bash", f"{temp}/firewall", "status"], capture_output=True, text=True,
+                                  env={"PATH": f"{temp}:{os.environ['PATH']}"}).stdout.strip()
+
+    def test_every_answer(self):
+        self.assertEqual([self.status(True, "switchkit"), self.status(True, "FedoraWorkstation"), self.status(True, "home"),
+                          self.status(False), self.status(False, masked=True)], ["closed", "open", "other", "off", "off-stay"])
+
+    def test_the_card_knows_every_answer(self):
+        page = next(p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] if p["name"] == "Privacy & Security")
+        card = next(c for c in page["cards"] if "switch" in c)
+        self.assertEqual(set(card["switch"]["off"]), set(card["texts"]))
+        states = next(c for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] for c in cards(p) if "states" in c)["states"]
+        self.assertEqual(set(states), {"none", "menu", "menu-only", "locked", "locked-only"})
 
 
 class Steam(unittest.TestCase):
@@ -245,11 +417,16 @@ class VmClipboard(unittest.TestCase):
 
 
 class WelcomeWindow(unittest.TestCase):
-    def test_tools_show_under_our_name(self):
+    @staticmethod
+    def fake():
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
         fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None,
                                                 Gtk=types.SimpleNamespace(Grid=object))
+        return fake
+
+    def test_tools_show_under_our_name(self):
+        fake = self.fake()
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
             window = load("window", SYS / "usr/bin/switchkit-welcome")
         found = window.tool_pages("Testo", """
@@ -304,7 +481,7 @@ screens:
         for file, page in (("usr/share/applications/switchkit-apps.desktop", "Apps"),
                            ("usr/share/applications/switchkit-help.desktop", "Help"),
                            ("usr/share/switchkit/portal/switching.yml", "Apps"),
-                           ("usr/libexec/switchkit/privacy-icon", "Privacy & Security")):
+                           ("usr/libexec/switchkit/tray-icon", "Privacy & Security")):
             text = (SYS / file).read_text()
             self.assertTrue(f"--page {page}" in text or f'"--page", "{page}"' in text, file)
             self.assertIn(page, pages)
@@ -323,7 +500,7 @@ screens:
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb\ncheck-anticheat"
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nopenrgb\ncheck-anticheat"
         everything = json.loads((share / "pages.json").read_text())
         for page in everything["pages"] + [{"cards": c} for c in everything["extra"].values()]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
@@ -331,6 +508,8 @@ screens:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
                 self.assertIn(item["run"].split()[2], switchkit.USES + switchkit.DESKTOPS + tuple(switchkit.BUTTONS))
             for item in tiles + cards(page):
+                if "icon" in item:
+                    self.assertTrue((share / f"icons/{item['icon']}.svg").exists(), item["icon"])
                 if "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
                                     f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
@@ -346,6 +525,12 @@ screens:
                 elif "choices" in item:
                     for command in [item["status"], *(one["run"] for one in item["choices"])]:
                         self.assertTrue((SYS / command.split()[0].lstrip("/")).exists(), command)
+                    if "switch" in item:
+                        for command in [item["switch"]["on"], *(one["run"] for one in item["switch"]["answers"])]:
+                            self.assertIn(command.split()[1], ("on", "off", "off-stay"))
+                elif "states" in item:
+                    self.assertTrue((SYS / item["status"].split()[0].lstrip("/")).exists(), item["status"])
+                    self.assertTrue((SYS / "usr/lib/systemd/system" / item["run"].split()[-1]).exists(), item["run"])
                 elif "check" in item:
                     self.assertTrue((SYS / item["check"].split()[0].lstrip("/")).exists(), item["check"])
                 elif item.get("button") != "":

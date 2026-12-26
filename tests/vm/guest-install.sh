@@ -11,6 +11,7 @@ journalctl -b -u switchkit-guess-zone.service --no-pager | tail -n 5
 source /switchkit-payload/info
 cat /switchkit-payload/info
 progress=/usr/share/cockpit/anaconda-webui/switchkit-progress.json
+echo "TEST drives $(cat /usr/share/cockpit/anaconda-webui/switchkit-drives.json)"
 
 cat /usr/share/anaconda/interactive-defaults.ks - > /tmp/test.ks <<'KS'
 lang en_US.UTF-8

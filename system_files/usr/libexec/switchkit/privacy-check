@@ -18,7 +18,8 @@ fi
 case "$(/usr/libexec/switchkit/firewall status)" in
     closed) good "The firewall is on, and closed to other PCs." ;;
     open) look "The firewall is set to Private network, so other PCs can connect to this one." "Fine at home. Pick Public network in Privacy & Security before you use Wi-Fi somewhere else." ;;
-    off) look "The firewall is off." "It should always be on. Restart the PC. If it is still off, go back to the version before on the Updates page." ;;
+    off) look "The firewall is off, until the next restart." "Other PCs on your network can reach this one. Turn it back on in Privacy & Security." ;;
+    off-stay) look "The firewall is off, and stays off." "Other PCs on your network can reach this one. Turn it back on in Privacy & Security." ;;
     *) good "The firewall is on, with your own settings." ;;
 esac
 

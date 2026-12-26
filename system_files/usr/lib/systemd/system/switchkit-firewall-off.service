@@ -1,0 +1,7 @@
+[Unit]
+Description=Turn the firewall off until the next restart
+
+[Service]
+Type=oneshot
+# Only stopping it isn't enough: another program could wake it up again.
+ExecStart=/usr/bin/systemctl mask --runtime --now firewalld.service

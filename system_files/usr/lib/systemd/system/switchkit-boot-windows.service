@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart into Windows, once
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/windows next

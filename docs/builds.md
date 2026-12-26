@@ -25,7 +25,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.4 | 12/24/2026 | [`5f3f52b`](https://github.com/esoheil-afk/framewraith/tree/5f3f52b1d6e969e6a991037917af4f70baf8c4f2) | No | Passed the automatic test. Installs in 5 minutes 50 seconds in VMware on Sam's laptop, with the clock right all the way. Sam is still testing the installed system. Updates from 0.3 and goes back. Known bugs: an updated PC loses its old wallpaper and doesn't get the Welcome icon, the privacy shield is blank, and Update Now on the Manage page mentions Bazzite Updater. Lockdown's shortcut changed after this build. A first try ([`40b06c5`](https://github.com/esoheil-afk/framewraith/tree/40b06c5c094577a8348700968c2d312489527938)) passed the automatic test, but still said 0.3 in its name and on its screen, so it was replaced. The next try stopped because Fedora's server didn't answer. A third was stopped on purpose to add the Help page. The fourth was stopped by our own no-AI check, because "claude" was a search word in the start menu |
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
 | 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. Sam tested it in VMware the same day: most of it works, and what didn't is in the [test log](test-log.md) and on the list for 0.7 |
-| 0.7 | 12/2026 | `next` | No | Being written since the evening of December 25. Dual boot with Windows, the firewall switch, and the fixes from the 0.6 test |
+| 0.7 | 12/25/2026 | `next` | No | Being built. Dual boot with Windows, the firewall switch, and the fixes from the 0.6 test |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -82,6 +82,11 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 
 - **New:** one pulsing logo while starting, the name on the black screen, a time-left estimate that holds, Secure Boot steps, a firewall like Windows, the protection check as a window, Uninstall on the cards, real app icons, tools out of Apps, desktop icons down the side, and shortcuts where KDE looks for them.
 - **Left out on purpose:** dual boot, copy and paste with VMware, the new start menu. They're in [the list for 0.7](next-build.md).
+
+### 0.7
+
+- **New:** Windows found by itself and put in the startup menu, a button that restarts into it, a safe way for drives locked with BitLocker, an installer that says which drive has Windows and what gets erased, an on/off switch for the firewall with its own icon, messages when a setting changes, Lockdown's own window, addresses in the side panel as a choice, logos for websites, a tidier list of drives, and a better guess of the minutes left.
+- **Found before the build:** the startup menu can't see a second drive on many PCs. The pretend Windows in our own test showed it.
 
 ## Checksums
 

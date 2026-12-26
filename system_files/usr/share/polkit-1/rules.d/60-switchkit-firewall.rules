@@ -4,3 +4,11 @@ polkit.addRule(function (action, subject) {
         !subject.isInGroup("wheel"))
         return polkit.Result.AUTH_ADMIN;
 });
+// Turning it back on doesn't need a password, for the PC's own administrator,
+// sitting at the PC. Turning it off does.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && action.lookup("verb") == "start" &&
+        action.lookup("unit") == "switchkit-firewall-on.service" &&
+        subject.local && subject.active && subject.isInGroup("wheel"))
+        return polkit.Result.YES;
+});

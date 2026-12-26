@@ -217,14 +217,16 @@
        "text": "Microsoft has no Teams app for Linux, so this is the web version.",
        "button": "Open",
        "run": "xdg-open https://teams.microsoft.com",
-       "icon": "globe"
+       "icon": "chat",
+       "site": "teams.microsoft.com"
       },
       {
        "title": "WhatsApp",
        "text": "The web version, linked to your phone.",
        "button": "Open",
        "run": "xdg-open https://web.whatsapp.com",
-       "icon": "globe"
+       "icon": "chat",
+       "site": "web.whatsapp.com"
       }
      ],
      "grid": true
@@ -243,7 +245,8 @@
        "text": "Free for all your passwords and devices, with an account. Opens Proton's page, where you add it to your browser.",
        "button": "Open",
        "run": "xdg-open https://proton.me/pass/download",
-       "icon": "key"
+       "icon": "key",
+       "site": "proton.me"
       },
       {
        "title": "KeePassXC",
@@ -291,21 +294,24 @@
        "text": "Opens in your browser.",
        "button": "Open",
        "run": "xdg-open https://www.youtube.com",
-       "icon": "globe"
+       "icon": "play",
+       "site": "www.youtube.com"
       },
       {
        "title": "YouTube Music",
        "text": "Opens in your browser.",
        "button": "Open",
        "run": "xdg-open https://music.youtube.com",
-       "icon": "globe"
+       "icon": "music",
+       "site": "music.youtube.com"
       },
       {
        "title": "Amazon Music",
        "text": "Opens in your browser.",
        "button": "Open",
        "run": "xdg-open https://music.amazon.com",
-       "icon": "globe"
+       "icon": "music",
+       "site": "music.amazon.com"
       }
      ],
      "grid": true
@@ -330,7 +336,8 @@
        "text": "The web version, to connect to another PC.",
        "button": "Open",
        "run": "xdg-open https://web.teamviewer.com",
-       "icon": "globe"
+       "icon": "pc",
+       "site": "www.teamviewer.com"
       }
      ],
      "grid": true
@@ -486,10 +493,11 @@
     {
      "title": "Firewall is on",
      "text": "It doesn't limit what you play or open. Tell it which kind of network you're on.",
-     "icon": "shield",
+     "icon": "wall",
      "status": "/usr/libexec/switchkit/firewall status",
      "titles": {
-      "off": "Firewall is off"
+      "off": "Firewall is off",
+      "off-stay": "Firewall is off"
      },
      "choices": [
       {
@@ -504,7 +512,31 @@
        "text": "Others on your home network can connect, to join a game you host. Not for Wi-Fi somewhere else.",
        "run": "/usr/libexec/switchkit/firewall open"
       }
-     ]
+     ],
+     "texts": {
+      "off": "Other PCs on your network can reach this one. It comes back on with the next restart.",
+      "off-stay": "Other PCs on your network can reach this one. It stays off until you turn it back on."
+     },
+     "switch": {
+      "off": [
+       "off",
+       "off-stay"
+      ],
+      "on": "/usr/libexec/switchkit/firewall on",
+      "question": "Turn the firewall off?",
+      "text": "Other PCs on your network can then reach this one. You rarely need this: for a game you host, Private network is enough. It asks for your password.",
+      "button": "Turn off",
+      "answers": [
+       {
+        "label": "Until I restart",
+        "run": "/usr/libexec/switchkit/firewall off"
+       },
+       {
+        "label": "Until I turn it back on",
+        "run": "/usr/libexec/switchkit/firewall off-stay"
+       }
+      ]
+     }
     }
    ],
    "groups": [
@@ -517,6 +549,20 @@
        "install": "vpn",
        "icon": "globe",
        "app_name": "Proton VPN"
+      },
+      {
+       "title": "Show my addresses",
+       "text": "Puts this PC's address, its MAC and the VPN's address in the side panel, so you see them change when a VPN connects. Off by default, so a picture of your screen never shows them.",
+       "toggle": "switchkit addresses",
+       "state": "switchkit/addresses",
+       "icon": "eye"
+      },
+      {
+       "title": "Show the address websites see",
+       "text": "The one a VPN hides. Only an outside server can tell, so this asks icanhazip.com, which Cloudflare runs: when an address on this PC changes, and every 10 minutes.",
+       "toggle": "switchkit public-address",
+       "state": "switchkit/public-address",
+       "icon": "globe"
       },
       {
        "title": "Block ads and trackers",
@@ -562,11 +608,35 @@
      "app_name": "Pika Backup"
     },
     {
-     "title": "Keep Windows too",
-     "text": "Adds Windows to the startup menu, if it is still on this PC.",
-     "button": "Add Windows",
-     "run": "/usr/libexec/switchkit/install-window ujust regenerate-grub",
-     "icon": "windows"
+     "title": "Windows on this PC",
+     "text": "Looking for Windows on your drives.",
+     "icon": "windows",
+     "status": "/usr/libexec/switchkit/windows status",
+     "states": {
+      "none": {
+       "text": "No Windows found on the drives in this PC. If you add one, it shows up here and in the startup menu after a restart."
+      },
+      "menu": {
+       "text": "Found, and it's in the startup menu when this PC starts. Or go there right now.",
+       "button": "Restart into Windows"
+      },
+      "menu-only": {
+       "text": "Found, and it's in the startup menu when this PC starts."
+      },
+      "locked": {
+       "text": "Found, and its drive is locked with BitLocker. It isn't in the startup menu, because Windows would ask for your recovery key if you start it from there. This button starts it the normal way.",
+       "button": "Restart into Windows"
+      },
+      "locked-only": {
+       "text": "Found, and its drive is locked with BitLocker. Start it from your PC's own startup list: press F8, F11 or F12 right after turning the PC on. The key depends on the PC."
+      }
+     },
+     "confirm": {
+      "question": "Restart into Windows?",
+      "text": "Save your work first. The start after that is Framewraith again.",
+      "button": "Restart"
+     },
+     "run": "systemctl start switchkit-boot-windows.service"
     },
     {
      "title": "How fast is my drive?",
@@ -775,6 +845,34 @@
      "title": "Find a command",
      "text": "Open Ask for a Command from the start menu and type what you want in plain words.",
      "icon": "apps",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Start Windows",
+     "text": "Pick it in the startup menu when the PC turns on, or open Your PC here and click Restart into Windows.",
+     "icon": "windows",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Put Windows and this system on one PC",
+     "text": "Two drives are safest. In Windows, save your BitLocker recovery key and back up your files first. In the installer, pick the drive without Windows: each drive says what's on it.",
+     "icon": "windows",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Where is my C: drive?",
+     "text": "Windows gives drives letters, this system doesn't. Your own files are under Home in Files. A drive with Windows on it shows up there too.",
+     "icon": "pc",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Host a game for others at home",
+     "text": "On the Privacy & Security page, set the firewall to Private network. Set it back to Public when you're done.",
+     "icon": "wall",
      "button": "",
      "run": ""
     }

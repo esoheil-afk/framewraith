@@ -1,0 +1,8 @@
+[Unit]
+Description=Turn the firewall back on
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl unmask --runtime firewalld.service
+ExecStart=/usr/bin/systemctl unmask firewalld.service
+ExecStart=/usr/bin/systemctl enable --now firewalld.service

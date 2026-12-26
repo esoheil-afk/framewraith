@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Text blocks for the desktop info panel. Offline: nothing here contacts a server.
+"""Text blocks for the desktop info panel. Offline: nothing here contacts a server,
+except "alladdresses", which only runs after someone turned it on.
 
   switchkit-info title | version | cpuname | heat | gpuname | gpustat | gpuheat | gpuload | protection
+  switchkit-info addresses | alladdresses
   switchkit-info name | system | cpu | temp | gpu | gputemp | net | disks
 """
 import json
@@ -9,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 CPUS = Path(os.environ.get("SWITCHKIT_CPUS", "/usr/share/switchkit/panel/cpus.json"))
@@ -153,6 +156,70 @@ def net():
     return out or ["No network card found"]
 
 
+def own_addresses(links, wired):
+    """This PC's address and hardware address, and the VPN's address, from what "ip"
+    says. "wired" are the names of real network cards. Bridges and containers have
+    addresses too, but nobody asked about those."""
+    rows = []
+    for link in links:
+        name = link.get("ifname", "")
+        kind = link.get("linkinfo", {}).get("info_kind", "")
+        found = [a["local"] for family in ("inet", "inet6") for a in link.get("addr_info", [])
+                 if a.get("family") == family and a.get("scope") == "global" and not a.get("temporary")]
+        if not found or name == "lo":
+            continue
+        if name in wired:
+            rows.append((0, "This PC", found[0]))
+            rows.append((0, "MAC", link.get("address", "")))
+        elif kind in ("wireguard", "tun", "ppp", "vti", "xfrm") or "POINTOPOINT" in link.get("flags", []):
+            rows.append((1, "VPN", found[0]))
+    return [(label, value) for _, label, value in sorted(rows, key=lambda row: row[0])]
+
+
+def own():
+    try:
+        links = json.loads(run("ip", "-json", "-details", "address") or "[]")
+    except ValueError:
+        links = []
+    return own_addresses(links, {n.name for n in Path("/sys/class/net").glob("*") if (n / "device").exists()})
+
+
+def for_panel(rows):
+    return ["${color2}" + label + "${alignr}${color}" + value for label, value in rows]
+
+
+def addresses():
+    return for_panel(own() or [("This PC", "not connected")])
+
+
+def public_address(rows, now, folder=None):
+    """The address websites see. Asked again only when an address on this PC changed,
+    like when a VPN connects, or after 10 minutes."""
+    kept = Path(folder or os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "switchkit-public"
+    try:
+        old = json.loads(kept.read_text())
+    except (OSError, ValueError):
+        old = {}
+    state = [list(row) for row in rows]
+    wait = 600 if old.get("answer") else 30
+    if old.get("state") == state and now - old.get("at", 0) < wait:
+        return old["answer"]
+    answer = run("curl", "--silent", "--fail", "--max-time", "4", "https://ipv4.icanhazip.com").strip() if rows else ""
+    if not re.fullmatch(r"[0-9.]{7,15}|[0-9a-fA-F:]{3,39}", answer):
+        answer = ""
+    try:
+        kept.write_text(json.dumps({"state": state, "at": now, "answer": answer}))
+        kept.chmod(0o600)
+    except OSError:
+        pass
+    return answer
+
+
+def alladdresses():
+    rows = own()
+    return addresses() + for_panel([("Websites see", public_address(rows, time.time()) or "no answer")])
+
+
 def disks():
     out = []
     data = json.loads(run("lsblk", "-dJo", "NAME,SIZE,TYPE,MODEL,TRAN") or '{"blockdevices": []}')
@@ -213,8 +280,9 @@ def protection():
     """Colors are for the panel. Off isn't a warning: it's the normal state."""
     on, off, look = "${color1}", "${color2}", "${color3}"
     vpn = re.search(r"^(vpn|wireguard|tun)$", run("nmcli", "-t", "-f", "TYPE", "connection", "show", "--active"), re.M)
-    wall = run("busctl", "call", "org.fedoraproject.FirewallD1", "/org/fedoraproject/FirewallD1",
-               "org.fedoraproject.FirewallD1", "getDefaultZone")   # empty when it's off
+    # Empty when it's off. Without "no", asking could wake it up again.
+    wall = run("busctl", "--auto-start=no", "call", "org.fedoraproject.FirewallD1", "/org/fedoraproject/FirewallD1",
+               "org.fedoraproject.FirewallD1", "getDefaultZone")
     try:
         waiting = any(d.get("staged") for d in json.loads(run("rpm-ostree", "status", "--json"))["deployments"])
     except (ValueError, KeyError):
@@ -228,8 +296,8 @@ def protection():
 
 
 BLOCKS = {f.__name__: f for f in (name, title, version, system, cpu, cpuname, temp, heat, gpu, gpuheat, gpuname, gputemp,
-                                  gpustat, gpuload, protection, net, disks)}
-WIDE = ("protection",)
+                                  gpustat, gpuload, protection, net, disks, addresses, alladdresses)}
+WIDE = ("protection", "addresses", "alladdresses")
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in BLOCKS:

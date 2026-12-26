@@ -44,9 +44,9 @@
         script: '/usr/libexec/switchkit/update'
       - id: "switchkit-keep-windows"
         title: 'Keep Windows too'
-        description: 'Adds Windows to the startup menu. For PCs where Windows is still installed.'
+        description: 'Windows is found by itself and put in the startup menu. This shows what was found.'
         default: false
-        script: 'ujust regenerate-grub; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
+        script: 'switchkit-welcome --page "Your PC"'
       - id: "switchkit-hardware"
         title: 'Hardware monitoring'
         description: 'Mission Center and CPU-X. The closest native match for HWiNFO and CPU-Z.'

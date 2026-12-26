@@ -78,6 +78,7 @@ picture.shot { border-radius: 10px 10px 0 0; }
 .mark { border: 2px solid #7d919d; border-radius: 12px; min-width: 18px; min-height: 18px; }
 .chosen .mark { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
 switch:checked { background: #1fae76; }
+.corner { background: #0b1013; border-radius: 9px; padding: 2px; margin: 0 -5px -5px 0; }
 .job text { color: #d5dfe5; font-size: 13px; opacity: 1; }
 .job trough { background: #1c262c; border: 0; border-radius: 3px; min-height: 6px; }
 .job progress { background: #2fe39b; border: 0; border-radius: 3px; min-height: 6px; }
@@ -203,9 +204,27 @@ def chosen(group):
         return USUAL.get(group)
 
 
+def site_icon(item, out):
+    """A website's own logo, or what it's for, with a small globe that says it opens in the browser."""
+    picture = SHARE / "welcome/sites" / f"{item['site']}.png"
+    out.set_from_file(str(picture if picture.is_file() else SHARE / f"welcome/icons/{item['icon']}.svg"))
+    out.set_pixel_size(34)
+    globe = Gtk.Image.new_from_file(str(SHARE / "welcome/icons/globe-on.svg"))
+    globe.set_pixel_size(13)
+    globe.set_halign(Gtk.Align.END)
+    globe.set_valign(Gtk.Align.END)
+    globe.add_css_class("corner")
+    both = Gtk.Overlay(child=out, valign=Gtk.Align.CENTER)
+    both.add_overlay(globe)
+    both.set_margin_end(2)
+    return both
+
+
 def icon(item, size=26):
     """The app's own icon when the PC knows it, or one of our line icons."""
     out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER)
+    if item.get("site"):
+        return site_icon(item, out)
     ids = app_ids(item["install"]) if item.get("install") else []
     # Ours come with the system. A new PC doesn't have Flathub's own list yet.
     for folder in (SHARE / "welcome/apps", APPSTREAM / "128x128", APPSTREAM / "64x64"):
@@ -442,6 +461,38 @@ def uninstall_window(app, title, changed):
     window.present()
 
 
+def question_window(asked, go, stopped=lambda: None):
+    """Asks before something happens. With "answers", one of them is picked first."""
+    window, box = small_window(asked["question"])
+    box.append(label(asked["question"], "section"))
+    words = label(asked["text"], "card-text")
+    words.set_max_width_chars(60)
+    box.append(words)
+    picks, sure = [], {"yes": False}
+    for one in asked.get("answers", []):
+        pick = Gtk.CheckButton(label=one["label"], group=picks[0][0] if picks else None, active=not picks)
+        picks.append((pick, one))
+        box.append(pick)
+
+    def yes():
+        sure["yes"] = True
+        window.close()
+        go(next((one for pick, one in picks if pick.get_active()), asked))
+
+    def closed(_window):
+        if not sure["yes"]:
+            stopped()
+        return False
+    window.connect("close-request", closed)
+    foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+    stop = plain_button("Cancel", window.close)
+    foot.append(stop)
+    foot.append(plain_button(asked["button"], yes))
+    box.append(foot)
+    window.set_focus(stop)
+    window.present()
+
+
 def job_box(name, title):
     """The parts a job needs on a card: See why, the button itself, and the bar."""
     box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
@@ -539,27 +590,54 @@ def choice_card(item):
     top = Gtk.Box(spacing=16)
     top.append(icon(item))
     words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
-    title = label(item["title"], "card-title")
+    title, text = label(item["title"], "card-title"), label(item["text"], "card-text")
     words.append(title)
-    words.append(label(item["text"], "card-text"))
+    words.append(text)
     top.append(words)
     box.append(top)
-    now, picks = {"value": None}, {}
+    now, picks, onoff = {"value": None}, {}, item.get("switch")
+    switch = Gtk.Switch(active=True, valign=Gtk.Align.CENTER, sensitive=False)
 
-    def show(_good, text):
-        now["value"] = text.strip()
+    def is_off():
+        return bool(onoff) and now["value"] in onoff["off"]
+
+    def show(_good, answer):
+        now["value"] = answer.strip()
         title.set_label(item.get("titles", {}).get(now["value"], item["title"]))
+        text.set_label(item.get("texts", {}).get(now["value"], item["text"]))
+        (box.add_css_class if is_off() else box.remove_css_class)("amber")
+        switch.set_sensitive(True)
+        switch.set_active(not is_off())
         for value, pick in picks.items():
-            pick.set_sensitive(now["value"] != "off")
+            pick.set_sensitive(not is_off())
             pick.set_active(value == now["value"])
 
     def look(*_):
         ask(item["status"].split(), show)
 
+    def change(command):
+        """Nothing can be clicked until it's done, and then the card shows what's true."""
+        switch.set_sensitive(False)
+        for pick in picks.values():
+            pick.set_sensitive(False)
+        ask(command.split(), look)
+
+    def flipped(*_):
+        if now["value"] is None or switch.get_active() != is_off():
+            return   # set by us, not by a person
+        if switch.get_active():
+            change(onoff["on"])
+        else:
+            question_window(onoff, lambda one: change(one["run"]), look)
+
     def picked(pick, value, command):
-        if pick.get_active() and now["value"] not in (None, value):
+        if pick.get_active() and now["value"] not in (None, value) and not is_off():
             now["value"] = value
-            ask(command.split(), look)
+            change(command)
+    if onoff:
+        switch.update_property([Gtk.AccessibleProperty.LABEL], [item["title"].split()[0]])
+        switch.connect("notify::active", flipped)
+        top.append(switch)
     none = Gtk.CheckButton()   # never shown: lets the group start with nothing picked
     for one in item["choices"]:
         pick = Gtk.CheckButton(group=none, margin_start=42)
@@ -576,9 +654,35 @@ def choice_card(item):
     return box
 
 
+def state_card(item):
+    """A card whose words and button depend on what this PC looks like."""
+    box = Gtk.Box(spacing=16)
+    box.add_css_class("card")
+    box.append(icon(item))
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+    text = label(item["text"], "card-text")
+    words.append(label(item["title"], "card-title"))
+    words.append(text)
+    box.append(words)
+    out = plain_button("", lambda: question_window(item["confirm"], lambda _one: start(item)))
+    out.set_valign(Gtk.Align.CENTER)
+    out.set_visible(False)
+    box.append(out)
+
+    def show(_good, answer):
+        now = item["states"].get(answer.strip(), item["states"]["none"])
+        text.set_label(now["text"])
+        out.set_label(now.get("button", ""))
+        out.set_visible("button" in now)
+    box.connect("map", lambda _b: ask(item["status"].split(), show))
+    return box
+
+
 def card(item):
     if item.get("choices"):
         return choice_card(item)
+    if item.get("states"):
+        return state_card(item)
     box = Gtk.Box(spacing=16)
     box.add_css_class("card")
     if item.get("tone"):
@@ -742,6 +846,37 @@ def desktop_icons(ours, desktop):
     known.write_text("\n".join(had + [icon.name for icon in new]) + "\n", encoding="utf-8")
 
 
+SYSTEM_DRIVE = "/org/kde/fstab/overlay/"   # KDE's name for the read-only system
+
+
+def hide_system_drive(ours, places):
+    """Files showed the read-only system as a drive without a name that is always full.
+    New accounts start without it. This is for an account from before, and only once:
+    someone who wants to see it can bring it back in Files."""
+    done = CONFIG / "drives-tidied"
+    if done.exists():
+        return
+    if not places.exists():
+        places.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ours, places)
+    else:
+        text = places.read_text(encoding="utf-8")
+        there = f"<UDI>{SYSTEM_DRIVE}</UDI>"
+        if there in text:
+            start_at = text.rfind("<metadata", 0, text.index(there))
+            end = text.index("</metadata>", start_at)
+            part = re.sub(r"\s*<IsHidden>[^<]*</IsHidden>", "", text[start_at:end])
+            text = text[:start_at] + part.replace(there, there + "<IsHidden>true</IsHidden>") + text[end:]
+        elif "</xbel>" in text:
+            one = re.search(r" <separator>.*?</separator>\n", ours.read_text(encoding="utf-8"), re.S)[0]
+            text = text.replace("</xbel>", one + "</xbel>")
+        fresh = places.with_name(places.name + ".switchkit")
+        fresh.write_text(text, encoding="utf-8")
+        os.replace(fresh, places)
+    CONFIG.mkdir(parents=True, exist_ok=True)
+    done.touch()
+
+
 class Welcome(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.github.switchkit.Welcome",
@@ -888,6 +1023,8 @@ class Welcome(Adw.Application):
     @staticmethod
     def remember(switch, _property):
         CONFIG.mkdir(parents=True, exist_ok=True)
+        start({"run": "notify-send -a Welcome -i /usr/share/switchkit/art/logo-f.svg " + shlex.quote(
+            "This window opens when you sign in" if switch.get_active() else "This window stays closed when you sign in")})
         if switch.get_active():
             OFF.unlink(missing_ok=True)
         else:
@@ -901,6 +1038,10 @@ if __name__ == "__main__":
             desktop_icons(Path("/etc/skel/Desktop"), Path(place or Path.home() / "Desktop"))
         except OSError as problem:   # never a reason not to open
             print(f"Desktop icons: {problem}", file=sys.stderr)
+        try:
+            hide_system_drive(Path("/etc/skel/.local/share/user-places.xbel"), Path(GLib.get_user_data_dir()) / "user-places.xbel")
+        except (OSError, ValueError, TypeError) as problem:
+            print(f"Drives: {problem}", file=sys.stderr)
     if "--login" in sys.argv and OFF.exists():
         sys.exit(0)
     sys.exit(Welcome().run(sys.argv))

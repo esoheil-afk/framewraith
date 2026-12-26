@@ -26,6 +26,16 @@
 /* A spinner that turns all through the install keeps the processor busy. */
 #anaconda-screen-progress * , .anaconda-screen-progress-status * { animation: none !important; }
 
+/* The button that erases a drive isn't a friendly green. */
+#installation-next-btn.pf-m-warning:not(:disabled):not(.pf-m-aria-disabled) { background: #f2a33c; color: #1a1206; }
+#installation-next-btn.pf-m-warning:not(:disabled):not(.pf-m-aria-disabled):hover { background: #ffbb5e; }
+/* What's on each drive, and what happens to it. */
+[data-sk-drive]::after { content: attr(data-sk-drive); display: block; margin: 4px 0 6px; font-size: 14px; font-weight: 700; color: #f2b84b; }
+#sk-drives { background: #141b20; border: 1px solid #2a353c; border-radius: 10px; padding: 14px 20px; margin: 0 0 20px; max-width: 860px; }
+#sk-drives p { font-size: 17px; line-height: 1.45; margin: 4px 0; padding-left: 14px; border-left: 4px solid #f2b84b; color: #eef3f5; }
+#sk-drives p.stays { border-color: #2fe39b; }
+#sk-drives p.windows { border-color: #ff6b5e; color: #ffb4ac; font-weight: 700; }
+
 #sk { position: fixed; inset: 0; z-index: 9999; overflow: auto; background: #0b1013; color: #d5dfe5;
       font: 16px/1.5 "Red Hat Text", "Noto Sans", sans-serif; }
 #sk .in { max-width: 860px; margin: 0 auto; padding: 5vh 24px 24px; }

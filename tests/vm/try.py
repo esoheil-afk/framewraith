@@ -3,10 +3,14 @@
 
   try.py ISO DISK_FILE RESULTS_DIR
 
+There is a second drive with a pretend Windows. The install must leave it exactly as
+it was, and afterwards it has to start from the startup menu and from our button.
+
 The ISO isn't changed. The test script gets in through a small extra disc and
 systemd's credentials, which the virtual machine passes along like a BIOS would.
 """
 import base64
+import hashlib
 import json
 import re
 import shutil
@@ -33,8 +37,11 @@ def credential(name, text):
     return ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}={data}"]
 
 
+STARTED = "TEST pretend-windows-started"
+
+
 class Machine:
-    def __init__(self, label, script, iso, disk, results, tools):
+    def __init__(self, label, script, iso, disk, results, tools, windows):
         self.label, self.results, self.start = label, results, time.time()
         self.serial = results / f"{label}.log"
         self.sock = tools / f"{label}.sock"
@@ -43,7 +50,8 @@ class Machine:
                 "-drive", f"if=pflash,format=raw,file={tools}/vars.fd",
                 "-drive", f"file={disk},if=none,id=d0,cache=unsafe,discard=unmap",
                 "-device", "nvme,drive=d0,serial=test,bootindex=2",
-                "-drive", f"file={tools}/{label}.iso,media=cdrom,readonly=on",
+                "-drive", f"file={windows},if=none,id=w0,format=raw",
+                "-device", "ide-hd,drive=w0,bus=ide.5,serial=windows",
                 "-device", "virtio-vga,xres=1600,yres=900", "-display", "none",
                 "-device", "virtio-tablet-pci", "-nic", "user,model=virtio-net-pci",
                 "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
@@ -52,8 +60,10 @@ class Machine:
                      "-device", "ide-cd,drive=cd0,bootindex=1",
                      # Windows PCs keep local time in the PC's clock. This is New York in winter.
                      "-rtc", "base=" + time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 5 * 3600))]
-        args += credential("systemd.extra-unit.sktest.service", UNIT % script)
-        args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
+        if script:
+            args += ["-drive", f"file={tools}/{label}.iso,media=cdrom,readonly=on"]
+            args += credential("systemd.extra-unit.sktest.service", UNIT % script)
+            args += credential("systemd.unit-dropin.multi-user.target", "[Unit]\nWants=sktest.service\n")
         self.process = subprocess.Popen(args)
         time.sleep(3)
         self.qmp = socket.socket(socket.AF_UNIX)
@@ -114,6 +124,31 @@ class Machine:
         return off
 
 
+def fingerprint(file):
+    sums = hashlib.sha256()
+    with open(file, "rb") as data:
+        while block := data.read(1 << 24):
+            sums.update(block)
+    return sums.hexdigest()
+
+
+def start_from_menu(machine):
+    """Picks the last line of the startup menu, which is Windows."""
+    for second in range(40):
+        machine.picture()
+        # Any key stops the countdown. Before the menu is there, nothing happens.
+        if second < 14:
+            machine.press("end")
+        elif second in (14, 17):
+            machine.press("ret")
+        if STARTED in machine.log() or machine.process.poll() is not None:
+            break
+        time.sleep(1)
+    machine.process.kill()
+    machine.process.wait()
+    return STARTED in machine.log()
+
+
 def show_pictures(results, label):
     """Prints a small overview in the log, where it can be read without a download."""
     pictures = sorted(results.glob(f"{label}-*.png"))
@@ -144,7 +179,11 @@ def main(iso, disk, results):
                         HERE / script], check=True)
     subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, "80G"], check=True)
 
-    machine = Machine("install", "guest-install.sh", iso, disk, results, tools)
+    windows = Path(disk).with_name("windows.raw")
+    subprocess.run(["bash", HERE / "make-windows-drive.sh", windows], check=True)
+    before = fingerprint(windows)
+
+    machine = Machine("install", "guest-install.sh", iso, disk, results, tools, windows)
     machine.watch(45 * 60)
     show_pictures(results, "install")
     log = machine.log()
@@ -154,17 +193,32 @@ def main(iso, disk, results):
         sys.exit("The install did not finish.")
     print(f"\nInstalled in {int(end.group(2)) // 60} min {int(end.group(2)) % 60} s\n")
 
-    machine = Machine("installed", "guest-check.sh", None, disk, results, tools)
+    if fingerprint(windows) != before:
+        sys.exit("The install changed something on the Windows drive.")
+    print("The Windows drive is exactly as it was after the install.")
+
+    machine = Machine("installed", "guest-check.sh", None, disk, results, tools, windows)
     machine.watch_start(24)
-    machine.watch(15 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
+    machine.watch(20 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
                                 "TEST press-lockdown": lambda: machine.press("ctrl", "shift", "f12")})
     show_pictures(results, "startup")
     show_pictures(results, "installed")
     log = machine.log()
-    print(log[-40000:])
+    print(log[-60000:])
     if "TEST installed-system-up" not in log:
         sys.exit("The installed system did not start.")
     print("The installed system started.")
+    button = STARTED in log
+
+    machine = Machine("menu", None, None, disk, results, tools, windows)
+    menu = start_from_menu(machine)
+    show_pictures(results, "menu")
+    same = fingerprint(windows) == before
+    print(f"Windows from the startup menu: {'starts' if menu else 'FAILED'}")
+    print(f"Windows from the button: {'starts' if button else 'FAILED'}")
+    print(f"Windows drive: {'unchanged' if same else 'CHANGED'}")
+    if not (menu and button and same):
+        sys.exit("Something about Windows next to it isn't right.")
 
 
 if __name__ == "__main__":

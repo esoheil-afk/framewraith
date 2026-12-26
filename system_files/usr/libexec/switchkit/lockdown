@@ -7,6 +7,13 @@
 set -uo pipefail
 STATE="${XDG_RUNTIME_DIR:-/tmp}/switchkit-lockdown"
 
+# Our own window. KDE's plain one is only for when ours can't open.
+ask() { # title, text, yes, no
+    "$(dirname "$0")/ask-window" io.github.switchkit.Lockdown "$@"
+    case $? in 0) return 0 ;; 5) return 1 ;; esac
+    kdialog --icon system-lock-screen --title Lockdown --yesno "$1 $2" --yes-label "$3" --no-label "$4"
+}
+
 clear_clipboard() {
     wl-copy --clear 2> /dev/null
     # KDE keeps a history of what was copied. This empties that too.
@@ -27,10 +34,10 @@ case "${1:-}" in
         sleep 5
         while [[ "$(busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver GetActive 2> /dev/null)" == "b true" ]]; do sleep 1; done
         [[ -e "$STATE" ]] || exit 0
-        if kdialog --icon system-lock-screen --title Lockdown --yesno "This PC is still off the network. Turn the internet back on?" --yes-label "Turn it on" --no-label "Not yet"; then "$0" undo; fi
+        if ask "Turn the internet back on?" "This PC is still off the network. You can also do it later, in Welcome under Privacy & Security." "Turn it on" "Not yet"; then "$0" undo; fi
         ;;
     shutdown)
-        kdialog --icon system-lock-screen --title Lockdown --warningcontinuecancel "This turns the PC off now. Anything you haven't saved is lost. Your files stay as they are." --continue-label "Turn off" || exit 0
+        ask "Turn this PC off now?" "Anything you haven't saved is lost. Your files stay as they are." "Turn off" "Cancel" || exit 0
         clear_clipboard
         # Only until the PC is off. "networking off" would still be off tomorrow.
         nmcli -t -f DEVICE,STATE device | awk -F: '$2 ~ /^connected/ {print $1}' | xargs -r -n1 nmcli device disconnect

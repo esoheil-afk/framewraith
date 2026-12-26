@@ -1,24 +1,56 @@
 #!/usr/bin/env bash
 # How open this PC is to other PCs on the same network. The names are the ones
 # Windows uses for a network.
-#   firewall closed   public network, the normal state (zone "switchkit")
-#   firewall open     private network, for hosting a game at home (Fedora's desktop zone)
-#   firewall status   closed | open | off | other
-# The PC's owner isn't asked for a password: the Welcome window and the side panel
-# show which one is on. Someone without administrator rights is asked for one.
+#   firewall closed    public network, the normal state (zone "switchkit")
+#   firewall open      private network, for hosting a game at home (Fedora's desktop zone)
+#   firewall off       off until the next restart
+#   firewall off-stay  off until someone turns it back on
+#   firewall on        back on, with the same network as before
+#   firewall status    closed | open | off | off-stay | other
+# The PC's owner isn't asked for a password to pick a network or to turn it on.
+# Turning it off asks for one, so a program can't do it unseen. Someone without
+# administrator rights is always asked.
 set -uo pipefail
-pick() {
-    firewall-cmd --set-default-zone="$1" > /dev/null || { kdialog --title Firewall --error "Nothing was changed."; exit 1; }
+here="$(dirname "$0")"
+say() { # icon, title, text
+    "$here/changed"
+    notify-send -a Firewall -i "$1" "$2" "$3" 2> /dev/null || true
+    # The wall near the clock comes and goes with this. It decides by itself.
+    systemctl --user --no-block restart switchkit-firewall-icon.service 2> /dev/null || true
+}
+failed() {
+    notify-send -a Firewall -i dialog-warning "The firewall didn't change" "Everything is as it was." 2> /dev/null || true
+    exit 1
+}
+# The part that changes the system runs as a service: one question for a password
+# at most, and it can do nothing else.
+service() { systemctl start "switchkit-firewall-$1.service" || failed; }
+now() {
+    # Asking the firewall itself could wake it up again, so ask the system first.
+    if ! systemctl is-active --quiet firewalld.service; then
+        if [[ -e /etc/systemd/system/firewalld.service ]]; then echo off-stay; else echo off; fi
+        return
+    fi
+    case "$(firewall-cmd --get-default-zone 2> /dev/null)" in
+        switchkit) echo closed ;;
+        FedoraWorkstation) echo open ;;
+        "") echo off ;;
+        *) echo other ;;
+    esac
+}
+tell() {
+    case "$(now)" in
+        closed) say switchkit-firewall "Public network is on" "Other PCs can't connect to this one." ;;
+        open) say switchkit-firewall-amber "Private network is on" "Others on your home network can connect." ;;
+        other) say switchkit-firewall "The firewall is on" "With your own settings." ;;
+        off) say switchkit-firewall-amber "The firewall is off" "It comes back on with the next restart." ;;
+        off-stay) say switchkit-firewall-amber "The firewall is off" "It stays off until you turn it back on." ;;
+    esac
 }
 case "${1:-}" in
-    closed) pick switchkit ;;
-    open) pick FedoraWorkstation ;;
-    status)
-        case "$(firewall-cmd --get-default-zone 2> /dev/null)" in
-            switchkit) echo closed ;;
-            FedoraWorkstation) echo open ;;
-            "") echo off ;;
-            *) echo other ;;
-        esac ;;
-    *) echo "Usage: firewall closed|open|status" >&2; exit 2 ;;
+    closed) firewall-cmd --set-default-zone=switchkit > /dev/null || failed; tell ;;
+    open) firewall-cmd --set-default-zone=FedoraWorkstation > /dev/null || failed; tell ;;
+    on | off | off-stay) service "$1"; tell ;;
+    status) now ;;
+    *) echo "Usage: firewall closed|open|on|off|off-stay|status" >&2; exit 2 ;;
 esac

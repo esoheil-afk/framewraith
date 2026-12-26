@@ -60,7 +60,7 @@ for w in gaming light work map arcade; do
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
@@ -76,6 +76,15 @@ systemctl is-enabled firewalld.service
 # Going back to an older version has to stick. See the file in uupd.service.d.
 systemctl cat uupd.service | grep '^ExecStart=/usr/bin/uupd' > /dev/null
 command -v skopeo
+
+# Windows on the same PC. Our own service puts it in the startup menu, and leaves it
+# out when its drive is locked. Fedora's finder doesn't know about that, so it skips
+# Windows from now on. It still finds other Linux systems.
+finder=/etc/grub.d/30_os-prober
+[[ "$(grep -c 'os-prober | tr' "$finder")" == 1 ]] || { echo "The finder for other systems looks different. Upstream changed." >&2; exit 1; }
+sed -i "s,os-prober | tr,os-prober | grep -vi /EFI/Microsoft/ | tr," "$finder"
+bash -n "$finder"
+systemctl enable switchkit-windows.service
 
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
@@ -172,6 +181,20 @@ for app in $(/usr/libexec/switchkit/install-flatpaks --list | sort -u); do
         { rm -f "$picture"; echo "No picture for $app"; }
 done
 find /usr/share/switchkit/welcome/apps -name "*.png" | wc -l
+# The same for the cards that open a website. Google's icon service hands out each
+# site's own icon in a good size. Only this build asks it, never someone's PC.
+mkdir -p /usr/share/switchkit/welcome/sites
+for site in $(jq -r '.. | .site? // empty' /usr/share/switchkit/welcome/pages.json | sort -u); do
+    picture="/usr/share/switchkit/welcome/sites/$site.png"
+    curl -fsSL --retry 3 --max-time 30 -o "$picture" "https://www.google.com/s2/favicons?domain=$site&sz=128" || true
+    # A tiny one looks blurry on a card. Then the card shows what the site is for.
+    python3 - "$picture" <<'PY' || { rm -f "$picture"; echo "No logo for $site"; }
+import sys
+data = open(sys.argv[1], "rb").read(24)
+sys.exit(not (data.startswith(b"\x89PNG") and int.from_bytes(data[16:20], "big") >= 48))
+PY
+done
+ls -l /usr/share/switchkit/welcome/sites
 
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh
@@ -229,7 +252,7 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper; do
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then
@@ -249,7 +272,6 @@ if grep -rliE 'claude|chatgpt|copilot|ollama|gemini' /usr/share/applications /et
     echo "An AI app shows in the menu or starts by itself. Stopping." >&2
     exit 1
 fi
-ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"
 ujust --show openrgb > /dev/null
 ujust --show check-anticheat > /dev/null  # the Fortnite button
 test -f /usr/share/applications/kcm_disks.desktop  # "Is my drive failing?" opens it

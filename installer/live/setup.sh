@@ -63,8 +63,20 @@ ExecStart=/usr/libexec/switchkit-live/guess-zone
 [Install]
 WantedBy=multi-user.target
 UNIT
-command -v chronyc dmesg
-systemctl enable switchkit-watch-installer.service switchkit-guess-zone.service
+# Which drive has Windows on it, for the installer's pages. It only reads, and it's
+# done long before someone opens the installer.
+cat > /usr/lib/systemd/system/switchkit-drives.service <<'UNIT'
+[Unit]
+Description=Look at the drives for the installer
+[Service]
+ExecStart=/usr/bin/bash -c '/usr/libexec/switchkit/windows drives > /run/switchkit-drives.json && install -m 0644 /run/switchkit-drives.json /usr/share/cockpit/anaconda-webui/switchkit-drives.json'
+PrivateMounts=yes
+[Install]
+WantedBy=multi-user.target
+UNIT
+command -v chronyc dmesg losetup lsblk
+systemctl enable switchkit-watch-installer.service switchkit-guess-zone.service switchkit-drives.service
+systemctl disable switchkit-windows.service   # there's no startup menu to change here
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
