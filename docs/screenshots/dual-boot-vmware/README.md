@@ -16,5 +16,6 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `10-encryption-turning-off.png` | Settings > Privacy & security > Device encryption, turned off for the first round. Windows had turned it on by itself |
 | `11-secure-boot-off.png` | VM > Settings > Options > Advanced: "Enable secure boot" unticked, with the virtual machine off |
 | `12-framewraith-cd-on.png` | VM > Settings > Hardware: the CD/DVD drive with the Framewraith ISO, "Connect at power on" ticked. The one with Windows11.iso gets unticked |
+| `13-installer-windows-marked.png` | The installer, behind "Change destination": "Windows is on this drive" on the 80 GB one, and the 100 GB one ticked. It shows them as 85.9 and 107 GB, which is the same size counted another way |
 
 Still to come: the 80 GB drive marked in Windows Setup, what the installer says about each drive, the startup menu with "Start Windows", and the button in Welcome.
