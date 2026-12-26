@@ -139,6 +139,11 @@ What we found that day:
 - [ ] It stops by itself when no Windows app is open, so it costs nothing during a game
 - [ ] **One "Open this Windows app" helper** that picks the way: a Linux version when there is one, then the website, then Bottles, and WinBoat only when nothing else works
 - [ ] **Ready-made Windows apps, like ThinApp did it** (Sam, December 26): install an app once on a clean system, pack it with its DLLs and settings, and it opens on other PCs without an installer. ThinApp itself is no help: it needs Windows underneath, and its newer packages didn't run in Wine (reports from 2010 and 2011). The Linux way is a Wine folder with the app in it, packed with the exact Wine version it was tested with. CrossOver does this as .rpm and .deb, and flatpak-wine-runtime as a Flatpak. It only helps for apps that Wine can run, so not for Microsoft 365. First try: one free app, packed on one PC and opened on another. Only pack what the maker allows us to pass on, or let the package fetch the maker's own installer
+  - **Notepad++ is the first one to pack.** Tried on December 26 in the work session, not on Framewraith and not packed yet: the portable 8.9.9.1 with Wine 9.0 opened in about 2 seconds, and a typed line was saved. The Wine folder took 690 MB, so one shared Wine for all apps is better than one each. It's free software, so we may pass it on
+  - **Adobe Acrobat Reader is the second one to try.** Reports disagree: a guide says it works with Wine 11.11, WineHQ's own page says it wouldn't install with 10.2. Adobe wants an agreement from anyone who hands Reader out, so the package has to download it from Adobe. Adobe makes no Linux version
+  - Acrobat Pro: try it in WinBoat, not Wine. We found no report of it working in Wine
+  - Visual Studio: WinBoat too. Newer versions are rated "will not install" in CrossOver on the Mac. Visual Basic 6 had limited success in old tests
+  - Not needed: GitHub Desktop and Visual Studio Code have Linux versions (GitHub's is made by volunteers, on Flathub). VS Code is already on our list. Add GitHub Desktop there
 - [ ] Say it honestly on the website: which apps work which way, tested by us
 
 ## In 0.6
