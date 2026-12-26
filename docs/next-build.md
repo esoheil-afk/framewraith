@@ -52,6 +52,27 @@ The build itself:
 
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
+## For the next build
+
+Asked for or found on December 26. The version and the split still need Sam's yes.
+
+The problems from the dual boot test:
+
+- [ ] **The black loading screen took more than 5 minutes with a TPM** (Sam, December 26: 10:49:53 to after 10:55:03 in VMware. With 0.6 and no TPM it was 24 seconds or less after his picture). It did go on by itself. Ubuntu has the same report for VMware with a TPM, its ISO included: [bug 2118825](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2118825). Likely cause, not proven: everything that loads gets measured by the TPM, and our startup file is large. Both GRUB and Linux's own first step can do that, so `rmmod tpm` in the ISO's menu may fix all of it or only a part. Time it with and without, on a test ISO. See how large the startup file is and if it can be smaller. Check that turning it off changes nothing for disk encryption or Secure Boot. **The installed system has it too:** about 3 minutes on the first start and on the second, so it's at every start. Time it on Sam's desktop too, because every Windows 11 PC has a TPM. Until it's fixed, the text on that screen shouldn't send people to basic graphics after 5 minutes
+- [ ] **Windows stood still after "Restart into Windows"** (December 26, once: 4 minutes on its logo). From our startup menu it started twice without a problem. Try the button again first. If it stops again, start Windows from VMware's own firmware menu to see if our button has anything to do with it. Then with VMware's guest type back on Windows 11
+- [ ] **The button "Erase data and install" is still green** in 0.7.1 (Sam's picture, December 26). It should be orange. Our rule doesn't reach it: check the button's real class or variant in the installer, and let the automatic test look at its colour
+- [ ] **With two drives, the installer looks like it can't find any** (Sam, December 26). It only says "No disks selected", and the drives are behind a small "Change destination" link. Every dual boot PC gets this page. Show the drives right there, with what's on each, or a clear button "Choose a drive" and a sentence that says how many were found
+- [ ] "Start Windows" on a second drive first shows a line about a missing device and may wait a few seconds. Find a way to look for the drive without that line
+
+The new design for Welcome (Sam had ChatGPT make it, December 26):
+
+- [ ] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
+- [ ] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
+- [ ] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
+- [ ] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
+- [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
+- [ ] **A better name than Welcome?** Sam: "I think we went beyond welcome screen". To decide with him. Then it changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. Searching for "Welcome" still finds it
+
 ## In 0.6
 
 Starting up:
@@ -121,7 +142,6 @@ First: the panel with round gauges, the Performance page, the start menu, the no
 
 Also written down on December 25:
 
-- [ ] **The black loading screen took more than 5 minutes with a TPM** (Sam, December 26: 10:49:53 to after 10:55:03 in VMware. With 0.6 and no TPM it was 24 seconds or less after his picture). It did go on by itself. Ubuntu has the same report for VMware with a TPM, its ISO included: [bug 2118825](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2118825). Likely cause, not proven: everything that loads gets measured by the TPM, and our startup file is large. Both GRUB and Linux's own first step can do that, so `rmmod tpm` in the ISO's menu may fix all of it or only a part. Time it with and without, on a test ISO. See how large the startup file is and if it can be smaller. Check that turning it off changes nothing for disk encryption or Secure Boot. **The installed system has it too:** about 3 minutes on the first start and on the second, so it's at every start. Time it on Sam's desktop too, because every Windows 11 PC has a TPM. Until it's fixed, the text on that screen shouldn't send people to basic graphics after 5 minutes
 - [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
@@ -141,8 +161,6 @@ Also written down on December 25:
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
 - [ ] An installer window that can be moved and minimized, with our icon on the taskbar in place of Firefox's. Sam again on December 26: it's locked in place and covers the panel on the right. At least place it so the panel stays visible when the screen is wide enough
-- [ ] **With two drives, the installer looks like it can't find any** (Sam, December 26). It only says "No disks selected", and the drives are behind a small "Change destination" link. Every dual boot PC gets this page. Show the drives right there, with what's on each, or a clear button "Choose a drive" and a sentence that says how many were found
-- [ ] **The button "Erase data and install" is still green** in 0.7.1 (Sam's picture, December 26). It should be orange. Our rule doesn't reach it: check the button's real class or variant in the installer, and let the automatic test look at its colour
 - [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
 - [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
@@ -163,7 +181,6 @@ Also written down on December 25:
 
 ### Windows and Framewraith on one PC, the rest
 
-- [ ] "Start Windows" on a second drive first shows a line about a missing device and may wait a few seconds. Find a way to look for the drive without that line
 - [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
 - [ ] Our name on top of the startup menu, in place of "GNU GRUB". It needs a theme, and Secure Boot may refuse its files
 - [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow

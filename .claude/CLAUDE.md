@@ -59,6 +59,12 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
 
+## Stopped here on December 26, 11:43. Sam goes on the same evening
+
+- Dual boot, round one, in the two-drive virtual machine. Windows desktop reached from our menu twice. **Next step for him:** in Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it), start Framewraith, then Welcome > Your PC > Restart into Windows a second time. The first time Windows stood still on its logo
+- Then round two: device encryption on in Windows, recovery key saved first
+- `docs/next-build.md`, "For the next build", has the problems found and the new design. The version and split need his yes, and so does the new name for Welcome
+
 ## To do soon
 
 - Check the first automatic weekly build on Tuesday, December 29. It goes to every PC without being started first, so testing it before release is on the roadmap
