@@ -431,5 +431,18 @@ December 25. All other virtual machines suspended.
 | The PC's clock | Keeps local time now, like Windows |
 | Firewall | Off, on, off until turned back on, and on again: right each time |
 | Files | Our disk is "This PC (Framewraith)", and the line with the red bar is hidden |
-| Website logos | Six of seven. WhatsApp's was missing, fixed in 0.7.1 |
+| Website logos | Six of seven. WhatsApp's was missing |
 | Not seen | The new windows on the installed system: the test couldn't open them. Fixed in the test |
+
+## 0.7.1, automatic test on GitHub, December 26
+
+| What | Result |
+|---|---|
+| Windows from the startup menu | **Works.** A line about a missing device shows first, then "Waking up the other drives", then the pretend Windows |
+| Windows from the button | **Works** |
+| Windows drive after the install | Unchanged to the last byte |
+| Install time | 8 minutes 52 seconds, and 38 seconds to start. 0.7 took 4:12 and 22 on a faster GitHub machine. The time on Sam's laptop is the one that counts |
+| Seen in the pictures | The Windows card on Your PC, "Private network" in yellow, the yellow wall near the clock, the PC's address and MAC in the side panel, Lockdown's own window with its lock on the taskbar, and the Teams logo |
+| Not seen in the pictures | The Privacy & Security page, the drives in Files, and what the installer says about each drive |
+| WhatsApp's logo | Still missing. The card shows a speech bubble |
+

@@ -29,7 +29,7 @@ Protection:
 Desktop:
 
 - [x] "Show my addresses" for the side panel, off by default: the local address, the VPN's address and the MAC. The address websites see is a second switch, because it asks a server, and it says which one
-- [x] The websites' own logos on their cards, with a small globe in the corner. When one is missing, the card shows what it's for
+- [x] The websites' own logos on their cards, with a small globe in the corner. When one is missing, the card shows what it's for. In 0.7.1 that's WhatsApp
 - [x] Files: the line with the red bar is gone, and our disk is called "This PC (Framewraith)"
 
 Installer:
@@ -117,6 +117,7 @@ Also written down on December 25:
 
 - [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
+- [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
 - [ ] Go through every installed app: keep, hide or change
 - [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
 - [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
@@ -151,6 +152,7 @@ Also written down on December 25:
 
 ### Windows and Framewraith on one PC, the rest
 
+- [ ] "Start Windows" on a second drive first shows a line about a missing device and may wait a few seconds. Find a way to look for the drive without that line
 - [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
 - [ ] Our name on top of the startup menu, in place of "GNU GRUB". It needs a theme, and Secure Boot may refuse its files
 - [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow

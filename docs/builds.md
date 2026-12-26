@@ -26,7 +26,7 @@ The Code link opens the project exactly as it was for that build.
 | 0.5 | 12/24/2026 | [`57cac74`](https://github.com/esoheil-afk/framewraith/tree/57cac74) | **Yes** | Passed the automatic test on the first try: installed in 5 minutes 1 second, nothing failed at startup, firewall closed, 1.8 GB of memory in use. No person has tried it yet. Sam approved it as a public beta. The public ISO was built again from `main`, because the test ISO gets its updates from the test channel. Same name, different checksum |
 | 0.6 | 12/25/2026 | [`76affc5`](https://github.com/esoheil-afk/framewraith/tree/76affc5) | No | Passed the automatic test on the first try: installed in 4 minutes 12 seconds, nothing failed at startup, 1.8 GB of memory in use, and Lockdown's shortcut works. The pictures show the pulsing logo, the name on the black screen, the name at the top right of the login screen and the desktop icons down the side. Sam tested it in VMware the same day: most of it works, and what didn't is in the [test log](test-log.md) and on the list for 0.7 |
 | 0.7 | 12/25/2026 | [`5d726ec`](https://github.com/esoheil-afk/framewraith/tree/5d726ec) | No | Failed the automatic test, and was never given to a person. The install works in 4 minutes 12 seconds and leaves the Windows drive unchanged, and Windows starts from the button. **Windows didn't start from the startup menu.** A first run of the test never began, because the test's own virtual PC had two drives on one slot |
-| 0.7.1 | 12/2026 | `next` | No | Being built. 0.7 with the startup menu fixed, and WhatsApp's logo |
+| 0.7.1 | 12/25/2026 | [`9b46594`](https://github.com/esoheil-afk/framewraith/tree/9b46594) | No | Passed the automatic test. Windows starts from the startup menu and from the button, and its drive is unchanged after the install. 8 minutes 52 seconds to install, on a slower GitHub machine than the one that took 4:12. Still open: WhatsApp's logo is missing again. No person has tried it yet |
 
 ### Why there's a 0.2.1 and a 0.2.2
 
@@ -93,7 +93,7 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 
 ### 0.7.1
 
-- **Fix:** the menu waits 3 seconds after waking the drives, until it has forgotten the old numbers. If Windows still isn't there, the PC restarts, because the menu's other lines may not work then either. Tried with a copy of Fedora's code on a SATA and an NVMe drive before this build.
+- **Fix:** the menu waits 3 seconds after waking the drives, until it has forgotten the old numbers. If Windows still isn't there, the PC restarts, because the menu's other lines may not work then either. Tried with a copy of Fedora's code on a SATA and an NVMe drive before this build, and it works in the automatic test.
 
 ## Checksums
 
@@ -108,6 +108,8 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.5, the public one | `f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3` |
 | 0.5, test ISO | `a0f7651140a9ca5421d543ab1259ada589ea1908cf2d8e59de9ad17462c2f877` |
 | 0.6, test ISO | `efa01efbdee9c7d08c2cf380b0abfffa2c637c558d241697583f4b8ad4d7de55` |
+| 0.7, failed | `b2265986afea9d3256ad8d7ca482e6da518c8b38e99dc8d1ff441a219cb32bf5` |
+| 0.7.1, test ISO | `778195edb05430559a7dc061ec808e922933ae31f6541ec846bfba992d1452c0` |
 
 ## Test downloads
 
@@ -121,6 +123,7 @@ For testing only. You need to be signed in to GitHub, and it deletes them on Mar
 | 0.4 | [framewraith-0.4-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51652129442/artifacts/17797297212) |
 | 0.5 | [framewraith-0.5-12242026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51685515453/artifacts/17810051721) |
 | 0.6 | [framewraith-0.6-12252026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51827160490/artifacts/17865503890), deleted on March 25 |
+| 0.7.1 | [framewraith-0.7.1-12252026.iso](https://github.com/esoheil-afk/framewraith/actions/runs/51898606875/artifacts/17893333593) and its [VMware folder](https://github.com/esoheil-afk/framewraith/actions/runs/51898606875/artifacts/17893399107), deleted on March 26 |
 
 ## Lessons, also for the next project
 
