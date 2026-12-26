@@ -22,6 +22,7 @@ If a line in red says that Windows is included, go back and pick the other drive
 ## Every day
 
 - **When the PC starts,** a menu shows for 10 seconds. Framewraith starts by itself if you don't pick anything. "Start Windows" is the last line.
+- **Use a keyboard with a cable or its own USB receiver for that menu.** Bluetooth keyboards don't work there yet, because Bluetooth only starts with the system.
 - **From Framewraith:** open Welcome, then Your PC, and click Restart into Windows. The start after that is Framewraith again.
 - **Add Windows later?** It shows up by itself after a restart.
 
