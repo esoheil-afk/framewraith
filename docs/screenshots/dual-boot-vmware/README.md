@@ -31,6 +31,6 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `25-installed-and-the-blue-screen.png` | Done in 7 minutes, with the steps for the blue screen |
 | `26-startup-menu-before.png` | The startup menu in 0.7.3, the last version with the plain one. For a before and after next to 0.7.4 |
 
-`site/dual-boot.html` uses 15 and 18 to 25. Before it goes live with 0.7.4: a new picture 18 and the new startup menu, how to put Framewraith on a USB stick (ask Sam what he used for his laptop), and a check of the blue screen's 10 seconds.
+`site/dual-boot.html` uses 15 and 18 to 25. Before it goes live with 0.7.4: a new picture 18 and the new startup menu, and a check of the blue screen's 10 seconds.
 
 Still to come: the 80 GB drive marked in Windows Setup.

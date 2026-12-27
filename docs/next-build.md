@@ -473,6 +473,7 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 - [ ] All of it again after suspending and resuming, and after a restart
 - [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
 - [ ] A real PC, or a virtual machine without VMware: the service isn't running
+- [ ] **Framewraith on a USB stick made with Rufus.** Never tried: every test so far used the ISO in VMware. The website names Rufus (Sam's choice, December 27), so try it before his desktop, with Secure Boot on
 
 ### Faster
 
@@ -485,6 +486,8 @@ Startup:
 - [ ] The index of help pages took 11 seconds on the first start. Make it while the system is built, or later when the PC is idle
 - [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
 - [ ] A smaller startup file (153 MB today). It's what loads during the black screen
+- [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
+- [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
 - [ ] List everything that starts by itself, and turn off what most people never use until they need it
 
 Memory:
