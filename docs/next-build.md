@@ -89,7 +89,6 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 
 ## Moved to the next small build, before his desktop
 
-- [ ] **Your PC says which processor and graphics card it has** (Sam, December 27, with Windows 11's About page as the example). Today the System box only says how many cores and how much memory. New: "Intel Core i5-12500H", "AMD Ryzen 9 3900X", the graphics card, and the PC's maker and model. The names come from the PC itself, so no list of processor families has to be kept up. A chip icon of our own in place of the computer, or the name of the maker in plain letters. No Intel or AMD logos: Intel wants a license or written permission for its logos, and AMD's permission is only for advertising and selling products with an AMD chip in them
 - [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
 - [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
 - [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
@@ -329,6 +328,17 @@ First: the panel with round gauges, the Performance page, the start menu, the no
   - Our own icons and colors, not Microsoft's. KDE's full Settings stays reachable for everything else
   - "Installed apps" (on the 0.6 list) goes under Apps here
   - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
+
+- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page: a click on the System box on Your PC opens it, and so does the search. Your PC itself stays short, and its System box gets the processor's name
+  - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
+  - The PC's name with its maker and model under it, and Rename this PC
+  - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
+  - Framewraith specifications, with a Copy button: version and build, installed on, the Fedora and Bazzite it's built on, kernel, Secure Boot on or off
+  - Support: the maker, with a link to its website if we know the right one
+  - Every name comes from the PC itself, so there's no list of processor families to keep up. No serial numbers or IDs on the page or in Copy, so a picture of it is safe to share
+  - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
+  - KDE's own Info Center stays reachable at the bottom, for everything else
+  - A preview picture for Sam before it's built
 
 Also written down on December 25:
 
