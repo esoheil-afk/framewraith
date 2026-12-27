@@ -1,0 +1,20 @@
+name: Check the startup file
+on:
+  push:
+    branches: [check-startup-file]
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - run: |
+          dnf -q -y install binutils cpio > /dev/null
+          mkdir /g && cd /g && dnf -q download --arch x86_64 grub2-efi-x64 && ls
+          rpm2cpio ./*.rpm | cpio -idm --quiet
+          f=$(find . -name grubx64.efi | head -1); ls -l "$f"
+          for m in gfxmenu gfxterm gfxterm_background gfxterm_menu font png jpeg tga progress all_video tpm search_fs_uuid; do
+            if strings -n 3 "$f" | grep -qx "$m"; then echo "GRUB has $m"; else echo "GRUB lacks $m"; fi
+          done
+          strings -n 6 "$f" | grep -iE '\.pf2|unicode|prohibited|shim_lock|verif' | sort -u | head -20
