@@ -85,7 +85,9 @@ The build itself:
 
 ## Moved to after dual boot: the new look
 
-Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, December 26):
+**In the first or second build after dual boot is finished and approved** (Sam, December 26). All pages are designed now, so nothing has to be drawn first. Suggested split: the look and the name Framewraith Hub on every page first, then the parts that need new code (search, the new Updates page, real numbers on Your PC).
+
+The design for Welcome (Sam had ChatGPT make it, December 26):
 
 - [ ] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
 - [ ] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
