@@ -49,7 +49,12 @@
   <h2>1. Get Windows ready</h2>
   <ol>
     <li><strong>Copy your files</strong> to a drive you can unplug.</li>
-    <li><strong>Save your BitLocker recovery key.</strong> Many Windows 11 PCs are locked with BitLocker, and nobody told the owner. Sign in at <a href="https://aka.ms/myrecoverykey">aka.ms/myrecoverykey</a> and write the key down or take a photo of it.</li>
+    <li><strong>Check if Windows is locked with BitLocker.</strong> Many Windows 11 PCs are, and nobody told the owner. Open <strong>Settings</strong>, then <strong>Privacy &amp; security</strong>, and look for <strong>Device encryption</strong>. In File Explorer, a small lock on the C: drive means the same thing.
+      <ul>
+        <li><strong>It's off:</strong> you don't need a key. In my test, Windows started normally after Framewraith was installed.</li>
+        <li><strong>It's on, or you're not sure: save your recovery key before you do anything else.</strong> Sign in at <a href="https://aka.ms/myrecoverykey">aka.ms/myrecoverykey</a>, then write the key down or take a photo of it. Keep it where you can reach it without this PC. Windows may ask for it, and without it you can't get to your files.</li>
+      </ul>
+    </li>
     <li><strong>Shut Windows down all the way.</strong> Click Start, then the power button. Hold the <strong>Shift</strong> key on your keyboard while you click <strong>Shut down</strong>. A normal shutdown leaves part of Windows asleep on the drive.</li>
   </ol>
 </section>
@@ -92,7 +97,7 @@
 <section>
   <h2>If something looks wrong</h2>
   <ul>
-    <li><strong>Windows asks for a recovery key:</strong> type in the one you saved in step 1. From then on, use the Restart into Windows button.</li>
+    <li><strong>Windows asks for a recovery key:</strong> type in the one you saved in step 1. In my test it asked once and not again. From then on, use the Restart into Windows button.</li>
     <li><strong>Your PC goes straight to Windows:</strong> open the startup list again, like in step 2, and pick Framewraith. A big Windows update can change the order.</li>
     <li><strong>The installer comes up again:</strong> the USB stick is still in. Take it out and restart.</li>
     <li><strong>The clock in Windows is wrong:</strong> open the date and time settings in Windows and click Sync now.</li>
