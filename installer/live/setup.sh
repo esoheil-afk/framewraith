@@ -69,7 +69,8 @@ wmclassmatch 1
 RULE
 
 # The live desktop's clock follows the time zone the installer finds.
-python3 -c 'from pyanaconda.modules.common.constants.services import TIMEZONE
+python3 -c 'from pyanaconda.modules.common.constants.services import RUNTIME, TIMEZONE
+from pyanaconda.modules.common.structures.reboot import RebootData
 from pyanaconda.modules.common.structures.timezone import GeolocationData
 from pyanaconda.core.constants import ANACONDA_BUS_ADDR_FILE as f
 assert f == "/run/anaconda/bus.address", f'

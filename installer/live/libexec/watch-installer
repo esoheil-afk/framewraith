@@ -6,6 +6,9 @@ not the place. Fedora's installer looks that up when it opens, and people
 can change it on its date page. This copies the answer to the live desktop. It
 doesn't look anything up by itself.
 
+It also notices when someone clicks Restart. The installer's window closes then, and a
+full screen says what's going on until the PC restarts.
+
 Waits until the installer opens. When it closes, this starts over from scratch:
 the next one listens on a new address, and the old connection doesn't notice.
 """
@@ -17,6 +20,7 @@ from pathlib import Path
 
 ADDRESS = Path("/run/anaconda/bus.address")
 HERE = "/usr/libexec/switchkit-live"
+REBOOT = 1   # KS_REBOOT, what the installer's own Restart button sets
 DEFAULT = "America/New_York"  # what the installer says until it knows better
 
 
@@ -25,6 +29,16 @@ def choose(found, chosen):
     if chosen and chosen != DEFAULT:
         return chosen
     return found or None
+
+
+def wants_restart(proxy):
+    from pyanaconda.modules.common.structures.reboot import RebootData
+    return RebootData.from_structure(proxy.Reboot).action == REBOOT
+
+
+def say_restarting():
+    done = subprocess.run(["systemd-run", "--quiet", "--machine=liveuser@.host", "--user", "--collect", f"{HERE}/restarting"], check=False)
+    print("Restarting:", "shown" if done.returncode == 0 else "not shown", flush=True)
 
 
 def address():
@@ -38,11 +52,22 @@ def main():
     while not address():
         time.sleep(2)
     # Only now: loading this takes a moment and some memory.
-    from pyanaconda.modules.common.constants.services import TIMEZONE
+    from pyanaconda.modules.common.constants.services import RUNTIME, TIMEZONE
     from pyanaconda.modules.common.structures.timezone import GeolocationData
     subprocess.run([f"{HERE}/phase", "waiting"], check=False)
-    first, current = address(), None
+    first, current, before, turn = address(), None, None, 0
     while address() == first:
+        try:
+            wanted = wants_restart(RUNTIME.get_proxy())
+            if wanted and before is False:   # it just changed, so someone clicked
+                say_restarting()
+            before = wanted
+        except Exception:  # still starting, or already gone
+            pass
+        turn += 1
+        time.sleep(.5)
+        if turn % 4:
+            continue
         try:
             proxy = TIMEZONE.get_proxy()
             zone = choose(GeolocationData.from_structure(proxy.GeolocationResult).timezone, proxy.Timezone)
@@ -52,7 +77,6 @@ def main():
             done = subprocess.run([f"{HERE}/set-zone", zone], check=False).returncode == 0
             print(f"Time zone {zone}: {'set' if done else 'not yet'}", flush=True)
             current = zone if done else None
-        time.sleep(2)
     os.execv(sys.executable, [sys.executable, __file__])
 
 

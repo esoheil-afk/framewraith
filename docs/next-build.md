@@ -93,6 +93,7 @@ The build itself:
   - If the look can't load, the plain menu comes up. Tried with Secure Boot on and off, on two screen sizes, and with files missing. With a damaged picture it shows an error first and waits for a key, so each file is written completely before it gets its name
 - [x] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
 - [x] **The installer opens in the top left corner,** so the panel with speed and heat stays in sight (Sam, December 27). Its own icon on the taskbar in place of Firefox's
+- [x] **After "Restart now" in the installer, a full screen says "Restarting"** until the PC restarts (Sam, December 27: "It needs the same treatment"). In 0.7.3 the window closed and the empty desktop stayed for about half a minute
 - [ ] What the rest of the 0.7.3 test finds
 
 ## Moved to a later version: permission for logos

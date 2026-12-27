@@ -34,6 +34,8 @@ Found while testing 0.7.3:
 
 - Restart into Windows works with encryption on: no freeze, no recovery key
 - The new startup text shows after updating
+- The first install with Secure Boot on works, in 7 minutes
+- After Restart now in the installer, nothing happens on the screen for about half a minute
 - The Your PC page came without the color pictures from the design
 - Every row on the Streaming page had the same play sign
 

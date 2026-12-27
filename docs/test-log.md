@@ -544,3 +544,5 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 | Choosing a drive, 0.7.3 | **Works.** "This PC has 2 drives. Choose the one for Framewraith.", with "Windows is on this drive" on the 86 GB one and "Empty" on the 107 GB one (16:42:49). Sam: "This is so good" |
 | The last page before the install, 0.7.3 | **Works.** "Windows on the 86 GB VMware Virtual NVMe Disk stays as it is", "Everything on the 107 GB one is erased", and the button is orange (16:44:03) |
 | Install with Secure Boot on | **Works, first time ever.** Started at about 16:45:12, "Done in 7 minutes" by 16:52:13. Disk 0:12, copying 3:24 (13.0 GB, 64 MB a second). The steps for the blue screen are on the last page. Sam: "It looks like a complete product" |
+| Restart now, at the end of the install | **Looks frozen.** The window closes, and the empty live desktop stays (16:55:38). Sam measured 30 to 34 seconds. Fixed for 0.7.4, not tried yet |
+| First start after the install, Secure Boot on | The green name with "Systems coming online" and the Secure Boot line (16:56:54) |

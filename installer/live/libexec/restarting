@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Fills the screen after someone clicks Restart in the installer. The installer's window
+closes right away, and then it puts everything away for about half a minute. Until
+0.7.3 there was only an empty desktop then, which looks like nothing happened."""
+import os
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
+
+CSS = b"""
+window { background: #0b1013; color: #d5dfe5; }
+.title { font-size: 34px; font-weight: 800; color: #eef3f5; }
+.text { font-size: 18px; color: #b6c4cc; }
+progressbar trough { background: #1c2a30; border: 0; border-radius: 4px; min-height: 8px; }
+progressbar progress { background: #2fe39b; border: 0; border-radius: 4px; min-height: 8px; }
+"""
+LOGO = os.environ.get("SWITCHKIT_LOGO", "/usr/share/switchkit/art/logo-mark.svg")
+
+
+class Restarting(Adw.Application):
+    def do_activate(self):
+        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        window = Gtk.ApplicationWindow(application=self, title="Restarting", decorated=False)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        logo = Gtk.Image.new_from_file(LOGO)
+        logo.set_pixel_size(120)
+        box.append(logo)
+        for text, css in (("Restarting", "title"), ("Everything is installed. Saving the last bits takes about half a minute.\n"
+                                                    "Your PC restarts by itself. Please don't turn it off.", "text")):
+            line = Gtk.Label(label=text, justify=Gtk.Justification.CENTER, wrap=True)
+            line.add_css_class(css)
+            box.append(line)
+        bar = Gtk.ProgressBar(margin_top=10, width_request=420, halign=Gtk.Align.CENTER, pulse_step=.03)
+        box.append(bar)
+
+        def move():
+            bar.pulse()
+            return True
+        GLib.timeout_add(50, move)
+        window.set_child(box)
+        window.fullscreen()
+        window.present()
+        # If the PC is still here after three minutes, give the desktop back.
+        GLib.timeout_add_seconds(180, self.quit)
+
+
+Restarting(application_id="io.github.switchkit.Restarting").run(None)

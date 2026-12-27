@@ -58,5 +58,16 @@ systemd-run --quiet --machine=liveuser@.host --user liveinst
 sleep 75
 echo "TEST clock $(timedatectl show -p Timezone --value) $(systemctl is-active switchkit-watch-installer.service)"
 journalctl -b -u switchkit-watch-installer.service --no-pager | tail -n 15
+# What people see between "Restart now" and the restart. Sets what that button sets.
+echo "TEST restarting"
+python3 - <<'PY'
+from pyanaconda.modules.common.constants.services import RUNTIME
+from pyanaconda.modules.common.structures.reboot import RebootData
+data = RebootData()
+data.action = 1
+RUNTIME.get_proxy().Reboot = RebootData.to_structure(data)
+PY
+sleep 70
+journalctl -b -u switchkit-watch-installer.service --no-pager | grep 'Restarting:'
 echo "TEST done"
 systemctl poweroff
