@@ -17,9 +17,18 @@ mkdir -p "$1"
         echo "if [ \"\$grub_platform\" = \"efi\" ]; then rmmod tpm; fi"
         echo "# Faster start: end"
     fi
+    echo "# Look: begin"
+    # shellcheck disable=SC2016
+    echo 'set look=$prefix/switchkit-look'
+    # shellcheck disable=SC2016
+    echo 'if [ -f $look/look.cfg ]; then source $look/look.cfg; fi'
+    echo "# Look: end"
     echo "# Written by the $DISTRO_NAME installer."
     echo "function load_video {"
     echo "  insmod all_video"
     "${TOOLS:-/usr/libexec/switchkit}/boot-text" "$DISTRO_NAME"
     echo "}"
 } > "$1/custom.cfg"
+# The pictures for it: our logo, in place of a page of plain text.
+mkdir -p "$1/switchkit-look"
+cp "${LOOK:-/usr/share/switchkit/startup-menu}"/* "$1/switchkit-look/"

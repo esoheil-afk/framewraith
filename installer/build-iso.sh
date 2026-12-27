@@ -45,6 +45,8 @@ search --no-floppy --set=root -l '$label'
 set color_normal=light-gray/black
 set menu_color_normal=light-gray/black
 set menu_color_highlight=black/light-green
+set look=(\$root)/boot/grub2/switchkit-look
+if [ -f \$look/look.cfg ]; then source \$look/look.cfg; fi
 CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
@@ -59,6 +61,8 @@ CFG
 } | tee grub.cfg
 for dir in EFI/* iso/boot/grub2; do cp grub.cfg "$dir/grub.cfg"; done
 cp -aT EFI iso/EFI
+mkdir -p iso/boot/grub2/switchkit-look
+cp /rootfs/usr/share/switchkit/startup-menu/* iso/boot/grub2/switchkit-look/
 
 truncate -s 100M uefi.img
 mkfs.fat -F32 uefi.img

@@ -356,6 +356,22 @@ class Windows(unittest.TestCase):
                 self.assertEqual(self.tool.main("stay"), 0)
                 self.assertEqual(ran.call_count, calls)
 
+    def test_the_look_is_copied_once_and_has_all_its_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            to = Path(temp, "switchkit-look")
+            self.tool.writable = lambda: None   # /boot, which this PC may not have
+            self.tool.copy_look(to)
+            for theme in ("open.txt", "secure.txt"):
+                text = (to / theme).read_text()
+                for name in re.findall(r'"([\w-]+\.png)"', text):
+                    self.assertTrue((to / name).is_file(), name)
+            self.assertNotIn("FW ", (to / "secure.txt").read_text())   # Secure Boot refuses our letters
+            before = {one.name: one.stat().st_mtime_ns for one in to.iterdir()}
+            self.tool.copy_look(to)
+            self.assertEqual({one.name: one.stat().st_mtime_ns for one in to.iterdir()}, before)
+            if shutil.which("grub-script-check"):
+                self.assertEqual(self.tool.check_menu((to / "look.cfg").read_text(), "grub-script-check").returncode, 0)
+
     def test_the_installer_writes_the_same_tpm_lines(self):
         with tempfile.TemporaryDirectory() as temp:
             for name in ("installer/live/libexec/boot-message",):
@@ -366,8 +382,12 @@ class Windows(unittest.TestCase):
                 fake.write_text(f"#!/bin/sh\nexit {int(not virtual)}\n")
                 fake.chmod(0o755)
                 subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True,
-                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "TOOLS": str(SYS / "usr/libexec/switchkit")})
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "TOOLS": str(SYS / "usr/libexec/switchkit"),
+                                    "LOOK": str(SYS / "usr/share/switchkit/startup-menu")})
                 text = Path(temp, "grub/custom.cfg").read_text()
+                # The same look too, so the first start doesn't rewrite the file.
+                self.assertEqual(self.tool.without_tpm_wait(self.tool.with_look(text), virtual), text)
+                self.assertTrue(Path(temp, "grub/switchkit-look/look.cfg").is_file())
                 self.assertEqual("rmmod tpm" in text, virtual)
                 self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
                 if shutil.which("grub-script-check"):

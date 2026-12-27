@@ -60,6 +60,17 @@ tester switchkit-welcome --page Apps; sleep 20
 tester switchkit-welcome --hello; sleep 20
 tester switchkit-welcome --page Updates; sleep 45
 tester switchkit-welcome --page Tweaks; sleep 15
+# New in 0.7.4: About this PC, the options for updates, and the startup menu's look
+tester switchkit-welcome --page "About this PC"; sleep 20
+tester switchkit-welcome --page "Update history"; sleep 15
+tester switchkit-welcome --page Streaming; sleep 15
+runuser -u tester -- /usr/libexec/switchkit/about
+/usr/libexec/switchkit/updates history
+for way in pause resume off on; do systemctl start "switchkit-updates-set@$way.service"; echo "updates after $way: $(/usr/libexec/switchkit/updates options)"; done
+ls -l /boot/grub2/switchkit-look
+grep -A3 'Look: begin' /boot/grub2/custom.cfg
+ls /usr/share/switchkit/welcome/apps | grep -cE 'VacuumTube|PlexHTPC|JellyfinDesktop|OpenRGB'
+ls -l /var/home/tester/Desktop
 /usr/libexec/switchkit/updates look
 /usr/libexec/switchkit/updates apps
 /usr/libexec/switchkit/windows faster status

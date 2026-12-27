@@ -34,6 +34,12 @@ ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
 BEGIN, END = "# Windows: begin. Written again at every start.\n", "# Windows: end\n"
 # The same three lines as in installer/live/libexec/boot-message.
 TPM_BEGIN, TPM_END = "# Faster start: begin\n", "# Faster start: end\n"
+# The menu's look, the same lines as in boot-message too. The files are next to custom.cfg,
+# because the startup menu can't read the system's own drive on every PC.
+LOOK = Path(__file__).resolve().parents[2] / "share/switchkit/startup-menu"
+LOOK_BEGIN, LOOK_END = "# Look: begin\n", "# Look: end\n"
+LOOK_LINES = ("set look=$prefix/switchkit-look\n"
+              "if [ -f $look/look.cfg ]; then source $look/look.cfg; fi\n")
 TPM_LINE = 'if [ "$grub_platform" = "efi" ]; then rmmod tpm; fi'
 
 
@@ -230,6 +236,34 @@ def with_our_screen(text, folder=Path(__file__).resolve().parent):
     return re.sub(ours, lambda _: "function load_video {\n  insmod all_video\n" + drawn + "}\n", text, count=1, flags=re.S)
 
 
+def with_look(text):
+    """Our logo and colors on the startup menu, in place of plain text. look.cfg decides what
+    this PC can show, and brings back the plain menu when a file isn't there."""
+    text = re.sub(re.escape(LOOK_BEGIN) + ".*?" + re.escape(LOOK_END), "", text, flags=re.S)
+    return LOOK_BEGIN + LOOK_LINES + LOOK_END + text
+
+
+def copy_look(to):
+    """Only when something changed. Each file is complete before it gets its name."""
+    news = [one for one in sorted(LOOK.iterdir()) if not (to / one.name).is_file() or (to / one.name).read_bytes() != one.read_bytes()]
+    if not news:
+        return
+    writable()
+    to.mkdir(exist_ok=True)
+    for one in news:
+        fresh = to / (one.name + ".new")
+        with open(fresh, "wb") as file:
+            file.write(one.read_bytes())
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(fresh, to / one.name)
+
+
+def writable():
+    if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
+        run("mount", "-o", "remount,rw", "/boot", check=True)
+
+
 def check_menu(text, program="grub2-script-check"):
     """Looks for mistakes. The checker also turns down a file that has only our loading
     screen in it ("contains no commands"), so it gets one command more than we write."""
@@ -240,11 +274,11 @@ def write_menu(found):
     if not MENU.parent.is_dir():
         return
     before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
-    after = without_tpm_wait(menu(with_our_screen(before), found), faster_start())
+    copy_look(MENU.parent / "switchkit-look")
+    after = without_tpm_wait(with_look(menu(with_our_screen(before), found)), faster_start())
     if after == before:
         return
-    if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
-        run("mount", "-o", "remount,rw", "/boot", check=True)
+    writable()
     fresh = MENU.with_name("custom.cfg.new")
     with open(fresh, "w", encoding="utf-8") as file:
         file.write(after)
