@@ -124,6 +124,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
