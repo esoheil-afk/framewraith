@@ -23,7 +23,7 @@ Ideas:
 - Network and Recycle Bin on the desktop from the start
 - The dual boot guide on the website, with Shift + Shut down as a step in it
 - Something that moves on the black startup screen, like dots
-- The website says why to check the download (SHA-256) before installing. On the download page the same day
+- The website says why to check the download (SHA-256) before installing. On the download page the same day, with the shorter `certutil` line he prefers
 
 Found while testing 0.7.3:
 
