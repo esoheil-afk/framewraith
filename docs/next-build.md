@@ -274,6 +274,14 @@ Also written down on December 25:
 - [ ] **The Updates window** (seen on December 25):
   - Use the wide logo with the name Framewraith in place of the square one (Sam's idea). The app has a square space for it, so the wide one would be tiny there. It goes in our own Update window
   - One clear button, "Check for updates", like Windows. Now there are two for the same thing: "Start update" and "Click to update System Image and Software"
+  - **Look first, then ask** (Sam, December 26, updating 0.7.1 to 0.7.2): "it should first scan, say new update available and then give the option. This is going to update without even saying what version we are going to." So:
+    1. Opening the window only looks. It downloads nothing
+    2. "Framewraith 0.7.2 is available. You have 0.7.1", with the build date, the size of the download, and what's new in a few lines
+    3. Two buttons: **Update now** and **Later**. The apps are listed under it with their own versions
+    4. While it runs: what it's doing and how far it is. At the end: "Ready. Restart to start using 0.7.2", with **Restart now** and **Later**
+    5. No internet, or the check failed: say that, never "You're up to date"
+    - For this the system image has to carry its version, date and short notes, so the window can read them without downloading it. Check what `bootc upgrade --check` gives
+  - Sam first clicked "Update only your apps" by mistake, because it's on the same page and looks alike. With one window that goes away
   - "Brew" and "Flatpak" mean nothing to someone from Windows: "Command-line tools" and "Apps"
   - When nothing was new, say "You're up to date" and don't offer a restart. "System Updated!" sounds like something changed
   - "Toggle Console" becomes "Show details", and "Reboot System" becomes "Restart". If the app can't be changed safely, do this in our own one Update window instead
