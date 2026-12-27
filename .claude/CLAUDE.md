@@ -63,7 +63,7 @@ Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claud
 
 - **0.7.2 passed the automatic test.** His virtual machine has 0.7.1. It can update to 0.7.2 from inside (the `test` image), and then the first start is still slow: the line that leaves the TPM out is written during that start. The one after it should be fast. The installer's fixes need the ISO
 - One test per message, in this order: Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it). Then update, start twice and time the black screen. Then Restart into Windows again: the first time Windows stood still on its logo, cause unknown
-- **Evening of December 26: updating to 0.7.2 works, the black screen went from over 3 minutes to about 16 seconds in VMware, and Restart into Windows worked the second time.** The first freeze has no known cause
+- **Evening of December 26: updating to 0.7.2 works, the black screen went from over 3 minutes to about 16 seconds in VMware, and Restart into Windows worked the second time.** The freezes on Windows' logo came from VMware's guest type (Fedora 64-bit). On Windows 11 it worked six times in a row, so leave it there
 - **Never leave out the TPM measurements on a real PC** (`rmmod tpm`): Fortnite's anti-cheat asks for measured boot. From the next build on it's only for virtual machines. The code is on `next`, not in a build yet. Don't put 0.7.2 on his desktop
 - Then round two: device encryption on in Windows, recovery key saved first
 - **His order (December 26): dual boot and a faster start first, in small builds. No looks before that works.** The new design and the name Framewraith Hub (approved) come after, see `docs/next-build.md`

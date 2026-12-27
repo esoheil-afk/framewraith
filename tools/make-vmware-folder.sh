@@ -139,6 +139,9 @@ THEN, $DISTRO_NAME
 3. VM > Power > Power On to Firmware. Pick the CD/DVD drive.
 4. Install on the 100 GB drive. The installer says Windows is on the other one.
 
+Leave the guest system on Windows 11 (VM > Settings > Options > General), also
+for $DISTRO_NAME. Set to Linux, Windows sometimes stops on its logo.
+
 If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
 virtual PC off and do step 4.
 
