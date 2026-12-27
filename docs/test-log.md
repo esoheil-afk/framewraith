@@ -521,3 +521,5 @@ Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, Dec
 | What | Result |
 |---|---|
 | Updating 0.7.2 to 0.7.3 from inside | **6 minutes 11 seconds at most,** from 15:06:55 (Update Started) to 15:13:06, with System, Brew and Flatpak all done. Still the older window: the new one comes with 0.7.3. The version isn't confirmed until the restart |
+| Restart after the update | The black screen took about 20 seconds (Sam), with the old text, as expected for this one start. The logo came after it. Restart into the new text is the next check |
+| The hello page | **Opened by itself after signing in** (15:16:28). It noticed the Windows drive: "It's still on this PC. Open Your PC here to go there." |
