@@ -218,6 +218,8 @@ def tool_pages(name, text=None):
             # Search still finds it under the words Bazzite uses, which guides on the web have too.
             entry = {"title": ours(heading), "text": ours(words), "icon": ICONS.get(action.get("id"), "play" if short == "Streaming" else "app" if short == "More apps" else TOOL_ICONS[short]),
                      "words": f"{action.get('title')} {action.get('description')}", "flathub": FLATHUB.get(action.get("id"))}
+            if short == "Streaming" and not entry["flathub"]:
+                entry["color"] = "stream"
             if action.get("options"):
                 entry["button"] = "Choose"
                 entry["options"] = [{"label": ours(o["label"]), "tool": WAIT.sub("", o["script"])}

@@ -30,6 +30,8 @@ PICTURES = {
     "backup": (fade("a", "#ffd76a", "#f3ae35"),
                '<path d="M4 12a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v3H4z" fill="#d98f1f"/><rect x="4" y="16" width="38" height="24" rx="3" fill="url(#a)"/>'
                '<circle cx="35" cy="34" r="10" fill="#7a52d6"/><path d="M35 28.500V34l3.800 2.300" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "stream": (fade("a", "#7a52d6", "#3b2a86"), '<rect x="4" y="7" width="40" height="30" rx="3" fill="#dfe8ee"/>'
+               '<rect x="6" y="9" width="36" height="26" rx="1.500" fill="url(#a)"/>' + STAND + '<path d="M20 15.500v13l11-6.500z" fill="#2fe39b"/>'),
     "speed": (fade("a", "#35e0c4", "#1897a8"),
               '<path d="M7 38a20 20 0 1 1 34 0z" fill="url(#a)"/><path d="M11.500 28h3M14.500 18.500l2.200 2.200M24 14v3M33.500 18.500l-2.200 2.200M36.500 28h-3" stroke="#eafffa" stroke-width="2.200" stroke-linecap="round"/>'
               '<path d="m24 31 7-9" stroke="#0b1013" stroke-width="3.200" stroke-linecap="round"/><circle cx="24" cy="31" r="3.600" fill="#0b1013"/>'),

@@ -530,3 +530,12 @@ Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, Dec
 | Restart into Windows with encryption on, 0.7.3 | **Passed.** The message "Restarting into Windows, your apps close first" was there right away (15:46:36), Windows' logo 23 seconds later (15:46:59), then the sign-in page. No freeze, no recovery key (Sam) |
 | Windows restarts into Framewraith, 0.7.3 | **Works,** by itself (15:51) |
 | The new startup text | **Works after the update,** on the second start as planned (15:51:07). "Systems coming online", core system, graphics, storage, and the Secure Boot line, because it's on in this virtual machine. Sam: "it's great, this is better". He would like something that moves, like dots |
+
+### 0.7.3, a new install next to Windows
+
+December 27, in a full clone of the snapshot "Windows only", so without installing Windows again.
+
+| What | Result |
+|---|---|
+| Cloning a virtual machine with a TPM | **Works.** Started by 16:03:25, there at 16:04:11. Name, both drives and the TPM came along |
+| The ISO's SHA-256 | **Matches,** checked by Sam with `certutil` |

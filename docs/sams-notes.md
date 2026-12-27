@@ -13,6 +13,7 @@ Decisions:
 - New pictures of what stands out go on the website, so people can see how far it has come since 0.2
 - A clean install every second version. In between, the virtual machine updates itself like everyone else's PC
 - His own desktop waits until more is polished
+- No streaming logo without permission. Our own picture until then, and he asks the services himself
 - framewraith.com stays the main address. www only forwards to it
 
 Ideas:
