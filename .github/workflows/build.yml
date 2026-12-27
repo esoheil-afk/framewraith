@@ -90,6 +90,8 @@ jobs:
           podman push "$REF:$TAG"
           podman push "$REF:$DATED"
 
+  # The push has to change something besides notes, tests/vm or the website, or this
+  # workflow never starts (that happened with 0.7.4 on December 27).
   # On the "next" branch, a commit with [iso] in its message also makes a test
   # ISO once the images are ready. It stays on GitHub and is never published.
   test-iso:
