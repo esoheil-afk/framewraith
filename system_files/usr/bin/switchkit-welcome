@@ -135,13 +135,14 @@ def extra(name):
 # Bazzite's tools, shown in our window: their tab, our name for it, our words.
 TOOL_PAGES = {
     "Install Applications": ("More apps", "Extras for gamers and builders", "Lights, fans, controllers, streaming and more."),
-    "Get Media Apps": ("Streaming", "Movies, music and TV", "Most of them go into your Steam library."),
+    "Get Media Apps": ("Streaming", "Movies, music and TV", "Most are made by the community, not by the services.\nThey go into your Steam library."),
     "Manage": ("Manage", "Manage {name}", "Remote access, startup menu and system versions."),
     "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change.\nEverything here has an off switch or can be set up again."),
     "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
 }
 # Bazzite's words for a few of them, in ours.
 PLAIN = {
+    "YouTube": ("YouTube", "The TV version of YouTube, in an unofficial app called VacuumTube."),
     "Shed system software layers": ("Remove added system packages", "Puts the system back to how it came. Your files and apps stay."),
     "Cancel pending deployment": ("Cancel an update that's waiting", "Drops the version that would start with the next restart."),
     "Check Anti-Cheat": ("Check this PC for Fortnite", "Shows if the settings that Epic's anti-cheat asks for are on. Changes nothing."),

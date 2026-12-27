@@ -88,6 +88,10 @@ The build itself:
 ## Moved to a later version: permission for logos
 
 - [ ] Sam asks the streaming services if their icon can be on the button that installs their app (December 27). First look up where each one takes such requests, and write one short text he can send
+  - **Looked up on December 27, after Sam asked if free software is treated differently:** YouTube and Netflix don't say so in what we could read. US law does let people use a name to point to the real product, free or not, as long as nobody thinks the owner is behind it. Courts look closer when it's the logo and not only the name. This isn't legal advice
+  - **The rows on Streaming aren't the services' own apps.** YouTube is VacuumTube, an unofficial app that also blocks ads, and most others come from a community launcher that Bazzite's tool downloads. The page says so from 0.7.4 on. So the logos would sit on someone else's app, and that's the wrong thing to ask YouTube about
+  - Better to ask about: the cards on Apps that open the real website, like YouTube and YouTube Music. YouTube has its own [request form](https://support.google.com/youtube/contact/brand_request?hl=en)
+  - No place to ask found yet for Netflix. Disney+ has a press contact on its press site
 
 ## In 0.7.3
 
