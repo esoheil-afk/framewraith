@@ -528,3 +528,5 @@ Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, Dec
 | The Hub in a maximized window | **Fits** (15:34). Streaming and Updates fill the window. Streaming shows the same play sign on every row, where the design has each service's icon: on the 0.8 list |
 | Your PC in 0.7.3 | **Works.** 4 cores, 12 GB memory, 89 GB free of 105 GB, up to date, and Windows "found, and its drive is locked with BitLocker" (15:46:36). The titles on the cards don't line up, because some icons are wider than others |
 | Restart into Windows with encryption on, 0.7.3 | **Passed.** The message "Restarting into Windows, your apps close first" was there right away (15:46:36), Windows' logo 23 seconds later (15:46:59), then the sign-in page. No freeze, no recovery key (Sam) |
+| Windows restarts into Framewraith, 0.7.3 | **Works,** by itself (15:51) |
+| The new startup text | **Works after the update,** on the second start as planned (15:51:07). "Systems coming online", core system, graphics, storage, and the Secure Boot line, because it's on in this virtual machine. Sam: "it's great, this is better". He would like something that moves, like dots |
