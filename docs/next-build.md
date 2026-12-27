@@ -109,18 +109,18 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
-- [ ] His desktop, on its second drive. Time the start there too
+- [ ] His desktop, on its second drive. Time the start there too. Sam, December 27: this waits until more is polished, and 0.7.3 can go public before it if its tests pass. The website then says that dual boot hasn't been tried on a real PC yet
 
 ## Moved to every build: update or install from scratch?
 
 Sam's idea, December 26, 21:25: update his virtual machine to each new build in place of installing it again. It saves him time, and it's how people get every version after the first one.
 
 - **Normally: update.** Same virtual machine, a snapshot before each update
-- **From scratch when the installer changed,** before a version goes public, and before the final one on February 1. The automatic test still installs every ISO from scratch by itself, next to a pretend Windows
+- **From scratch every second version** (Sam, December 27), and also when the installer changed, before a version goes public, and before the final one on February 1. The automatic test still installs every ISO from scratch by itself, next to a pretend Windows
 - **The next build gets both:** first the update from 0.7.2, then an install from the ISO. Nobody has seen 0.7.2's installer changes yet (the drive box, the orange button, the blue screen steps)
 - **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Sam wants one virtual machine per build in VMware's list, named after the build, like `framewraith-0.7.1-12252026-with-windows`. So first try a full clone of "Windows only" under the new name: the old one stays untouched. Not tried yet with a TPM. If VMware refuses, go back to the snapshot in the same machine and rename it
 
-- **Windows' encryption: off in the clones, on in one machine** (Sam, December 26, 21:31). "Windows only" has it off, so cloning it can't bring up the recovery key. The machine from December 26 keeps it on. It gets each update, so Restart into Windows is tested with encryption on every time, without waiting for it again. Take a snapshot "Encryption on" when it's finished, and never clone that one. From scratch with encryption on: once before dual boot goes public, and once before February 1
+- **Windows' encryption: off in the clones, on in one machine** (Sam, December 26, 21:31). "Windows only" has it off, so cloning it can't bring up the recovery key. The machine from December 26 keeps it on. It gets each update, so Restart into Windows is tested with encryption on every time, without waiting for it again. Sam took the snapshot "Encryption on" on December 27, before updating to 0.7.3. Never clone that one. From scratch with encryption on: once before dual boot goes public, and once before February 1
 
 ## Moved to when Sam says yes: the website
 
