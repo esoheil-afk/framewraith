@@ -7,24 +7,24 @@ terminal-top: "0"
 terminal-width: "100%"
 terminal-height: "100%"
 terminal-border: "0"
-terminal-font: "FW Small Regular 26"
+terminal-font: "Unifont Regular 16"
 + image { top = 48 left = 48 file = "first.png" }
 + image { top = 100%-103 left = 100%-103 file = "last.png" }
 + image { top = 16% left = 50%-400 file = "logo.png" }
 + image { top = 34% left = 50%-280 file = "line.png" }
 + boot_menu {
   left = 50%-360
-  top = 42%
+  top = 40%
   width = 720
-  height = 40%
+  height = 42%
   item_font = "FW Menu Regular 34"
   selected_item_font = "FW Menu Regular 34"
   item_color = "#a9b1c4"
   selected_item_color = "#ffffff"
-  item_height = 72
-  item_padding = 24
-  item_spacing = 12
-  item_icon_space = 0
+  item_height = 62
+  item_padding = 2
+  item_spacing = 10
+  item_icon_space = 22
   icon_width = 0
   icon_height = 0
   selected_item_pixmap_style = "sel_*.png"
@@ -33,7 +33,7 @@ terminal-font: "FW Small Regular 26"
 + label {
   id = "__timeout__"
   left = 0
-  top = 84%
+  top = 85%
   width = 100%
   height = 34
   align = "center"
@@ -43,7 +43,7 @@ terminal-font: "FW Small Regular 26"
 }
 + label {
   left = 0
-  top = 88%
+  top = 89%
   width = 100%
   height = 34
   align = "center"
