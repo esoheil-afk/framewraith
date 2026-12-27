@@ -49,7 +49,7 @@ CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
         # Loading takes a while and GRUB shows nothing by itself. It looks broken.
-        "$live/boot-name" "$DISTRO_NAME" "Loading. This can take a minute or two, and nothing moves here." \
+        /rootfs/usr/libexec/switchkit/boot-text "$DISTRO_NAME" \
             "Black screen after this one? Restart and pick basic graphics."
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"

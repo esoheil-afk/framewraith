@@ -218,6 +218,18 @@ def menu(before, found):
     return text + BEGIN + "\n".join(lines) + "\n" + END
 
 
+def with_our_screen(text, folder=Path(__file__).resolve().parent):
+    """The words on the black screen came with the installer. This gives a PC that was
+    installed earlier the newest ones. A file without our screen stays without it."""
+    ours = r"function load_video \{\n  insmod all_video\n  clear\n.*?\n\}\n"
+    if not re.search(ours, text, re.S):
+        return text
+    drawn = run(folder / "boot-text", our_name()).stdout
+    if not drawn:
+        return text
+    return re.sub(ours, lambda _: "function load_video {\n  insmod all_video\n" + drawn + "}\n", text, count=1, flags=re.S)
+
+
 def check_menu(text, program="grub2-script-check"):
     """Looks for mistakes. The checker also turns down a file that has only our loading
     screen in it ("contains no commands"), so it gets one command more than we write."""
@@ -228,7 +240,7 @@ def write_menu(found):
     if not MENU.parent.is_dir():
         return
     before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
-    after = without_tpm_wait(menu(before, found), faster_start())
+    after = without_tpm_wait(menu(with_our_screen(before), found), faster_start())
     if after == before:
         return
     if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
@@ -263,10 +275,13 @@ def set_clock(found):
     print("The PC's clock keeps local time now, like Windows")
 
 
+def our_name():
+    return re.search(r'^NAME="?([^"\n]+)', Path("/etc/os-release").read_text(encoding="utf-8"), re.M)[1]
+
+
 def name_our_disk():
     """Files shows our disk under the name of its file system. This gives it a better one."""
-    with open("/etc/os-release", encoding="utf-8") as file:
-        name = re.search(r'^NAME="?([^"\n]+)', file.read(), re.M)[1]
+    name = our_name()
     source = run("findmnt", "--noheadings", "--output", "SOURCE", "/sysroot", check=True).stdout.split("[")[0].strip()
     uuid = run("blkid", "--match-tag", "UUID", "--output", "value", source).stdout.strip()
     if not re.fullmatch(r"[\w-]+", uuid):

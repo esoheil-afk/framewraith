@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prints the lines that draw a name in large green letters on the startup menu's
-# black screen, with "Loading" under it. Usage: boot-name NAME [LINE...]
+# black screen, with the lines you give it under it. Usage: boot-name NAME [LINE...]
 # Only plain characters: a picture needs files that Secure Boot may refuse, and a
 # PC that doesn't start is worse than a plain screen.
 set -euo pipefail

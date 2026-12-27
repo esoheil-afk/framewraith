@@ -638,7 +638,7 @@
          "text": "No Windows found on the drives in this PC. If you add one, it shows up here and in the startup menu after a restart."
         },
         "menu": {
-         "text": "Found, and it's in the startup menu when this PC starts. Or go there right now.",
+         "text": "Found, and it's in the startup menu when this PC starts. Going to turn on Windows' encryption (BitLocker)? Get there with this button first, not from the menu.",
          "button": "Restart into Windows"
         },
         "menu-only": {
@@ -881,6 +881,20 @@
      "title": "Turn on Windows' encryption (BitLocker) next to this system",
      "text": "Take the installer's USB stick or DVD out first, or Windows refuses. Keep Secure Boot on. Start Windows with Restart into Windows, turn it on there, and save the recovery key before the next restart.",
      "icon": "lock",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Windows asks for a recovery key",
+     "text": "It notices when it's started another way than usual. Type the key in, it's at aka.ms/myrecoverykey if you use a Microsoft account. After that, always go there with Restart into Windows.",
+     "icon": "key",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Windows restarted for an update and I ended up here",
+     "text": "That's normal: this system starts first. Go back with Restart into Windows and let the update finish.",
+     "icon": "windows",
      "button": "",
      "run": ""
     },

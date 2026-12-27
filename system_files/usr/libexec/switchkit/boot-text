@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# What the black screen says while the startup menu (GRUB) loads the system: our name,
+# and what is really happening. Usage: boot-text NAME [LINE...]
+#
+# It's all drawn at once and stays, because GRUB can't do two things at a time. So
+# every line has to be true for as long as it's there: nothing says "done".
+# What loads here is the kernel, and one file with the first drivers in it (graphics,
+# drives, keyboard). "shim_lock" is set when Secure Boot is on, and then the kernel's
+# signature gets checked. Without it, that line doesn't show.
+set -euo pipefail
+"$(dirname "$0")/boot-name" "$1" "Systems coming online." "" \
+    "  Core system     loading into memory" \
+    "  Graphics        drivers moving into position" \
+    "  Storage         drivers standing by"
+# shellcheck disable=SC2016
+echo '  if [ "$shim_lock" = "y" ]; then echo "        Secure Boot     signatures under guard"; fi'
+echo "  echo"
+echo "  echo '      This screen holds still while everything locks into place. Stand by.'"
+for line in "${@:2}"; do echo "  echo '      $line'"; done

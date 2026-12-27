@@ -34,7 +34,8 @@ Windows isn't in the menu then. BitLocker notices when Windows is started from a
 
 ## If something looks wrong
 
-- **Windows asks for the recovery key:** type it in once. From then on, use Restart into Windows.
+- **Windows asks for the recovery key:** type it in once. From then on, use Restart into Windows. In our test that was enough: it asked once, because its encryption had been turned on after a start from our menu, and not again after the key and a Windows update.
+- **Windows restarts for an update and you end up in Framewraith:** go back with Restart into Windows and let it finish.
 - **The PC goes straight to Windows:** pick Framewraith in your PC's own startup list, and put it first in the PC's firmware settings. A large Windows update can change that order.
 - **The clock in Windows is off by a few hours:** Framewraith sets this by itself after its first start with internet. If it's still off, sync the clock once in Windows.
 

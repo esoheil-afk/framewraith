@@ -162,12 +162,15 @@ class BootScreen(unittest.TestCase):
             self.assertGreater((screen - note) * .96 - bar, 15)
 
     def test_black_screen_draws_the_name(self):
-        out = subprocess.run(["bash", str(ROOT / "installer/live/libexec/boot-name"), "Framewraith", "Loading."],
+        out = subprocess.run(["bash", str(ROOT / "system_files/usr/libexec/switchkit/boot-text"), "Framewraith", "One more."],
                              check=True, capture_output=True, text=True).stdout
         drawn = [line for line in out.splitlines() if "#" in line]
         self.assertEqual(len(drawn), 5)
         for line in out.splitlines():
-            self.assertRegex(line, r"^  (clear|set color_normal=[a-z-]+/black|echo( '[^']{0,79}')?)$")   # fits the smallest screen
+            # Fits the smallest screen.
+            self.assertRegex(line, r"^  (clear|set color_normal=[a-z-]+/black|echo( '[^']{0,79}')?|if \[ \"\$shim_lock\" = \"y\" \]; then echo \"[^\"]{0,79}\"; fi)$")
+        # It's all drawn before anything has loaded, so nothing may claim to be finished.
+        self.assertNotRegex(out.lower(), r"\b(done|complete|completed|ready|finished|secured|verified)\b")
 
 
 class MinutesLeft(unittest.TestCase):
@@ -301,6 +304,20 @@ class Windows(unittest.TestCase):
             for text, good in ((once, True), (before, True), (once + "if true; then\n", False)):
                 self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode == 0, good)
 
+    def test_older_pcs_get_the_new_words(self):
+        old = ("# Written by the Testo installer.\nfunction load_video {\n  insmod all_video\n  clear\n  echo 'Loading. This can take a minute.'\n}\n"
+               "# mine\nset x=1\n")
+        with unittest.mock.patch.object(self.tool, "our_name", return_value="Testo"):
+            new = self.tool.with_our_screen(old)
+            self.assertNotIn("This can take a minute", new)
+            self.assertIn("Systems coming online.", new)
+            self.assertTrue(new.endswith("}\n# mine\nset x=1\n"))
+            self.assertEqual(self.tool.with_our_screen(new), new)
+            for other in ("", "set x=1\n", "function load_video {\n  insmod all_video\n}\n"):
+                self.assertEqual(self.tool.with_our_screen(other), other)
+        if shutil.which("grub-script-check"):
+            self.assertEqual(self.tool.check_menu(new, "grub-script-check").returncode, 0)
+
     def test_restart_into_windows(self):
         """KDE does the restart. When someone stops it, the next start is ours again."""
         def press(kde, session, stopping=False, no_line=False):
@@ -340,15 +357,15 @@ class Windows(unittest.TestCase):
 
     def test_the_installer_writes_the_same_tpm_lines(self):
         with tempfile.TemporaryDirectory() as temp:
-            for name in ("boot-message", "boot-name"):
-                shutil.copy(ROOT / "installer/live/libexec" / name, temp)
+            for name in ("installer/live/libexec/boot-message",):
+                shutil.copy(ROOT / name, temp)
             Path(temp, "names").write_text('DISTRO_NAME="Framewraith"\n')
             fake = Path(temp, "systemd-detect-virt")
             for virtual in (True, False):
                 fake.write_text(f"#!/bin/sh\nexit {int(not virtual)}\n")
                 fake.chmod(0o755)
                 subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True,
-                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}"})
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "TOOLS": str(SYS / "usr/libexec/switchkit")})
                 text = Path(temp, "grub/custom.cfg").read_text()
                 self.assertEqual("rmmod tpm" in text, virtual)
                 self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
