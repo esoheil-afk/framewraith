@@ -79,6 +79,10 @@
   <p>The VMware folder:</p>
   <pre>(Get-FileHash .\framewraith-vm-0.5.zip).Hash -eq 'a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
+  <h3>Windows, the shorter way</h3>
+  <p>This one also works in Command Prompt. It shows the number, and you compare it yourself.</p>
+  <pre>certutil -hashfile framewraith-0.5-12242026.iso SHA256</pre>
+  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For the VMware folder, use <code>framewraith-vm-0.5.zip</code> as the name.</p>
   <h3>Linux</h3>
   <p>Run this in the folder with both files:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
