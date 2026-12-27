@@ -95,6 +95,8 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 - **The next build gets both:** first the update from 0.7.2, then an install from the ISO. Nobody has seen 0.7.2's installer changes yet (the drive box, the orange button, the blue screen steps)
 - **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Sam wants one virtual machine per build in VMware's list, named after the build, like `framewraith-0.7.1-12252026-with-windows`. So first try a full clone of "Windows only" under the new name: the old one stays untouched. Not tried yet with a TPM. If VMware refuses, go back to the snapshot in the same machine and rename it
 
+- **Windows' encryption: off in the clones, on in one machine** (Sam, December 26, 21:31). "Windows only" has it off, so cloning it can't bring up the recovery key. The machine from December 26 keeps it on. It gets each update, so Restart into Windows is tested with encryption on every time, without waiting for it again. Take a snapshot "Encryption on" when it's finished, and never clone that one. From scratch with encryption on: once before dual boot goes public, and once before February 1
+
 ## Moved to when Sam says yes: the website
 
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
