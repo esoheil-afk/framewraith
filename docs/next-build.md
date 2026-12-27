@@ -81,7 +81,14 @@ The build itself:
 - [ ] **The black screen, after 0.7.2:** in VMware about 16 seconds or less, it was over 3 minutes (Sam, December 26). How long is it on his desktop? Sam: "it does not tell the end user if its working or not". A percentage isn't likely: GRUB has a part for it, but it draws by itself when it's there, and nothing showed on Sam's screen in 3 minutes, so Fedora's signed GRUB most likely comes without it. With Secure Boot on, nothing can be added. What helps is getting to the pulsing logo sooner. The startup file is 153 MB. The AMD graphics driver is the largest thing in it (52 MB before packing), and could load from the disk a moment later like Nvidia's does. Only try that on his desktop, which has an AMD card
 - [ ] Round two of the test: device encryption on in Windows, see "Sam tests in 0.7"
 - [ ] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
+- [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
+- [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too
+
+## Moved to when Sam says yes: the website
+
+- [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
+- [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
 ## Moved to after dual boot: the new look
 
@@ -91,7 +98,10 @@ The build itself:
 2. The new look and the name Framewraith Hub on every page of the window
 3. The startup menu with our logo, only if the signed startup file can show it with Secure Boot on. If not, the plain menu stays for now and Sam hears that before the build
 
-One build later, because it's new code: search, the new Updates page that looks first and then asks, and real numbers on Your PC.
+4. **The new Updates page, search, and the real numbers on Your PC** (Sam asked on December 26 at 21:11 to have these in the next build too). Checked in the code: our background check already asks the server about the newest system without downloading it, so "0.7.3 is available, you have 0.7.2" can work. The build has to write its version and short notes on the system image for that. Not checked yet: the exact download size, and how fine the progress can be. Everything under "Look first, then ask" and "When you were away" goes in
+   - The old update window stays reachable until the new page has done a real update in the test, from one version to the next. A broken Updates page would cut people off from the fix for it
+
+Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn't solid in time moves to the build after, and Sam hears it before the build starts. Not in this build, because each needs its own careful test: the installer's Cancel button and movable window (0.8), drivers and Bluetooth, Windows apps in their own windows, the Rescue USB.
 
 The design for Welcome (Sam had ChatGPT make it, December 26):
 
