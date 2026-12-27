@@ -85,9 +85,11 @@ Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, De
   3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
   4. Then Sam's laptop and desktop: real screens have other sizes than VMware
 - [ ] **All pages of the window in one new design** (Sam, December 26): ChatGPT draws them, and the name on them is Framewraith Hub
-  - **Done: "Your PC"** with its "Restart into Windows?" question ([picture](design/your-pc.png)), **and Updates** in six states with notes ([pictures](design/updates)). They set the look: Chakra Petch for titles, IBM Plex Sans for the rest, the search box and Back at the top
-  - **Next: the other 13 pages.** First Start, Appearance, Browsers, Apps, Games, Privacy & Security. Then one list design for Virtual machines, Help, More apps, Streaming, Manage, Tweaks and Repair: most of their text comes from Bazzite and changes by itself, so it has to work with any length
+  - **Done: Start and Updates** ([pictures and rules](design/hub-round-1), page 8 has the rules), **and "Your PC"** with its "Restart into Windows?" question ([picture](design/your-pc.png)). Round 1 sets the look for all pages: Inter, the colors our window has now, the title in the middle. Suggested to Sam, it's closest to what we have. The search box and the Back button come from "Your PC"
+  - An [earlier Updates design](design/updates) has three things worth keeping: "Last updated" with the time, the version that "Go back" returns to, and "Available after restart"
+  - **Next: 12 pages.** First Appearance, Browsers, Apps, Games, Privacy & Security. Then one list design for Virtual machines, Help, More apps, Streaming, Manage, Tweaks and Repair: most of their text comes from Bazzite and changes by itself, so it has to work with any length
   - Missing in the Updates design: a button that updates all apps at once. We have that today, so keep it, next to "App updates"
+  - Start has new sentences under the three choices. Check that they're true before using them, also "only starts when you open it": Games has a switch that starts Steam with the PC
   - Building Updates needs the version, date, size and notes from the system image, and the real progress. Check first that we can get them (see "Look first, then ask"). Building the look comes after dual boot
 - [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
