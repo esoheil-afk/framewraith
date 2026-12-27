@@ -525,3 +525,4 @@ Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, Dec
 | The hello page | **Opened by itself after signing in** (15:16:28). It noticed the Windows drive: "It's still on this PC. Open Your PC here to go there." |
 | Start page | **Works,** "Version 0.7.3" at the top left and in the side panel, so the update is confirmed (15:17:08) |
 | The new Updates page, nothing new out | **Works.** "You're up to date, Framewraith 0.7.3, Last checked today at 3:17 PM", all apps up to date, nothing started by itself, and the way back to 0.7.2 at the bottom (15:17:51) |
+| The Hub in a maximized window | **Fits** (15:34). Streaming and Updates fill the window. Streaming shows the same play sign on every row, where the design has each service's icon: on the 0.8 list |

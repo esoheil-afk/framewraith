@@ -370,6 +370,7 @@ Also written down on December 25:
   - Pause updates for 1 week, with the date they start again
   - Update history: each version with its date and if it worked
   - Go back to the version before, moved here from the bottom of the page
+  - What 0.7.3 left out of the approved design ([page 5](design/updates/5.png)): the PC picture with a sign for each state, the line "Last updated", and going back as a full row. The new design from ChatGPT replaces that one, with Windows Update as the example for "More options" (Sam, December 27, with a picture)
   - Then the older window behind Show details can go, once a real update through the new page has worked
 - [ ] **Each service's own icon on the Streaming page** (Sam, December 27). ChatGPT drew it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Look at what the services say about using their icons first
 - [ ] **Hold every Hub page next to its design,** More apps and Virtual machines first, and list what else is different, so nothing like the Streaming icons gets missed again
