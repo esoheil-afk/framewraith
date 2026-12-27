@@ -89,6 +89,8 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 
 ## Moved to the next small build, before his desktop
 
+- [ ] **Your PC says which processor and graphics card it has** (Sam, December 27, with Windows 11's About page as the example). Today the System box only says how many cores and how much memory. New: "Intel Core i5-12500H", "AMD Ryzen 9 3900X", the graphics card, and the PC's maker and model. The names come from the PC itself, so no list of processor families has to be kept up. A chip icon of our own in place of the computer, or the name of the maker in plain letters. No Intel or AMD logos: Intel wants a license or written permission for its logos, and AMD's permission is only for advertising and selling products with an AMD chip in them
+- [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
 - [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
 - [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
 - [x] The automatic test takes the pretend Windows drive out and looks if its line is gone. Written on December 26, runs with the next build
