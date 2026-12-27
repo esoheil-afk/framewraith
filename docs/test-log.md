@@ -571,3 +571,13 @@ No person has tried this one yet.
 | Updates page | Shows the options: update automatically, pause, history, go back |
 | About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
+
+## 0.7.4, tested by Sam
+
+December 27, in the virtual machine with BitLocker on. It had 0.7.3.
+
+| What | Result |
+|---|---|
+| The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
+| A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
+| Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
