@@ -329,7 +329,7 @@ First: the panel with round gauges, the Performance page, the start menu, the no
   - "Installed apps" (on the 0.6 list) goes under Apps here
   - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
 
-- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page: a click on the System box on Your PC opens it, and so does the search. Your PC itself stays short, and its System box gets the processor's name
+- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
   - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
   - The PC's name with its maker and model under it, and Rename this PC
   - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
@@ -338,7 +338,8 @@ First: the panel with round gauges, the Performance page, the start menu, the no
   - Every name comes from the PC itself, so there's no list of processor families to keep up. No serial numbers or IDs on the page or in Copy, so a picture of it is safe to share
   - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
   - KDE's own Info Center stays reachable at the bottom, for everything else
-  - A preview picture for Sam before it's built
+  - **Right-click on This PC, then Properties,** is how Sam gets there in Windows. KDE's menu already has a Properties line, for the icon's own file. Look for a way to add "About this PC" to that menu without changing KDE's program
+  - ChatGPT designs it in the same chat as the other pages (prompt given on December 27). The parts that work are built here
 
 Also written down on December 25:
 
@@ -364,7 +365,8 @@ Also written down on December 25:
 - [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
-- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Welcome
+- [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
+- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
 - [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
