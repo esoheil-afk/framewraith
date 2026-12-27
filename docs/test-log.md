@@ -513,3 +513,11 @@ December 25. All other virtual machines suspended.
 | The button again, after the recovery key | **Windows didn't ask for the key** (22:39). No commands were needed. Not a full pass yet: an update had just run, and Windows can pause its protection for one restart then. Next: check that protection is on, and do it once more |
 | Protection after that start | **On** (22:41), and Windows' own page says "BitLocker on" (22:42). One more round with the button decides it |
 | Round two, encryption on | **Passed in VMware** (22:47). With protection on, a restart into Framewraith and the button, Windows opened without asking for the key. That's two in a row after the key was typed in once. An update ran in between, so it isn't certain which of the two made Windows accept the button. Still open: his desktop, and turning encryption on from a start with the button |
+
+## 0.7.3, tested by Sam
+
+Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, December 27. VMware on his laptop, snapshot "Encryption on" taken first.
+
+| What | Result |
+|---|---|
+| Updating 0.7.2 to 0.7.3 from inside | **6 minutes 11 seconds at most,** from 15:06:55 (Update Started) to 15:13:06, with System, Brew and Flatpak all done. Still the older window: the new one comes with 0.7.3. The version isn't confirmed until the restart |
