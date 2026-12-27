@@ -1,0 +1,15 @@
+name: Try startup menu
+on:
+  push:
+    branches: [try-startup-menu]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo chmod 666 /dev/kvm
+          docker run --rm --device /dev/kvm -v "$PWD:/w" -w /w registry.fedoraproject.org/fedora:45 bash try/run.sh
