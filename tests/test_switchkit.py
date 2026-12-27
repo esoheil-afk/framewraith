@@ -279,13 +279,19 @@ class Windows(unittest.TestCase):
         self.assertNotRegex(once, r"echo '[^']{80}")   # fits the smallest screen
         self.assertEqual(self.tool.menu(once, found), once)
         self.assertEqual(self.tool.menu(once, []), before)
-        fast = self.tool.without_tpm_wait(once)
-        self.assertEqual(self.tool.without_tpm_wait(fast), fast)   # not once more at every start
+        fast = self.tool.without_tpm_wait(once, True)
+        self.assertEqual(self.tool.without_tpm_wait(fast, True), fast)   # not once more at every start
+        self.assertIn("rmmod tpm", fast)
+        # A real PC keeps the measurements, because Fortnite asks for them, and gets them back.
+        self.assertEqual(self.tool.without_tpm_wait(fast, False), once)
+        self.assertEqual(self.tool.without_tpm_wait(once, False), once)
         self.assertTrue(fast.endswith(once))
         # The error line from the first look stays out of sight.
         self.assertRegex(once, r"color_normal=black/black\n  if search .*\n    set color_normal=light-gray/black\n    clear")
         if shutil.which("grub-script-check"):
-            subprocess.run(["grub-script-check"], input=once, text=True, check=True)
+            # With Windows, without it (only our loading screen is left), and with a mistake.
+            for text, good in ((once, True), (before, True), (once + "if true; then\n", False)):
+                self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode == 0, good)
 
 
     def test_the_installer_writes_the_same_tpm_lines(self):
@@ -293,11 +299,17 @@ class Windows(unittest.TestCase):
             for name in ("boot-message", "boot-name"):
                 shutil.copy(ROOT / "installer/live/libexec" / name, temp)
             Path(temp, "names").write_text('DISTRO_NAME="Framewraith"\n')
-            subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True)
-            text = Path(temp, "grub/custom.cfg").read_text()
-        self.assertEqual(self.tool.without_tpm_wait(text), text)
-        if shutil.which("grub-script-check"):
-            subprocess.run(["grub-script-check"], input=text, text=True, check=True)
+            fake = Path(temp, "systemd-detect-virt")
+            for virtual in (True, False):
+                fake.write_text(f"#!/bin/sh\nexit {int(not virtual)}\n")
+                fake.chmod(0o755)
+                subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True,
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}"})
+                text = Path(temp, "grub/custom.cfg").read_text()
+                self.assertEqual("rmmod tpm" in text, virtual)
+                self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
+                if shutil.which("grub-script-check"):
+                    self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode, 0)
 
 
 class Drives(unittest.TestCase):

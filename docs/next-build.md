@@ -63,6 +63,16 @@ The build itself:
 - [x] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal
 - [x] The black screen says that nothing moves there, and no longer sends people to basic graphics after 5 minutes
 
+**Found on December 26, after Sam asked if the faster start is harmless: on a real PC it would most likely stop Fortnite.** Epic's anti-cheat for Linux asks for "measured boot", which is exactly what the faster start leaves out. Bazzite's own check (`ujust check-anticheat`) looks for it too. 0.7.2 does it on every PC, and only Sam's virtual machine has 0.7.2. Not public.
+
+## Moved to the next small build, before his desktop
+
+- [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
+- [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
+- [ ] The automatic test takes the pretend Windows drive out and looks if its line is gone
+- [ ] Time the black screen on his desktop. If a real TPM is slow too, look for another way: a smaller startup file, or a switch that says it turns Fortnite off
+- [ ] `ujust check-anticheat` on his desktop: "Measured boot" has to pass
+
 ## Moved to the tests before dual boot goes public
 
 - [ ] **"Restart into Windows" looks frozen before it restarts** (Sam, December 26): for a few seconds nothing reacts, then the PC restarts. Our button tells the system to restart directly, so the desktop stays on the screen while everything behind it already stops. Do it like the normal Restart: set Windows for the next start, then let the desktop close itself. That shows right away that something happens ("Restarting into Windows"), and apps get to ask about unsaved work, which they don't now. If someone cancels there, take Windows off the next start again

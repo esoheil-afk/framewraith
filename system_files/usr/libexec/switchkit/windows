@@ -146,13 +146,20 @@ def state(found, locked, line):
     return ("locked" if locked else "menu") + ("" if line else "-only")
 
 
-def without_tpm_wait(text):
+def in_a_virtual_machine():
+    return run("systemd-detect-virt", "--vm", "--quiet").returncode == 0
+
+
+def without_tpm_wait(text, virtual):
     """The startup menu has the TPM measure every file it loads. In VMware that kept the
     black screen up for 3 minutes at every start, and for 5 on the ISO. This leaves it out
     of the startup menu only: the TPM itself stays on, for Linux and for Windows. Secure
-    Boot is checked by something else, and isn't touched. New installs already have it."""
+    Boot is checked by something else, and isn't touched.
+    Only in a virtual machine: Fortnite's anti-cheat (Easy Anti-Cheat for Linux, version 2)
+    asks for these measurements ("measured boot"), so a real PC keeps them, and gets them
+    back if it had this from 0.7.2."""
     text = re.sub(re.escape(TPM_BEGIN) + ".*?" + re.escape(TPM_END), "", text, flags=re.S)
-    return f"{TPM_BEGIN}{TPM_LINE}\n{TPM_END}{text}"
+    return f"{TPM_BEGIN}{TPM_LINE}\n{TPM_END}{text}" if virtual else text
 
 
 def menu(before, found):
@@ -190,11 +197,17 @@ def menu(before, found):
     return text + BEGIN + "\n".join(lines) + "\n" + END
 
 
+def check_menu(text, program="grub2-script-check"):
+    """Looks for mistakes. The checker also turns down a file that has only our loading
+    screen in it ("contains no commands"), so it gets one command more than we write."""
+    return subprocess.run([program], input=text + "\ntrue\n", capture_output=True, text=True)
+
+
 def write_menu(found):
     if not MENU.parent.is_dir():
         return
     before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
-    after = without_tpm_wait(menu(before, found))
+    after = without_tpm_wait(menu(before, found), in_a_virtual_machine())
     if after == before:
         return
     if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
@@ -205,7 +218,7 @@ def write_menu(found):
         file.flush()
         os.fsync(file.fileno())
     # A mistake in here must never reach a PC's startup menu.
-    checked = run("grub2-script-check", str(fresh))
+    checked = check_menu(after)
     if checked.returncode != 0:
         fresh.unlink()
         raise RuntimeError(f"The startup menu stays as it was: {checked.stderr.strip()}")

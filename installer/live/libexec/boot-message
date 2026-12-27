@@ -9,11 +9,14 @@ set -euo pipefail
 source "$(dirname "$0")/names"   # DISTRO_NAME
 mkdir -p "$1"
 {
-    # The TPM measures every file that loads here, which can take minutes. Why it's
-    # fine to leave out: without_tpm_wait in system_files/usr/libexec/switchkit/windows.
-    echo "# Faster start: begin"
-    echo "if [ \"\$grub_platform\" = \"efi\" ]; then rmmod tpm; fi"
-    echo "# Faster start: end"
+    # The TPM measures every file that loads here, which takes minutes in a virtual
+    # machine. A real PC keeps it, because Fortnite asks for it. More about it:
+    # without_tpm_wait in system_files/usr/libexec/switchkit/windows.
+    if systemd-detect-virt --vm --quiet; then
+        echo "# Faster start: begin"
+        echo "if [ \"\$grub_platform\" = \"efi\" ]; then rmmod tpm; fi"
+        echo "# Faster start: end"
+    fi
     echo "# Written by the $DISTRO_NAME installer."
     echo "function load_video {"
     echo "  insmod all_video"
