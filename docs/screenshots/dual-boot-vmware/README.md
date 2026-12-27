@@ -22,5 +22,7 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `16-startup-menu.png` | The startup menu with "Start Windows" as the last line |
 | `17-waking-the-drive.png` | For us, not for the website: the error line that shows before Windows starts. Take a new picture when it's gone |
 | `18-restart-into-windows.png` | The question after clicking Restart into Windows |
+| `19-power-on-to-firmware.png` | Right-click the virtual machine > Power > "Power On to Firmware", not the green button. Otherwise Windows starts, and not the ISO (Sam, December 27) |
+| `20-boot-manager-cd-drive.png` | VMware's blue Boot Manager after that. (2.0) is the second CD/DVD drive, the one with the Framewraith ISO. Arrow keys, then Enter |
 
 Still to come: the 80 GB drive marked in Windows Setup.

@@ -166,6 +166,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] In the VMware steps: how to start the ISO next to Windows, with Sam's pictures [19 and 20](screenshots/dual-boot-vmware) (December 27). Without "Power On to Firmware" people land in Windows and get confused
 - [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
@@ -350,6 +351,12 @@ The build itself:
 
 First: the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware. The rest of this list comes with them or after them, and gets its own split before 0.8 starts.
 
+- [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo
+  - Chrome does this on Linux too, and Google calls it a web app. To test on our system: Chrome from Flathub keeps the app grouped under Chrome's own icon ([report](https://github.com/flathub/com.google.Chrome/issues/435)), and some people say that Brave's web apps don't show up in the menu on Linux ([report](https://community.brave.app/t/brave-pwas-on-linux-do-not-appear-in-application-menu-and-require-manual-launch-via-brave-apps/647785))
+  - A website can't be installed that way by our button alone: the browser asks the person. Try making the window and the icon ourselves
+  - Needs Chrome or Brave on the PC. If neither is there, say so and offer to install one
+  - Try each service signed in before it goes on the page. Disney+ is known to have had trouble with copy protection on Linux
+  - VacuumTube stays as a second choice for YouTube, under its own name and icon
 - Motherboard tools: ASUS and MSI laptops, lights, fans
 - Get deleted files back
 - USB protection, and "Scan this drive?"
