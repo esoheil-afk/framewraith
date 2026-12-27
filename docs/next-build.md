@@ -365,6 +365,12 @@ Also written down on December 25:
 - [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
+- [ ] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
+  - Update by itself, on or off. It's on today, but only the older window can change it
+  - Pause updates for 1 week, with the date they start again
+  - Update history: each version with its date and if it worked
+  - Go back to the version before, moved here from the bottom of the page
+  - Then the older window behind Show details can go, once a real update through the new page has worked
 - [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
 - [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
