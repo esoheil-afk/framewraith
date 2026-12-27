@@ -54,7 +54,7 @@ The build itself:
 
 ## In 0.7.4
 
-**Sam decided this on December 27, 15:45:** the whole new design goes into 0.7.4, with the Hub as close to Windows as possible, and 0.7.4 is the one that goes public, with his new pictures on the website. The rest of the 0.7.3 test comes first, so its bugs can be fixed here. Nothing else gets added. How the PC starts and how the installer works stay the same, unless the test finds something.
+**Sam decided this on December 27, 15:45:** the whole new design goes into 0.7.4, with the Hub as close to Windows as possible, and 0.7.4 is the one that goes public, with his new pictures on the website. The rest of the 0.7.3 test comes first, so its bugs can be fixed here. Nothing else gets added. How the installer works stays the same, unless the test finds something. The start gets the new menu, which Sam added at 16:28.
 
 - [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
   - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
@@ -83,6 +83,13 @@ The build itself:
 - [x] On Tweaks, the long line under the title runs over the northern lights and is hard to read (0.7.3's test pictures)
 - [x] The titles on the Your PC cards line up, and on every other page. In 0.7.3 some start further right, because their icons are wider (Sam's picture, December 27)
 - [x] The Streaming page said that each one gets an icon in the start menu. That's wrong: Bazzite's tool puts most of them in the Steam library. It says so now (found on December 27 while reading the tool)
+- [ ] **The startup menu with our logo** (Sam, December 27: "just like that"), like [the preview](design/startup-menu/preview.png). Tried the same day with Fedora's own signed files (shim 16.1-7, grub2 2.12-84) in a virtual PC with Secure Boot on:
+  - The background, the logo, the corners and the green bar show. Our own letters are refused ("prohibited by secure boot policy"), and the built-in ones take over by themselves. The menu keeps working
+  - So: our letters when Secure Boot is off, the built-in ones when it's on
+  - The places have to be in percent. On a small screen the lines sat too low and two texts lay on top of each other
+  - The system's own lines get no small picture in front of them. Windows and PC settings can
+  - If the look can't load, the plain menu comes up. The automatic test has to show the menu with Secure Boot on and off, and with the files missing
+- [ ] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
 - [ ] What the rest of the 0.7.3 test finds
 
 ## Moved to a later version: permission for logos

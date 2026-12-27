@@ -24,6 +24,7 @@ Ideas:
 - Network and Recycle Bin on the desktop from the start
 - The dual boot guide on the website, with Shift + Shut down as a step in it
 - Something that moves on the black startup screen, like dots
+- The startup menu with the logo goes in 0.7.4, and the sign-in screen gets the same green and red corners
 - YouTube, Disney and the others as web apps from Chrome or Brave, in place of unofficial apps
 - Pictures for the website of how to start the ISO in VMware next to Windows
 - The website says why to check the download (SHA-256) before installing. On the download page the same day, with the shorter `certutil` line he prefers

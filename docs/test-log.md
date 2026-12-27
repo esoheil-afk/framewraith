@@ -539,3 +539,4 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 |---|---|
 | Cloning a virtual machine with a TPM | **Works.** Started by 16:03:25, there at 16:04:11. Name, both drives and the TPM came along |
 | The ISO's SHA-256 | **Matches,** checked by Sam with `certutil` |
+| The ISO with Secure Boot on | **Starts** (16:23:52). The menu came up at 16:23:40, then the green name with the Secure Boot line. First try ever: until now it was always turned off for the install |
