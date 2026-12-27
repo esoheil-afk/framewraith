@@ -540,3 +540,5 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 | Cloning a virtual machine with a TPM | **Works.** Started by 16:03:25, there at 16:04:11. Name, both drives and the TPM came along |
 | The ISO's SHA-256 | **Matches,** checked by Sam with `certutil` |
 | The ISO with Secure Boot on | **Starts** (16:23:52). The menu came up at 16:23:40, then the green name with the Secure Boot line. First try ever: until now it was always turned off for the install |
+| The installer's window, 0.7.3 | **Works.** It has our title bar, and Sam moved it to the left and minimized it (16:41:19). The side panel with processor and memory stays in sight then |
+| Choosing a drive, 0.7.3 | **Works.** "This PC has 2 drives. Choose the one for Framewraith.", with "Windows is on this drive" on the 86 GB one and "Empty" on the 107 GB one (16:42:49). Sam: "This is so good" |

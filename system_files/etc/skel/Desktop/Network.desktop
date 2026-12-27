@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Link
+Name=Network
+Comment=Other PCs and shared folders on your network
+URL=remote:/
+Icon=network-workgroup

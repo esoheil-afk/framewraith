@@ -3,8 +3,8 @@
 
 No, when this PC went back from a version that is still the newest one. The
 system remembers both: the one running, and the one it can switch to. When the
-second is newer, someone went back. Any doubt means yes: missing an update is
-worse than getting one."""
+second is newer, someone went back. Also no while updates are paused for a week.
+Any doubt means yes: missing an update is worse than getting one."""
 import json
 import subprocess
 import sys
@@ -26,7 +26,18 @@ def wanted(status, newest):
     return newest(here["image"]["image"]) != other["imageDigest"]
 
 
+def paused():
+    try:
+        found = subprocess.run(["/usr/libexec/switchkit/updates", "options"], capture_output=True, text=True, timeout=30, check=True)
+        return bool(json.loads(found.stdout)["paused"])
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return False
+
+
 if __name__ == "__main__":
+    if paused():
+        print("Updates are paused for now.")
+        sys.exit(1)
     try:
         go = wanted(run("bootc", "status", "--json")["status"],
                     lambda image: run("skopeo", "inspect", "--no-tags", f"docker://{image}")["Digest"])

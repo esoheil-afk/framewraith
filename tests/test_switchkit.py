@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import types
+import time
 import unittest
 import unittest.mock
 import xml.dom.minidom
@@ -567,7 +568,7 @@ class Updates(unittest.TestCase):
             here = Path(temp, "update.json")
             for text, code, state, why in (("Staging deployment... done", 0, "ready", ""), ("No upgrade available.", 0, "none", ""),
                                            ("error: No space left on device", 1, "failed", "full"), ("error: Transaction in progress: upgrade", 1, "failed", "busy")):
-                with unittest.mock.patch.multiple(self.tool, NOW=here, FINISHED=Path(temp, "finished"), look=lambda: {}, bytes_received=lambda: 0):
+                with unittest.mock.patch.multiple(self.tool, NOW=here, FINISHED=Path(temp, "finished"), HISTORY=Path(temp, "history.json"), look=lambda: {}, bytes_received=lambda: 0):
                     with unittest.mock.patch("builtins.print"):
                         self.assertEqual(self.tool.get(["sh", "-c", f"echo '{text}'; exit {code}"]), code)
                 now = json.loads(here.read_text())
@@ -904,6 +905,76 @@ class GuessZone(unittest.TestCase):
         self.assertIsNone(self.guess(-5, wrong_by=420))
         self.assertIsNone(self.guess(-24 * 400))
         self.assertIsNone(self.zone.difference("nothing here", 180, self.DECEMBER))
+
+
+class About(unittest.TestCase):
+    def setUp(self):
+        self.about = load("about", SYS / "usr/libexec/switchkit/about")
+
+    def test_processor_names_as_people_say_them(self):
+        for long, short in (("12th Gen Intel(R) Core(TM) i5-12500H", "Intel Core i5-12500H"),
+                            ("AMD Ryzen 9 3900X 12-Core Processor", "AMD Ryzen 9 3900X"),
+                            ("Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz", "Intel Core i7-8700K"),
+                            ("AMD Ryzen 7 7840U w/ Radeon 780M Graphics", "AMD Ryzen 7 7840U"),
+                            ("AMD Ryzen Threadripper PRO 7995WX 96-Cores", "AMD Ryzen Threadripper PRO 7995WX")):
+            self.assertEqual(self.about.processor(f"processor : 0\nmodel name\t: {long}\n"), short)
+
+    def test_both_graphics_cards_and_the_real_one_first(self):
+        text = ('00:02.0 "VGA compatible controller" "Intel Corporation" "Alder Lake-P GT2 [Iris Xe Graphics]" -r0c "ASUS" "Device"\n'
+                '01:00.0 "3D controller" "NVIDIA Corporation" "GA107M [GeForce RTX 3050 Mobile]" -ra1 "ASUS" "Device"\n'
+                '02:00.0 "Ethernet controller" "Realtek" "RTL8111" "" ""\n')
+        self.assertEqual(self.about.graphics(text), ["NVIDIA GeForce RTX 3050", "Intel Iris Xe"])
+        self.assertEqual(self.about.graphics(""), [])
+
+    def test_makers(self):
+        self.assertEqual(self.about.maker_of("ASUSTeK COMPUTER INC."), ("ASUS", "https://www.asus.com"))
+        self.assertEqual(self.about.maker_of("Micro-Star International Co., Ltd.")[0], "MSI")
+        self.assertEqual(self.about.maker_of("Someone Small"), ("Someone Small", None))
+
+    def test_nothing_private_is_on_the_page(self):
+        text = (SYS / "usr/libexec/switchkit/about").read_text()
+        for word in ("product_serial", "board_serial", "product_uuid", "machine-id", "/address"):
+            self.assertNotIn(word, text)
+
+
+class UpdateOptions(unittest.TestCase):
+    def setUp(self):
+        self.updates = load("updates_options", SYS / "usr/libexec/switchkit/updates")
+        self.place = Path(tempfile.mkdtemp())
+        self.updates.KEPT, self.updates.HISTORY, self.updates.PAUSED = self.place, self.place / "h.json", self.place / "p"
+
+    def test_a_pause_ends_by_itself(self):
+        self.assertEqual(self.updates.paused_until(), 0)
+        self.updates.choose("pause")
+        now = time.time()
+        self.assertTrue(self.updates.paused_until(now))
+        self.assertEqual(self.updates.paused_until(now + 8 * 24 * 3600), 0)
+        self.updates.choose("resume")
+        self.assertEqual(self.updates.paused_until(now), 0)
+
+    def test_a_broken_or_endless_pause_counts_for_nothing(self):
+        for strange in ("", "forever", str(time.time() + 9e8)):
+            self.updates.PAUSED.write_text(strange)
+            self.assertEqual(self.updates.paused_until(), 0)
+
+    def test_history_knows_new_back_and_failed(self):
+        here = {"booted": True, "checksum": "a", "timestamp": 10}
+        self.updates.answer = lambda *_a, **_k: {"deployments": [here]}
+        self.updates.version_of = lambda one: ({"a": "1", "b": "2"}[one["checksum"]], "12272026")
+        self.updates.booted()
+        self.updates.booted()   # the same version again: no second line
+        self.updates.add("2", "12282026", "failed")
+        here.update(checksum="b", timestamp=20)
+        self.updates.booted()
+        here.update(checksum="a", timestamp=10)
+        self.updates.booted()
+        self.assertEqual([(one["version"], one["state"]) for one in self.updates.history()],
+                         [("1", "back"), ("2", "installed"), ("2", "failed"), ("1", "installed")])
+
+    def test_only_these_four_can_be_started_without_a_password(self):
+        rule = (SYS / "usr/share/polkit-1/rules.d/60-switchkit-update.rules").read_text()
+        self.assertIn('["on", "off", "pause", "resume"]', rule)
+        self.assertEqual(self.updates.choose("anything"), 2)
 
 
 if __name__ == "__main__":

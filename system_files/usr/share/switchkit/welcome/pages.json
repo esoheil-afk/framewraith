@@ -689,6 +689,14 @@
    ]
   },
   {
+   "name": "About this PC",
+   "title": "About this PC",
+   "text": "Your hardware and your version of @DISTRO@.",
+   "icon": "about",
+   "special": "about",
+   "cards": []
+  },
+  {
    "name": "Updates",
    "title": "Updates",
    "text": "See what's new before you install it.",

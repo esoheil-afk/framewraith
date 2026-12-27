@@ -5,6 +5,10 @@
   updates apps   the apps that have a newer version, as JSON
   updates run    gets the new system (root, from switchkit-update.service)
   updates tell   a message when that's done or went wrong
+  updates options   if they come by themselves, and if they're paused, as JSON
+  updates history   what was installed and when, as JSON
+  updates boot      writes down a new version after its first start (root)
+  updates set X     on, off, pause (one week) or resume (root)
 
 "run" is a service and not a part of the window, so closing the window, locking the
 screen or signing out doesn't stop it. How far it is goes in /run/switchkit/update.json.
@@ -19,6 +23,10 @@ from pathlib import Path
 
 NOW = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 FINISHED = NOW.with_name("update-finished")
+KEPT = Path(os.environ.get("SWITCHKIT_KEPT", "/var/lib/switchkit"))
+HISTORY, PAUSED = KEPT / "update-history.json", KEPT / "updates-paused"
+TIMER = "uupd.timer"
+WEEK = 7 * 24 * 3600
 LABEL = "io.github.switchkit."   # written on the image by .github/workflows/build.yml
 OFFLINE = re.compile(r"no such host|dial tcp|network is unreachable|i/o timeout|connection refused|temporary failure in name resolution|deadline exceeded", re.I)
 BUSY = re.compile(r"transaction in progress|already in progress|currently in progress", re.I)
@@ -153,12 +161,67 @@ def bytes_received():
     return total
 
 
-def say(**what):
-    NOW.parent.mkdir(parents=True, exist_ok=True)
-    fresh = NOW.with_name(NOW.name + ".new")
+def write(place, what):
+    place.parent.mkdir(parents=True, exist_ok=True)
+    fresh = place.with_name(place.name + ".new")
     fresh.write_text(json.dumps(what), encoding="utf-8")
     fresh.chmod(0o644)
-    os.replace(fresh, NOW)
+    os.replace(fresh, place)
+
+
+def say(**what):
+    write(NOW, what)
+
+
+def history():
+    try:
+        found = json.loads(HISTORY.read_text(encoding="utf-8"))
+        return found if isinstance(found, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def add(version, build, state, **more):
+    write(HISTORY, ([{"version": version, "build": build, "when": int(time.time()), "state": state, **more}] + history())[:60])
+
+
+def booted():
+    """Runs at every start. A version that wasn't here at the last start gets a line."""
+    here = next(one for one in answer("rpm-ostree", "status", "--json")["deployments"] if one.get("booted"))
+    version, build = version_of(here)
+    last = next((one for one in history() if one["state"] != "failed"), None)
+    if not version or last and last.get("id") == here.get("checksum"):
+        return
+    back = last and here.get("timestamp", 0) < last.get("made", 0)
+    add(version, build, "back" if back else "installed", id=here.get("checksum"), made=here.get("timestamp", 0))
+
+
+def paused_until(now=None):
+    """When a pause ends, or 0. A pause that's over counts for nothing, and neither does a strange one."""
+    now = now or time.time()
+    try:
+        until = float(PAUSED.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    return int(until) if now < until <= now + WEEK + 3600 else 0
+
+
+def options():
+    return {"auto": run("systemctl", "is-enabled", TIMER).stdout.strip() == "enabled", "paused": paused_until()}
+
+
+def choose(what):
+    if what in ("on", "off"):
+        return run("systemctl", "enable" if what == "on" else "disable", "--now", TIMER).returncode
+    if what == "pause":
+        KEPT.mkdir(parents=True, exist_ok=True)
+        PAUSED.write_text(str(int(time.time()) + WEEK), encoding="utf-8")
+        PAUSED.chmod(0o644)
+        return 0
+    if what == "resume":
+        PAUSED.unlink(missing_ok=True)
+        return 0
+    return 2
 
 
 def get(command=("rpm-ostree", "upgrade")):
@@ -188,6 +251,11 @@ def get(command=("rpm-ostree", "upgrade")):
     why = "" if good else "busy" if BUSY.search(text) else "offline" if OFFLINE.search(text) else "full" if "No space left" in text else "other"
     say(state="none" if nothing else "ready" if good else "failed", why=why, finished=int(time.time()), log=text[-4000:], **known)
     FINISHED.write_text(str(time.time()), encoding="utf-8")
+    if not good and why != "busy":
+        try:
+            add(known["version"], known["build"], "failed")
+        except OSError as problem:   # the list is never a reason to stop
+            print(problem)
     return 0 if good else 1
 
 
@@ -227,9 +295,18 @@ def main(what):
         return get()
     if what == "tell":
         return tell()
+    if what == "options":
+        print(json.dumps(options()))
+        return 0
+    if what == "history":
+        print(json.dumps(history()))
+        return 0
+    if what == "boot":
+        booted()
+        return 0
     print(__doc__)
     return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) == 2 else ""))
+    sys.exit(choose(sys.argv[2]) if len(sys.argv) == 3 and sys.argv[1] == "set" else main(sys.argv[1] if len(sys.argv) == 2 else ""))

@@ -36,6 +36,11 @@ PICTURES = {
               '<path d="M7 38a20 20 0 1 1 34 0z" fill="url(#a)"/><path d="M11.500 28h3M14.500 18.500l2.200 2.200M24 14v3M33.500 18.500l-2.200 2.200M36.500 28h-3" stroke="#eafffa" stroke-width="2.200" stroke-linecap="round"/>'
               '<path d="m24 31 7-9" stroke="#0b1013" stroke-width="3.200" stroke-linecap="round"/><circle cx="24" cy="31" r="3.600" fill="#0b1013"/>'),
 }
+APP = OUT.parents[2] / "icons/hicolor/scalable/apps/switchkit-about.svg"   # the start menu's icon
+APP.parent.mkdir(parents=True, exist_ok=True)
+APP.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs>' + fade("a", "#39c6ff", "#2f6bf0") +
+               '</defs><rect x="4" y="7" width="40" height="30" rx="3" fill="#dfe8ee"/><rect x="6" y="9" width="36" height="26" rx="1.500" fill="url(#a)"/>' + STAND +
+               '<circle cx="35" cy="34" r="10" fill="#1fae76"/><path d="M35 33v5.500M35 29.200v.1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>\n')
 OUT.mkdir(parents=True, exist_ok=True)
 for name, (defs, body) in PICTURES.items():
     (OUT / f"{name}.svg").write_text(

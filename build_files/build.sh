@@ -88,7 +88,7 @@ finder=/etc/grub.d/30_os-prober
 [[ "$(grep -c 'os-prober | tr' "$finder")" == 1 ]] || { echo "The finder for other systems looks different. Upstream changed." >&2; exit 1; }
 sed -i "s,os-prober | tr,os-prober | grep -vi /EFI/Microsoft/ | tr," "$finder"
 bash -n "$finder"
-systemctl enable switchkit-windows.service
+systemctl enable switchkit-windows.service switchkit-update-history.service
 
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile

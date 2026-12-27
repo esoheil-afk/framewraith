@@ -42,7 +42,8 @@ install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
 sed -i -e 's/#0047ab/#0e1216/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
 
 # The installer runs in Firefox, and its theme hides the title bar. KDE draws a normal
-# one here, so the window can be moved and minimized. It can't be closed: that would
+# one here, so the window can be moved and minimized. It opens in the top left corner, so
+# the panel with heat and speed stays in sight, and the taskbar shows our icon for it. It can't be closed: that would
 # leave a half finished install behind. (webui-desktop calls the window "liveinst".)
 opener=/usr/libexec/anaconda/webui-desktop
 theme=/usr/share/anaconda/firefox-theme/live/user.js
@@ -59,6 +60,10 @@ done <<'RULE'
 Description Installer
 closeable false
 closeablerule 2
+position 0,0
+positionrule 3
+desktopfile liveinst
+desktopfilerule 2
 wmclass liveinst
 wmclassmatch 1
 RULE
@@ -104,7 +109,7 @@ systemctl disable switchkit-windows.service   # there's no startup menu to chang
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
 # These belong on an installed system. Here they hide the install window.
 rm -f /etc/xdg/autostart/switchkit-welcome.desktop /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
-rm /etc/skel/Desktop/{"Get your Windows apps",Welcome,"This PC",Documents,Settings}.desktop
+rm /etc/skel/Desktop/{"Get your Windows apps",Welcome,"This PC",Network,"Recycle Bin",Documents,Settings}.desktop
 icon=/usr/share/switchkit/art/logo-f.svg
 for f in /usr/share/applications/liveinst.desktop /usr/share/applications/anaconda.desktop; do
     if [[ -f "$f" ]]; then

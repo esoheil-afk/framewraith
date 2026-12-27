@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""What this PC is made of and which system it runs, as JSON, for the page "About this PC".
+
+Everything comes from the PC itself and needs no administrator. No serial number, no ID
+and no address: people share pictures of this page."""
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(os.environ.get("SWITCHKIT_ROOT", "/"))
+EMPTY = re.compile(r"^(to be filled by o\.?e\.?m\.?|system (product|manufacturer)( name)?|default string|not (applicable|specified|available)|n/?a|none|unknown|o\.e\.m\.|oem|\.)?$", re.I)
+# How the maker calls itself inside the PC: our words for it, and its website.
+MAKERS = [
+    (r"asus", "ASUS", "https://www.asus.com"), (r"micro-star|^msi\b", "MSI", "https://www.msi.com"), (r"gigabyte|aorus", "Gigabyte", "https://www.gigabyte.com"),
+    (r"asrock", "ASRock", "https://www.asrock.com"), (r"^dell|alienware", "Dell", "https://www.dell.com"), (r"^hp\b|hewlett", "HP", "https://www.hp.com"),
+    (r"lenovo", "Lenovo", "https://www.lenovo.com"), (r"^acer|predator", "Acer", "https://www.acer.com"), (r"razer", "Razer", "https://www.razer.com"),
+    (r"^framework", "Framework", "https://frame.work"), (r"^valve", "Valve", "https://www.steamdeck.com"), (r"samsung", "Samsung", "https://www.samsung.com"),
+    (r"^lg\b|lg electronics", "LG", "https://www.lg.com"), (r"microsoft", "Microsoft", "https://www.microsoft.com"), (r"vmware", "VMware", "https://www.vmware.com"),
+    (r"^intel", "Intel", "https://www.intel.com"), (r"nzxt", "NZXT", "https://nzxt.com"), (r"system76", "System76", "https://system76.com"),
+]
+
+
+def read(place):
+    try:
+        return (ROOT / place).read_text(encoding="utf-8", errors="replace").strip("\0 \n")
+    except OSError:
+        return ""
+
+
+def run(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=15, env={**os.environ, "LC_ALL": "C.UTF-8"}).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def processor(text):
+    """'12th Gen Intel(R) Core(TM) i5-12500H' as people say it."""
+    found = re.search(r"^model name\s*:\s*(.+)$", text, re.M)
+    if not found:
+        return "Unknown processor"
+    name = re.sub(r"\((R|TM|C)\)", "", found[1], flags=re.I)
+    name = re.sub(r"^\d+th Gen |\s+@.*$|\s+with Radeon.*$|\s+w/ Radeon.*$|\s+\d+-Cores?( Processor)?$|\s+(Six|Eight|Quad|Dual|Twelve|Sixteen)-Core Processor$|\s+CPU\b|\s+Processor$", "", name)
+    return re.sub(r"\s+", " ", re.sub(r"\s+Processor\s*$", "", name)).strip()
+
+
+def cores(text):
+    ones = [one for one in text.split("\n\n") if one.strip()]
+    real = {tuple(re.findall(r"^(?:physical id|core id)\s*:\s*(\d+)", one, re.M)) for one in ones}
+    return len(real) if real and all(real) else len(ones) or os.cpu_count()
+
+
+def graphics(text):
+    """The graphics cards from "lspci -mm". One that isn't part of the processor comes first."""
+    out = []
+    for line in text.splitlines():
+        bits = re.findall(r'"([^"]*)"', line)
+        if len(bits) < 3 or not re.match(r"VGA|3D|Display", bits[0]):
+            continue
+        maker, model = bits[1], bits[2]
+        inside = re.search(r"\[([^\]]+)\]", model)
+        model = inside[1] if inside else model
+        who = "NVIDIA" if "NVIDIA" in maker else "AMD" if re.search(r"AMD|ATI", maker) else "Intel" if "Intel" in maker else "VMware" if "VMware" in maker else ""
+        model = re.sub(r" / Max-Q| Graphics$|\s+Mobile$| Adapter$", "", model).strip()
+        name = model if not who or model.startswith(who) else f"{who} {model}"
+        built_in = who == "Intel" and "Arc" not in name or who == "AMD" and not re.search(r"\bRX\b|Pro W|\bXT\b", name)
+        out.append((built_in, name))
+    return [name for _built_in, name in sorted(out, key=lambda one: one[0])]
+
+
+def installed_memory():
+    """All the memory in the PC, in GB. What programs can use is a little less."""
+    usable = int(re.search(r"MemTotal:\s+(\d+)", read("proc/meminfo"))[1]) / 1024 ** 2
+    try:
+        size = int(read("sys/devices/system/memory/block_size_bytes"), 16)
+        on = sum(read(f"sys/devices/system/memory/{one.name}/online") == "1" for one in (ROOT / "sys/devices/system/memory").glob("memory[0-9]*"))
+        whole = round(on * size / 1024 ** 3)
+    except (OSError, ValueError):
+        whole = 0
+    # A strange answer is worse than a round one.
+    return (whole if usable <= whole < usable * 1.25 + 1 else round(usable)), usable
+
+
+def maker_of(vendor):
+    for words, name, site in MAKERS:
+        if re.search(words, vendor, re.I):
+            return name, site
+    return vendor, None
+
+
+def machine():
+    """The maker, the model, and the maker's website when we know it."""
+    dmi = "sys/class/dmi/id/"
+    for who, what in (("sys_vendor", "product_name"), ("board_vendor", "board_name")):
+        vendor, model = read(dmi + who), read(dmi + what)
+        if vendor and not EMPTY.match(vendor) and not EMPTY.match(model):
+            if re.search("lenovo", vendor, re.I) and not EMPTY.match(read(dmi + "product_version")):
+                model = read(dmi + "product_version")   # Lenovo keeps the name people know there
+            name, site = maker_of(vendor)
+            model = re.sub(r"_[A-Z0-9]+$", "", model)   # ASUS says "ASUS TUF Gaming F17 FX707ZC4_FX707ZC"
+            return name, (model if model.lower().startswith(name.lower()) else f"{name} {model}"), site
+    return None, "A PC that doesn't say who made it", None
+
+
+def touch():
+    """From what the system found out about every input device."""
+    finger = pen = False
+    for one in (ROOT / "run/udev/data").glob("c13:*"):
+        try:
+            text = one.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        finger |= "ID_INPUT_TOUCHSCREEN=1" in text
+        pen |= "ID_INPUT_TABLET=1" in text and "ID_INPUT_TABLET_PAD=1" not in text
+    return "Touch and pen" if finger and pen else "Touch" if finger else "Pen" if pen else "Not available on this display"
+
+
+def secure_boot():
+    try:
+        return "On" if (ROOT / "sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c").read_bytes()[-1:] == b"\1" else "Off"
+    except OSError:
+        return "Not available on this PC"
+
+
+def installed_on():
+    """The folder for people's files is as old as the install."""
+    born = run("stat", "-c", "%W", "/var/home").strip()
+    when = int(born) if born.isdigit() and int(born) > 0 else 0
+    return time.strftime("%B %-d, %Y", time.localtime(when)) if when else "Not known"
+
+
+def main():
+    cpu, release = read("proc/cpuinfo"), read("etc/os-release")
+    said = dict(re.findall(r'^(\w+)="?([^"\n]*)"?$', release, re.M))
+    version = re.match(r"([^\s(]+)(?: \((\d{4})(\d{4})\))?", said.get("VERSION", ""))
+    whole, usable = installed_memory()
+    space = shutil.disk_usage(Path.home())
+    maker, model, site = machine()
+    chassis = read("sys/class/dmi/id/chassis_type")
+    print(json.dumps({
+        "name": read("proc/sys/kernel/hostname") or "This PC", "model": model, "maker": maker, "site": site,
+        "laptop": chassis in ("8", "9", "10", "14", "30", "31", "32"),
+        "processor": processor(cpu), "cores": cores(cpu), "graphics": graphics(run("lspci", "-mm")),
+        "memory": whole, "usable": round(usable, 1), "disk": space.total, "used": space.total - space.free,
+        "type": "64-bit" if os.uname().machine in ("x86_64", "aarch64") else os.uname().machine, "touch": touch(),
+        "version": version[1] if version else "Not known", "build": version[3] + version[2] if version and version[2] else "Not known",
+        "installed": installed_on(), "base": f"Fedora {said.get('VERSION_ID', '')} and Bazzite".replace("  ", " "),
+        "kernel": os.uname().release.split("-")[0], "secure_boot": secure_boot(),
+    }))
+
+
+if __name__ == "__main__":
+    main()

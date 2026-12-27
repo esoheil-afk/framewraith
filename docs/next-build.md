@@ -56,7 +56,7 @@ The build itself:
 
 **Sam decided this on December 27, 15:45:** the whole new design goes into 0.7.4, with the Hub as close to Windows as possible, and 0.7.4 is the one that goes public, with his new pictures on the website. The rest of the 0.7.3 test comes first, so its bugs can be fixed here. Nothing else gets added. How the installer works stays the same, unless the test finds something. The start gets the new menu, which Sam added at 16:28.
 
-- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
+- [x] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
   - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
   - The PC's name with its maker and model under it, and Rename this PC
   - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
@@ -66,20 +66,21 @@ The build itself:
   - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
   - KDE's own Info Center stays reachable at the bottom, for everything else
   - **Right-click on This PC, then Properties,** is how Sam gets there in Windows. KDE's menu already has a Properties line, for the icon's own file. Look for a way to add "About this PC" to that menu without changing KDE's program
-  - The design is on its way (December 27)
-- [ ] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
+  - [The design](design/about). Written on December 27, seen with made-up numbers only
+- [x] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
   - Update by itself, on or off. It's on today, but only the older window can change it
   - Pause updates for 1 week, with the date they start again
   - Update history: each version with its date and if it worked
   - Go back to the version before, moved here from the bottom of the page
   - The page in 0.7.3 follows the newer design ([round 1](design/hub-round-1/6.png)), except for the check mark next to "All your apps are up to date". The PC picture with a sign for each state, "Last updated" and going back as a full row are from the [earlier design](design/updates/5.png). Sam likes that one, so they come back. "More options" follows Windows Update (Sam, December 27, with a picture)
+  - [The new design](design/updates-2)
   - Then the older window behind Show details can go, once a real update through the new page has worked
 - [x] **Each service's own icon on the Streaming page** (Sam, December 27). The design has it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Looked up on December 27: [YouTube](https://www.youtube.com/howyoutubeworks/resources/brand-resources/) wants every use of its logo approved first, and [Netflix](https://help.netflix.com/legal/notices) doesn't want its marks used in a way that looks like it backs us. The others aren't looked up yet. **Sam decided the same day:** our own picture in 0.7.4, a screen with a play sign, and the real logos once the services say yes. He asks them
   - Jellyfin, Plex and YouTube (the VacuumTube app) are real apps from Flathub, so they get the app's own icon. The same goes for six rows on More apps, like OpenRGB and Visual Studio Code. Written on December 27, the pictures come with the build
 - [x] **The color pictures on Your PC** (Sam, December 27, who expected them in 0.7.3): a screen, a drive, the update arrows with a check, a folder with a clock, a screen with a pulse line, a gauge, and small arrows on the three boxes, as in [the design](design/your-pc.png). 0.7.3 has the layout, the numbers and the texts from it, but the plain line icons from round 1, and Sam wasn't told. For Windows, our own window picture in color, not Microsoft's logo
 - [ ] **Hold every Hub page next to its design,** More apps and Virtual machines first, and list what else is different, so nothing like the Streaming icons gets missed again
-- [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
-- [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
+- [x] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
+- [x] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
 - [x] On Tweaks, the long line under the title runs over the northern lights and is hard to read (0.7.3's test pictures)
 - [x] The titles on the Your PC cards line up, and on every other page. In 0.7.3 some start further right, because their icons are wider (Sam's picture, December 27)
 - [x] The Streaming page said that each one gets an icon in the start menu. That's wrong: Bazzite's tool puts most of them in the Steam library. It says so now (found on December 27 while reading the tool)
@@ -89,7 +90,8 @@ The build itself:
   - The places have to be in percent. On a small screen the lines sat too low and two texts lay on top of each other
   - The system's own lines get no small picture in front of them. Windows and PC settings can
   - If the look can't load, the plain menu comes up. The automatic test has to show the menu with Secure Boot on and off, and with the files missing
-- [ ] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
+- [x] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
+- [x] **The installer opens in the top left corner,** so the panel with speed and heat stays in sight (Sam, December 27). Its own icon on the taskbar in place of Firefox's
 - [ ] What the rest of the 0.7.3 test finds
 
 ## Moved to a later version: permission for logos
@@ -154,7 +156,6 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
 - [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
 - [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
-- [ ] During the install, the installer sits under Firefox's icon on the taskbar (0.7.3's test pictures)
 - [ ] **Something that moves on the black startup screen, like dots** (Sam, December 27). GRUB can't draw while it loads a file, and loading is all it does there, so dots would stand still too. Showing the lines one after another would work, but each one makes the start a second longer. Better to make the screen shorter: a smaller startup file, so the pulsing logo comes sooner
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is

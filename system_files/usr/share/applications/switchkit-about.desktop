@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=About this PC
+Comment=Processor, graphics card, memory, storage and version
+Exec=switchkit-welcome --page "About this PC"
+Icon=switchkit-about
+Categories=System;
+Keywords=system;specs;specifications;hardware;cpu;gpu;ram;version;properties;my computer;winver;dxdiag;
+Terminal=false
