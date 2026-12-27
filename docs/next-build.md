@@ -304,6 +304,7 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 - [ ] **Before that, in this order:** is the drive healthy? Offer to copy the files off first. Say plainly that installing erases the drive, or can go next to Windows once dual boot is public
 - [ ] **Get the newest version by itself:** one small file on framewraith.com with the version, size, link and SHA-256. Signed, like the Rescue USB's online scripts: a checksum from the same website only finds a broken download, not a swapped one
 - [ ] Is there room? The ISO is almost 9 GB and the Rescue USB about 2 GB, so a 16 GB stick is close to full. Check before the download, go on after a lost connection, and clean up a failed one
+- [ ] Say on the Rescue USB page which Ventoy to get: Bazzite's guide asks for 1.1.18 or newer for systems based on Fedora 45, and ours is one ([guide](https://docs.bazzite.gg/General/Installation_Guide/install-guide/), read on December 27)
 - [ ] **Try Framewraith's ISO from a Ventoy stick on a real PC,** with Secure Boot on and off. Never tried. Everything above depends on it
 
 ## Moved to a later version: more testers
