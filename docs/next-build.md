@@ -84,6 +84,11 @@ Starts when dual boot works. The design for Welcome (Sam had ChatGPT make it, De
   2. Try the theme in the virtual machine with Secure Boot off and on, and with an update in between. Fonts from outside were refused with Secure Boot in [Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2144113), so the words may have to be part of the picture
   3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
   4. Then Sam's laptop and desktop: real screens have other sizes than VMware
+- [ ] **All pages of the window in one new design** (Sam, December 26): ChatGPT draws them, like it did "Your PC", and the name on them is Framewraith Hub. In three rounds, so the look is settled before the rest is drawn:
+  1. Start and Updates, with the menu on the left and the header. These set the rules
+  2. Appearance, Browsers, Apps, Games, Privacy & Security
+  3. The long lists: Virtual machines, Help, More apps, Streaming, Manage, Tweaks, Repair. One list design for all of them, not seven. Their text comes from Bazzite and changes by itself, so the design has to work with any length
+  - Pictures of all 15 pages at full length can be made here from the real window. Building it comes after dual boot. The new Updates page needs the 0.8 update work first
 - [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
 ## Moved to after the new look: drivers, so it works right away
