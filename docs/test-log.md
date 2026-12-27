@@ -546,3 +546,6 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 | Install with Secure Boot on | **Works, first time ever.** Started at about 16:45:12, "Done in 7 minutes" by 16:52:13. Disk 0:12, copying 3:24 (13.0 GB, 64 MB a second). The steps for the blue screen are on the last page. Sam: "It looks like a complete product" |
 | Restart now, at the end of the install | **Looks frozen.** The window closes, and the empty live desktop stays (16:55:38). Sam measured 30 to 34 seconds. Fixed for 0.7.4, not tried yet |
 | First start after the install, Secure Boot on | The green name with "Systems coming online" and the Secure Boot line (16:56:54) |
+| The blue Secure Boot screen | **Works.** It came up, and Sam went through it (Enroll MOK) |
+| Desktop after a new install with Secure Boot on | **Works.** Sign-in page at 16:58:23, then the desktop (Sam). The installer's restart was at about 16:55, so a bit over 3 minutes with the blue screen in it |
+| Windows in the startup menu on the first start | Not there, as before: our system looks for it during that first start. It should be there from the second one on |

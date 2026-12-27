@@ -94,7 +94,7 @@ The build itself:
 - [x] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
 - [x] **The installer opens in the top left corner,** so the panel with speed and heat stays in sight (Sam, December 27). Its own icon on the taskbar in place of Firefox's
 - [x] **After "Restart now" in the installer, a full screen says "Restarting"** until the PC restarts (Sam, December 27: "It needs the same treatment"). In 0.7.3 the window closed and the empty desktop stayed for about half a minute
-- [ ] What the rest of the 0.7.3 test finds
+- [x] What the rest of the 0.7.3 test finds: the empty desktop after Restart now. It's fixed above
 
 ## Moved to a later version: permission for logos
 
@@ -159,8 +159,9 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
 - [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
 - [ ] **Something that moves on the black startup screen, like dots** (Sam, December 27). GRUB can't draw while it loads a file, and loading is all it does there, so dots would stand still too. Showing the lines one after another would work, but each one makes the start a second longer. Better to make the screen shorter: a smaller startup file, so the pulsing logo comes sooner
+- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
-- [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
+- [x] Secure Boot: Framewraith starts with it on (December 26, VMware), and installs with it on (December 27, VMware). The website's steps have to say so. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too. Sam, December 27: this waits until more is polished, and 0.7.3 can go public before it if its tests pass. The website then says that dual boot hasn't been tried on a real PC yet
 
 ## Moved to every build: update or install from scratch?
