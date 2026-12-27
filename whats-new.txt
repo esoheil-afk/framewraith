@@ -4,3 +4,4 @@ Framewraith Hub, a new look for every page
 Updates show the version and what's new before you install them
 Restart into Windows asks your apps about unsaved work first
 A search box that finds any setting or tool
+Clear steps for Windows' encryption (BitLocker) next to this system

@@ -54,7 +54,7 @@ The build itself:
 
 ## In 0.7.3
 
-Written on the evening of December 26, **not built yet and not seen on a real desktop.** The pages were opened in the work session, with made-up updates. It waits for the test with Windows' encryption, and for Sam's yes.
+Written on the evening of December 26. Built that night with Sam's yes, after the test with Windows' encryption passed on 0.7.2. **No person has seen it on a real desktop yet.** The pages were opened in the work session, with made-up updates.
 
 - [x] Restart into Windows shows right away that something happens, lets apps ask about unsaved work, and can be stopped
 - [x] The faster start only in a virtual machine, so Fortnite's check stays whole on a real PC. A switch "Faster start" on the Tweaks page, only shown in a virtual machine
