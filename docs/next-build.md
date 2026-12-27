@@ -85,7 +85,13 @@ The build itself:
 
 ## Moved to after dual boot: the new look
 
-**In the first or second build after dual boot is finished and approved** (Sam, December 26). All pages are designed now, so nothing has to be drawn first. Suggested split: the look and the name Framewraith Hub on every page first, then the parts that need new code (search, the new Updates page, real numbers on Your PC).
+**Sam's wish, December 26 at 21:09: the Hub in the next build, together with dual boot, if possible.** It starts once Windows' encryption has passed its test. What goes in the next build:
+
+1. The dual boot fixes from "Moved to the next small build, before his desktop", and the desktop that looks frozen
+2. The new look and the name Framewraith Hub on every page of the window
+3. The startup menu with our logo, only if the signed startup file can show it with Secure Boot on. If not, the plain menu stays for now and Sam hears that before the build
+
+One build later, because it's new code: search, the new Updates page that looks first and then asks, and real numbers on Your PC.
 
 The design for Welcome (Sam had ChatGPT make it, December 26):
 
