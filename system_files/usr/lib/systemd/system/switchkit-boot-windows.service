@@ -1,5 +1,5 @@
 [Unit]
-Description=Restart into Windows, once
+Description=Start Windows the next time this PC starts, once
 
 [Service]
 Type=oneshot

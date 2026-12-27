@@ -293,6 +293,42 @@ class Windows(unittest.TestCase):
             for text, good in ((once, True), (before, True), (once + "if true; then\n", False)):
                 self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode == 0, good)
 
+    def test_restart_into_windows(self):
+        """KDE does the restart. When someone stops it, the next start is ours again."""
+        def press(kde, session, stopping=False, no_line=False):
+            with tempfile.TemporaryDirectory() as temp:
+                log = Path(temp, "log")
+                fakes = {
+                    "systemctl": f"""echo "systemctl $*" >> {log}
+                        case "$*" in *is-system-running) echo {'stopping' if stopping else 'running'} ;;
+                        *is-active*) {session} ;; "start switchkit-boot"*) exit {int(no_line)} ;; esac""",
+                    "busctl": f"""case "$*" in *NameHasOwner*) echo "b false" ;;
+                        *) echo "$*" >> {log}; {kde} ;; esac""",
+                    "notify-send": f'echo "says $5" >> {log}', "sleep": "exit 0"}
+                for name, text in fakes.items():
+                    Path(temp, name).write_text(f"#!/usr/bin/env bash\n{text}\n")
+                    Path(temp, name).chmod(0o755)
+                subprocess.run(["bash", SYS / "usr/libexec/switchkit/restart-into-windows"], check=False,
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "XDG_RUNTIME_DIR": temp})
+                return log.read_text()
+        for ends in (press("true", "exit 3"), press("true", "exit 0", stopping=True)):
+            self.assertIn("logoutAndReboot", ends)
+            self.assertIn("says Restarting into Windows", ends)
+            self.assertNotIn("stay-here", ends)
+            self.assertNotIn("systemctl reboot", ends)
+        stopped = press("true", "exit 0")
+        self.assertIn("start switchkit-stay-here.service", stopped)
+        self.assertIn("says Not restarting", stopped)
+        self.assertIn("systemctl reboot", press("exit 1", "exit 0"))   # no KDE there
+        nothing = press("true", "exit 0", no_line=True)
+        self.assertNotIn("logoutAndReboot", nothing)
+        self.assertIn("says Windows can't be started from here", nothing)
+
+    def test_taking_windows_off_the_next_start(self):
+        for text, calls in (("BootNext: 0003\nBootOrder: 0001\n", 2), ("BootOrder: 0001\n", 1)):
+            with unittest.mock.patch.object(self.tool, "run", return_value=types.SimpleNamespace(stdout=text)) as ran:
+                self.assertEqual(self.tool.main("stay"), 0)
+                self.assertEqual(ran.call_count, calls)
 
     def test_the_installer_writes_the_same_tpm_lines(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -561,7 +597,10 @@ screens:
                             self.assertIn(command.split()[1], ("on", "off", "off-stay"))
                 elif "states" in item:
                     self.assertTrue((SYS / item["status"].split()[0].lstrip("/")).exists(), item["status"])
-                    self.assertTrue((SYS / "usr/lib/systemd/system" / item["run"].split()[-1]).exists(), item["run"])
+                    script = SYS / item["run"].split()[0].lstrip("/")
+                    self.assertTrue(os.access(script, os.X_OK), item["run"])
+                    for unit in re.findall(r"switchkit-[\w-]+\.service", script.read_text()):
+                        self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
                 elif "check" in item:
                     self.assertTrue((SYS / item["check"].split()[0].lstrip("/")).exists(), item["check"])
                 elif item.get("button") != "":

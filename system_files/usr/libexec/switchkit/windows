@@ -6,7 +6,8 @@
   windows status   none | menu | menu-only | locked | locked-only
                    "only" means the PC's own firmware has no line for Windows, so
                    the button that restarts into it can't work
-  windows next     start Windows once, right now
+  windows next     start Windows the next time this PC starts, once. Doesn't restart
+  windows stay     take that back
   windows drives   every drive and what's on it, for the installer
 
 Windows drives are only ever read. The menu line goes in custom.cfg, which the
@@ -279,7 +280,13 @@ def start_next():
         print("This PC's firmware has no line for Windows.", file=sys.stderr)
         return 1
     run("efibootmgr", "--bootnext", line, check=True)
-    run("systemctl", "reboot", check=True)
+    return 0
+
+
+def stay():
+    # Without this line there's nothing to take back, and efibootmgr calls that a mistake.
+    if re.search(r"^BootNext:", run("efibootmgr").stdout, re.M):
+        run("efibootmgr", "--delete-bootnext", check=True)
     return 0
 
 
@@ -288,6 +295,8 @@ def main(what):
         return setup()
     if what == "next":
         return start_next()
+    if what == "stay":
+        return stay()
     if what == "status":
         print(STATE.read_text(encoding="utf-8").strip() if STATE.exists() else "none")
         return 0

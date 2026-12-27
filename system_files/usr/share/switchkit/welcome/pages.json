@@ -636,7 +636,7 @@
       "text": "Save your work first. The start after that is Framewraith again.",
       "button": "Restart"
      },
-     "run": "systemctl start switchkit-boot-windows.service"
+     "run": "/usr/libexec/switchkit/restart-into-windows"
     },
     {
      "title": "How fast is my drive?",

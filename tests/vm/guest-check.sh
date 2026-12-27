@@ -16,6 +16,10 @@ ls -l $measured
 strings -n 5 $measured | grep -iE 'rmmod|initr|vmlinuz|linux ' | cut -c1-160 | tail -n 12
 if strings -n 5 $measured | grep -qE '^(\(.*\))?/.*(initrd|initramfs)[^ ]*$|^Linux initrd'; then echo "TEST tpm-measured-startup-file"; fi
 cat /boot/grub2/custom.cfg
+# What the signed startup menu can do by itself. A picture and our logo need all of these.
+for part in gfxmenu gfxterm gfxterm_background font png jpeg progress; do
+    find /boot/efi/EFI -iname 'grubx64.efi' -exec sh -c 'strings -n 3 "$1" | grep -qx "$2" && echo "GRUB has $2: $1" || echo "GRUB lacks $2: $1"' _ {} "$part" \;
+done
 grep -n 'custom.cfg\|load_video' /boot/grub2/grub.cfg
 timedatectl show -p Timezone
 cat /etc/adjtime
@@ -88,7 +92,16 @@ cat /var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable/po
 ls -R /var/home/tester/Desktop
 ps -eo user,rss,pcpu,args --sort=-rss | grep -E "conky|yafti|plasmashell" | grep -v grep
 journalctl -b -p err --no-pager | tail -n 40
+# Setting Windows for the next start, and taking it back
+systemctl start switchkit-boot-windows.service; efibootmgr | grep BootNext
+systemctl start switchkit-stay-here.service; efibootmgr | grep BootNext || echo "windows taken back: yes"
+loginctl unlock-sessions; sleep 5
 set +x
 echo "TEST done"
-# Ends in the pretend Windows, which says so and turns the PC off.
-systemctl start switchkit-boot-windows.service
+# The button itself, as the person who is signed in, with windows open. Ends in the
+# pretend Windows, which says so and turns the PC off.
+echo "TEST button $(date +%T)"
+tester /usr/libexec/switchkit/restart-into-windows
+sleep 60
+echo "TEST button-still-here"; journalctl -b --no-pager -n 60
+systemctl poweroff

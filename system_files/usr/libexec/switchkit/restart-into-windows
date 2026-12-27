@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# The button "Restart into Windows". Sets Windows for the next start, then lets the
+# desktop restart like from the start menu: something happens right away, and apps get
+# to ask about unsaved work. When someone stops it there, the next start is ours again.
+set -uo pipefail
+
+# KDE gets confused by a second request, so a double click counts once:
+# https://bugs.kde.org/show_bug.cgi?id=525911
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/switchkit-windows.lock"
+flock --nonblock 9 || exit 0
+
+name="$(sed -n 's/^NAME="\{0,1\}\([^"]*\).*/\1/p' /etc/os-release)"
+say() { notify-send -a "Your PC" -i /usr/share/switchkit/art/logo-f.svg "$1" "$2" || true; }
+# KDE's helper is there while the desktop is closing, or waiting for an answer.
+closing() {
+    [[ "$(busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus NameHasOwner s org.kde.Shutdown 2> /dev/null)" == "b true" ]]
+}
+
+if ! systemctl start switchkit-boot-windows.service; then
+    say "Windows can't be started from here" "Nothing was changed. Press F8, F11 or F12 right after turning the PC on, and pick Windows there."
+    exit 1
+fi
+say "Restarting into Windows" "Your apps close first. If one asks about your work, answer it there."
+
+if ! busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot > /dev/null && ! closing; then
+    exec systemctl reboot   # no desktop to ask
+fi
+while closing; do sleep 1; done
+
+# The helper is gone: either the desktop is ending now, or someone stopped it.
+for _ in {1..20}; do
+    [[ "$(systemctl is-system-running)" != stopping ]] || exit 0
+    systemctl --user --quiet is-active plasma-workspace.target || exit 0
+    sleep 1
+done
+systemctl start switchkit-stay-here.service
+say "Not restarting" "Your next start is ${name:-this system} again, not Windows."

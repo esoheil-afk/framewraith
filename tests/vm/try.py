@@ -4,7 +4,8 @@
   try.py ISO DISK_FILE RESULTS_DIR
 
 There is a second drive with a pretend Windows. The install must leave it exactly as
-it was, and afterwards it has to start from the startup menu and from our button.
+it was, and afterwards it has to start from the startup menu and from our button. Then
+the drive comes out, and its line in the menu has to go.
 
 The ISO isn't changed. The test script gets in through a small extra disc and
 systemd's credentials, which the virtual machine passes along like a BIOS would.
@@ -50,14 +51,15 @@ class Machine:
                 "-drive", f"if=pflash,format=raw,file={tools}/vars.fd",
                 "-drive", f"file={disk},if=none,id=d0,cache=unsafe,discard=unmap",
                 "-device", "nvme,drive=d0,serial=test,bootindex=2",
-                "-drive", f"file={windows},if=none,id=w0,format=raw",
-                "-device", "ide-hd,drive=w0,bus=ide.5,serial=windows",
                 "-device", "virtio-vga,xres=1600,yres=900", "-display", "none",
                 "-device", "virtio-tablet-pci", "-nic", "user,model=virtio-net-pci",
                 # Every Windows 11 PC has a TPM, and it changes how the startup menu loads files.
                 "-chardev", f"socket,id=tpm,path={tools}/tpm.sock", "-tpmdev", "emulator,id=tpm0,chardev=tpm",
                 "-device", "tpm-crb,tpmdev=tpm0",
                 "-serial", f"file:{self.serial}", "-qmp", f"unix:{self.sock},server,nowait"]
+        if windows:
+            args += ["-drive", f"file={windows},if=none,id=w0,format=raw",
+                     "-device", "ide-hd,drive=w0,bus=ide.5,serial=windows"]
         if iso:
             args += ["-drive", f"file={iso},if=none,id=cd0,media=cdrom,readonly=on",
                      "-device", "ide-cd,drive=cd0,bus=ide.0,bootindex=1",
@@ -185,7 +187,7 @@ def main(iso, disk, results):
     firmware = Path("/usr/share/OVMF")
     shutil.copy(firmware / "OVMF_CODE_4M.fd", tools / "code.fd")
     shutil.copy(firmware / "OVMF_VARS_4M.fd", tools / "vars.fd")
-    for label, script in (("install", "guest-install.sh"), ("installed", "guest-check.sh")):
+    for label, script in (("install", "guest-install.sh"), ("installed", "guest-check.sh"), ("gone", "guest-gone.sh")):
         subprocess.run(["genisoimage", "-quiet", "-V", "SKTEST", "-R", "-J", "-o", tools / f"{label}.iso",
                         HERE / script, HERE / "drivers.sh", HERE / "drivers.txt"], check=True)
     subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, "80G"], check=True)
@@ -227,10 +229,15 @@ def main(iso, disk, results):
     menu = start_from_menu(machine)
     show_pictures(results, "menu")
     same = fingerprint(windows) == before
+    machine = Machine("gone", "guest-gone.sh", None, disk, results, tools, None)
+    machine.watch(10 * 60)
+    print(machine.log()[-6000:])
+    gone = "TEST windows-line-gone" in machine.log()
+    print(f"Windows' line without its drive: {'gone' if gone else 'STILL THERE'}")
     print(f"Windows from the startup menu: {'starts' if menu else 'FAILED'}")
     print(f"Windows from the button: {'starts' if button else 'FAILED'}")
     print(f"Windows drive: {'unchanged' if same else 'CHANGED'}")
-    if not (menu and button and same):
+    if not (menu and button and same and gone):
         sys.exit("Something about Windows next to it isn't right.")
     if slow:
         sys.exit("The TPM still measures the startup file. That's what kept the black screen up for minutes.")

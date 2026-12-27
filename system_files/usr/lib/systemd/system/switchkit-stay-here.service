@@ -1,0 +1,6 @@
+[Unit]
+Description=Take Windows off the next start again
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/windows stay
