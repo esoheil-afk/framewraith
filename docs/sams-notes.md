@@ -36,6 +36,8 @@ Found while testing 0.7.3:
 - The new startup text shows after updating
 - The first install with Secure Boot on works, in 7 minutes
 - After Restart now in the installer, nothing happens on the screen for about half a minute
+- The blue Secure Boot screen came up, he enrolled it, and the desktop started. Windows isn't in the startup menu on that first start
+- His pictures from today go on the website as steps: "Our audience are not so much computer savvy. They're the people that been using Windows for years"
 - The Your PC page came without the color pictures from the design
 - Every row on the Streaming page had the same play sign
 

@@ -24,5 +24,12 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `18-restart-into-windows.png` | The question after clicking Restart into Windows |
 | `19-power-on-to-firmware.png` | Right-click the virtual machine > Power > "Power On to Firmware", not the green button. Otherwise Windows starts, and not the ISO (Sam, December 27) |
 | `20-boot-manager-cd-drive.png` | VMware's blue Boot Manager after that. (2.0) is the second CD/DVD drive, the one with the Framewraith ISO. Arrow keys, then Enter |
+| `21-welcome-opening-the-installer.png` | From here on: 0.7.3 on December 27. The live desktop's window after clicking Install |
+| `22-choose-the-drive.png` | The installer says which drive has Windows |
+| `23-what-stays-what-goes.png` | Review page, cut above the account name |
+| `24-installing.png` | 29 percent, about 7 minutes left |
+| `25-installed-and-the-blue-screen.png` | Done in 7 minutes, with the steps for the blue screen |
+
+`site/dual-boot.html` uses 15 and 18 to 25. Before it goes live with 0.7.4: a new picture 18 and the new startup menu, how to put Framewraith on a USB stick (ask Sam what he used for his laptop), and a check of the blue screen's 10 seconds.
 
 Still to come: the 80 GB drive marked in Windows Setup.
