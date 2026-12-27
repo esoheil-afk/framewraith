@@ -49,6 +49,8 @@ headerbar entry:focus-within { border-color: #2fe39b; outline: none; }
 .version, .hint { color: #9fb0ba; font-size: 13px; }
 .side list { background: transparent; }
 .side row { border-radius: 8px; padding: 5px 12px; margin-bottom: 2px; font-size: 15px; color: #d5dfe5; }
+.side.tight { padding: 12px 14px 10px; }
+.side.tight row { padding: 3px 12px; margin-bottom: 0; }
 .side row:hover { background: #141c20; }
 .side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
 .group { color: #8fa1ab; font-size: 13px; font-weight: 600; margin: 12px 0 4px 12px; }
@@ -1929,16 +1931,19 @@ class Welcome(Adw.Application):
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         name, version = names()
         # Right after signing in the taskbar isn't there yet, so the desktop can't
-        # keep the window above it. Leave room for it.
+        # keep the window above it. It puts the window in the middle, so leave the
+        # taskbar's height (48) free at the bottom and at the top.
         screens = Gdk.Display.get_default().get_monitors()
         sizes = [screens.get_item(i).get_geometry() for i in range(screens.get_n_items())] if screens else []
-        height = min([754] + [size.height - 70 for size in sizes])
+        height = min([754] + [size.height - 100 for size in sizes])
         width = min([1200] + [size.width - 20 for size in sizes])
         window = Gtk.ApplicationWindow(application=self, title=f"{name} Hub",
                                        default_width=width, default_height=max(height, 480))
         stack = Gtk.Stack(hexpand=True, vexpand=True)
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         side.add_css_class("side")
+        if height < 754:   # so the whole menu still fits on a small screen
+            side.add_css_class("tight")
         side.set_size_request(232, -1)
         side.set_hexpand(False)
         top = Gtk.Box(spacing=10, margin_start=4)

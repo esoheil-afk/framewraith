@@ -95,6 +95,7 @@ The build itself:
 - [x] **The installer opens in the top left corner,** so the panel with speed and heat stays in sight (Sam, December 27). Its own icon on the taskbar in place of Firefox's
 - [x] **After "Restart now" in the installer, a full screen says "Restarting"** until the PC restarts (Sam, December 27: "It needs the same treatment"). In 0.7.3 the window closed and the empty desktop stayed for about half a minute
 - [x] What the rest of the 0.7.3 test finds: the empty desktop after Restart now. It's fixed above
+- [x] The Hub's lowest part sat behind the taskbar right after signing in, on a small screen (Sam, December 27). It leaves room on both sides now, and the menu on the left is tighter so all of it shows
 
 ## Moved to a later version: permission for logos
 
