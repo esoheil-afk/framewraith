@@ -54,7 +54,7 @@ The build itself:
 
 ## In 0.7.3
 
-Written on the evening of December 26. Built that night with Sam's yes, after the test with Windows' encryption passed on 0.7.2. **No person has seen it on a real desktop yet.** The pages were opened in the work session, with made-up updates.
+Written on the evening of December 26. Built that night with Sam's yes, after the test with Windows' encryption passed on 0.7.2. **It passed the automatic test, and no person has tried it yet.**
 
 - [x] Restart into Windows shows right away that something happens, lets apps ask about unsaved work, and can be stopped
 - [x] The faster start only in a virtual machine, so Fortnite's check stays whole on a real PC. A switch "Faster start" on the Tweaks page, only shown in a virtual machine
@@ -105,6 +105,8 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [x] Round two of the test: device encryption on in Windows. Passed on December 26 at 22:47, after typing the recovery key once. See the test log
 - [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
 - [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
+- [ ] **Two small things from 0.7.3's test pictures:** the installer still sits under Firefox's icon on the taskbar, and on Tweaks the long line under the title runs over the northern lights
+- [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too
