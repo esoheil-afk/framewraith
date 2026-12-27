@@ -45,8 +45,15 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Website changes, issues and code are fine from a Claude session. Editing releases, repo settings, packages and secrets isn't: ask the owner.
 - Claims about Windows need a source and exact wording. Copilot can be uninstalled since April 2026, so don't write that it can't.
 - The hardware monitor (HWiNFO-style) is worked on in a separate chat.
+- **Sam's ideas, decisions and test findings go in `docs/sams-notes.md`, by date, the moment he says them** (he asked for this on December 27, so people can see what's his). The checklist still gets the work itself. Only write down what he really said
+- **Design files: no names of other design tools in the notes from December 27 on** (his wish). Say "the new design". What's in there from before stays. Don't write that Claude or Sam drew them either: `docs/quality.md` says the drafts are made with AI tools, and that stays true
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
+
+## Next, from December 27
+
+- Sam finishes the 0.7.3 test: Restart into Windows, the new startup text, then a clean install from the ISO in a clone of "Windows only"
+- Then 0.7.4 with the whole new design ("In 0.7.4" in `docs/next-build.md`). It's meant to go public the same evening if the test passes. He gives his yes after seeing it, and sends new pictures for the website
 
 ## Where things stand, late on 2026-12-25
 

@@ -1,6 +1,6 @@
 # Checklist for 0.7 and 0.8
 
-What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md).
+What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md), and his ideas and decisions by date are in [Sam's notes](sams-notes.md).
 
 **Before a build starts,** every line for it is either checked off or moved to a later version, and Sam has seen the list. A check mark means it's written. Whether it works goes in the [test log](test-log.md). A test build stops by itself when a line here is still open.
 
@@ -52,6 +52,36 @@ The build itself:
 
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
+## In 0.7.4
+
+**Sam decided this on December 27, 15:45:** the whole new design goes into 0.7.4, with the Hub as close to Windows as possible, and 0.7.4 is the one that goes public, with his new pictures on the website. The rest of the 0.7.3 test comes first, so its bugs can be fixed here. Nothing else gets added. How the PC starts and how the installer works stay the same, unless the test finds something.
+
+- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
+  - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
+  - The PC's name with its maker and model under it, and Rename this PC
+  - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
+  - Framewraith specifications, with a Copy button: version and build, installed on, the Fedora and Bazzite it's built on, kernel, Secure Boot on or off
+  - Support: the maker, with a link to its website if we know the right one
+  - Every name comes from the PC itself, so there's no list of processor families to keep up. No serial numbers or IDs on the page or in Copy, so a picture of it is safe to share
+  - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
+  - KDE's own Info Center stays reachable at the bottom, for everything else
+  - **Right-click on This PC, then Properties,** is how Sam gets there in Windows. KDE's menu already has a Properties line, for the icon's own file. Look for a way to add "About this PC" to that menu without changing KDE's program
+  - The design is on its way (December 27)
+- [ ] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
+  - Update by itself, on or off. It's on today, but only the older window can change it
+  - Pause updates for 1 week, with the date they start again
+  - Update history: each version with its date and if it worked
+  - Go back to the version before, moved here from the bottom of the page
+  - The page in 0.7.3 follows the newer design ([round 1](design/hub-round-1/6.png)), except for the check mark next to "All your apps are up to date". The PC picture with a sign for each state, "Last updated" and going back as a full row are from the [earlier design](design/updates/5.png). Sam likes that one, so they come back. "More options" follows Windows Update (Sam, December 27, with a picture)
+  - Then the older window behind Show details can go, once a real update through the new page has worked
+- [ ] **Each service's own icon on the Streaming page** (Sam, December 27). The design has it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Look at what the services say about using their icons first
+- [ ] **The color pictures on Your PC** (Sam, December 27, who expected them in 0.7.3): a screen, a drive, the update arrows with a check, a folder with a clock, a screen with a pulse line, a gauge, and small arrows on the three boxes, as in [the design](design/your-pc.png). 0.7.3 has the layout, the numbers and the texts from it, but the plain line icons from round 1, and Sam wasn't told. For Windows, our own window picture in color, not Microsoft's logo
+- [ ] **Hold every Hub page next to its design,** More apps and Virtual machines first, and list what else is different, so nothing like the Streaming icons gets missed again
+- [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
+- [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
+- [ ] On Tweaks, the long line under the title runs over the northern lights and is hard to read (0.7.3's test pictures)
+- [ ] What the rest of the 0.7.3 test finds
+
 ## In 0.7.3
 
 Written on the evening of December 26. Built that night with Sam's yes, after the test with Windows' encryption passed on 0.7.2. **It passed the automatic test, and no person has tried it yet.**
@@ -89,7 +119,6 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 
 ## Moved to the next small build, before his desktop
 
-- [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
 - [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
 - [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
 - [x] The automatic test takes the pretend Windows drive out and looks if its line is gone. Written on December 26, runs with the next build
@@ -106,8 +135,8 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [x] Round two of the test: device encryption on in Windows. Passed on December 26 at 22:47, after typing the recovery key once. See the test log
 - [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
 - [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
-- [ ] **Two small things from 0.7.3's test pictures:** the installer still sits under Firefox's icon on the taskbar, and on Tweaks the long line under the title runs over the northern lights
 - [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
+- [ ] During the install, the installer sits under Firefox's icon on the taskbar (0.7.3's test pictures)
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too. Sam, December 27: this waits until more is polished, and 0.7.3 can go public before it if its tests pass. The website then says that dual boot hasn't been tried on a real PC yet
@@ -329,17 +358,6 @@ First: the panel with round gauges, the Performance page, the start menu, the no
   - "Installed apps" (on the 0.6 list) goes under Apps here
   - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
 
-- [ ] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
-  - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
-  - The PC's name with its maker and model under it, and Rename this PC
-  - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
-  - Framewraith specifications, with a Copy button: version and build, installed on, the Fedora and Bazzite it's built on, kernel, Secure Boot on or off
-  - Support: the maker, with a link to its website if we know the right one
-  - Every name comes from the PC itself, so there's no list of processor families to keep up. No serial numbers or IDs on the page or in Copy, so a picture of it is safe to share
-  - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
-  - KDE's own Info Center stays reachable at the bottom, for everything else
-  - **Right-click on This PC, then Properties,** is how Sam gets there in Windows. KDE's menu already has a Properties line, for the icon's own file. Look for a way to add "About this PC" to that menu without changing KDE's program
-  - ChatGPT designs it in the same chat as the other pages (prompt given on December 27). The parts that work are built here
 
 Also written down on December 25:
 
@@ -365,17 +383,6 @@ Also written down on December 25:
 - [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
-- [ ] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
-  - Update by itself, on or off. It's on today, but only the older window can change it
-  - Pause updates for 1 week, with the date they start again
-  - Update history: each version with its date and if it worked
-  - Go back to the version before, moved here from the bottom of the page
-  - The page in 0.7.3 follows the newer design ([round 1](design/hub-round-1/6.png)), except for the check mark next to "All your apps are up to date". The PC picture with a sign for each state, "Last updated" and going back as a full row are from the [earlier design](design/updates/5.png). Sam likes that one, so they come back. "More options" follows Windows Update (Sam, December 27, with a picture)
-  - Then the older window behind Show details can go, once a real update through the new page has worked
-- [ ] **Each service's own icon on the Streaming page** (Sam, December 27). ChatGPT drew it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Look at what the services say about using their icons first
-- [ ] **The color pictures on Your PC** (Sam, December 27, who expected them in 0.7.3): a screen, a drive, the update arrows with a check, a folder with a clock, a screen with a pulse line, a gauge, and small arrows on the three boxes, as in [the design](design/your-pc.png). 0.7.3 has the layout, the numbers and the texts from it, but the plain line icons from round 1, and Sam wasn't told. For Windows, our own window picture in color, not Microsoft's logo
-- [ ] **Hold every Hub page next to its design,** More apps and Virtual machines first, and list what else is different, so nothing like the Streaming icons gets missed again
-- [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
 - [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
