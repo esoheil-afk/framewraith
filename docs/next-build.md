@@ -288,6 +288,7 @@ Also written down on December 25:
     4. While it runs: what it's doing and how far it is. At the end: "Ready. Restart to start using 0.7.2", with **Restart now** and **Later**
     5. No internet, or the check failed: say that, never "You're up to date"
     - For this the system image has to carry its version, date and short notes, so the window can read them without downloading it. Check what `bootc upgrade --check` gives
+    6. **When you were away** (Sam, December 26: "I can't tell when it finished"): a message that stays until you've seen it, "0.7.2 is ready since 7:14 PM. Restart to use it". The page shows the same after signing in again, with the time it started, the time it finished and if it worked. Find out why the window was gone after the screen had locked
   - Sam first clicked "Update only your apps" by mistake, because it's on the same page and looks alike. With one window that goes away
   - "Brew" and "Flatpak" mean nothing to someone from Windows: "Command-line tools" and "Apps"
   - When nothing was new, say "You're up to date" and don't offer a restart. "System Updated!" sounds like something changed
