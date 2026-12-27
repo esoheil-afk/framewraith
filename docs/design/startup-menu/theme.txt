@@ -1,0 +1,48 @@
+desktop-image: "bg.png"
+desktop-color: "#080a10"
+title-text: ""
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+terminal-font: "FW Small Regular 26"
++ boot_menu {
+  left = 50%-360
+  top = 452
+  width = 720
+  height = 330
+  item_font = "FW Menu Regular 34"
+  selected_item_font = "FW Menu Regular 34"
+  item_color = "#a9b1c4"
+  selected_item_color = "#ffffff"
+  item_height = 72
+  item_padding = 24
+  item_spacing = 16
+  item_icon_space = 24
+  icon_width = 40
+  icon_height = 40
+  selected_item_pixmap_style = "sel_*.png"
+  scrollbar = false
+}
++ label {
+  id = "__timeout__"
+  left = 0
+  top = 850
+  width = 100%
+  height = 36
+  align = "center"
+  color = "#e8edf0"
+  font = "FW Small Regular 26"
+  text = "Starting Framewraith in %d seconds"
+}
++ label {
+  left = 0
+  top = 894
+  width = 100%
+  height = 36
+  align = "center"
+  color = "#7f889c"
+  font = "FW Small Regular 26"
+  text = "Arrow keys to choose, Enter to start"
+}
