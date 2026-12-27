@@ -371,6 +371,8 @@ Also written down on December 25:
   - Update history: each version with its date and if it worked
   - Go back to the version before, moved here from the bottom of the page
   - Then the older window behind Show details can go, once a real update through the new page has worked
+- [ ] **Each service's own icon on the Streaming page** (Sam, December 27). ChatGPT drew it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Look at what the services say about using their icons first
+- [ ] **Hold every Hub page next to its design,** More apps and Virtual machines first, and list what else is different, so nothing like the Streaming icons gets missed again
 - [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
 - [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
