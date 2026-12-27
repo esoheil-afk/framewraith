@@ -34,7 +34,7 @@ case "${1:-}" in
         sleep 5
         while [[ "$(busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver GetActive 2> /dev/null)" == "b true" ]]; do sleep 1; done
         [[ -e "$STATE" ]] || exit 0
-        if ask "Turn the internet back on?" "This PC is still off the network. You can also do it later, in Welcome under Privacy & Security." "Turn it on" "Not yet"; then "$0" undo; fi
+        if ask "Turn the internet back on?" "This PC is still off the network. You can also do it later, in the Hub under Privacy & Security." "Turn it on" "Not yet"; then "$0" undo; fi
         ;;
     shutdown)
         ask "Turn this PC off now?" "Anything you haven't saved is lost. Your files stay as they are." "Turn off" "Cancel" || exit 0

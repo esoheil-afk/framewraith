@@ -34,11 +34,21 @@ ICONS = {
     "update": P("M20 11a8 8 0 0 0-14-4L3.500 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14 4l2.500-2.500M20.500 19.500v-5h-5"),
     "backup": R(3, 13, 18, 7) + P("M12 3v7M8.500 7 12 10.500 15.500 7M7 16.500h.1M10 16.500h4"),
     "windows": P("M4 5.500 11 4.500v7H4zM13 4.200 20 3.200v8.300h-7zM4 13.500h7v7l-7-1zM13 13.500h7v8.300l-7-1z"),
+    "search": C(10.5, 10.5, 6.5) + P("m15.500 15.500 5 5"),
+    "back": P("M20 12H4M10 6l-6 6 6 6"),
+    "next": P("M4 12h16M14 6l6 6-6 6"),
+    "history": P("M4 11a8 8 0 1 1 2 6M4 5.500V11h5.500M12 8v4.500l3 2"),
+    "download": C(12, 12, 9) + P("M12 7.500v8M8.500 12.500l3.500 3.500 3.500-3.500"),
+    "restart": P("M20 12a8 8 0 1 1-2.500-5.800M20 3.500V8h-4.500"),
+    "offline": P("M3 3l18 18M8.500 15a5 5 0 0 1 6 .2M5 11.500a10 10 0 0 1 4.500-2.700M13 8.300a10 10 0 0 1 6 3.200M2 8a15 15 0 0 1 4-2.500M10.500 4.600A15 15 0 0 1 22 8M12 19h.1"),
+    "drive": R(3, 6, 18, 12) + P("M3 13.500h18M17 16h.1M6.500 16h4"),
+    "done": C(12, 12, 9) + P("m8 12.300 2.800 2.700 5.200-5.700"),
+    "bolt": P("M13 2.500 5 13.500h6l-1 8 8-11h-6z"),
     "app": R(4, 4, 16, 16, 4) + P("M12 8v8M8 12h8"),
 }
 OUT.mkdir(parents=True, exist_ok=True)
 for name, body in ICONS.items():
-    for tone, color in (("", "#c2ccd4"), ("-on", "#2fe39b"), ("-amber", "#f0cf95")):
+    for tone, color in (("", "#c2ccd4"), ("-on", "#2fe39b"), ("-amber", "#f0cf95"), ("-dark", "#07130e")):
         (OUT / f"{name}{tone}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" '
             f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{body}</svg>\n')

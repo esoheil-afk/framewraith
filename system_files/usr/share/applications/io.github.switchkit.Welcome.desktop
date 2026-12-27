@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Welcome
+Name=@DISTRO@ Hub
 Exec=switchkit-welcome
 Icon=/usr/share/switchkit/art/logo-f.svg
 Terminal=false

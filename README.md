@@ -62,7 +62,7 @@ $ how do I copy a file to another computer
 | Backup | Pika Backup, to a USB drive |
 | File transfer | `scp`, `ssh` and FileZilla |
 
-The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
+The bigger apps aren't preinstalled. Framewraith Hub installs the ones you pick, which keeps the system small.
 
 ### Familiar jobs, free tools
 
@@ -91,11 +91,11 @@ ujust install-claude
 ujust install-chatgpt
 ```
 
-Both are on the welcome page too, switched off until you pick them. Firefox's own AI features are turned off from the start.
+Both are in Framewraith Hub too, switched off until you pick them. Firefox's own AI features are turned off from the start.
 
 ## Privacy mode
 
-Turn it on from the welcome page or with `ujust privacy on`. It:
+Turn it on in Framewraith Hub or with `ujust privacy on`. It:
 
 - encrypts the lookups that show which sites you visit, using Quad9, which also blocks known malware sites
 - uses a different made-up hardware address on each Wi-Fi network

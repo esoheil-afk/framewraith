@@ -40,5 +40,5 @@ if mokutil --sb-state 2> /dev/null | grep enabled > /dev/null; then good "Secure
 else look "Secure Boot is off." "It blocks tampered startup files. You can turn it on in your PC's firmware settings."; fi
 
 if systemctl is-enabled --quiet uupd.timer 2> /dev/null; then good "Updates install by themselves."
-else look "Automatic updates look turned off." "Open Updates in the Welcome window now and then."; fi
+else look "Automatic updates look turned off." "Open Updates in the start menu now and then."; fi
 [[ "${1:-}" == --lines ]] || echo

@@ -33,13 +33,18 @@ declare -A sets=(
     [thunderbird]="org.mozilla.thunderbird"
     [backup]="org.gnome.World.PikaBackup"
     [boxes]="org.gnome.Boxes"
+    [scan]="org.kde.skanpage"
+    [github]="io.github.shiftey.Desktop"
     [file-transfer]="org.filezillaproject.Filezilla"
 )
 if [[ "${1:-}" == --list ]]; then
     printf '%s\n' "${sets[@]}" | tr ' ' '\n'
     exit 0
 fi
-if [[ "${1:-}" == --update ]]; then exec flatpak update -y; fi
+if [[ "${1:-}" == --update ]]; then   # --update [APP], or every app and shared part
+    [[ -z "${2:-}" || "$2" =~ ^[A-Za-z0-9][A-Za-z0-9._-]+$ ]] || { echo "Not an app: $2" >&2; exit 2; }
+    exec flatpak update -y ${2:+"$2"}
+fi
 if [[ "${1:-}" == --remove ]]; then   # --remove APP [--delete-data]
     [[ " ${sets[*]} " == *" ${2:-} "* ]] || { echo "Not one of ours: ${2:-}" >&2; exit 2; }
     exec flatpak uninstall -y ${3:+--delete-data} "$2"

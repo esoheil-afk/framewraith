@@ -27,7 +27,7 @@
         ["Lockdown", "Ctrl+Shift+F12 cuts the network, clears the clipboard and locks the screen. It never deletes your files."],
         ["Privacy you can switch on", "Encrypted site lookups and a different hardware address on each Wi-Fi network. A green shield near the clock shows it's on."],
         ["You can always go back", "Updates keep the version before. If one causes trouble, go back from the Updates page. Your files stay."],
-        ["Back up your files", "Pika Backup copies them to a USB drive, by itself if you like. Install it from the welcome window."],
+        ["Back up your files", "Pika Backup copies them to a USB drive, by itself if you like. Install it from Your PC in @DISTRO@ Hub."],
         ["No Copilot. No AI unless you ask", NAME + " comes with no AI assistant. If you want one, you add it yourself."],
         ["Pick your look", "Windows 11, Windows 10 or Mac style, for gaming, work or a bit of both. Switch any time."],
         ["See your PC at work", "Command Center shows your processor, memory, disks and network on the desktop. One click turns it off."],

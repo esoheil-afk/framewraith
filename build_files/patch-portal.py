@@ -39,7 +39,7 @@ def patch(upstream: str, ours: str, name: str) -> str:
     upstream = upstream.replace('title: "Welcome!"', 'title: "Help and Apps"')
     upstream = upstream.replace('title: "Manage Bazzite"', f'title: "Manage {name}"')
     out = re.sub(r"^screens:\s*\n", lambda m: "screens:\n" + ours, upstream, count=1, flags=re.M)
-    return re.sub(r"^title: .*$", lambda m: f"title: {name} Welcome", out, count=1, flags=re.M)
+    return re.sub(r"^title: .*$", lambda m: f"title: {name} Tools", out, count=1, flags=re.M)
 
 
 if __name__ == "__main__":

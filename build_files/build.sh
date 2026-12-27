@@ -23,6 +23,7 @@ dnf5 install -y \
     inxi \
     conky \
     wl-clipboard \
+    rsms-inter-fonts \
     xclip \
     open-vm-tools-desktop \
     qemu-guest-agent \
@@ -52,6 +53,8 @@ sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
+# Our window is called after the distro.
+sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/applications/{switchkit-welcome,io.github.switchkit.Welcome}.desktop /etc/xdg/autostart/switchkit-welcome.desktop
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # Lets people find our wallpapers in the wallpaper settings too.
@@ -60,7 +63,7 @@ for w in gaming light work map arcade; do
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
@@ -76,6 +79,7 @@ systemctl is-enabled firewalld.service
 # Going back to an older version has to stick. See the file in uupd.service.d.
 systemctl cat uupd.service | grep '^ExecStart=/usr/bin/uupd' > /dev/null
 command -v skopeo
+fc-list : family | grep -w Inter > /dev/null   # the Hub's letters
 
 # Windows on the same PC. Our own service puts it in the startup menu, and leaves it
 # out when its drive is locked. Fedora's finder doesn't know about that, so it skips

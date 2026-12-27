@@ -90,7 +90,7 @@ class Portal(unittest.TestCase):
     def test_inserted_first_and_only_once(self):
         once = portal.patch(self.upstream, self.ours, "Testo")
         data = yaml.safe_load(once)
-        self.assertEqual(data["title"], "Testo Welcome")
+        self.assertEqual(data["title"], "Testo Tools")
         self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Privacy and Security", "Help and Apps"])
         self.assertEqual(portal.patch(once, self.ours, "Testo"), once)
 
@@ -282,6 +282,14 @@ class Windows(unittest.TestCase):
         fast = self.tool.without_tpm_wait(once, True)
         self.assertEqual(self.tool.without_tpm_wait(fast, True), fast)   # not once more at every start
         self.assertIn("rmmod tpm", fast)
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(self.tool, "FASTER", Path(temp, "f")):
+            for virtual in (True, False):   # nobody chose: only a virtual machine has it
+                with unittest.mock.patch.object(self.tool, "in_a_virtual_machine", return_value=virtual):
+                    self.assertEqual(self.tool.faster_start(), virtual)
+                    for way in ("on", "off"):
+                        Path(temp, "f").write_text(way + "\n")
+                        self.assertEqual(self.tool.faster_start(), way == "on")
+                    Path(temp, "f").unlink()
         # A real PC keeps the measurements, because Fortnite asks for them, and gets them back.
         self.assertEqual(self.tool.without_tpm_wait(fast, False), once)
         self.assertEqual(self.tool.without_tpm_wait(once, False), once)
@@ -483,6 +491,111 @@ class VmClipboard(unittest.TestCase):
         self.assertIsNone(self.copy("text/plain\\n", "secret", "sensitive"))
 
 
+class Updates(unittest.TestCase):
+    """The Updates page looks first and asks. What it says has to be true in every state."""
+    tool = load("updates_tool", SYS / "usr/libexec/switchkit/updates")
+
+    @classmethod
+    def setUpClass(cls):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            cls.window = load("window3", SYS / "usr/bin/switchkit-welcome")
+
+    HERE = {"booted": True, "container-image-reference": "ostree-unverified-registry:ghcr.io/someone/testo:test",
+            "container-image-reference-digest": "sha256:old", "checksum": "a", "serial": 0, "timestamp": 1}
+
+    def look(self, server, extra=()):
+        def answer(*command, limit=90):
+            if command[0] == "rpm-ostree":
+                return {"deployments": [*extra, self.HERE]}
+            self.assertEqual(command[:3], ("skopeo", "inspect", "--no-tags"))
+            found = server[command[3]]
+            if isinstance(found, Exception):
+                raise found
+            return found
+        with unittest.mock.patch.object(self.tool, "answer", answer), \
+                unittest.mock.patch.object(self.tool, "version_of", lambda one: (one.get("v", "0.7.2"), "12262026")):
+            return self.tool.look()
+
+    NEW = {"Digest": "sha256:new", "LayersData": [{"Digest": "a", "Size": 5}, {"Digest": "b", "Size": 700}],
+           "Labels": {"io.github.switchkit.version": "0.7.3", "io.github.switchkit.build": "12272026", "io.github.switchkit.notes": "One|Two"}}
+    PLACE = "docker://ghcr.io/someone/testo"
+
+    def test_look(self):
+        old = {"Digest": "sha256:old", "LayersData": [{"Digest": "a", "Size": 5}]}
+        found = self.look({f"{self.PLACE}:test": self.NEW, f"{self.PLACE}@sha256:old": old})
+        self.assertEqual((found["state"], found["new"]["version"], found["new"]["size"], found["new"]["notes"]), ("new", "0.7.3", 700, ["One", "Two"]))
+        # The old one can be gone from the server. Then no size, and never a wrong one.
+        self.assertIsNone(self.look({f"{self.PLACE}:test": self.NEW, f"{self.PLACE}@sha256:old": RuntimeError("gone")})["new"]["size"])
+        self.assertEqual(self.look({f"{self.PLACE}:test": {"Digest": "sha256:old"}})["state"], "none")
+        lost = self.look({f"{self.PLACE}:test": RuntimeError("dial tcp: lookup ghcr.io: no such host")})
+        self.assertEqual((lost["state"], lost["why"]), ("error", "offline"))
+        self.assertEqual(self.look({f"{self.PLACE}:test": RuntimeError("500")})["why"], "server")
+        self.assertEqual(self.look({}, [{"staged": True, "v": "0.7.3"}])["state"], "ready")
+
+    def test_progress(self):
+        start = ("Pulling manifest: ostree-unverified-registry:ghcr.io/x/y:test\nostree chunk layers already present: 31\n"
+                 "ostree chunk layers needed: 2 (60.0 MB)\ncustom layers needed: 1 (1.94 GB)\n")
+        one = "[0/3] Fetching ostree chunk 597ed862bdf6 (20.0 MB)... done\n"
+        self.assertEqual(self.tool.progress(""), (0.0, "Looking at what's new"))
+        self.assertAlmostEqual(self.tool.progress(start + one)[0], 0.95 * 20 / 2000, places=2)
+        # A large part says nothing while it comes in, so the network's own count fills in.
+        middle = start + one + "[1/3] Fetching layer 5acd287c8fa2 (1.94 GB)..."
+        self.assertAlmostEqual(self.tool.progress(middle, 1_000_000_000)[0], 0.475, places=2)
+        self.assertLessEqual(self.tool.progress(middle, 99_000_000_000)[0], 0.95)
+        self.assertEqual(self.tool.progress(middle + " done\nStaging deployment...")[1], "Getting it ready")
+
+    def test_get_writes_down_how_it_ended(self):
+        with tempfile.TemporaryDirectory() as temp:
+            here = Path(temp, "update.json")
+            for text, code, state, why in (("Staging deployment... done", 0, "ready", ""), ("No upgrade available.", 0, "none", ""),
+                                           ("error: No space left on device", 1, "failed", "full"), ("error: Transaction in progress: upgrade", 1, "failed", "busy")):
+                with unittest.mock.patch.multiple(self.tool, NOW=here, FINISHED=Path(temp, "finished"), look=lambda: {}, bytes_received=lambda: 0):
+                    with unittest.mock.patch("builtins.print"):
+                        self.assertEqual(self.tool.get(["sh", "-c", f"echo '{text}'; exit {code}"]), code)
+                now = json.loads(here.read_text())
+                self.assertEqual((now["state"], now["why"]), (state, why))
+                self.assertTrue(Path(temp, "finished").exists())
+
+    def test_words(self):
+        def say(found, job=None):
+            return self.window.update_words(found, job or {}, "Testo")
+        base = {"version": "0.7.2", "checked": 100}
+        new = {**base, "state": "new", "new": {"version": "0.7.3", "build": "12272026", "size": 1_420_000_000}}
+        self.assertEqual(say(new)[1], "Testo 0.7.3 is available")
+        self.assertIn("You have 0.7.2.", say(new)[2])
+        self.assertIn("1.4 GB to download", say(new)[2])
+        self.assertEqual(say(new)[3:], ("Update now", "Later"))
+        self.assertIn("newer build", say({**new, "new": {"version": "0.7.2"}})[1])
+        self.assertEqual(say({**base, "state": "none"})[1], "You're up to date")
+        # Not being able to look must never read as being up to date.
+        for why in ("offline", "server", "strange"):
+            self.assertEqual(say({**base, "state": "error", "why": why})[1], "Couldn't check for updates")
+        self.assertIsNone(say({})[3])
+        self.assertIsNone(say(new, {"state": "running", "version": "0.7.3"})[3])
+        self.assertEqual(say(new, {"state": "ready", "version": "0.7.3", "finished": 1})[3], "Restart now")
+        self.assertEqual(say(new, {"state": "failed", "finished": 200, "why": "full"})[3], "Try again")
+        self.assertEqual(say(new, {"state": "failed", "finished": 50})[3], "Update now")   # looked again since
+
+    def test_notes_fit_on_the_page(self):
+        notes = [line for line in (ROOT / "whats-new.txt").read_text().splitlines() if line and not line.startswith("#")]
+        self.assertTrue(1 <= len(notes) <= 5)
+        self.assertFalse([one for one in notes if len(one) > 90 or "|" in one])
+
+    def test_search(self):
+        everything = {p["name"]: p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}
+        entries = self.window.index(everything)
+        for typed, first in (("task manager", "Hardware monitor"), ("bitlocker", "Turn on Windows' encryption (BitLocker) next to this system"),
+                             ("printer", "Add a printer"), ("windows update", "Check for updates"), ("outlook", "Email, like Outlook"),
+                             ("firewall", "Firewall is on"), ("rollback", "Go back to the version before"), ("dual boot", "Windows on this PC")):
+            found = self.window.find(entries, typed)
+            self.assertIn(first, [title for _page, title, _text in found[:3]], typed)
+        self.assertEqual(self.window.find(entries, "   "), [])
+        self.assertEqual(self.window.find(entries, "qwertz"), [])
+        titles = [(page, title) for page, title, *_ in entries]
+        self.assertEqual(len(titles), len(set(titles)))   # the search finds a card by its title
+
+
 class WelcomeWindow(unittest.TestCase):
     @staticmethod
     def fake():
@@ -577,7 +690,12 @@ screens:
             for item in tiles + cards(page):
                 if "icon" in item:
                     self.assertTrue((share / f"icons/{item['icon']}.svg").exists(), item["icon"])
-                if "toggle" in item:
+                if "gate" in item:
+                    self.assertTrue(os.access(SYS / item["gate"].split()[0].lstrip("/"), os.X_OK))
+                    for way in ("on", "off"):
+                        unit = item["turn"].format(way).split()[-1]
+                        self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
+                elif "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
                                     f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
                 elif "install" in item:

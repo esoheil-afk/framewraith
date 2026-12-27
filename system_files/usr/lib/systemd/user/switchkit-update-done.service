@@ -1,0 +1,6 @@
+[Unit]
+Description=Say that a system update is done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/updates tell

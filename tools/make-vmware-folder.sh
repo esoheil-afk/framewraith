@@ -142,6 +142,10 @@ THEN, $DISTRO_NAME
 Leave the guest system on Windows 11 (VM > Settings > Options > General), also
 for $DISTRO_NAME. Set to Linux, Windows sometimes stops on its logo.
 
+Windows' encryption back on, after the install: untick "Connect at power on" for
+both CD/DVD drives, tick "Enable secure boot", and start Windows with Restart into
+Windows. Save the recovery key before the next restart.
+
 If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
 virtual PC off and do step 4.
 

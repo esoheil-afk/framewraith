@@ -41,6 +41,28 @@ qrencode -t SVG -m 1 -o "$web/qr-code-feedback.svg" "$SUPPORT_URL"
 install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
 sed -i -e 's/#0047ab/#0e1216/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
 
+# The installer runs in Firefox, and its theme hides the title bar. KDE draws a normal
+# one here, so the window can be moved and minimized. It can't be closed: that would
+# leave a half finished install behind. (webui-desktop calls the window "liveinst".)
+opener=/usr/libexec/anaconda/webui-desktop
+theme=/usr/share/anaconda/firefox-theme/live/user.js
+[[ "$(grep -c 'MOZ_GTK_TITLEBAR_DECORATION=client' "$opener")" == 1 && "$(grep -c 'MOZ_APP_REMOTINGNAME="liveinst"' "$opener")" == 1 ]] ||
+    { echo "The installer's window is made differently now. Upstream changed." >&2; exit 1; }
+sed -i 's/MOZ_GTK_TITLEBAR_DECORATION=client/MOZ_GTK_TITLEBAR_DECORATION=system/' "$opener"
+test -f "$theme"
+echo 'user_pref("browser.tabs.inTitlebar", 0);' >> "$theme"
+kwriteconfig6 --file /etc/xdg/kwinrulesrc --group General --key count 1
+kwriteconfig6 --file /etc/xdg/kwinrulesrc --group General --key rules 1
+while read -r key value; do
+    kwriteconfig6 --file /etc/xdg/kwinrulesrc --group 1 --key "$key" "$value"
+done <<'RULE'
+Description Installer
+closeable false
+closeablerule 2
+wmclass liveinst
+wmclassmatch 1
+RULE
+
 # The live desktop's clock follows the time zone the installer finds.
 python3 -c 'from pyanaconda.modules.common.constants.services import TIMEZONE
 from pyanaconda.modules.common.structures.timezone import GeolocationData

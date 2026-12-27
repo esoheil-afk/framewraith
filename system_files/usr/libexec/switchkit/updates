@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""System updates that look first and ask before they change anything.
+
+  updates look   what this PC runs, and what's new, as JSON. Downloads nothing
+  updates apps   the apps that have a newer version, as JSON
+  updates run    gets the new system (root, from switchkit-update.service)
+  updates tell   a message when that's done or went wrong
+
+"run" is a service and not a part of the window, so closing the window, locking the
+screen or signing out doesn't stop it. How far it is goes in /run/switchkit/update.json.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+NOW = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
+FINISHED = NOW.with_name("update-finished")
+LABEL = "io.github.switchkit."   # written on the image by .github/workflows/build.yml
+OFFLINE = re.compile(r"no such host|dial tcp|network is unreachable|i/o timeout|connection refused|temporary failure in name resolution|deadline exceeded", re.I)
+BUSY = re.compile(r"transaction in progress|already in progress|currently in progress", re.I)
+
+
+def run(*command, limit=90):
+    return subprocess.run(command, capture_output=True, text=True, timeout=limit, env={**os.environ, "LC_ALL": "C.UTF-8"})
+
+
+def answer(*command, limit=90):
+    done = run(*command, limit=limit)
+    if done.returncode:
+        raise RuntimeError((done.stderr or done.stdout).strip() or "no reason given")
+    return json.loads(done.stdout)
+
+
+def pair(text):
+    """('0.7.3', '12272026') from an os-release file. The date on the screen is month first."""
+    found = re.search(r'^VERSION="?([^\s"]+) \((\d{4})(\d{4})\)', text, re.M)
+    return (found[1], found[3] + found[2]) if found else (None, None)
+
+
+def version_of(one):
+    """The version of a system on this PC, read from its own files."""
+    place = Path("/ostree/deploy", one.get("osname", "default"), "deploy", f"{one.get('checksum')}.{one.get('serial', 0)}", "usr/lib/os-release")
+    try:
+        return pair(place.read_text(encoding="utf-8"))
+    except OSError:
+        return None, None
+
+
+def address(one):
+    """ghcr.io/owner/name:tag, without how it's checked."""
+    return re.sub(r"^.*?(?:docker://|registry:)", "", one.get("container-image-reference") or "")
+
+
+def inspect(image):
+    return answer("skopeo", "inspect", "--no-tags", f"docker://{image}")
+
+
+def described(there):
+    words = there.get("Labels") or {}
+    return {"version": words.get(LABEL + "version"), "build": words.get(LABEL + "build"),
+            "notes": [one for one in (words.get(LABEL + "notes") or "").split("|") if one]}
+
+
+def download_size(new, old):
+    """The parts that aren't on this PC yet. The server knows how big each one is."""
+    have = {one["Digest"] for one in old.get("LayersData") or []}
+    return sum(one["Size"] for one in new.get("LayersData") or [] if one["Digest"] not in have)
+
+
+def look():
+    all_of_them = answer("rpm-ostree", "status", "--json")["deployments"]
+    here = next(one for one in all_of_them if one.get("booted"))
+    waiting = next((one for one in all_of_them if one.get("staged")), None)
+    before = next((one for one in all_of_them if not one.get("booted") and not one.get("staged")), None)
+    version, build = version_of(here)
+    if not version:
+        version, build = pair(Path("/etc/os-release").read_text(encoding="utf-8"))
+    out = {"version": version, "build": build, "since": here.get("timestamp"), "checked": int(time.time()),
+           "before": version_of(before)[0] if before else None, "can_go_back": bool(before)}
+    if waiting:
+        new, date = version_of(waiting)
+        return {**out, "state": "ready", "new": {"version": new, "build": date, "notes": []}}
+    image, mine = address(here), here.get("container-image-reference-digest")
+    if not image or not mine:
+        return {**out, "state": "error", "why": "strange"}
+    try:
+        there = inspect(image)
+    except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as problem:
+        gone = isinstance(problem, subprocess.TimeoutExpired) or OFFLINE.search(str(problem))
+        return {**out, "state": "error", "why": "offline" if gone else "server", "log": str(problem)[-600:]}
+    if there["Digest"] == mine:
+        return {**out, "state": "none"}
+    new = described(there)
+    new["left"] = bool(before) and before.get("container-image-reference-digest") == there["Digest"]
+    try:
+        new["size"] = download_size(there, inspect(image.rsplit(":", 1)[0] + "@" + mine))
+    except (RuntimeError, ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired):
+        new["size"] = None   # an old one can be gone from the server. No number is better than a wrong one
+    return {**out, "state": "new", "new": new}
+
+
+def rows(text):
+    return [line.split("\t") for line in text.splitlines() if "\t" in line]
+
+
+def apps():
+    """Every app with a newer version. Shared parts (runtimes) only get counted."""
+    news = run("flatpak", "remote-ls", "--system", "--updates", "--app", "--columns=application,name,version", limit=120)
+    if news.returncode:
+        return {"state": "error", "apps": [], "parts": 0}
+    have = {one[0]: one[1] for one in rows(run("flatpak", "list", "--system", "--app", "--columns=application,version").stdout)}
+    parts = run("flatpak", "remote-ls", "--system", "--updates", "--runtime", "--columns=application,version", limit=120)
+    found = [{"id": one[0], "name": one[1], "old": have.get(one[0], ""), "new": one[2] if len(one) > 2 else ""} for one in rows(news.stdout)]
+    return {"state": "new" if found else "none", "apps": sorted(found, key=lambda one: one["name"].lower()),
+            "parts": len(rows(parts.stdout))}
+
+
+UNITS = {"bytes": 1, "byte": 1, "kb": 1e3, "mb": 1e6, "gb": 1e9}
+
+
+def amount(number, unit):
+    return float(number) * UNITS[unit.lower()]
+
+
+def progress(text, received=0):
+    """How far the download is, 0 to 1, and what it's doing, from what rpm-ostree prints:
+         ostree chunk layers needed: 40 (1.1 GB)
+         [0/40] Fetching ostree chunk 597ed862 (22.9 MB)... done
+    It says nothing while one part comes in. "received" (bytes since the start) fills
+    that gap, but never further than the end of that part."""
+    size = r"\(([\d.]+) (bytes?|kB|MB|GB)\)"
+    whole = sum(amount(*one) for one in re.findall(r"layers needed: \d+ " + size, text))
+    if re.search(r"Checking out tree|Staging deployment|Inactive requests", text):
+        return 0.96, "Getting it ready"
+    if not whole:
+        return 0.0, "Looking at what's new"
+    parts = re.findall(r"Fetching .*? " + size + r"\.\.\.\s*(done)?", text)
+    done = sum(amount(number, unit) for number, unit, end in parts if end)
+    if parts and not parts[-1][2]:
+        done = max(done, min(received, done + amount(*parts[-1][:2])))
+    return round(min(0.95, 0.95 * done / whole), 3), "Downloading"
+
+
+def bytes_received():
+    total = 0
+    for one in Path("/sys/class/net").glob("*"):
+        if (one / "device").exists():   # real network cards, not a VPN on top of one
+            total += int((one / "statistics/rx_bytes").read_text())
+    return total
+
+
+def say(**what):
+    NOW.parent.mkdir(parents=True, exist_ok=True)
+    fresh = NOW.with_name(NOW.name + ".new")
+    fresh.write_text(json.dumps(what), encoding="utf-8")
+    fresh.chmod(0o644)
+    os.replace(fresh, NOW)
+
+
+def get(command=("rpm-ostree", "upgrade")):
+    """Gets the new system next to the one that runs. It starts with the next restart."""
+    began, base, text = int(time.time()), bytes_received(), ""
+    new = {}
+    try:
+        new = look().get("new", {})
+    except (RuntimeError, ValueError, OSError, KeyError, StopIteration, subprocess.TimeoutExpired):
+        pass   # only the name of the version. rpm-ostree does its own looking
+    known = {"started": began, "version": new.get("version"), "build": new.get("build")}
+    say(state="running", done=0, step="Looking at what's new", **known)
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, "LC_ALL": "C.UTF-8"})
+    os.set_blocking(process.stdout.fileno(), False)
+    while True:
+        over = process.poll() is not None
+        more = process.stdout.read()
+        text += (more or b"").decode("utf-8", "replace")
+        if over:
+            break
+        done, step = progress(text, bytes_received() - base)
+        say(state="running", done=done, step=step, **known)
+        time.sleep(1)
+    print(text)
+    good = process.returncode == 0
+    nothing = good and "No upgrade available" in text
+    why = "" if good else "busy" if BUSY.search(text) else "offline" if OFFLINE.search(text) else "full" if "No space left" in text else "other"
+    say(state="none" if nothing else "ready" if good else "failed", why=why, finished=int(time.time()), log=text[-4000:], **known)
+    FINISHED.write_text(str(time.time()), encoding="utf-8")
+    return 0 if good else 1
+
+
+def clock(when):
+    return time.strftime("%-I:%M %p", time.localtime(when))
+
+
+def tell():
+    try:
+        now = json.loads(NOW.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    if now["state"] == "ready":
+        title, text = f"{now.get('version') or 'The update'} is ready since {clock(now['finished'])}", "Restart when it suits you. It starts with the next restart."
+    elif now["state"] == "failed":
+        title, text = "The update didn't work", "Nothing was changed. Open Updates to see why."
+    else:
+        return 0
+    # "critical" stays on the screen until someone closes it.
+    return run("notify-send", "-a", "Updates", "-u", "critical", "-i", "system-software-update", title, text).returncode
+
+
+def main(what):
+    if what == "look":
+        try:
+            print(json.dumps(look()))
+        except (RuntimeError, ValueError, OSError, KeyError, StopIteration, subprocess.TimeoutExpired) as problem:
+            print(json.dumps({"state": "error", "why": "strange", "log": str(problem)[-600:]}))
+        return 0
+    if what == "apps":
+        try:
+            print(json.dumps(apps()))
+        except (OSError, subprocess.TimeoutExpired):
+            print(json.dumps({"state": "error", "apps": [], "parts": 0}))
+        return 0
+    if what == "run":
+        return get()
+    if what == "tell":
+        return tell()
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) == 2 else ""))

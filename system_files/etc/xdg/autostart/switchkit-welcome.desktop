@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Welcome
-Comment=Pick your look, browser, apps and privacy settings
+Name=@DISTRO@ Hub
+Comment=Every setting and tool of this PC: look, apps, updates, Windows, privacy
 Exec=switchkit-welcome --login
 Icon=/usr/share/switchkit/art/logo-f.svg
 Categories=System;Settings;

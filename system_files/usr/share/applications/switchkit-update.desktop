@@ -2,7 +2,7 @@
 Type=Application
 Name=Updates
 Comment=Get the newest version, or go back to the last one
-Exec=/usr/libexec/switchkit/update
+Exec=switchkit-welcome --page Updates
 Icon=system-software-update
 Categories=System;
 Keywords=update;upgrade;rollback;windows update;

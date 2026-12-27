@@ -56,6 +56,17 @@ ls -l /run/user/1000/switchkit-changed
 tester switchkit-welcome --page "Your PC"; sleep 25
 tester switchkit-welcome --page "Privacy & Security"; sleep 20
 tester switchkit-welcome --page Apps; sleep 20
+# New in 0.7.3: the first page, Updates and the search's font
+tester switchkit-welcome --hello; sleep 20
+tester switchkit-welcome --page Updates; sleep 45
+tester switchkit-welcome --page Tweaks; sleep 15
+/usr/libexec/switchkit/updates look
+/usr/libexec/switchkit/updates apps
+/usr/libexec/switchkit/windows faster status
+systemctl start switchkit-faster-start-off.service; grep -c 'rmmod tpm' /boot/grub2/custom.cfg
+systemctl start switchkit-faster-start-on.service; grep -c 'rmmod tpm' /boot/grub2/custom.cfg
+runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user is-active switchkit-update-done.path
+fc-match Inter
 tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the internet back on?" "This PC is still off the network." "Turn it on" "Not yet"; sleep 18
 runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --no-pager --plain list-units 'switchkit*'
 /usr/libexec/switchkit/firewall closed

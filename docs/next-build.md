@@ -52,6 +52,26 @@ The build itself:
 
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
+## In 0.7.3
+
+Written on the evening of December 26, **not built yet and not seen on a real desktop.** The pages were opened in the work session, with made-up updates. It waits for the test with Windows' encryption, and for Sam's yes.
+
+- [x] Restart into Windows shows right away that something happens, lets apps ask about unsaved work, and can be stopped
+- [x] The faster start only in a virtual machine, so Fortnite's check stays whole on a real PC. A switch "Faster start" on the Tweaks page, only shown in a virtual machine
+- [x] The line of a Windows that's gone leaves the startup menu. The automatic test takes the drive out and looks
+- [x] Welcome is now Framewraith Hub, in the new look on every page ([designs](design)). An older account's desktop icon gets the new name too
+- [x] The first sign-in opens on a page that says hello ([design](design/hub-welcome)), with "Set up this PC"
+- [x] Updates looks first: the version, the date, the size and what's new. Then Update now or Later. It shows how far it is, goes on when the window is closed or the screen is locked, and leaves a message with the time when it's done
+- [x] Every app with its old and new version, one at a time or all together. The older update window is still there, under Show details
+- [x] Search on every page ("Find a setting or tool"), also with Windows words like task manager. It goes to the right place and runs nothing
+- [x] Your PC shows the real processor cores, memory, free space, and if there's an update
+- [x] Repair, Manage and Tweaks in plain words, tools for experts at the end, and one "Go back" in place of two
+- [x] New cards: Scan paper (Skanpage) and GitHub Desktop. WinBoat's card says it needs a Windows license
+- [x] Help: Windows' encryption and the USB stick, and a keyboard that does nothing in the startup menu
+- [x] The installer's window can be moved and minimized. Its close button is off on purpose
+
+**Not in it:** the startup menu with our logo. The signed startup file has all the parts for it, but whether Secure Boot takes our letters needs its own try in a virtual machine, and a mistake there stops a PC from starting. WhatsApp's logo and the order of the desktop icons aren't in it either.
+
 ## In 0.7.2
 
 **Sam decided the order on December 26: dual boot and a faster start first, looks after that.** "We need to nail the dual boot before we move into the cosmetic and looks." So this build only has the problems from his dual boot test.
@@ -71,7 +91,7 @@ The build itself:
 - [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
 - [x] The automatic test takes the pretend Windows drive out and looks if its line is gone. Written on December 26, runs with the next build
 - [ ] **Turning on Windows' encryption after starting Windows from our menu:** Windows ties its key to how the PC was started that time. Our menu is part of that then, so the normal way in may ask for the recovery key later. An assumption until tested. If it's true, the guide and Your PC have to say: use Restart into Windows first, then turn encryption on
-- [ ] **"Faster start" as a switch on the Tweaks page** (Sam's idea, December 26). In a virtual machine it's on by itself, and the switch can turn it off. On a real PC it's off, and turning it on asks first: "This skips a security check while your PC starts. Fortnite will most likely stop working, because its anti-cheat asks for that check. You can turn it off again here." Turning it off brings the check back at the next start. The choice stays after updates. Today the system decides by itself at every start, so the choice has to win over that. On a real PC, only show the switch if his desktop turns out to be slow there: without a gain it's only a way to break Fortnite
+- [x] **"Faster start" as a switch on the Tweaks page** (Sam's idea, December 26). In a virtual machine it's on by itself, and the switch can turn it off. On a real PC it's off, and turning it on asks first: "This skips a security check while your PC starts. Fortnite will most likely stop working, because its anti-cheat asks for that check. You can turn it off again here." Turning it off brings the check back at the next start. The choice stays after updates. Today the system decides by itself at every start, so the choice has to win over that. On a real PC, only show the switch if his desktop turns out to be slow there: without a gain it's only a way to break Fortnite
 - [ ] Time the black screen on his desktop. If a real TPM is slow too, look for another way: a smaller startup file, or a switch that says it turns Fortnite off
 - [ ] `ujust check-anticheat` on his desktop: "Measured boot" has to pass
 
@@ -81,7 +101,7 @@ The build itself:
 - [x] **Windows stood still after "Restart into Windows"** (December 26, 2 times out of 3). It was VMware's guest type: Sam had changed it to Fedora 64-bit. Back on Windows 11, it worked six times in a row. Our button did its part each time. The note in the VMware folder says to leave it on Windows 11, and the website's dual boot steps have to say it too
 - [ ] **The black screen, after 0.7.2:** in VMware about 16 seconds or less, it was over 3 minutes (Sam, December 26). How long is it on his desktop? Sam: "it does not tell the end user if its working or not". A percentage isn't likely: GRUB has a part for it (`progress`), but Fedora's signed startup file comes without it (looked up on December 26). With Secure Boot on, nothing can be added. What helps is getting to the pulsing logo sooner. The startup file is 153 MB. The AMD graphics driver is the largest thing in it (52 MB before packing), and could load from the disk a moment later like Nvidia's does. Only try that on his desktop, which has an AMD card
 - [ ] Round two of the test: device encryption on in Windows, see "Sam tests in 0.7"
-- [ ] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
+- [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too
@@ -127,17 +147,17 @@ Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn
 
 The design for Welcome (Sam had ChatGPT make it, December 26):
 
-- [ ] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
-- [ ] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
-- [ ] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
-- [ ] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
+- [x] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
+- [x] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
+- [x] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
+- [x] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
 - [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
 - [ ] **A good-looking startup menu, with our logo** (Sam asked on December 26, with a picture of 0.7.1's plain green one). A still picture behind it, the logo, the name, and clear lines: Framewraith, Windows, PC settings (now "UEFI Firmware Settings"). No GRUB version on top, and the countdown stays. **The design is made:** [picture](design/startup-menu/preview.png) and [files](design/startup-menu). It works in a plain GRUB without Secure Boot, not tried in Framewraith. In this order:
   1. **Done, and it's good news** (December 26): Fedora's signed startup file (grub2-efi-x64 2.12-84.fc45) has all five parts a theme needs: `gfxmenu`, `gfxterm`, `png`, `jpeg` and `font`. The automatic test looks at the one in our own system too
   2. Try the theme in the virtual machine with Secure Boot off and on, and with an update in between. Fonts from outside were refused with Secure Boot in [Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2144113), so the words may have to be part of the picture
   3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
   4. Then Sam's laptop and desktop: real screens have other sizes than VMware
-- [ ] **All pages of the window in one new design** (Sam, December 26): ChatGPT draws them, and the name on them is Framewraith Hub
+- [x] **All pages of the window in one new design** (Sam, December 26): ChatGPT draws them, and the name on them is Framewraith Hub
   - **Done: Start and Updates** ([pictures and rules](design/hub-round-1), page 8 has the rules), **and "Your PC"** with its "Restart into Windows?" question ([picture](design/your-pc.png)). Round 1 sets the look for all pages: Inter, the colors our window has now, the title in the middle. Suggested to Sam, it's closest to what we have. The search box and the Back button come from "Your PC"
   - An [earlier Updates design](design/updates) has three things worth keeping: "Last updated" with the time, the version that "Go back" returns to, and "Available after restart"
   - **Done: Appearance, Browsers, Apps, Games, Privacy & Security** ([pictures and notes](design/hub-round-2)). Every title and button of today's pages is in them, checked against `pages.json`. While building: mark the network that's on under the firewall (the design marks none, because the pictures we gave it didn't either), and give apps their own color icons like on Updates
@@ -147,7 +167,7 @@ The design for Welcome (Sam had ChatGPT make it, December 26):
   - Missing in the Updates design: a button that updates all apps at once. We have that today, so keep it, next to "App updates"
   - Start has new sentences under the three choices. Check that they're true before using them, also "only starts when you open it": Games has a switch that starts Steam with the PC
   - Building Updates needs the version, date, size and notes from the system image, and the real progress. Check first that we can get them (see "Look first, then ask"). Building the look comes after dual boot
-- [ ] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
+- [x] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
 
 ## Moved to after the new look: drivers, so it works right away
 
@@ -201,7 +221,7 @@ What we found that day:
 - The limits: a Windows license, WinBoat asks for at least 4 GB of memory, and 32 GB of disk, no real graphics card inside it, so no games and no heavy 3D or video work
 
 - [ ] **Try WinBoat on a real PC:** install it from our page, then Outlook, Acrobat Reader and Word. Time the first start, see how it feels, how much memory it takes, and if printing, copy and paste and files work
-- [ ] Our WinBoat card doesn't say that it needs a Windows license. Only the page in More apps does
+- [x] Our WinBoat card didn't say that it needs a Windows license. Only the page in More apps does
 - [ ] **One click for the whole thing,** if it's good enough: check if the PC can do it, say what it needs, set it up in our own window without a terminal
 - [ ] Windows apps in the start menu and a double click on a file that opens in them
 - [ ] It stops by itself when no Windows app is open, so it costs nothing during a game
@@ -318,7 +338,7 @@ Also written down on December 25:
 - [ ] **A side panel with round gauges, like a car's instrument cluster** (Sam, December 25), as a choice next to the one with bars: processor, graphics, memory and heat, with a needle. Our own design. First check that the panel program in the image can draw it, and measure that it costs no more than the bars
 - [ ] **The task manager, closer to the one in Windows 11** (Sam sent pictures of both on December 25). **Keep the Overview page with its round gauges as it is: he loves it.** Add a Performance page next to it: processor, memory, each disk, each network and each graphics card, with a graph of the last 60 seconds. For a disk: how busy it is, read and write speed, size and model. For a graphics card: how busy and how hot. Also a way to startup apps, which KDE keeps in Settings. Check first what its pages allow without changing KDE's program
 - [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
-- [ ] **The Repair page in plain words** (seen on December 25). "Rollback to the prior Framewraith deployment" does nearly the same as Go back on the Updates page: keep one. "Terminate all Wine/Proton processes" becomes something like "Close a stuck Windows game". "Restart PipeWire service" becomes "Fix the sound". Tools for experts, like saving kernel panics, go below the rest
+- [x] **The Repair page in plain words** (seen on December 25). "Rollback to the prior Framewraith deployment" does nearly the same as Go back on the Updates page: keep one. "Terminate all Wine/Proton processes" becomes something like "Close a stuck Windows game". "Restart PipeWire service" becomes "Fix the sound". Tools for experts, like saving kernel panics, go below the rest
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive

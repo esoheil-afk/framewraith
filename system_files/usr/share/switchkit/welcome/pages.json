@@ -1,15 +1,15 @@
 {
- "_comment": "The welcome window. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress. 'step' pages get the Next button. 'group' and 'value' mark the choice that is on now.",
+ "_comment": "The Hub's pages. 'run' is a shell command. 'install' names a set from install-flatpaks and opens in a window that shows progress. 'step' pages get the Next button. 'group' and 'value' mark the choice that is on now. 'list' puts the cards of a group in one box. 'words' are extra words the search knows.",
  "pages": [
   {
    "name": "Start",
    "icon": "use",
    "step": true,
-   "title": "How will you use this PC?",
+   "title": "Make this PC yours",
    "text": "This sets your wallpaper, info panel and taskbar.",
    "sections": [
     {
-     "title": "Pick one",
+     "title": "How will you use this PC?",
      "tiles": [
       {
        "label": "All gaming",
@@ -40,8 +40,8 @@
    ],
    "cards": [
     {
-     "title": "Everything stays available",
-     "text": "Your choice doesn't install or remove anything. Steam is there for all three, and it never starts by itself.",
+     "title": "You can change your choice anytime",
+     "text": "Nothing gets installed or removed. Steam is there for all three.",
      "icon": "check",
      "button": "",
      "run": ""
@@ -175,9 +175,18 @@
        "install": "thunderbird",
        "icon": "app",
        "app_name": "Thunderbird"
+      },
+      {
+       "title": "Scan paper",
+       "text": "Skanpage, for a scanner or a printer with one, also over Wi-Fi.",
+       "install": "scan",
+       "icon": "scan",
+       "app_name": "Skanpage",
+       "words": "scanner pdf printer"
       }
      ],
-     "grid": true
+     "grid": true,
+     "list": false
     },
     {
      "title": "Chat and meetings",
@@ -229,7 +238,8 @@
        "site": "www.whatsapp.com"
       }
      ],
-     "grid": true
+     "grid": true,
+     "list": true
     },
     {
      "title": "Passwords",
@@ -260,7 +270,8 @@
        "install": "1password",
        "icon": "key"
       }
-     ]
+     ],
+     "list": true
     },
     {
      "title": "Music and video",
@@ -314,7 +325,8 @@
        "site": "music.amazon.com"
       }
      ],
-     "grid": true
+     "grid": true,
+     "list": true
     },
     {
      "title": "Help someone from far away",
@@ -340,10 +352,11 @@
        "site": "www.teamviewer.com"
       }
      ],
-     "grid": true
+     "grid": true,
+     "list": true
     },
     {
-     "title": "Windows programs and files",
+     "title": "Programs and files",
      "cards": [
       {
        "title": "Run a Windows program",
@@ -358,9 +371,16 @@
        "install": "file-transfer",
        "icon": "app",
        "app_name": "FileZilla"
+      },
+      {
+       "title": "GitHub Desktop",
+       "text": "For programmers. The Linux version is made by volunteers, not by GitHub.",
+       "install": "github",
+       "icon": "app"
       }
      ],
-     "grid": true
+     "grid": true,
+     "list": true
     }
    ],
    "icon": "apps",
@@ -444,9 +464,11 @@
        "run": "/usr/libexec/switchkit/install-window ujust openrgb install",
        "icon": "bulb"
       }
-     ]
+     ],
+     "list": true
     }
-   ]
+   ],
+   "list": true
   },
   {
    "name": "Privacy & Security",
@@ -597,92 +619,82 @@
   },
   {
    "name": "Your PC",
-   "title": "Take care of your PC",
-   "text": "Updates also install by themselves in the background.",
-   "cards": [
-    {
-     "title": "Back up your files",
-     "text": "Pika Backup copies your home folder to a USB drive, by itself if you like. If this PC breaks, install Framewraith again and get your files back. The system isn't in the backup, because reinstalling it takes minutes.",
-     "icon": "backup",
-     "install": "backup",
-     "app_name": "Pika Backup"
-    },
-    {
-     "title": "Windows on this PC",
-     "text": "Looking for Windows on your drives.",
-     "icon": "windows",
-     "status": "/usr/libexec/switchkit/windows status",
-     "states": {
-      "none": {
-       "text": "No Windows found on the drives in this PC. If you add one, it shows up here and in the startup menu after a restart."
-      },
-      "menu": {
-       "text": "Found, and it's in the startup menu when this PC starts. Or go there right now.",
-       "button": "Restart into Windows"
-      },
-      "menu-only": {
-       "text": "Found, and it's in the startup menu when this PC starts."
-      },
-      "locked": {
-       "text": "Found, and its drive is locked with BitLocker. It isn't in the startup menu, because Windows would ask for your recovery key if you start it from there. This button starts it the normal way.",
-       "button": "Restart into Windows"
-      },
-      "locked-only": {
-       "text": "Found, and its drive is locked with BitLocker. Start it from your PC's own startup list: press F8, F11 or F12 right after turning the PC on. The key depends on the PC."
-      }
-     },
-     "confirm": {
-      "question": "Restart into Windows?",
-      "text": "Save your work first. The start after that is Framewraith again.",
-      "button": "Restart"
-     },
-     "run": "/usr/libexec/switchkit/restart-into-windows"
-    },
-    {
-     "title": "How fast is my drive?",
-     "text": "KDiskMark, which looks and works like CrystalDiskMark. The test writes to the drive, so don't run it all day.",
-     "install": "disk-speed",
-     "icon": "gauge",
-     "app_name": "KDiskMark"
-    },
-    {
-     "title": "Hardware monitor",
-     "text": "Mission Center and CPU-X, close to HWiNFO and CPU-Z.",
-     "install": "hardware",
-     "icon": "gauge"
-    }
-   ],
+   "title": "Your PC",
+   "text": "Manage your system, files and Windows startup.",
    "icon": "pc",
-   "step": true
+   "step": true,
+   "special": "pc",
+   "groups": [
+    {
+     "title": "PC tools",
+     "cards": [
+      {
+       "title": "Windows on this PC",
+       "text": "Looking for Windows on your drives.",
+       "icon": "windows",
+       "status": "/usr/libexec/switchkit/windows status",
+       "states": {
+        "none": {
+         "text": "No Windows found on the drives in this PC. If you add one, it shows up here and in the startup menu after a restart."
+        },
+        "menu": {
+         "text": "Found, and it's in the startup menu when this PC starts. Or go there right now.",
+         "button": "Restart into Windows"
+        },
+        "menu-only": {
+         "text": "Found, and it's in the startup menu when this PC starts."
+        },
+        "locked": {
+         "text": "Found, and its drive is locked with BitLocker. It isn't in the startup menu, because Windows would ask for your recovery key if you start it from there. This button starts it the normal way.",
+         "button": "Restart into Windows"
+        },
+        "locked-only": {
+         "text": "Found, and its drive is locked with BitLocker. Start it from your PC's own startup list: press F8, F11 or F12 right after turning the PC on. The key depends on the PC."
+        }
+       },
+       "confirm": {
+        "question": "Restart into Windows?",
+        "text": "Save your work before restarting. This starts Windows once. Your usual startup choice stays the same.",
+        "button": "Restart into Windows",
+        "main": true
+       },
+       "run": "/usr/libexec/switchkit/restart-into-windows",
+       "words": "dual boot bitlocker reboot"
+      },
+      {
+       "title": "Back up your files",
+       "text": "Pika Backup saves your own files to a USB drive, by itself if you like. The system isn't in it: reinstalling that takes minutes.",
+       "icon": "backup",
+       "install": "backup",
+       "app_name": "Pika Backup",
+       "words": "backup restore usb file history"
+      },
+      {
+       "title": "Hardware monitor",
+       "text": "Check the processor, memory and graphics card with Mission Center and CPU-X.",
+       "install": "hardware",
+       "icon": "gauge",
+       "words": "task manager hwinfo cpu-z gpu-z temperature heat ram"
+      },
+      {
+       "title": "Drive speed test",
+       "text": "Measure read and write speeds with KDiskMark. It writes to the drive, so don't run it all day.",
+       "install": "disk-speed",
+       "icon": "gauge",
+       "app_name": "KDiskMark",
+       "words": "crystaldiskmark disk ssd nvme benchmark"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Updates",
-   "title": "Keep it up to date",
-   "text": "Updates also install by themselves and start with the next restart.",
+   "title": "Updates",
+   "text": "See what's new before you install it.",
    "icon": "update",
-   "cards": [
-    {
-     "title": "Update everything",
-     "text": "The system and your apps, in one window with progress bars.",
-     "button": "Open",
-     "run": "/usr/libexec/switchkit/update",
-     "icon": "update",
-     "tone": "green"
-    },
-    {
-     "title": "Go back to the version before",
-     "text": "For when an update gives you trouble. Your files stay as they are. This PC then waits for a newer version, instead of installing the same one again.",
-     "button": "Go back",
-     "run": "/usr/libexec/switchkit/go-back",
-     "icon": "backup"
-    },
-    {
-     "title": "Update only your apps",
-     "text": "Everything you installed from here or from the store.",
-     "install": "--update",
-     "icon": "apps"
-    }
-   ]
+   "special": "updates",
+   "cards": []
   },
   {
    "name": "Virtual machines",
@@ -707,12 +719,14 @@
       },
       {
        "title": "WinBoat (KVM)",
-       "text": "Sets up Windows by itself and shows its apps like normal windows. In beta, needs 32 GB of disk. Not for games.",
+       "text": "Shows Windows apps like normal windows. It runs a real Windows in the background, so it needs a Windows license and 32 GB of disk. In beta. Not for games.",
        "button": "Install",
        "run": "/usr/libexec/switchkit/install-window ujust install-winboat",
-       "icon": "vm"
+       "icon": "vm",
+       "words": "outlook acrobat office unity"
       }
-     ]
+     ],
+     "list": true
     },
     {
      "title": "Not available here yet",
@@ -731,14 +745,15 @@
        "run": "",
        "icon": "vm"
       }
-     ]
+     ],
+     "list": true
     }
    ],
    "icon": "vm"
   },
   {
    "name": "Help",
-   "title": "How do I...?",
+   "title": "How do I…?",
    "text": "Type a word, like clock or internet.",
    "search": true,
    "icon": "bulb",
@@ -850,7 +865,7 @@
     },
     {
      "title": "Start Windows",
-     "text": "Pick it in the startup menu when the PC turns on, or open Your PC here and click Restart into Windows.",
+     "text": "Open Your PC here and click Restart into Windows, or pick it in the startup menu when the PC turns on.",
      "icon": "windows",
      "button": "",
      "run": ""
@@ -859,6 +874,20 @@
      "title": "Put Windows and this system on one PC",
      "text": "Two drives are safest. In Windows, save your BitLocker recovery key and back up your files first. In the installer, pick the drive without Windows: each drive says what's on it.",
      "icon": "windows",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "Turn on Windows' encryption (BitLocker) next to this system",
+     "text": "Take the installer's USB stick or DVD out first, or Windows refuses. Keep Secure Boot on. Start Windows with Restart into Windows, turn it on there, and save the recovery key before the next restart.",
+     "icon": "lock",
+     "button": "",
+     "run": ""
+    },
+    {
+     "title": "The keyboard does nothing in the startup menu",
+     "text": "Bluetooth only works once the system has started. Use a keyboard on a cable or with its own USB receiver. Or wait: this system starts by itself after 10 seconds.",
+     "icon": "pc",
      "button": "",
      "run": ""
     },
@@ -876,7 +905,8 @@
      "button": "",
      "run": ""
     }
-   ]
+   ],
+   "list": true
   }
  ],
  "extra": {
@@ -887,6 +917,16 @@
     "button": "Open",
     "run": "kinfocenter kcm_disks",
     "icon": "shield"
+   }
+  ],
+  "Tweaks": [
+   {
+    "title": "Faster start",
+    "text": "This PC is a virtual machine, so the startup menu leaves out a security check that can take minutes there. On a real PC that check stays on, because Fortnite asks for it.",
+    "icon": "bolt",
+    "gate": "/usr/libexec/switchkit/windows faster status",
+    "turn": "systemctl start switchkit-faster-start-{}.service",
+    "words": "boot slow black screen tpm vmware"
    }
   ]
  }

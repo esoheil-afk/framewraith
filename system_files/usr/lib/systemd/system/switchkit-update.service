@@ -1,0 +1,11 @@
+[Unit]
+Description=Get the newest system, for the Updates page
+Wants=network-online.target
+After=network-online.target uupd.service
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/switchkit/updates run
+# A game or a call goes first.
+Nice=10
+IOSchedulingClass=idle

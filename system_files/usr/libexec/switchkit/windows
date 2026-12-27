@@ -8,6 +8,8 @@
                    the button that restarts into it can't work
   windows next     start Windows the next time this PC starts, once. Doesn't restart
   windows stay     take that back
+  windows faster on|off|status   leave the TPM out of the startup menu. By itself that's
+                   only on in a virtual machine: a real PC would lose Fortnite
   windows drives   every drive and what's on it, for the installer
 
 Windows drives are only ever read. The menu line goes in custom.cfg, which the
@@ -23,6 +25,7 @@ import tempfile
 from pathlib import Path
 
 STATE = Path("/run/switchkit/windows")
+FASTER = Path("/var/lib/switchkit/faster-start")   # "on" or "off", when someone chose
 CLOCK_DONE = Path("/var/lib/switchkit/windows-clock")
 MENU = Path("/boot/grub2/custom.cfg")
 RULE = Path("/run/udev/rules.d/99-switchkit-disk.rules")
@@ -151,7 +154,24 @@ def in_a_virtual_machine():
     return run("systemd-detect-virt", "--vm", "--quiet").returncode == 0
 
 
-def without_tpm_wait(text, virtual):
+def faster_start():
+    try:
+        return {"on": True, "off": False}[FASTER.read_text(encoding="utf-8").strip()]
+    except (OSError, KeyError):
+        return in_a_virtual_machine()
+
+
+def set_faster(way):
+    """Changes our part of the startup menu now. The rest of it stays as it is."""
+    FASTER.parent.mkdir(parents=True, exist_ok=True)
+    FASTER.write_text(way + "\n", encoding="utf-8")
+    FASTER.chmod(0o644)
+    found, locked = look(lsblk())
+    write_menu([] if locked else found)
+    return 0
+
+
+def without_tpm_wait(text, faster):
     """The startup menu has the TPM measure every file it loads. In VMware that kept the
     black screen up for 3 minutes at every start, and for 5 on the ISO. This leaves it out
     of the startup menu only: the TPM itself stays on, for Linux and for Windows. Secure
@@ -160,7 +180,7 @@ def without_tpm_wait(text, virtual):
     asks for these measurements ("measured boot"), so a real PC keeps them, and gets them
     back if it had this from 0.7.2."""
     text = re.sub(re.escape(TPM_BEGIN) + ".*?" + re.escape(TPM_END), "", text, flags=re.S)
-    return f"{TPM_BEGIN}{TPM_LINE}\n{TPM_END}{text}" if virtual else text
+    return f"{TPM_BEGIN}{TPM_LINE}\n{TPM_END}{text}" if faster else text
 
 
 def menu(before, found):
@@ -192,7 +212,7 @@ def menu(before, found):
                   f"    search --no-floppy --fs-uuid --set=root {part['uuid']}", "  fi",
                   f"  if [ -f /{BOOT_FILE} ]; then chainloader /{BOOT_FILE}; else",
                   "    echo 'Windows was not found from here. To start it, press F8, F11 or F12 right'",
-                  "    echo 'after the PC turns on. Or start the first line, and open Your PC in Welcome.'",
+                  "    echo 'after the PC turns on. Or start the first line, and open Your PC in the Hub.'",
                   # Not back to the menu: with other numbers, its first line may not start either.
                   "    echo 'This PC restarts in 15 seconds.'", "    sleep 15", "    reboot", "  fi", "}"]
     return text + BEGIN + "\n".join(lines) + "\n" + END
@@ -208,7 +228,7 @@ def write_menu(found):
     if not MENU.parent.is_dir():
         return
     before = MENU.read_text(encoding="utf-8") if MENU.exists() else ""
-    after = without_tpm_wait(menu(before, found), in_a_virtual_machine())
+    after = without_tpm_wait(menu(before, found), faster_start())
     if after == before:
         return
     if not os.access(MENU.parent, os.W_OK):   # only for this program: see PrivateMounts in its service
@@ -303,9 +323,14 @@ def main(what):
     if what == "drives":
         print(json.dumps(drives(lsblk())))
         return 0
+    if what in ("faster on", "faster off"):
+        return set_faster(what.split()[1])
+    if what == "faster status":
+        print(("on" if faster_start() else "off") if in_a_virtual_machine() else "real-pc")
+        return 0
     print(__doc__)
     return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) == 2 else ""))
+    sys.exit(main(" ".join(sys.argv[1:])))

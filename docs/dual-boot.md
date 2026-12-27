@@ -23,12 +23,14 @@ If a line in red says that Windows is included, go back and pick the other drive
 
 - **When the PC starts,** a menu shows for 10 seconds. Framewraith starts by itself if you don't pick anything. "Start Windows" is the last line.
 - **Use a keyboard with a cable or its own USB receiver for that menu.** Bluetooth keyboards don't work there yet, because Bluetooth only starts with the system.
-- **From Framewraith:** open Welcome, then Your PC, and click Restart into Windows. The start after that is Framewraith again.
+- **From Framewraith:** open Framewraith Hub, then Your PC, and click Restart into Windows. The start after that is Framewraith again.
 - **Add Windows later?** It shows up by itself after a restart.
 
 ## When the Windows drive is locked with BitLocker
 
 Windows isn't in the menu then. BitLocker notices when Windows is started from another menu, and asks for the recovery key. Restart into Windows doesn't have that problem, because your PC starts Windows the same way as always. Your PC's own startup list works too: press F8, F11 or F12 right after turning it on.
+
+**Turning Windows' encryption on, or back on, after installing Framewraith:** take the USB stick or DVD out first. Windows refuses while one is in the PC that it could start from. Keep Secure Boot on: without it, Windows 11 hid the Device encryption page in our test. Start Windows with Restart into Windows, turn the encryption on, and save the new recovery key before the next restart.
 
 ## If something looks wrong
 

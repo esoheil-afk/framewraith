@@ -140,7 +140,7 @@ def set_use(use: str) -> None:
 def say(title: str, text: str = "") -> None:
     """The small message at the bottom right."""
     try:
-        subprocess.run(["notify-send", "-a", "Welcome", "-i", str(ART / "logo-f.svg"), title, text],
+        subprocess.run(["notify-send", "-a", "Hub", "-i", str(ART / "logo-f.svg"), title, text],
                        check=False, stderr=subprocess.DEVNULL)
     except OSError:
         pass
