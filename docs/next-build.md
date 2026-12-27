@@ -102,6 +102,14 @@ The build itself:
 4. **The new Updates page, search, and the real numbers on Your PC** (Sam asked on December 26 at 21:11 to have these in the next build too). Checked in the code: our background check already asks the server about the newest system without downloading it, so "0.7.3 is available, you have 0.7.2" can work. The build has to write its version and short notes on the system image for that. Not checked yet: the exact download size, and how fine the progress can be. Everything under "Look first, then ask" and "When you were away" goes in
    - The old update window stays reachable until the new page has done a real update in the test, from one version to the next. A broken Updates page would cut people off from the fix for it
 
+5. **Small things that touch the same pages anyway** (Sam asked on December 26 what else fits without overloading the build). Only words, cards and icons, nothing in how the system starts or installs:
+   - Repair in plain words, and only one "Go back"
+   - The WinBoat card says it needs a Windows license
+   - Two new cards: GitHub Desktop, and a scan app (Skanpage). Both are on Flathub, seen on December 26. Add them to the daily check
+   - Help: take the DVD or USB stick out before turning Windows' encryption on, a Bluetooth keyboard doesn't work in the startup menu, and where C: went
+   - WhatsApp's logo on its card
+   - Desktop icons in Sam's order, with the new name Framewraith Hub
+
 Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn't solid in time moves to the build after, and Sam hears it before the build starts. Not in this build, because each needs its own careful test: the installer's Cancel button and movable window (0.8), drivers and Bluetooth, Windows apps in their own windows, the Rescue USB.
 
 The design for Welcome (Sam had ChatGPT make it, December 26):
