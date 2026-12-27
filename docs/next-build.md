@@ -86,6 +86,15 @@ The build itself:
 - [ ] Secure Boot: Framewraith starts with it on (December 26, VMware). Installing with it on isn't tried yet. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too
 
+## Moved to every build: update or install from scratch?
+
+Sam's idea, December 26, 21:25: update his virtual machine to each new build in place of installing it again. It saves him time, and it's how people get every version after the first one.
+
+- **Normally: update.** Same virtual machine, a snapshot before each update
+- **From scratch when the installer changed,** before a version goes public, and before the final one on February 1. The automatic test still installs every ISO from scratch by itself, next to a pretend Windows
+- **The next build gets both:** first the update from 0.7.2, then an install from the ISO. Nobody has seen 0.7.2's installer changes yet (the drive box, the orange button, the blue screen steps)
+- **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Going back in the same virtual machine is simpler than a clone, and both ways stay in its snapshots
+
 ## Moved to when Sam says yes: the website
 
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
@@ -110,7 +119,9 @@ The build itself:
    - WhatsApp's logo on its card
    - Desktop icons in Sam's order, with the new name Framewraith Hub
 
-Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn't solid in time moves to the build after, and Sam hears it before the build starts. Not in this build, because each needs its own careful test: the installer's Cancel button and movable window (0.8), drivers and Bluetooth, Windows apps in their own windows, the Rescue USB.
+6. **The installer window can be moved and minimized** (Sam again, December 26, 21:25), with its title bar and our icon. It's in this build because he installs from the ISO this time anyway. If Firefox's hidden title bar can't be brought back safely, it waits, and he hears it before the build
+
+Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn't solid in time moves to the build after, and Sam hears it before the build starts. Not in this build, because each needs its own careful test: the installer's Cancel button (0.8), drivers and Bluetooth, Windows apps in their own windows, the Rescue USB.
 
 The design for Welcome (Sam had ChatGPT make it, December 26):
 
@@ -309,7 +320,6 @@ Also written down on December 25:
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
-- [ ] An installer window that can be moved and minimized, with our icon on the taskbar in place of Firefox's. Sam again on December 26: it's locked in place and covers the panel on the right. At least place it so the panel stays visible when the screen is wide enough
 - [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
 - [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
