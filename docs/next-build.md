@@ -70,6 +70,7 @@ The build itself:
 - [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
 - [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
 - [ ] The automatic test takes the pretend Windows drive out and looks if its line is gone
+- [ ] **Turning on Windows' encryption after starting Windows from our menu:** Windows ties its key to how the PC was started that time. Our menu is part of that then, so the normal way in may ask for the recovery key later. An assumption until tested. If it's true, the guide and Your PC have to say: use Restart into Windows first, then turn encryption on
 - [ ] Time the black screen on his desktop. If a real TPM is slow too, look for another way: a smaller startup file, or a switch that says it turns Fortnite off
 - [ ] `ujust check-anticheat` on his desktop: "Measured boot" has to pass
 
