@@ -549,3 +549,5 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 | The blue Secure Boot screen | **Works.** It came up, and Sam went through it (Enroll MOK) |
 | Desktop after a new install with Secure Boot on | **Works.** Sign-in page at 16:58:23, then the desktop (Sam). The installer's restart was at about 16:55, so a bit over 3 minutes with the blue screen in it |
 | Windows in the startup menu on the first start | Not there, as before: our system looks for it during that first start. It should be there from the second one on |
+| Welcome page on the first sign-in of a new install | **Works.** It came up by itself (17:01:14) |
+| Restart into Windows, new install, Secure Boot on, Windows not locked with BitLocker | **Works.** Message at 17:06:52, Windows' logo at 17:07:11, 19 seconds later. No recovery key asked. Guest type Windows 11, checked by Sam. Your PC said "Found, and it's in the startup menu" during the first start already |
