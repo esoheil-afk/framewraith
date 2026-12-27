@@ -553,3 +553,21 @@ December 27, in a full clone of the snapshot "Windows only", so without installi
 | Restart into Windows, new install, Secure Boot on, Windows not locked with BitLocker | **Works.** Message at 17:06:52, Windows' logo at 17:07:11, 19 seconds later. No recovery key asked. Guest type Windows 11, checked by Sam. Your PC said "Found, and it's in the startup menu" during the first start already |
 | BitLocker in that copy | Off. No lock on the C: drive in File Explorer (17:08:59) |
 | Startup menu on the second start | **Works.** Windows restarted the normal way, and the menu has "Start Windows" as its last line (17:18:15). Framewraith started by itself after that. This was the last test of 0.7.3 |
+
+## 0.7.4, automatic test on GitHub, December 27
+
+No person has tried this one yet.
+
+| What | Result |
+|---|---|
+| Startup menu with the logo and corners | **Works** on the ISO and on the installed system, with "Start Windows" as the last line. This test runs without Secure Boot. With it on, only the menu by itself was tried |
+| The ISO's menu | One line was cut off: "Start Framewraith with basic graphics (if th". It says "Start with basic graphics" now |
+| An error from the menu | "can't find command `true`", three times in the text log, never on the screen. Fixed, and tried again with Fedora's signed startup file: gone |
+| Install | 5 minutes 2 seconds |
+| The Restarting screen | **Works.** It came up after the test set what the Restart now button sets. Nobody has clicked the real button yet |
+| The installer's window | At the top left, next to the side panel, with our icon in the title bar |
+| Sign-in page | Green and red corners are there |
+| Desktop icons | Network, Recycle Bin and This PC are there |
+| Updates page | Shows the options: update automatically, pause, history, go back |
+| About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
+| Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
