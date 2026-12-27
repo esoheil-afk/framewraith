@@ -93,7 +93,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 - **Normally: update.** Same virtual machine, a snapshot before each update
 - **From scratch when the installer changed,** before a version goes public, and before the final one on February 1. The automatic test still installs every ISO from scratch by itself, next to a pretend Windows
 - **The next build gets both:** first the update from 0.7.2, then an install from the ISO. Nobody has seen 0.7.2's installer changes yet (the drive box, the orange button, the blue screen steps)
-- **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Going back in the same virtual machine is simpler than a clone, and both ways stay in its snapshots
+- **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Sam wants one virtual machine per build in VMware's list, named after the build, like `framewraith-0.7.1-12252026-with-windows`. So first try a full clone of "Windows only" under the new name: the old one stays untouched. Not tried yet with a TPM. If VMware refuses, go back to the snapshot in the same machine and rename it
 
 ## Moved to when Sam says yes: the website
 
