@@ -526,3 +526,5 @@ Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, Dec
 | Start page | **Works,** "Version 0.7.3" at the top left and in the side panel, so the update is confirmed (15:17:08) |
 | The new Updates page, nothing new out | **Works.** "You're up to date, Framewraith 0.7.3, Last checked today at 3:17 PM", all apps up to date, nothing started by itself, and the way back to 0.7.2 at the bottom (15:17:51) |
 | The Hub in a maximized window | **Fits** (15:34). Streaming and Updates fill the window. Streaming shows the same play sign on every row, where the design has each service's icon: on the 0.8 list |
+| Your PC in 0.7.3 | **Works.** 4 cores, 12 GB memory, 89 GB free of 105 GB, up to date, and Windows "found, and its drive is locked with BitLocker" (15:46:36). The titles on the cards don't line up, because some icons are wider than others |
+| Restart into Windows with encryption on, 0.7.3 | **Passed.** The message "Restarting into Windows, your apps close first" was there right away (15:46:36), Windows' logo 23 seconds later (15:46:59), then the sign-in page. No freeze, no recovery key (Sam) |

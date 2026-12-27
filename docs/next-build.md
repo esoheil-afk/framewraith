@@ -80,6 +80,7 @@ The build itself:
 - [ ] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
 - [ ] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
 - [ ] On Tweaks, the long line under the title runs over the northern lights and is hard to read (0.7.3's test pictures)
+- [ ] The titles on the Your PC cards line up. In 0.7.3 some start further right, because their icons are wider (Sam's picture, December 27)
 - [ ] What the rest of the 0.7.3 test finds
 
 ## In 0.7.3

@@ -25,6 +25,7 @@ Ideas:
 
 Found while testing 0.7.3:
 
+- Restart into Windows works with encryption on: no freeze, no recovery key
 - The Your PC page came without the color pictures from the design
 - Every row on the Streaming page had the same play sign
 
