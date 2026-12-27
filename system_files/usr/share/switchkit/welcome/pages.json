@@ -629,7 +629,7 @@
      "title": "PC tools",
      "cards": [
       {
-       "title": "Windows on this PC",
+       "title": "Windows on this PC", "color": "windows",
        "text": "Looking for Windows on your drives.",
        "icon": "windows",
        "status": "/usr/libexec/switchkit/windows status",
@@ -662,7 +662,7 @@
        "words": "dual boot bitlocker reboot"
       },
       {
-       "title": "Back up your files",
+       "title": "Back up your files", "color": "backup",
        "text": "Pika Backup saves your own files to a USB drive, by itself if you like. The system isn't in it: reinstalling that takes minutes.",
        "icon": "backup",
        "install": "backup",
@@ -670,14 +670,14 @@
        "words": "backup restore usb file history"
       },
       {
-       "title": "Hardware monitor",
+       "title": "Hardware monitor", "color": "monitor",
        "text": "Check the processor, memory and graphics card with Mission Center and CPU-X.",
        "install": "hardware",
        "icon": "gauge",
        "words": "task manager hwinfo cpu-z gpu-z temperature heat ram"
       },
       {
-       "title": "Drive speed test",
+       "title": "Drive speed test", "color": "speed",
        "text": "Measure read and write speeds with KDiskMark. It writes to the drive, so don't run it all day.",
        "install": "disk-speed",
        "icon": "gauge",

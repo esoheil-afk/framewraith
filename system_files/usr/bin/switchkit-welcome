@@ -135,9 +135,9 @@ def extra(name):
 # Bazzite's tools, shown in our window: their tab, our name for it, our words.
 TOOL_PAGES = {
     "Install Applications": ("More apps", "Extras for gamers and builders", "Lights, fans, controllers, streaming and more."),
-    "Get Media Apps": ("Streaming", "Movies, music and TV", "Each one gets its own icon in the start menu."),
+    "Get Media Apps": ("Streaming", "Movies, music and TV", "Most of them go into your Steam library."),
     "Manage": ("Manage", "Manage {name}", "Remote access, startup menu and system versions."),
-    "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change. Everything here has an off switch or can be set up again."),
+    "Tweak Systems": ("Tweaks", "Fine-tune {name}", "For people who know what they want to change.\nEverything here has an off switch or can be set up again."),
     "Troubleshoot": ("Repair", "Something not working?", "Try these before anything drastic."),
 }
 # Bazzite's words for a few of them, in ours.
@@ -186,6 +186,12 @@ ICONS = {
     "restart-pipewire": "music", "bluetooth-headset-mic": "music", "cec-mode": "play", "inputplumber": "games", "intel-i915-sleep-fix": "bolt",
     "benchmark": "gauge", "reisub": "restart", "regenerate-grub": "restart",
 }
+# Whose picture to show. The build fetches them, see build.sh.
+FLATHUB = {
+    "jellyfin": "org.jellyfin.JellyfinDesktop", "plex-htpc": "tv.plex.PlexHTPC", "youtube": "rocks.shy.VacuumTube", "openrgb": "org.openrgb.OpenRGB",
+    "proton-plus": "com.vysp3r.ProtonPlus", "sunshine": "dev.lizardbyte.app.Sunshine", "visual-studio-code-linux": "com.visualstudio.code",
+    "vscodium-linux": "com.vscodium.codium", "steamcmd": "com.valvesoftware.Steam",
+}
 WAIT = re.compile(r'; status=\$\?; echo; echo "Press Enter to close\.\.\."; read -r _; exit \$status\s*$')
 
 
@@ -211,7 +217,7 @@ def tool_pages(name, text=None):
             heading, words = PLAIN.get(action.get("title"), (action.get("title"), action.get("description")))
             # Search still finds it under the words Bazzite uses, which guides on the web have too.
             entry = {"title": ours(heading), "text": ours(words), "icon": ICONS.get(action.get("id"), "play" if short == "Streaming" else "app" if short == "More apps" else TOOL_ICONS[short]),
-                     "words": f"{action.get('title')} {action.get('description')}"}
+                     "words": f"{action.get('title')} {action.get('description')}", "flathub": FLATHUB.get(action.get("id"))}
             if action.get("options"):
                 entry["button"] = "Choose"
                 entry["options"] = [{"label": ours(o["label"]), "tool": WAIT.sub("", o["script"])}
@@ -272,6 +278,9 @@ def chosen(group):
         return USUAL.get(group)
 
 
+SLOT = 40   # every icon gets this much room, so the titles next to them line up
+
+
 def site_icon(item, out):
     """A website's own logo, or what it's for, with a small globe that says it opens in the browser."""
     picture = SHARE / "welcome/sites" / f"{item['site']}.png"
@@ -282,18 +291,25 @@ def site_icon(item, out):
     globe.set_halign(Gtk.Align.END)
     globe.set_valign(Gtk.Align.END)
     globe.add_css_class("corner")
-    both = Gtk.Overlay(child=out, valign=Gtk.Align.CENTER)
+    both = Gtk.Overlay(child=out, valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
     both.add_overlay(globe)
-    both.set_margin_end(2)
-    return both
+    slot = Gtk.Box(halign=Gtk.Align.START, width_request=SLOT)
+    both.set_hexpand(True)
+    slot.append(both)
+    return slot
 
 
 def icon(item, size=26):
     """The app's own icon when the PC knows it, or one of our line icons."""
-    out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER)
+    out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER, width_request=SLOT)
+    if item.get("color"):
+        out.set_from_file(str(SHARE / f"welcome/color/{item['color']}.svg"))
+        out.set_pixel_size(38)
+        return out
     if item.get("site"):
+        out.set_size_request(-1, -1)
         return site_icon(item, out)
-    ids = app_ids(item["install"]) if item.get("install") else []
+    ids = app_ids(item["install"]) if item.get("install") else [item["flathub"]] if item.get("flathub") else []
     # Ours come with the system. A new PC doesn't have Flathub's own list yet.
     for folder in (SHARE / "welcome/apps", APPSTREAM / "128x128", APPSTREAM / "64x64"):
         picture = folder / f"{ids[0] if ids else ''}.png"
@@ -1214,14 +1230,15 @@ def pc_tiles(box):
 
     def tile_button(title, picture, clicked):
         inside = Gtk.Box(spacing=14)
-        image = Gtk.Image(pixel_size=30)
-        image.set_from_file(str(SHARE / f"welcome/icons/{picture}-on.svg"))
+        image = Gtk.Image(pixel_size=42)
+        image.set_from_file(str(SHARE / f"welcome/color/{picture}.svg"))
         inside.append(image)
         words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True, valign=Gtk.Align.CENTER)
         words.append(label(title, "card-title"))
         text = label("", "card-text")
         words.append(text)
         inside.append(words)
+        inside.append(Gtk.Image(icon_name="go-next-symbolic", pixel_size=14, valign=Gtk.Align.CENTER))
         out = Gtk.Button(child=inside)
         out.add_css_class("sum")
         out.connect("clicked", lambda _b: clicked())

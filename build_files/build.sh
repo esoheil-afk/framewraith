@@ -179,7 +179,10 @@ done
 # The apps' own pictures for the cards in the Welcome window. A new PC doesn't have
 # Flathub's list yet, and the card shows a plain sign when a picture is missing.
 mkdir -p /usr/share/switchkit/welcome/apps
-for app in $(/usr/libexec/switchkit/install-flatpaks --list | sort -u); do
+# Also the ones the Hub names for Bazzite's own tools (FLATHUB in switchkit-welcome).
+tool_apps="$(sed -n '/^FLATHUB = {/,/^}/p' /usr/bin/switchkit-welcome | grep -oE '": "[^"]+"' | cut -d'"' -f3)"
+test "$(wc -w <<< "$tool_apps")" -ge 5
+for app in $( (/usr/libexec/switchkit/install-flatpaks --list; echo "$tool_apps") | sort -u); do
     picture="/usr/share/switchkit/welcome/apps/$app.png"
     curl -fsS --retry 3 --max-time 30 -o "$picture" "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/$app.png" ||
         { rm -f "$picture"; echo "No picture for $app"; }
