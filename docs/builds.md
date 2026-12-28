@@ -127,6 +127,10 @@ The dates up to here follow GitHub's clock, which runs 5 hours ahead of New York
 | 0.7.1, test ISO | `778195edb05430559a7dc061ec808e922933ae31f6541ec846bfba992d1452c0` |
 | 0.7.2, test ISO | `31356660851c33ee2684d5d6b985d6587267aa21f97220f727af2187871da652` |
 | 0.7.3, test ISO | `b67938b2ab0adbb0071721c28bf414f94aef85e9fc5816db803ff9e5383fba85` |
+| 0.7.4, the public one | `ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7` |
+| 0.7.4, test ISO | `9b9fc743e2325d1e4eeeada5d1872e8334024acd9c61c336cdf3266d88cab299` |
+| 0.7.2, test ISO | `31356660851c33ee2684d5d6b985d6587267aa21f97220f727af2187871da652` |
+| 0.7.3, test ISO | `b67938b2ab0adbb0071721c28bf414f94aef85e9fc5816db803ff9e5383fba85` |
 
 ## Test downloads
 
