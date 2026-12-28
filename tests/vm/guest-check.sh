@@ -83,6 +83,8 @@ tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the 
 runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --no-pager --plain list-units 'switchkit*'
 /usr/libexec/switchkit/firewall closed
 nmcli networking
+# KDE locks the screen after 5 minutes without a key, and shortcuts do nothing behind the lock.
+loginctl unlock-sessions; sleep 5
 echo "TEST press-lockdown"; sleep 40
 nmcli networking   # "disabled" means the shortcut works
 nmcli networking on

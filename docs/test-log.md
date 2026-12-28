@@ -582,6 +582,7 @@ No person has tried this one yet.
 | Startup menu, logo screen, desktop, Hub | **Work.** The welcome page has "no online account" and its switch |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 | Services that failed at startup | None |
+| Lockdown's shortcut | **Failed in the test,** and also in both tests before it (0.7.3 and the 0.7.4 test ISO), where nobody noticed. Most likely the test: since 0.7.3 it takes so long that the screen has locked itself by then. The next test unlocks it first. Sam tries the shortcut by hand to be sure |
 | Memory in use | 1.9 GB |
 
 ## 0.7.4, tested by Sam

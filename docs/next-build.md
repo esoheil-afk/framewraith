@@ -119,6 +119,7 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 - [ ] How long: the black screen, the install, and the first start, next to the laptop's times
 - [ ] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
 - [ ] The Hub, Updates, sound, copy and paste
+- [ ] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
 
 VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
