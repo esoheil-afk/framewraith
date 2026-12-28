@@ -142,3 +142,8 @@ nav a{white-space:nowrap}
 #blue p+p,#blue ol+p{margin-top:16px}
 .edit{margin:44px auto 0;max-width:980px}
 .big{cursor:zoom-in}.doc p+p:not(.actions):not(.small){margin-top:14px}
+.list{margin-top:26px}.list+.list{margin-top:0}.list:last-of-type{border-bottom:1px solid var(--line)}.list .small{padding:14px 0 20px}.cves{width:100%;border-collapse:collapse;margin:8px 0 18px}.cves th,.cves td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--line);color:var(--fog)}
+.cves thead th{border:0;font-size:.95rem;font-weight:600;padding-top:0}.cves tbody th{font-weight:600;white-space:nowrap}.cves .when{font-weight:400;font-size:.9rem}.cves td{overflow-wrap:anywhere}.cves td:nth-child(2){width:16%}.cves td:nth-child(4){color:var(--bone)}.cves td:last-child{width:19%}.cves td strong{color:var(--beam)}.doc .wait{color:#f0b35a}
+.doc #now>.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:24px}
+@media(max-width:700px){.doc #now>.spec{grid-template-columns:minmax(0,1fr)}.cves thead{display:none}.cves,.cves tbody,.cves tr,.cves th,.cves td{display:block;width:auto!important}.cves tr{border-top:1px solid var(--line);padding:14px 0}.cves th,.cves td{border:0;padding:3px 0}.cves td:nth-child(4)::before{content:"Score "}}
+@media(max-width:1160px){nav a[href="/security"]{display:none}}

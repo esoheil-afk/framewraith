@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security: how Framewraith keeps your PC safe</title>
+<meta name="description" content="Where the fixes come from, how fast they reach your PC, and which serious known vulnerabilities are fixed in the newest build. Checked every day.">
+<meta property="og:title" content="Security at Framewraith">
+<meta property="og:description" content="Which serious known vulnerabilities are fixed in the newest build. Checked every day.">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:url" content="https://framewraith.com/security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/security">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security" aria-current="page">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/download">Try the beta</a></li><li><a href="/security" aria-current="page">Security</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues">Ask a question</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#look">The desktop</a></li><li><a href="/#everyday">Everyday use</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li><li><a href="/#why">Next to Windows 11</a></li><li><a href="/#light">Lighter on your PC</a></li><li><a href="/#linux">Why Linux</a></li><li><a href="/#secure">Security</a></li><li><a href="/#inside">What's inside</a></li><li><a href="/#bazzite">Built on Bazzite</a></li><li><a href="/#plan">The plan</a></li></ul></div></div></details>
+</header>
+
+<main id="main" class="doc wide" tabindex="-1">
+<section>
+  <h1>Security</h1>
+  <p class="lead">Where the fixes come from, how they reach your PC, and which serious known vulnerabilities are fixed in the newest build. The list below is checked every morning against public records from NIST, Fedora, CISA and the Linux kernel team.</p>
+  <p class="actions"><a class="button" href="#now">See today's check</a><a class="quiet" href="https://github.com/esoheil-afk/framewraith/security/advisories/new">Report a problem privately</a></p>
+</section>
+<section id="now">
+  <h2>Today's check</h2>
+  <p>This is about the build that installed PCs update to. It counts vulnerabilities with a <a href="https://nvd.nist.gov/vuln-metrics/cvss">severity score</a> of 8.5 or higher out of 10, in the Linux kernel and in the Fedora packages Framewraith comes with. Each number links to its record at NIST.</p>
+  <!-- found: start -->
+  <!-- found: end -->
+  <h3>What this list can't tell you</h3>
+  <ul>
+    <li>No system is free of vulnerabilities. New ones are found every week, in Linux, Windows and macOS. This page can only show the ones somebody has reported.</li>
+    <li>Lower scores aren't on the list. They get fixed by the same updates.</li>
+    <li>Apps you install, like browsers and Steam, come from Flathub and get their own updates.</li>
+    <li>For Bazzite's own packages, there's no public list like Fedora's to compare with. For the kernel I compare its version with the one that has the fix.</li>
+    <li>A high score doesn't mean your PC is at risk. Many are in parts that are switched off, or that most people never use.</li>
+  </ul>
+</section>
+<section id="fixes">
+  <h2>How a fix reaches your PC</h2>
+  <ol>
+    <li><strong>The source fixes it.</strong> The Linux kernel team, or the people who make the program, publish a corrected version.</li>
+    <li><strong>Fedora and Bazzite pick it up.</strong> Fedora has its own security updates for thousands of packages. Bazzite adds the kernel and drivers for gaming, and puts it all together. Framewraith is built on both, so it gets their fixes too.</li>
+    <li><strong>Framewraith is built again.</strong> A new build is scheduled every Tuesday with everything that's new, also when nothing in Framewraith itself changed.</li>
+    <li><strong>Your PC updates.</strong> It downloads the update in the background and uses it from the next restart. If something goes wrong, you can go back to the version before.</li>
+  </ol>
+  <p><strong>My goal is to have a fix in our build within 30 days after it comes out.</strong> Most should take about a week. If something on the list is still open after three weeks, I get a reminder.</p>
+</section>
+<section id="nfs2root">
+  <h2>An example: NFS2ROOT</h2>
+  <p>You may have seen this one in the news. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362">CVE-2026-99362</a> has a score of 9.8. It's a mistake in the part of Linux that shares folders with other computers over NFS, and it was there for years. Someone on the network could take over a PC that shares folders that way.</p>
+  <p>The kernel team fixed it in version 7.3.2. Framewraith 0.7.4 came out with 7.3.9, so it has the fix. It also doesn't share folders over NFS unless you set that up, and the firewall keeps other computers out.</p>
+</section>
+<section id="built-in">
+  <h2>What protects your PC from the first start</h2>
+  <ul>
+    <li><strong>Locked system files.</strong> Programs can't quietly change the core of the system. Updates replace it as a whole.</li>
+    <li><strong>Firewall on, remote login off.</strong> Other computers on your network can't get in.</li>
+    <li><strong>SELinux on,</strong> as in Fedora. It limits what system services can touch, even if one is broken into.</li>
+    <li><strong>Secure Boot and disk encryption</strong> are there if you want them.</li>
+    <li><strong>Lockdown.</strong> One click cuts the network, clears the clipboard and locks the screen.</li>
+    <li><strong>No accounts and no AI by default.</strong> What isn't there can't leak anything.</li>
+  </ul>
+  <p>What each part does, and what it doesn't do, is <a href="/#secure">on the home page</a>.</p>
+</section>
+<section id="report">
+  <h2>Found a security problem?</h2>
+  <p>Please don't post it in public. <a href="https://github.com/esoheil-afk/framewraith/security/advisories/new">Send me a private report on GitHub</a>, and only I can see it. You need a free GitHub account. Tell me which version you have, what goes wrong and how to make it happen.</p>
+  <p>I'm one person, so I can't promise how fast I'll answer, but security comes first. If the problem is in Fedora, Bazzite or KDE, I'll help pass it on to them.</p>
+  <p>Framewraith is a beta. Only the newest version gets fixes.</p>
+</section>
+<section id="sources">
+  <h2>Check it yourself</h2>
+  <ul>
+    <li><a href="https://nvd.nist.gov">National Vulnerability Database</a>, by NIST, part of the US government. It has every public vulnerability and its score.</li>
+    <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities</a>, by CISA, the US cyber security agency. These are used in real attacks.</li>
+    <li><a href="https://docs.kernel.org/process/cve.html">How the Linux kernel team handles vulnerabilities</a></li>
+    <li><a href="https://bodhi.fedoraproject.org/updates/?type=security">Fedora's security updates</a></li>
+    <li><a href="https://github.com/ublue-os/bazzite/releases">What's new in Bazzite</a></li>
+    <li><a href="https://github.com/esoheil-afk/framewraith/blob/main/tools/security.py">The program that makes this list</a>. It's public, like the rest of Framewraith.</li>
+  </ul>
+  <p class="small">Framewraith is independent. It isn't connected to NIST, CISA, Fedora or Bazzite, and none of them checked or approved it.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+<script src="/menu.js" defer></script>
+</body>
+</html>
