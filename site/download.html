@@ -36,21 +36,21 @@
   <p class="lead">Look around the desktop, install apps and see how it all works, in a window on your Windows PC. Your Windows and your files stay as they are.</p>
   <p class="status">Under development. This is a beta, for testing only, so don't put it on a PC you rely on. The final version is planned for February 1, 2027. A window can't show you how fast games run.</p>
   <div class="bracket files">
-    <h2>Framewraith 0.5 beta</h2>
+    <h2>Framewraith 0.7.4 beta</h2>
     <p>For testing only. <a href="https://dl.framewraith.com/framewraith.iso">Get the ISO file</a></p>
     <dl class="spec">
-      <div><dt>Built</dt><dd>December 24, 2026</dd></div>
+      <div><dt>Built</dt><dd>December 27, 2026</dd></div>
       <div><dt>Size</dt><dd>8.4 GB (Windows shows 7.8 GB)</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-0.5-12242026.iso</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-0.7.4-12272026.iso</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7</code></dd></div>
       <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a>, <a href="#known">known problems</a> and <a href="/history">history</a></dd></div>
     </dl>
     <h3>Ready VMware folder</h3>
-    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.5.zip" download>Get the VMware folder</a></p>
+    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.7.4.zip" download>Get the VMware folder</a></p>
     <dl class="spec">
       <div><dt>Size</dt><dd>20 KB. The ISO isn't in it</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-vm-0.5.zip</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4.zip</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3</code></dd></div>
     </dl>
   </div>
 </section>
@@ -75,19 +75,19 @@
   <h3>Windows</h3>
   <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
   <p>The ISO:</p>
-  <pre>(Get-FileHash .\framewraith-0.5-12242026.iso).Hash -eq 'f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3'</pre>
+  <pre>(Get-FileHash .\framewraith-0.7.4-12272026.iso).Hash -eq 'ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7'</pre>
   <p>The VMware folder:</p>
-  <pre>(Get-FileHash .\framewraith-vm-0.5.zip).Hash -eq 'a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f'</pre>
+  <pre>(Get-FileHash .\framewraith-vm-0.7.4.zip).Hash -eq '58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
   <h3>Windows, the shorter way</h3>
   <p>This one also works in Command Prompt. It shows the number, and you compare it yourself.</p>
-  <pre>certutil -hashfile framewraith-0.5-12242026.iso SHA256</pre>
-  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For the VMware folder, use <code>framewraith-vm-0.5.zip</code> as the name.</p>
+  <pre>certutil -hashfile framewraith-0.7.4-12272026.iso SHA256</pre>
+  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For the VMware folder, use <code>framewraith-vm-0.7.4.zip</code> as the name.</p>
   <h3>Linux</h3>
   <p>Run this in the folder with both files:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
-f4de95029242b4cb0c766c733ec18bb27edada3df8d4934602da860661f818d3  framewraith-0.5-12242026.iso
-a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f  framewraith-vm-0.5.zip
+ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7  framewraith-0.7.4-12272026.iso
+58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3  framewraith-vm-0.7.4.zip
 END</pre>
   <p>Each file should say <strong>OK</strong>.</p>
 </section>
@@ -101,9 +101,9 @@ END</pre>
   <h2>Option 1: use the ready folder</h2>
   <p>For VMware Workstation 17 or newer. I used the same settings with version 0.4 on my own laptop, and it installed and ran. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
   <ol>
-    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.5.zip" download>VMware folder</a>.</li>
+    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.7.4.zip" download>VMware folder</a>.</li>
     <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
-    <li>Move the ISO into the <strong>framewraith-0.5-12242026</strong> folder. It has to be called <code>framewraith-0.5-12242026.iso</code>, because the virtual machine looks for that name.</li>
+    <li>Move the ISO into the <strong>framewraith-0.7.4-12272026</strong> folder. It has to be called <code>framewraith-0.7.4-12272026.iso</code>, because the virtual machine looks for that name.</li>
     <li>Double-click <strong>Framewraith.vmx</strong>. It opens in VMware, but don't start it yet.</li>
     <li>Check your PC's memory. The folder is set to use 12 GB.
       <ul>
