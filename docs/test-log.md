@@ -587,6 +587,10 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 
 | Check | Result |
 |---|---|
+| The one-drive VMware folder from the website | **Works.** Opened with a double-click, and found the ISO by itself. VMware didn't ask if it was moved or copied |
+| Startup menu of the ISO | **Works,** with the logo |
+| Start from the ISO to the welcome window | **Works.** Under 3 minutes, going by the times of his messages. Sam says it's a lot faster than on his laptop |
+| Processor's name on the panel | **Right:** AMD Ryzen 9 3900X |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
