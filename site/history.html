@@ -36,11 +36,26 @@
   <p class="lead">Every version, what went wrong, and what changed because of it.</p>
   <p>Every build gets its own number, even the ones that never go out. The file name tells you which one you have: <code>framewraith-0.7.4-12272026.iso</code> is version 0.7.4, built on 12/27/2026.</p>
 </section>
+<section id="testing">
+  <h2>How it's tested</h2>
+  <dl class="spec">
+    <div><dt>First version built</dt><dd>December 22, 2026</dd></div>
+    <div><dt>Versions so far</dt><dd>13</dd></div>
+    <div><dt>Good enough to go public</dt><dd>3 (0.2, 0.5 and 0.7.4)</dd></div>
+    <div><dt>Results and notes in the test log</dt><dd>More than 400</dd></div>
+  </dl>
+  <ol>
+    <li><strong>A machine tests it first.</strong> GitHub installs the new version in a virtual machine, starts it, signs in and checks the important parts. If that fails, nobody gets it.</li>
+    <li><strong>Then I test it by hand.</strong> I go through a list on my own PCs and write down what works and what doesn't.</li>
+    <li><strong>Only then can it go public.</strong> Most versions never do. They show me what to fix. The one exception was 0.5, which went out after the machine's test alone.</li>
+  </ol>
+  <p><strong>What's still missing:</strong> so far it has only run in virtual machines, on my Intel laptop and my AMD desktop. No real PC, no real games, and hardly any testers besides me. Real PCs and games are next, before the final version.</p>
+</section>
 <section>
   <h2>0.7.4, built 12/27/2026, the current beta</h2>
   <p><a href="/download">The one you get today</a>. It lets you <a href="/dual-boot">keep Windows on its own drive</a>, and it looks a lot more like something you know.</p>
   <ul>
-    <li><strong>What worked:</strong> I updated to it from 0.7.3 on the new Updates page, twice. The welcome page, About this PC, the new desktop icons and the Hub all came up in my virtual machine.</li>
+    <li><strong>What worked:</strong> I updated to it from 0.7.3 on the new Updates page, twice. The welcome page, About this PC, the new desktop icons and the Hub all came up in my virtual machine. On my AMD desktop, also in a virtual machine, it installed in under 6 minutes.</li>
     <li><strong>What didn't, and got fixed the same evening:</strong> the Hub sat behind the taskbar on a small screen and couldn't get narrower, and our old ghost logo was still on one page.</li>
     <li><strong>Not tested yet:</strong> a real PC, a real graphics card and real games.</li>
   </ul>
