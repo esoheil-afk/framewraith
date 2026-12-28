@@ -572,6 +572,22 @@ No person has tried this one yet.
 | About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 
+## 0.7.4, the public ISO, on Sam's desktop in VMware, December 28
+
+Started on December 28. The first test on an AMD PC, and the first time a person installs the public ISO.
+
+| Part | What it is |
+|---|---|
+| Processor | AMD Ryzen 9 3900X, 12 cores and 24 threads |
+| Motherboard | ASUS ROG Crosshair VIII Hero (Wi-Fi), X570, BIOS 5302 from 10/03/2025 |
+| Memory | 64 GB DDR4-3200, in dual channel |
+| Graphics card | XFX Radeon RX 580, 8 GB. VMware doesn't show it to Framewraith |
+
+### Results
+
+| Check | Result |
+|---|---|
+
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
 `framewraith-0.7.4-12272026.iso`, 8,367,216,640 bytes, built from `54667e9`. No person has installed this file yet.
