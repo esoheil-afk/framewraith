@@ -369,8 +369,9 @@ def issue_text(late, first, today):
     """The issue's text, and what's worth an email. "first" says when each one was seen first."""
     seen = {x["cve"]: first.get(x["cve"], today.isoformat()) for x in late}
     new = [x for x in late if x["cve"] not in first]
-    # Told once, nine days before the goal of 30 days is over.
-    old = [x for x in late if (today - date.fromisoformat(seen[x["cve"]])).days == 21]
+    # From three weeks on, every three days: the goal of 30 days is close.
+    waited = {x["cve"]: (today - date.fromisoformat(seen[x["cve"]])).days for x in late}
+    old = [x for x in late if waited[x["cve"]] >= 21 and waited[x["cve"]] % 3 == 0]
     def line(one):
         title = re.sub(r"[`@<>|\n]", " ", one["title"])[:120]
         state = "the fix is out, our next builds bring it" if one["fix"] else "no fix for our kernel yet, or the record doesn't say"

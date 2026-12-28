@@ -548,6 +548,8 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 
 ### Faster
 
+**Looked up on December 28:** Bazzite's kernel, its two gaming schedulers and compressed memory are in our build already. A tester measured Bazzite's start at 14.8 seconds, and plain Fedora 45 at 11.1 ([source](https://computingforgeeks.com/fedora-vs-bazzite/)), so about 4 seconds are in what starts by itself. Tweak guides promise more frames without showing how they measured. Those stay out until our own test says something else.
+
 **The rule:** measure first, change one thing, measure again on the same PC. What makes no difference gets left out. The kernel stays as it is, because anti-cheat depends on it.
 
 Measured on 0.5 in GitHub's virtual machine: startup 23 seconds, 1.8 GB of memory in use, install 4 minutes 12.

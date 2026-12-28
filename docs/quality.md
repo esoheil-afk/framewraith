@@ -12,6 +12,7 @@ Framewraith is run by one person. A team would split this work over several peop
 | Tester, first pass | Automatic: every ISO is installed in a virtual machine, started, signed in to and checked, with pictures. Next to a second drive with a pretend Windows, which has to stay unchanged and still start |
 | Tester, second pass | Sam, by hand, with a test sheet for each version. Results are in the [test log](test-log.md), good and bad |
 | Watching what we depend on | Automatic: [Watch upstream](../.github/workflows/upstream.yml) every morning |
+| Security watch | Automatic: [Check for known vulnerabilities](../.github/workflows/security.yml) every morning. It compares the public build with the lists from NIST, Fedora and CISA, writes the website's [Security page](https://framewraith.com/security) and keeps an issue (label `security-check`) with what's still open |
 | Early warning for updates | Automatic: [a rehearsal](../.github/workflows/rehearsal.yml) every Sunday, two days before the real build |
 | Project manager: status, dates, open work | Automatic: the [Tracker](https://github.com/esoheil-afk/framewraith/issues/1) |
 | Release manager | Sam. Nothing is published without his yes |

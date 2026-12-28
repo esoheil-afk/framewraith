@@ -13,6 +13,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Different side panels to pick from. People can add and remove parts, hide the name, and show their gamer tag, even with a glow
 - Icons in groups on the desktop, like Stardock Fences, which he uses on Windows 11
 - The website needs a way back to the home page that people can see
+- A Security page that looks official, like the big ones have: how Framewraith handles security, what it gets from Fedora and Bazzite, known vulnerabilities and that the build has the fix, links to NIST. GitHub looks for the serious ones by itself (8.5 or 9 and up) and updates the website. A fix should reach PCs within about 30 days
+- Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
 
 ## December 27, 2026
 
