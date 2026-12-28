@@ -28,6 +28,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A copy app like TeraCopy, as something people can install. For 0.9
 - 0.8 can be built now, but no ISO yet. First he installs 0.7.4 on his real desktop, then 0.8 gets finished, and he updates the desktop to it
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
+- The website gets a new look, a little like Kodachi's but not a copy. He saw the preview of the home page and liked it, so it went live the same day
 
 ## December 27, 2026
 
