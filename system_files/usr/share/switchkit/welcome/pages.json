@@ -646,7 +646,7 @@
          "text": "Found, and it's in the startup menu when this PC starts."
         },
         "locked": {
-         "text": "Found, and its drive is locked with BitLocker. It isn't in the startup menu, because Windows would ask for your recovery key if you start it from there. This button starts it the normal way.",
+         "text": "Found, and its drive is locked with BitLocker. The startup menu can't start it, because Windows would ask for your recovery key. This button starts it the normal way.",
          "button": "Restart into Windows"
         },
         "locked-only": {
