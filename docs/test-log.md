@@ -581,6 +581,7 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Resizing the Hub | **Not right** (Sam, 19:01). It could not get narrower than 1142 pixels. Changed, not tried by him yet. Ask if that is what he saw |
 | Network, Recycle Bin and This PC after an update | **Work,** they came by themselves next to his own files (18:54:06) |
 | Welcome page after the update | Did not come up, because it only showed on the first sign-in. Sam expects it every time. Changed, not tried by him yet |
 | First start after the update | **Works,** version 0.7.4 (18:49:40). The green name was there at 18:46:33 |

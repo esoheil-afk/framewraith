@@ -643,6 +643,16 @@ class WelcomeWindow(unittest.TestCase):
                                                 Gtk=types.SimpleNamespace(Grid=object))
         return fake
 
+    def test_cards_move_under_each_other(self):
+        fake = self.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            fit = load("window4", SYS / "usr/bin/switchkit-welcome").fitting
+        self.assertEqual(fit([272, 260, 250], 3, 14, 850, True), 3)
+        self.assertEqual(fit([272, 260, 250], 3, 14, 602, True), 2)
+        self.assertEqual(fit([272, 260, 250], 3, 14, 400, True), 1)
+        self.assertEqual(fit([200, 200, 130, 150], 4, 12, 760, False), 4)
+        self.assertEqual(fit([], 3, 14, 600, True), 3)
+
     def test_tools_show_under_our_name(self):
         fake = self.fake()
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):

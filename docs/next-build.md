@@ -97,6 +97,7 @@ The build itself:
 - [x] What the rest of the 0.7.3 test finds: the empty desktop after Restart now. It's fixed above
 - [x] The Hub's lowest part sat behind the taskbar right after signing in, on a small screen (Sam, December 27). It leaves room on both sides now, and the menu on the left is tighter so all of it shows
 - [x] **The welcome page comes up at every sign-in** (Sam, December 27), not only the first time. A switch on the page turns it off. After the first time it says Open Framewraith Hub in place of Set up this PC. Opened from an icon, the Hub still starts on Start
+- [x] **The Hub can be made narrower** (Sam, December 27: "resizing is not working right"). It stopped at 1142 pixels, because three cards next to each other held it wide. Now they move under each other, down to about 890, so it fits on half of a normal screen
 
 ## Moved to a later version: permission for logos
 

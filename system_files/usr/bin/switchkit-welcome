@@ -900,6 +900,32 @@ def tile(item, first):
     return out
 
 
+def fitting(widths, most, gap, room, same):
+    """How many cards go next to each other. "same" is when they're all equally wide."""
+    for n in range(most, 1, -1):
+        lines = [widths[at:at + n] for at in range(0, len(widths), n)]
+        need = n * max(widths, default=0) if same else max((sum(line) for line in lines), default=0)
+        if need + (n - 1) * gap <= room:
+            return n
+    return 1
+
+
+def refit(grid, room):
+    """Fewer cards next to each other when the window gets narrow, and more when it grows."""
+    cards, one = [], grid.get_first_child()
+    while one:
+        cards.append(one)
+        one = one.get_next_sibling()
+    # Two in a row are cards with a button. Narrower than this, their text gets squeezed.
+    least = 320 if grid.columns == 2 else 0
+    n = fitting([max(least, card.measure(Gtk.Orientation.HORIZONTAL, -1)[0]) for card in cards], grid.columns,
+                grid.get_column_spacing(), room, grid.get_column_homogeneous())
+    for at, card in enumerate(cards):
+        place = grid.get_layout_manager().get_layout_child(card)
+        place.set_column(at % n)
+        place.set_row(at // n)
+
+
 class Columns(Gtk.Grid):
     """Cards next to each other, all the same width."""
     def __init__(self, columns):
@@ -1347,7 +1373,8 @@ def about_page(box):
     """What this PC is made of. Design: docs/design/about."""
     app = Gio.Application.get_default()
     name, _version = names()
-    top = Gtk.Grid(column_spacing=12, column_homogeneous=False)
+    top = Gtk.Grid(column_spacing=12, row_spacing=12, column_homogeneous=False)
+    top.columns = 4
     box.append(top)
 
     def tile(at, picture, title, width):
@@ -1672,7 +1699,26 @@ def build_page(data):
     # As wide as the design at most, in the middle of a larger window.
     clamp = Adw.Clamp(child=box, maximum_size=1192, tightening_threshold=1192)
     port = Gtk.Viewport(child=clamp, vscroll_policy=Gtk.ScrollablePolicy.NATURAL)
-    scroll = Gtk.ScrolledWindow(child=port, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+    # EXTERNAL: a wide row of cards doesn't stop the window from getting narrower.
+    # The cards move under each other instead.
+    scroll = Gtk.ScrolledWindow(child=port, hscrollbar_policy=Gtk.PolicyType.EXTERNAL, vexpand=True)
+    grids = []
+
+    def find(widget):
+        one = widget.get_first_child()
+        while one:
+            if hasattr(one, "columns"):
+                grids.append(one)
+            find(one)
+            one = one.get_next_sibling()
+    find(box)
+
+    def arrange(across, _property):
+        room = min(across.get_page_size(), 1192) - 56   # the edges of .page
+        if room > 0:
+            GLib.idle_add(lambda: [refit(grid, room) for grid in grids] and False)
+    if grids:
+        scroll.get_hadjustment().connect("notify::page-size", arrange)
     outer.append(head)
     if data.get("search"):
         outer.append(field)
@@ -2005,8 +2051,11 @@ class Welcome(Adw.Application):
             bit = Gtk.Box()
             bit.add_css_class("bit")
             bits.append(bit)
-        foot.append(bits)
-        count = label("", "hint")
+        # In a narrow window the little lines go away, and the words stay.
+        room = Adw.Squeezer(allow_none=True, homogeneous=False)
+        room.add(bits)
+        foot.append(room)
+        count = label("", "hint", wrap=False)
         count.set_hexpand(True)
         foot.append(count)
         later = plain_button("Finish later", window.close, "later")
