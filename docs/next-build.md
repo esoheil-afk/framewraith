@@ -118,7 +118,9 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 - [x] After **Restart now** in the installer: the full screen that says Restarting. Nobody has clicked the real button since it was added
 - [ ] How long: the black screen, the install, and the first start, next to the laptop's times
 - [x] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
-- [ ] The Hub, Updates, sound, copy and paste
+- [x] The Hub and Updates
+- [ ] Sound, copy and paste
+- [ ] The first weekly update (December 29) reaches this virtual machine. It's the first one on the public version, so keep it
 - [x] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
 
