@@ -597,6 +597,7 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | Blue screen, Enroll MOK, with Secure Boot off | **Works** |
 | First start and sign-in | **Works.** The welcome page came up by itself, and with no Windows on the PC it says "Made to fit you" in place of "Windows can stay". Sam says it's very fast. 2.06 GB of memory in use |
 | Lockdown with Ctrl + Shift + F12 | **Works.** The screen locked, the network went off, and the question to turn it back on came up after signing in. So the failure in the automatic test was the test |
+| About this PC | **Right.** AMD Ryzen 9 3900X, 4 cores, 3.80 GHz (the processor's base speed), 12 GB, 83 GB of storage with 13 GB used |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
