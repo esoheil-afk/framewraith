@@ -499,7 +499,6 @@ Drives, the way Windows people expect them:
 
 - [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
 - [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
-- [ ] "This PC" on the desktop opens a page with your folders and all drives, like in Windows
 - [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
 - [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
 
@@ -534,8 +533,15 @@ Apps and protection:
 - [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
 - [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
 
-- [ ] **Properties that look like Windows** (Sam, December 28). Our own window for drives, with used and free space as a ring, a name you can change, and nothing about system folders. Properties on This PC opens About this PC. For files and folders it stays KDE's window: its General page is built into KDE, but the extra tabs (xattrs, checksums) come as separate parts, so look if they can go. The new design comes first
-- [ ] Shorter right-click menus for desktop icons and drives, in Windows' words, as far as KDE allows it without patching
+
+**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
+
+- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
+- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
+- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
+- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
+- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
+- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
 
 Larger pieces. The first ones to wait if time runs out:
 
