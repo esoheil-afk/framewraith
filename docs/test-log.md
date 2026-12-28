@@ -581,6 +581,10 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Second update through the Updates page | **Works.** "A newer build of Framewraith 0.7.4 is available" (19:18:21), ready at 7:25 PM |
+| Network on the desktop | **Works.** It opens Shared Folders, Google Drive, Bluetooth and phones (19:24) |
+| Welcome page at every sign-in | **Works.** It came up by itself, in the middle and above the taskbar, with its switch (19:28:02) |
+| Our own picture for the app store | **Shows** in the taskbar right after the update (19:28:02) |
 | About this PC | **Works** (19:04:24). Processor, 4 cores, 12 GB, 105 GB, PC name. Sam missed the speed of the processor. Added, not tried by him yet |
 | Updates, the options | **Work so far** (19:04:58): "Framewraith 0.7.3 is still on this PC" under Go back. No button tried yet |
 | Streaming | Shows, with our own picture on most rows (19:05:15) |
