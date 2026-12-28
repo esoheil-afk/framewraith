@@ -175,20 +175,22 @@ def kernel_holes(today):
     out, start = {}, 0
     since = (today - timedelta(days=DAYS - 1)).strftime("%Y-%m-%dT00:00:00.000")
     until = today.strftime("%Y-%m-%dT23:59:59.000")
-    for level in ("CRITICAL", "HIGH"):
-        start = 0
-        while True:
-            page = json.loads(fetch(f"{NVD}?sourceIdentifier={KERNEL_TEAM}&cvssV3Severity={level}"
-                                    f"&pubStartDate={since}&pubEndDate={until}&startIndex={start}"))
-            for item in page["vulnerabilities"]:
-                cve = item["cve"]
-                best = max((m["cvssData"]["baseScore"] for kind in cve.get("metrics", {}).values() for m in kind), default=0)
-                if best >= LIMIT and cve.get("vulnStatus") != "Rejected":
-                    out[cve["id"]] = {"score": best, "date": cve["published"][:10]}
-            start += page["resultsPerPage"]
-            time.sleep(7)
-            if start >= page["totalResults"] or not page["resultsPerPage"]:
-                break
+    # NIST's own filter for the score leaves out the kernel team's scores, so read them all.
+    while True:
+        page = json.loads(fetch(f"{NVD}?sourceIdentifier={KERNEL_TEAM}&pubStartDate={since}&pubEndDate={until}&startIndex={start}"))
+        for item in page["vulnerabilities"]:
+            cve = item["cve"]
+            best = max((m["cvssData"]["baseScore"] for kind in cve.get("metrics", {}).values() for m in kind), default=0)
+            if best >= LIMIT and cve.get("vulnStatus") != "Rejected":
+                out[cve["id"]] = {"score": best, "date": cve["published"][:10]}
+        start += page["resultsPerPage"]
+        if start >= page["totalResults"] or not page["resultsPerPage"]:
+            break
+        time.sleep(7)
+    print(f"{page['totalResults']} kernel holes since {since[:10]}, {len(out)} with a score of {LIMIT} or higher", file=sys.stderr)
+    if page["totalResults"] < 100:
+        # The kernel team publishes hundreds a month. This few means the question was wrong.
+        raise SystemExit("NIST's list of kernel holes looks incomplete. The page stays as it is.")
     return out
 
 
