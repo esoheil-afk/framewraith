@@ -248,6 +248,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] A page for installing on a real PC, step by step with pictures: make the USB stick with Rufus, start from it, look around first, the page with the drives, "Use entire disk", Review and install, the first start (Sam's idea during his own install, December 28). Written from what really happened on his desktop, also the parts that were confusing. Only after his PC has started from its own drive
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
 
 ## Moved to after dual boot: the new look

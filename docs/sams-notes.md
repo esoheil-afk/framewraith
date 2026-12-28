@@ -32,6 +32,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The heat in the side panel should say what it belongs to, like CPU in parentheses. For 0.8
 - The installer shouldn't say "Currently installed: Windows" on drives without Windows. It should say that nothing was found there. For 0.8
 - About the page that lists the drives: "This is like bulletproof. You cannot mess this up"
+- The website needs a section for installing on a real PC, with his pictures from the desktop
 
 ## December 27, 2026
 
