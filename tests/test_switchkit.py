@@ -949,6 +949,21 @@ class About(unittest.TestCase):
                             ("AMD Ryzen Threadripper PRO 7995WX 96-Cores", "AMD Ryzen Threadripper PRO 7995WX")):
             self.assertEqual(self.about.processor(f"processor : 0\nmodel name\t: {long}\n"), short)
 
+    def test_processor_speed(self):
+        def speed(text, **files):
+            with tempfile.TemporaryDirectory() as root:
+                for name, words in files.items():
+                    place = Path(root) / "sys/devices/system/cpu/cpu0" / name.replace("__", "/")
+                    place.parent.mkdir(parents=True, exist_ok=True)
+                    place.write_text(words)
+                with unittest.mock.patch.object(self.about, "ROOT", Path(root)):
+                    return self.about.speed(text)
+        self.assertEqual(speed("model name\t: Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz\n", cpufreq__cpuinfo_max_freq="4700000"), (3.7, 4.7))
+        self.assertEqual(speed("", cpufreq__base_frequency="2500000", cpufreq__cpuinfo_max_freq="4500000"), (2.5, 4.5))
+        self.assertEqual(speed("", acpi_cppc__nominal_freq="3800", cpufreq__cpuinfo_max_freq="4672070"), (3.8, 4.67))
+        self.assertEqual(speed("flags\t\t: fpu hypervisor\ncpu MHz\t\t: 3110.399\n"), (3.11, None))
+        self.assertEqual(speed("flags\t\t: fpu\ncpu MHz\t\t: 800.1\n"), (None, None))
+
     def test_both_graphics_cards_and_the_real_one_first(self):
         text = ('00:02.0 "VGA compatible controller" "Intel Corporation" "Alder Lake-P GT2 [Iris Xe Graphics]" -r0c "ASUS" "Device"\n'
                 '01:00.0 "3D controller" "NVIDIA Corporation" "GA107M [GeForce RTX 3050 Mobile]" -ra1 "ASUS" "Device"\n'

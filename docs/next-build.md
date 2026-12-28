@@ -98,6 +98,10 @@ The build itself:
 - [x] The Hub's lowest part sat behind the taskbar right after signing in, on a small screen (Sam, December 27). It leaves room on both sides now, and the menu on the left is tighter so all of it shows
 - [x] **The welcome page comes up at every sign-in** (Sam, December 27), not only the first time. A switch on the page turns it off. After the first time it says Open Framewraith Hub in place of Set up this PC. Opened from an icon, the Hub still starts on Start
 - [x] **The Hub can be made narrower** (Sam, December 27: "resizing is not working right"). It stopped at 1142 pixels, because three cards next to each other held it wide. Now they move under each other, down to about 890, so it fits on half of a normal screen
+- [x] **About this PC shows the processor's speed** in GHz, like Windows (Sam, December 27). The normal one, and the highest where the PC says it
+- [x] **Konsole is called Terminal,** like in Windows (Sam, December 27). Searching for Konsole still finds it. Its own title bar still says Konsole
+- [x] **Our own picture for Bazaar,** the app store (Sam, December 27): a shopping bag with an arrow. The app keeps its name
+- [x] **uBlock Origin's own icon** on the Browsers page (Sam, December 27). It's free software, and NOTICE says whose it is
 
 ## Moved to a later version: permission for logos
 

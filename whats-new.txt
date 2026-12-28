@@ -4,4 +4,4 @@ A startup menu with our logo, in place of plain text
 About this PC: your hardware and your version, on one page
 Updates can be paused for a week, and there's a history
 Network and Recycle Bin on the desktop, like in Windows
-Color pictures in the Hub, and clearer words for streaming apps
+Color pictures in the Hub, and a terminal that's called Terminal

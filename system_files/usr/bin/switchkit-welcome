@@ -322,6 +322,10 @@ def icon(item, size=26):
         out.set_from_file(str(SHARE / f"welcome/color/{item['color']}.svg"))
         out.set_pixel_size(38)
         return out
+    if item.get("picture"):   # a project's own icon that comes with us. NOTICE says whose.
+        out.set_from_file(str(SHARE / f"welcome/pictures/{item['picture']}.png"))
+        out.set_pixel_size(34)
+        return out
     if item.get("site"):
         out.set_size_request(-1, -1)
         return site_icon(item, out)
@@ -1482,7 +1486,9 @@ def about_page(box):
             return
         cards = pc["graphics"] or ["Not known"]
         cpu.set_label(pc["processor"])
-        cpu_more.set_label(f"{pc['cores']} core{'s' if pc['cores'] != 1 else ''}")
+        base, top_speed = pc.get("speed") or (None, None)
+        clock_text = f"{base:.2f} GHz" if base else f"up to {top_speed:.2f} GHz" if top_speed else ""
+        cpu_more.set_label(f"{pc['cores']} core{'s' if pc['cores'] != 1 else ''}" + (f"  •  {clock_text}" if clock_text else ""))
         card_name.set_label(cards[0])
         card_more.set_label("and " + " and ".join(cards[1:]) if cards[1:] else "")
         memory.set_label(f"{pc['memory']} GB")
@@ -1494,7 +1500,8 @@ def about_page(box):
         looks.set_from_file(str(SHARE / f"welcome/icons/{'pc' if pc['laptop'] else 'look'}.svg"))
         pc_name.set_label(pc["name"])
         model.set_label(pc["model"])
-        device([("Processor", pc["processor"]), ("Graphics", " and ".join(cards)), ("Memory", f"{pc['memory']} GB ({pc['usable']:.1f} GB usable)"),
+        device([("Processor", pc["processor"]), *([("Speed", f"{base:.2f} GHz, up to {top_speed:.2f} GHz" if base and top_speed else clock_text)] if clock_text else []),
+                ("Graphics", " and ".join(cards)), ("Memory", f"{pc['memory']} GB ({pc['usable']:.1f} GB usable)"),
                 ("System type", pc["type"]), ("Pen and touch", pc["touch"])])
         system([("Version", pc["version"]), ("Build", pc["build"]), ("Installed on", pc["installed"]), ("Based on", pc["base"]),
                 ("Kernel", pc["kernel"]), ("Secure Boot", pc["secure_boot"])])

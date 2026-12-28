@@ -125,7 +125,8 @@
      "text": "uBlock Origin, a free ad and tracker blocker. Firefox opens on its page: click Add to Firefox.",
      "button": "Open",
      "run": "flatpak run org.mozilla.firefox https://addons.mozilla.org/firefox/addon/ublock-origin/",
-     "icon": "shield"
+     "icon": "shield",
+     "picture": "ublock-origin"
     },
     {
      "title": "Brave",

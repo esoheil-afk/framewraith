@@ -40,6 +40,10 @@ Found while testing 0.7.3:
 - Rufus for the USB stick on the website
 - The welcome page comes up when you sign in to Framewraith, not only the first time
 - The Hub sat too low after signing in, in a small window
+- The Hub didn't resize right
+- The processor's speed belongs on About this PC
+- Konsole should be called Terminal, "this way people know what that is"
+- Another icon for Bazaar, and uBlock Origin's own icon on the Browsers page
 - Speed gets its own round in the next version or two
 - Idea: a percentage next to the bar on the logo screen, from 0 to 100
 - 0.7.4 stays the beta for a while, and he asks some people to try it

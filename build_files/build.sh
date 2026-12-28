@@ -162,6 +162,26 @@ sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /u
 files=/usr/share/applications/org.kde.dolphin.desktop
 grep -q '^Name=Dolphin$' "$files"
 sed -i -e '/^Name\[/d' -e 's/^Name=Dolphin$/Name=Files/' "$files"
+# "Terminal", like in Windows. Searching for Konsole still finds it. The program's own
+# title bar keeps saying Konsole. Only the first part of the file: the rest are its actions.
+konsole=/usr/share/applications/org.kde.konsole.desktop
+grep -q '^Name=Konsole$' "$konsole"
+sed -i -e '1,/^\[Desktop Action/{/^Name\[/d;/^GenericName/d;/^Keywords/d;s/^Name=Konsole$/Name=Terminal\nGenericName=Command line\nKeywords=konsole;terminal;shell;prompt;command;cmd;powershell;/}' "$konsole"
+[[ "$(grep -c '^Name=Terminal$' "$konsole")" == 1 && "$(grep -c '^Keywords=' "$konsole")" == 1 ]]
+desktop-file-validate "$konsole" || true
+# The app store gets our own picture. The icon theme comes before the one the app brings.
+store=0
+for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
+    if [[ -d "$folder" ]]; then
+        rm -f "$folder/io.github.kolunmi.Bazaar.svg"
+        install -m 0644 /usr/share/switchkit/art/app-store.svg "$folder/io.github.kolunmi.Bazaar.svg"
+        store=$((store + 1))
+    fi
+done
+(( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
+for theme in /usr/share/icons/breeze{,-dark}; do
+    if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
+done
 # The Desktop folder had a pink picture between green ones.
 for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
     desk="${folder%folder.svg}user-desktop.svg"
