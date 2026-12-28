@@ -23,7 +23,7 @@ shoot() {  # shoot IMAGE secure|open WIDTH HEIGHT
         -drive if=pflash,format=raw,readonly=on,file=$code -drive if=pflash,format=raw,file=vars.fd \
         -drive file="$1.img",format=raw,if=virtio -device VGA,edid=on,xres=$3,yres=$4 -display none -net none -monitor unix:mon,server,nowait -daemonize
     sleep 9; key "screendump /w/$1-$2-$3-1.ppm"
-    for _ in 1 2 3; do key "sendkey down" .3; done; key "sendkey ret" 3; key "screendump /w/$1-$2-$3-2.ppm"
+    for _ in 1 2 3 4; do key "sendkey down" .3; done; key "sendkey ret" 3; key "screendump /w/$1-$2-$3-2.ppm"; key "sendkey esc" 3; key "screendump /w/$1-$2-$3-3.ppm"
     key quit 1 || true
 }
 make good try/look
