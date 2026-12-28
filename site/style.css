@@ -139,3 +139,4 @@ nav a{white-space:nowrap}
 @media(max-width:380px){nav a[href="/download"]:not(.x){display:none!important}}
 #blue p+p,#blue ol+p{margin-top:16px}
 .edit{margin:44px auto 0;max-width:980px}
+.big{cursor:zoom-in}.doc p+p:not(.actions):not(.small){margin-top:14px}

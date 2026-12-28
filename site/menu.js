@@ -8,3 +8,9 @@ if (menu) {
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 }
+
+// Screenshots are small on a phone. A tap shows the whole picture, and Back returns.
+document.querySelectorAll('.bracket img, img.vm').forEach(img => {
+  img.classList.add('big');
+  img.addEventListener('click', () => { location.href = img.currentSrc || img.src; });
+});
