@@ -539,6 +539,8 @@ Apps and protection:
 - [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
 
 
+- [ ] **A copy app like TeraCopy on the Apps page** (Sam, December 28): a queue, pause, and a check that the copy is right. He asked for Ultracopier. Its own site says pause and the check are only in the paid version, so compare it with others first, FreeFileSync too. It needs a way to install without a terminal, and has to work with KDE. Not preinstalled
+
 **This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
 
 - [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
