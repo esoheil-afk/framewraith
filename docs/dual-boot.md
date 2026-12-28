@@ -28,7 +28,7 @@ If a line in red says that Windows is included, go back and pick the other drive
 
 ## When the Windows drive is locked with BitLocker
 
-Windows isn't in the menu then. BitLocker notices when Windows is started from another menu, and asks for the recovery key. Restart into Windows doesn't have that problem, because your PC starts Windows the same way as always. Your PC's own startup list works too: press F8, F11 or F12 right after turning it on.
+The menu then says "Windows: start it from the Hub", and doesn't start it itself. BitLocker notices when Windows is started from another menu, and asks for the recovery key. Restart into Windows doesn't have that problem, because your PC starts Windows the same way as always. Your PC's own startup list works too: press F8, F11 or F12 right after turning it on.
 
 **Turning Windows' encryption on, or back on, after installing Framewraith:** take the USB stick or DVD out first. Windows refuses while one is in the PC that it could start from. Keep Secure Boot on: without it, Windows 11 hid the Device encryption page in our test. Start Windows with Restart into Windows, turn the encryption on, and save the new recovery key before the next restart.
 

@@ -405,12 +405,14 @@ class Windows(unittest.TestCase):
         self.assertEqual(self.tool.named(out, "Framewraith"), {})
         self.assertEqual(self.tool.named(files, "Framewraith", {1})["ostree-1.conf"], entry(1, "Framewraith, the newer version"))
 
-    def test_a_locked_windows_gives_time_to_read_and_no_line(self):
-        text = self.tool.menu("set x=1\n", [], True)
+    def test_a_locked_windows_gets_a_line_that_says_where_to_start_it(self):
+        with unittest.mock.patch.object(self.tool, "our_name", lambda: "Testo"):
+            text = self.tool.menu("set x=1\n", [], True)
+            self.assertEqual(self.tool.menu(text, [], True), text)
+            self.assertEqual(self.tool.menu(text, []), "set x=1\n")
         self.assertIn("set timeout=10\n", text)
-        self.assertNotIn("menuentry", text)
-        self.assertEqual(self.tool.menu(text, [], True), text)
-        self.assertEqual(self.tool.menu(text, []), "set x=1\n")
+        self.assertIn("open Testo Hub, then Your PC", text)
+        self.assertNotIn("chainloader", text)
 
 
 class Drives(unittest.TestCase):

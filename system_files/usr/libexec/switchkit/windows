@@ -192,14 +192,21 @@ def without_tpm_wait(text, faster):
 
 def menu(before, found, locked=False):
     """The text for custom.cfg: what was there, and our part at the end. A locked Windows
-    isn't in the menu, but the menu still stays up long enough to read."""
+    can't start from here without asking for its key, so its line says where to start it."""
     text = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END), "", before, flags=re.S)
     if not found and not locked:
         return text
     if text and not text.endswith("\n"):
         text += "\n"
     if not found:
-        return text + BEGIN + "set timeout_style=menu\nset timeout=10\n" + END
+        hub = f"{our_name()} Hub"
+        lines = ["set timeout_style=menu", "set timeout=10",
+                 "menuentry 'Windows: start it from the Hub' --class windows --id 'switchkit-windows-locked' {",
+                 "  clear", "  echo 'Windows is on this PC, and its drive is locked with BitLocker.'",
+                 "  echo 'From this menu it would ask for your recovery key.'", "  echo",
+                 f"  echo 'Start {our_name()}, open {hub}, then Your PC,'", "  echo 'and click Restart into Windows.'", "  echo",
+                 "  echo 'Press Esc to go back to the menu.'", "  sleep --interruptible 60", "}"]
+        return text + BEGIN + "\n".join(lines) + "\n" + END
     lines = ["set menu_color_normal=light-green/black", "set menu_color_highlight=black/light-green",
              "set timeout_style=menu", "set timeout=10"]
     for disk, part in found:

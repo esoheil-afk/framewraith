@@ -108,6 +108,7 @@ The build itself:
 - [x] **"Restarting" and "Shutting down" under the logo** on the way down (Sam, December 27). There was only the logo
 - [x] **The startup menu stays up for 10 seconds** when Windows is on the PC, also when its drive is locked (Sam, December 27: "that screen goes away too fast"). With a locked Windows it was 5
 - [x] **Right names in the startup menu.** In Sam's picture 0.7.4 was still called 0.7.2: the system only writes a new name when an update brings a new kernel ([someone else found the same](https://github.com/vincent-pochet/noctiri/pull/25)). Now it says "Framewraith" and "Framewraith, the version before", which is always right
+- [x] **A locked Windows has a line in the startup menu too** (Sam, December 27: "I also think windows is missing"): "Windows: start it from the Hub". It says why, and where the button is
 
 ## Moved to a later version: permission for logos
 
