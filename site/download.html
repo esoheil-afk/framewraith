@@ -66,6 +66,12 @@
 <section id="check">
   <h2>Check your downloads first</h2>
   <p>This takes about a minute and tells you the files arrived complete and unchanged. Both checks are here, so you can do them together.</p>
+  <h3>Why it's worth a minute</h3>
+  <ul>
+    <li><strong>A big download can arrive damaged.</strong> The ISO is over 8 GB, and one bad piece is enough. You might only notice in the middle of the install, when the drive you picked is already erased.</li>
+    <li><strong>It shows that you have our file.</strong> If someone changed it, or you got it from another website or a friend's USB stick, the numbers don't match. The same number is <a href="https://github.com/esoheil-afk/framewraith/blob/main/docs/builds.md#checksums">on GitHub</a>, so you can compare it in two places.</li>
+  </ul>
+  <p>Do the check before you install, not after.</p>
   <h3>Windows</h3>
   <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
   <p>The ISO:</p>
@@ -73,6 +79,10 @@
   <p>The VMware folder:</p>
   <pre>(Get-FileHash .\framewraith-vm-0.5.zip).Hash -eq 'a34a396dcbdfdd8b262c4f05344bb39af18cbcf8534a97629ebdd011384d9e3f'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
+  <h3>Windows, the shorter way</h3>
+  <p>This one also works in Command Prompt. It shows the number, and you compare it yourself.</p>
+  <pre>certutil -hashfile framewraith-0.5-12242026.iso SHA256</pre>
+  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For the VMware folder, use <code>framewraith-vm-0.5.zip</code> as the name.</p>
   <h3>Linux</h3>
   <p>Run this in the folder with both files:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
@@ -191,7 +201,7 @@ END</pre>
   <p class="small">You need a free GitHub account. Everyone can read what you post, so leave out anything private.</p>
 </section>
 </main>
-<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/trademarks">Using the name and logo</a></p></footer>
 <script src="/menu.js" defer></script>
 </body>
 </html>

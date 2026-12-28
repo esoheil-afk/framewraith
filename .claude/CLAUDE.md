@@ -50,10 +50,12 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
 
-## Next, from December 27
+## Next, from the evening of December 27
 
-- Sam finishes the 0.7.3 test: Restart into Windows, the new startup text, then a clean install from the ISO in a clone of "Windows only"
-- Then 0.7.4 with the whole new design ("In 0.7.4" in `docs/next-build.md`). It's meant to go public the same evening if the test passes. He gives his yes after seeing it, and sends new pictures for the website
+- Sam tested 0.7.4 in his virtual machine, with four updates through the Updates page. Everything he found is fixed. `docs/test-log.md` has it all
+- **Publish 0.7.4 only after he writes a clear yes.** `main` is already merged into `next`, and the website, README, history and changelog on `next` are written for 0.7.4. Still to fill in with the final file: size, checksums, file names and the VMware folder in `site/download.html`
+- After that: check that framewraith.com and the download work, then tell Sam. An email to a YouTuber waits in his Gmail drafts, and he sends it himself. The Gmail connector turns every web address into a Google link
+- Then 0.8: "Moved to 0.8" in `docs/next-build.md`. A startup menu change shows on the second start after an update, not the first
 
 ## Where things stand, late on 2026-12-25
 
