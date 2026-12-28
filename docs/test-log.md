@@ -581,6 +581,10 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| About this PC, the speed | **Works.** 4 cores, 3.11 GHz (19:29:39) |
+| About this PC, More details | Opens KDE's Info Center, with the old ghost, "Framewraith 45" and "NVIDIA Edition" on it (19:30:12). Fixed, not tried yet |
+| KDE's System Monitor | "This page is missing some sensors" at the top (19:31:32). It has no graphics card to measure in VMware. To check on a real PC |
+| Repair, Is my drive failing? | **Works.** Both drives "working as expected" (19:33:42) |
 | Second update through the Updates page | **Works.** "A newer build of Framewraith 0.7.4 is available" (19:18:21), ready at 7:25 PM |
 | Network on the desktop | **Works.** It opens Shared Folders, Google Drive, Bluetooth and phones (19:24) |
 | Welcome page at every sign-in | **Works.** It came up by itself, in the middle and above the taskbar, with its switch (19:28:02) |
@@ -589,7 +593,7 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | Updates, the options | **Work so far** (19:04:58): "Framewraith 0.7.3 is still on this PC" under Go back. No button tried yet |
 | Streaming | Shows, with our own picture on most rows (19:05:15) |
 | Bazaar, the app store | **Opens** and shows apps (19:06:13) |
-| Resizing the Hub | **Not right** (Sam, 19:01). It could not get narrower than 1142 pixels. Changed, not tried by him yet. Ask if that is what he saw |
+| Resizing the Hub | It could not get narrower than 1142 pixels (Sam, 19:01). **Fixed:** "it does resize fine now" (19:33) |
 | Network, Recycle Bin and This PC after an update | **Work,** they came by themselves next to his own files (18:54:06) |
 | Welcome page after the update | Did not come up, because it only showed on the first sign-in. Sam expects it every time. Changed, not tried by him yet |
 | First start after the update | **Works,** version 0.7.4 (18:49:40). The green name was there at 18:46:33 |

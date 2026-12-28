@@ -60,5 +60,5 @@ fi
 
 ABOUT="$ROOT/etc/xdg/kcm-about-distrorc"
 if [[ -f "$ABOUT" ]]; then
-    sed -i -e "s|^Name=.*|Name=${DISTRO_NAME}|" -e "s|^Website=.*|Website=${HOME_URL}|" "$ABOUT"
+    sed -i -e "s|^Name=.*|Name=${DISTRO_NAME}|" -e "s|^Website=.*|Website=https://framewraith.com|" "$ABOUT"
 fi

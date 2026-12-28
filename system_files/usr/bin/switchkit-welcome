@@ -310,7 +310,8 @@ def site_icon(item, out):
     both = Gtk.Overlay(child=out, valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
     both.add_overlay(globe)
     slot = Gtk.Box(halign=Gtk.Align.START, width_request=SLOT)
-    both.set_hexpand(True)
+    both.set_hexpand(True)   # in the middle of its place
+    slot.set_hexpand(False)  # but the place itself stays as wide as the others
     slot.append(both)
     return slot
 

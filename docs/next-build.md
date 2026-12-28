@@ -102,6 +102,8 @@ The build itself:
 - [x] **Konsole is called Terminal,** like in Windows (Sam, December 27). Searching for Konsole still finds it. Its own title bar still says Konsole
 - [x] **Our own picture for Bazaar,** the app store (Sam, December 27): a shopping bag with an arrow. The app keeps its name
 - [x] **uBlock Origin's own icon** on the Browsers page (Sam, December 27). It's free software, and NOTICE says whose it is
+- [x] **The ghost is gone** (Sam, December 27: "not sure where the ghost came back from"). It was still on KDE's own page behind "More details" on About this PC. Now it has our logo, our version in place of "45", no "NVIDIA Edition", and framewraith.com as the link
+- [x] YouTube, YouTube Music and Amazon Music on the Apps page line up with the others again (seen in Sam's picture)
 
 ## Moved to a later version: permission for logos
 
