@@ -196,7 +196,7 @@ These need more work, or a look on a real PC first. The same rule about speed co
 
 ## The way to 1.0
 
-0.8 is the last version with new things, 0.9 is the release candidate and only gets fixes, and 1.0 is planned for February 1, 2027. What goes where is in [the checklist](docs/next-build.md).
+0.8 is safety, speed and the installer, 0.8.1 is everyday use, 0.9 is looks and comfort, and 0.9.1 is the release candidate, which only gets fixes. 1.0 is planned for February 1, 2027. What goes where is in [the checklist](docs/next-build.md).
 
 ## Then: ready for other people
 
