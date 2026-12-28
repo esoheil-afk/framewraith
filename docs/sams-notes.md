@@ -50,6 +50,10 @@ Found while testing 0.7.3:
 - Speed gets its own round in the next version or two
 - Idea: a percentage next to the bar on the logo screen, from 0 to 100
 - 0.7.4 stays the beta for a while, and he asks some people to try it
+- The welcome page was on the home page twice. It stays in one place, with the Hub
+- The VMware folder with two drives goes on the website, with simpler steps: unzip it, double-click the VMX file, and go on from there
+- Say clearly that VMware Workstation is free now. Many people used VirtualBox because VMware needed a license key
+- VirtualBox gets a mention as another choice, without a file and marked as not tested
 - After the final version: a step-down Framewraith that runs on older PCs, or another distro built from what's in this one
 - The website should say what happens with BitLocker off and on: off, Windows just starts. On, people save their key before they start and keep it handy
 - His pictures from today go on the website as steps: "Our audience are not so much computer savvy. They're the people that been using Windows for years"
