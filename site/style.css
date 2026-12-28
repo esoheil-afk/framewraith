@@ -118,6 +118,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}summary:h
 .apps tbody td:nth-child(2){color:var(--bone)}.doc .apps .ok{color:var(--beam)}.doc .apps .some{color:#f0b35a}.doc .apps .no{color:#ff8d6b}.apps strong{display:block}
 .files .spec{margin-top:18px}.files .spec dd{overflow-wrap:anywhere;font-size:.95rem}.files .spec dt{flex:none}
 nav a{white-space:nowrap}
+@media(max-width:1500px){nav a[href="/#inside"]{display:none}}
 @media(max-width:1280px){nav{gap:18px;font-size:.98rem}nav a[href="/#inside"]{display:none}}
 @media(max-width:1020px){nav a[href*="#"],nav a[href="/rescue"]{display:none}}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}nav a[href="/download"]:not(.x){display:block!important;color:var(--bone)}}
