@@ -46,6 +46,25 @@ An Nvidia PC and other people's PCs come after that.
 - [ ] A faster install, a Cancel button, and the right time left
 - [ ] Whatever the first real PC shows
 
+### Install times so far
+
+Each one is a single install in a virtual machine, with minutes and seconds for each part. 0.2 took about an hour and a half.
+
+| Part | 0.3, laptop | 0.4, laptop | 0.6, laptop | 0.7.4, AMD desktop |
+|---|---|---|---|---|
+| Preparing the disk | 0:12 | 0:10 | 0:11 | 0:08 |
+| Copying the system, 13 GB in 240,000 files | 3:25 | 3:16 | 3:11 | 3:31 |
+| Putting it together and setting up | 2:21 | 0:50 | 1:27 | 0:57 |
+| Apps (6.5 GB) and finishing | 1:32 | 1:34 | 2:02 | 1:05 |
+| **All of it** | **7:30** | **5:50** | **6:51** | **5:41** |
+
+What comes next, one change at a time:
+
+1. In 0.8, the apps are copied while the system is being set up. Built, and not measured in a real install yet. It could save up to a minute
+2. Find out what holds the copy back: reading the ISO, or writing many small files
+3. See what "Putting it together" does, and do some of it while the ISO is built
+4. Only if that isn't enough: write a ready-made disk image in place of files. Likely the fastest, but the ISO gets a lot bigger
+
 ## 0.8.1: everyday things
 
 - [ ] Copy and paste with VMware, both ways, for text, pictures and files
