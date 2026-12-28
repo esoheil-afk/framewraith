@@ -1827,7 +1827,7 @@ def hello_page(name, go, show, short=False):
     fourth = None
     for image, heading, text in (
             ("games", "Your games", "Steam is already here.\nMany Windows games run on Linux."),
-            ("check", "Yours alone", "No ads, no account needed,\nand no AI unless you add it."),
+            ("check", "Yours alone", "No ads, no online account,\nand no AI unless you add it."),
             ("history", "Easy to undo", "If an update causes trouble,\ngo back to the version before."),
             ("sliders", "Made to fit you", "Pick how it looks, which apps\nyou want, and how private it is.")):
         one = Gtk.Box(spacing=20)

@@ -104,6 +104,7 @@ The build itself:
 - [x] **uBlock Origin's own icon** on the Browsers page (Sam, December 27). It's free software, and NOTICE says whose it is
 - [x] **The ghost is gone** (Sam, December 27: "not sure where the ghost came back from"). It was still on KDE's own page behind "More details" on About this PC. Now it has our logo, our version in place of "45", no "NVIDIA Edition", and framewraith.com as the link
 - [x] YouTube, YouTube Music and Amazon Music on the Apps page line up with the others again (seen in Sam's picture)
+- [x] The welcome page says "no online account" in place of "no account needed" (Sam, December 27: "we still need a local account")
 
 ## Moved to a later version: permission for logos
 
