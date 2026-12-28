@@ -50,6 +50,7 @@ Found while testing 0.7.3:
 - Speed gets its own round in the next version or two
 - Idea: a percentage next to the bar on the logo screen, from 0 to 100
 - 0.7.4 stays the beta for a while, and he asks some people to try it
+- After the final version: a step-down Framewraith that runs on older PCs, or another distro built from what's in this one
 - The website should say what happens with BitLocker off and on: off, Windows just starts. On, people save their key before they start and keep it handy
 - His pictures from today go on the website as steps: "Our audience are not so much computer savvy. They're the people that been using Windows for years"
 - The Your PC page came without the color pictures from the design

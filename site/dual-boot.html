@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows and Framewraith on one PC, step by step</title>
+<meta name="description" content="Keep Windows and add Framewraith on a second drive. Every step with a picture, and how to switch between the two.">
+<meta property="og:title" content="Windows and Framewraith on one PC">
+<meta property="og:description" content="Keep Windows, add Framewraith on a second drive. Every step with a picture.">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silver car with green headlights, the Framewraith logo and framewraith.com">
+<meta property="og:url" content="https://framewraith.com/dual-boot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/dual-boot">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/#secure">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="https://github.com/esoheil-afk/framewraith">GitHub</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><div><h2>Pages</h2><ul><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot" aria-current="page">Next to Windows</a></li><li><a href="/download">Try the beta</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#look">The desktop</a></li><li><a href="/#everyday">Everyday use</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li><li><a href="/#why">Next to Windows 11</a></li><li><a href="/#light">Lighter on your PC</a></li><li><a href="/#linux">Why Linux</a></li><li><a href="/#secure">Security</a></li><li><a href="/#inside">What's inside</a></li><li><a href="/#bazzite">Built on Bazzite</a></li><li><a href="/#plan">The plan</a></li></ul></div></div></details>
+</header>
+
+<main id="main" class="doc" tabindex="-1">
+<section>
+  <h1>Keep Windows, add Framewraith</h1>
+  <p class="lead">You don't have to give up Windows to try this. Framewraith goes on a second drive, and you pick one of the two when your PC starts.</p>
+  <p><strong>This is still being tested.</strong> So far I've done it in a virtual machine, with Windows 11 on one drive and Framewraith on the other. I haven't done it on a real PC yet, so don't use it on one you need every day.</p>
+  <p>The pictures are from my own test, so the drive names and sizes will be different on yours.</p>
+</section>
+<section>
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>A second drive inside your PC</strong> that you can erase, 80 GB or bigger. Games need more.</li>
+    <li><strong>A USB stick</strong> of 16 GB or more. Everything on it gets erased.</li>
+    <li><strong>A keyboard with a cable</strong> or its own USB receiver. Bluetooth keyboards don't work yet while the PC is starting.</li>
+  </ul>
+</section>
+<section>
+  <h2>1. Get Windows ready</h2>
+  <ol>
+    <li><strong>Copy your files</strong> to a drive you can unplug.</li>
+    <li><strong>Check if Windows is locked with BitLocker.</strong> Many Windows 11 PCs are, and nobody told the owner. Open <strong>Settings</strong>, then <strong>Privacy &amp; security</strong>, and look for <strong>Device encryption</strong>. In File Explorer, a small lock on the C: drive means the same thing.
+      <ul>
+        <li><strong>It's off:</strong> you don't need a key. In my test, Windows started normally after Framewraith was installed.</li>
+        <li><strong>It's on, or you're not sure: save your recovery key before you do anything else.</strong> Sign in at <a href="https://aka.ms/myrecoverykey">aka.ms/myrecoverykey</a>, then write the key down or take a photo of it. Keep it where you can reach it without this PC. Windows may ask for it, and without it you can't get to your files.</li>
+      </ul>
+    </li>
+    <li><strong>Shut Windows down all the way.</strong> Click Start, then the power button. Hold the <strong>Shift</strong> key on your keyboard while you click <strong>Shut down</strong>. A normal shutdown leaves part of Windows asleep on the drive.</li>
+  </ol>
+</section>
+<section>
+  <h2>2. Put Framewraith on the USB stick</h2>
+  <ol>
+    <li><a href="/download">Download the Framewraith ISO</a>.</li>
+    <li>Download <a href="https://rufus.ie">Rufus</a>, a free program for Windows, and open it.</li>
+    <li>Under <strong>Device</strong>, pick your USB stick. Check the name and size, because Rufus erases it.</li>
+    <li>Click <strong>Select</strong> and choose the Framewraith ISO.</li>
+    <li>Click <strong>Start</strong>. If Rufus asks how to write it, pick <strong>DD Image mode</strong>. That makes an exact copy.</li>
+    <li>When it's done, close Rufus. If Windows then asks to format the stick, click <strong>Cancel</strong>.</li>
+  </ol>
+  <p>I haven't tried the stick myself yet, because my tests used the ISO directly in a virtual machine. If it doesn't start, try <a href="https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/">Fedora Media Writer</a>. That's the one Bazzite recommends, and Framewraith is built on Bazzite.</p>
+</section>
+<section>
+  <h2>3. Start your PC from the USB stick</h2>
+  <p>Plug in the stick and turn the PC on. Right away, keep tapping the key that opens its startup list. It's usually <strong>F12</strong>, <strong>F11</strong>, <strong>F8</strong> or <strong>Esc</strong>. Pick the USB stick with the arrow keys and press Enter.</p>
+  <p>Framewraith starts from the stick. Nothing on your PC has changed. You can look around first, or click <strong>Install</strong>.</p>
+  <img class="vm" src="/img/dual-opening.webp" width="480" height="431" alt="Welcome window that says: Opening the installer. This can take a minute. Your disk hasn't been touched." loading="lazy">
+</section>
+<section>
+  <h2>4. Pick the drive without Windows</h2>
+  <p>The installer shows your drives and which one has Windows. Click <strong>Choose a drive</strong> and pick <strong>the other one</strong>.</p>
+  <img class="vm" src="/img/dual-drive.webp" width="760" height="627" alt="Installer page: This PC has 2 drives. Choose the one for Framewraith. The first says Windows is on this drive, the second says Empty." loading="lazy">
+</section>
+<section>
+  <h2>5. Read this before you click</h2>
+  <p>The last page says what stays and what gets erased. <strong>Look for the line that says Windows stays as it is.</strong> If it isn't there, click Back and pick the other drive.</p>
+  <img class="vm" src="/img/dual-review.webp" width="760" height="298" alt="Review page: Windows on the 86 GB drive stays as it is, nothing on that drive changes. Everything on the 107 GB drive is erased." loading="lazy">
+  <p>When it's right, click <strong>Erase data and install</strong>. It took 7 minutes in my test.</p>
+  <img class="vm" src="/img/dual-installing.webp" width="760" height="627" alt="Installing Framewraith: about 7 minutes left, 29 percent, step 2 of 4" loading="lazy">
+</section>
+<section>
+  <h2>6. Restart, and look out for a blue screen</h2>
+  <img class="vm" src="/img/dual-done.webp" width="760" height="512" alt="Framewraith is installed. Done in 7 minutes, with a Restart now button and the steps for the blue screen." loading="lazy">
+  <p>Click <strong>Restart now</strong> and take the stick out. If Secure Boot is on, a blue screen comes up once. It isn't an error. <strong>Press any key within 10 seconds</strong>, then use the arrow keys and Enter:</p>
+  <ol>
+    <li>Pick <strong>Enroll MOK</strong>, then <strong>Continue</strong>, then <strong>Yes</strong>.</li>
+    <li>Type <code>universalblue</code> and press Enter. Nothing shows while you type. That's normal.</li>
+    <li>Pick <strong>Reboot</strong>.</li>
+  </ol>
+  <img class="vm" src="/img/blue-screen.webp" width="640" height="455" alt="Blue screen titled Perform MOK management, with four choices: Continue boot, Enroll MOK, Enroll key from disk, Enroll hash from disk" loading="lazy">
+  <p>Then sign in with the name and password you picked in the installer.</p>
+</section>
+<section>
+  <h2>7. Going back to Windows</h2>
+  <p>Open <strong>Framewraith Hub</strong>, then <strong>Your PC</strong>, and click <strong>Restart into Windows</strong>. The next time your PC starts, it's Framewraith again.</p>
+  <img class="vm" src="/img/dual-restart.webp" width="1200" height="767" alt="Your PC page: 4 cores and 12 GB memory, storage, updates, Windows on this PC with a Restart into Windows button, backup, hardware monitor and drive speed test" loading="lazy">
+  <p>You can also pick Windows in the menu that shows for a few seconds when your PC starts. It isn't in there the very first time, because Framewraith looks for Windows during that start. If your Windows drive is locked with BitLocker, the line there only tells you to use the button. Starting Windows from that menu would make it ask for your recovery key.</p>
+  <img class="vm" src="/img/startup-074.webp" width="1024" height="768" alt="Startup menu with the Framewraith logo and four lines: Framewraith, the version before, UEFI Firmware Settings, and Windows: start it from the Hub" loading="lazy">
+</section>
+<section>
+  <h2>If something looks wrong</h2>
+  <ul>
+    <li><strong>Windows asks for a recovery key:</strong> type in the one you saved in step 1. In my test it asked once and not again. From then on, use the Restart into Windows button.</li>
+    <li><strong>Your PC goes straight to Windows:</strong> open the startup list again, like in step 3, and pick Framewraith. A big Windows update can change the order.</li>
+    <li><strong>The installer comes up again:</strong> the USB stick is still in. Take it out and restart.</li>
+    <li><strong>The clock in Windows is wrong:</strong> open the date and time settings in Windows and click Sync now.</li>
+  </ul>
+</section>
+<section id="vmware">
+  <h2>Practice in VMware first</h2>
+  <p>You can do all of this in a window on Windows, where nothing can go wrong with your real PC. Set up a virtual machine with Windows 11, add a second hard disk of 80 GB or more, and add the Framewraith ISO as a second CD/DVD drive.</p>
+  <p>Don't use the green Power on button for the install, because that starts Windows. Right-click the virtual machine, then <strong>Power</strong>, then <strong>Power On to Firmware</strong>.</p>
+  <img class="vm" src="/img/dual-firmware.webp" width="480" height="446" alt="VMware menu with Power, then Power On to Firmware" loading="lazy">
+  <p>Pick the CD drive with Framewraith in it. In my test that was the one ending in (2.0).</p>
+  <img class="vm" src="/img/dual-boot-manager.webp" width="640" height="457" alt="VMware Boot Manager with the second CD drive selected" loading="lazy">
+</section>
+<section class="talk">
+  <h2>Stuck, or not sure?</h2>
+  <p>Ask before you erase anything. I'd rather answer ten questions than have you lose a photo.</p>
+  <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me on GitHub</a></p>
+  <p class="small">You need a free GitHub account. Everyone can read what you post, so leave out anything private.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own.</p></footer>
+<script src="/menu.js" defer></script>
+</body>
+</html>

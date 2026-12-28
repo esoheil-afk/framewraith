@@ -110,6 +110,19 @@ The build itself:
 - [x] **Right names in the startup menu.** In Sam's picture 0.7.4 was still called 0.7.2: the system only writes a new name when an update brings a new kernel ([someone else found the same](https://github.com/vincent-pochet/noctiri/pull/25)). Now it says "Framewraith" and "Framewraith, the version before", which is always right
 - [x] **A locked Windows has a line in the startup menu too** (Sam, December 27: "I also think windows is missing"): "Windows: start it from the Hub". It says why, and where the button is
 
+## Moved to December 28: 0.7.4 on the desktop
+
+Sam's plan (December 27): install it in VMware on his desktop, which has an AMD Ryzen 9 3900X. Every test so far ran on his Intel laptop. One test per message.
+
+- [ ] Install from the public ISO, downloaded from framewraith.com, checksum first. It's also the first try of the download page
+- [ ] After **Restart now** in the installer: the full screen that says Restarting. Nobody has clicked the real button since it was added
+- [ ] How long: the black screen, the install, and the first start, next to the laptop's times
+- [ ] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
+- [ ] The Hub, Updates, sound, copy and paste
+- [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
+
+VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
+
 ## Moved to a later version: permission for logos
 
 - [ ] Sam asks the streaming services if their icon can be on the button that installs their app (December 27). First look up where each one takes such requests, and write one short text he can send

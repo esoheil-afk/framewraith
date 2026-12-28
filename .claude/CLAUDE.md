@@ -30,7 +30,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Status, evening of 2026-12-24
 
-- **Work happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.5. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves the version.
+- **Work happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.7.4. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves the version.
 - A push to `next` builds the system image. Add `[iso]` to the head commit message to also build a test ISO and run the automatic install test (about 45 minutes in all). It is never published.
 - **0.5 is the public beta since the evening of 2026-12-24.** The owner approved it. What was left out is under 0.6 in ROADMAP.md. No person has tried the new parts of 0.5 yet; the owner tests it on December 25.
 - **0.6 is the small-fixes build (December 25), a test build until he approves it.** 0.7 gets the big ones, dual boot first, and is the one for his desktop. `docs/next-build.md` has both lists. He tests one thing at a time: give him one test per message.
@@ -53,15 +53,16 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 ## Next, from the evening of December 27
 
 - Sam tested 0.7.4 in his virtual machine, with four updates through the Updates page. Everything he found is fixed. `docs/test-log.md` has it all
-- **Publish 0.7.4 only after he writes a clear yes.** `main` is already merged into `next`, and the website, README, history and changelog on `next` are written for 0.7.4. Still to fill in with the final file: size, checksums, file names and the VMware folder in `site/download.html`
-- After that: check that framewraith.com and the download work, then tell Sam. An email to a YouTuber waits in his Gmail drafts, and he sends it himself. The Gmail connector turns every web address into a Google link
+- **0.7.4 is the public beta since the evening of December 27,** with Sam's clear yes. Next is his test on the desktop on December 28: the public ISO in VMware, steps in `docs/next-build.md`. One test per message
+- An email to a YouTuber waits in his Gmail drafts, and he sends it himself. The Gmail connector turns every web address into a Google link
+- `dl.framewraith.com` can't be reached from a session's shell. The checksum is in the log of "Publish single ISO"
 - Then 0.8: "Moved to 0.8" in `docs/next-build.md`. A startup menu change shows on the second start after an update, not the first
 
 ## Where things stand, late on 2026-12-25
 
 - **The owner approved the split for 0.7 and 0.8 on the evening of December 25.** `docs/next-build.md` on `next` has both lists. 0.8 needs its own yes before it starts
 - **0.7 failed the automatic test (Windows from the startup menu), 0.7.1 has the fix.** `docs/builds.md` says if its ISO passed. Next is the owner's test: Windows 11 and Framewraith on two disks in VMware, then his desktop. `docs/dual-boot.md` is the guide
-- 0.6 was tested in VMware on December 25 and isn't published. The public version is still 0.5
+- 0.6 was tested in VMware on December 25 and was never published
 - **Sam updates his virtual machine to new builds (since December 26).** From scratch only when the installer changed, before a version goes public, and before February 1. He uses the snapshot "Windows only" for that. Details in `docs/next-build.md`
 - **0.7.3 was built on the night of December 26 with Sam's yes.** `docs/builds.md` says if it passed. His encryption test on 0.7.2 passed first. His next steps: snapshot "Encryption on", update the virtual machine from 0.7.2, then install from the ISO in a clone of "Windows only". A push to `next` without `[skip ci]` reaches his virtual machine
 - To see the Hub without a PC: `python3.12` with GTK 4 and Adwaita under Xvfb, with `SWITCHKIT_SHARE`, `SWITCHKIT_TOOLS`, `SWITCHKIT_SETS` and `SWITCHKIT_UPDATES` pointing at the repo and at made-up answers

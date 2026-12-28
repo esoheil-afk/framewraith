@@ -6,9 +6,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
-![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
+![The Framewraith 0.7.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
 
-<sub>A real screenshot of version 0.4, running in VMware. The beta to download is 0.5.</sub>
+<sub>A real screenshot of version 0.7.4, running in VMware.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -62,7 +62,7 @@ $ how do I copy a file to another computer
 | Backup | Pika Backup, to a USB drive |
 | File transfer | `scp`, `ssh` and FileZilla |
 
-The bigger apps aren't preinstalled. The welcome page installs the ones you pick, which keeps the system small.
+The bigger apps aren't preinstalled. Framewraith Hub installs the ones you pick, which keeps the system small.
 
 ### Familiar jobs, free tools
 
@@ -91,11 +91,11 @@ ujust install-claude
 ujust install-chatgpt
 ```
 
-Both are on the welcome page too, switched off until you pick them. Firefox's own AI features are turned off from the start.
+Both are in Framewraith Hub too, switched off until you pick them. Firefox's own AI features are turned off from the start.
 
 ## Privacy mode
 
-Turn it on from the welcome page or with `ujust privacy on`. It:
+Turn it on in Framewraith Hub or with `ujust privacy on`. It:
 
 - encrypts the lookups that show which sites you visit, using Quad9, which also blocks known malware sites
 - uses a different made-up hardware address on each Wi-Fi network
@@ -109,9 +109,9 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 |---|---|---|
 | ![Windows 11 style](docs/screenshots/windows.jpg) | ![Windows 10 style](docs/screenshots/classic.jpg) | ![Mac style](docs/screenshots/mac.jpg) |
 
-These were taken in a test setup, not on an installed system.
+Sam took these on December 27, 2026, on an installed system in VMware.
 
-**New in the 0.5 beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
+**New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
 
 ## Status
 

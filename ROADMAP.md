@@ -306,6 +306,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 - [ ] More of the small Windows tools people miss, rebuilt as native apps
 - [ ] **A manager for Linux PCs, as its own project:** the parts people use in Active Directory (accounts, groups, group policy, one web page to run it) for any Linux distribution, installed as a normal package. Built on what exists, such as Samba and FreeIPA, instead of a new login protocol
 - [ ] **Join a Windows domain** and follow its group policies, using Samba and SSSD
+- [ ] **A light edition for older PCs** (Sam's idea, not decided): the web, email, video and documents, not games. Check first: starting without UEFI, memory use, and older graphics cards
 - [ ] **A small-office server edition** that hosts the domain itself, using Samba
 
 ## Ideas we learned from
