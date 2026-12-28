@@ -536,6 +536,7 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
+- [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
 - [ ] Text from Framewraith to Windows
 - [ ] A picture, both ways
 - [ ] A file and a folder, both ways. A file from Windows already works in 0.5, so this can't get worse
