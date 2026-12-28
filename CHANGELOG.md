@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.4 (beta)
+
+Everything since 0.5. The test builds 0.6 to 0.7.3 were never published. See [every build](docs/builds.md).
+
+- Windows and Framewraith on one PC, each on its own drive: the installer says which drive has Windows, Windows is in the startup menu, and one button restarts into it. It also works when Windows is locked with BitLocker. Only tested in a virtual machine so far
+- Framewraith Hub: the Welcome window has a new name and a new look, with a search and a welcome page when you sign in
+- Updates shows what's new and how much it downloads before you start, and never restarts by itself. You can pause it for a week and look at the history
+- About this PC: your processor and its speed, graphics, memory, storage and version, on one page
+- A startup menu with our logo, also with Secure Boot on
+- Installing works with Secure Boot on
+- A much shorter black screen at startup in virtual machines with a TPM
+- "Restarting" on the whole screen after an install, where there was an empty desktop for half a minute
+- The installer's window can be moved and minimized, and leaves room for the side panel
+- Network and Recycle Bin on the desktop, a terminal that's called Terminal, and our own icon for the app store
+- Firewall as a switch, with its own icon near the clock when it's open
+
 ## 0.5 (beta)
 
 - Firewall closed to other PCs on your network. Fedora's desktop setting leaves most ports open. One button opens it when you host a game at home

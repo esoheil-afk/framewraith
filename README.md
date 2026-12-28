@@ -8,7 +8,7 @@
 
 ![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
 
-<sub>A real screenshot of version 0.4, running in VMware. The beta to download is 0.5.</sub>
+<sub>A real screenshot of version 0.4, running in VMware. The beta to download is 0.7.4.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -111,7 +111,7 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 These were taken in a test setup, not on an installed system.
 
-**New in the 0.5 beta:** the desktop at the top of this page, with its live info panel, a much faster install and one window that sets up your browsers and apps.
+**New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
 
 ## Status
 
