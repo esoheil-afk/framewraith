@@ -6,7 +6,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
-![The Framewraith 0.7.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
+![The Framewraith 0.7.4 desktop, with a silver car under the Framewraith name and the live info panel](site/img/windows-074.webp)
 
 <sub>A real screenshot of version 0.7.4, running in VMware.</sub>
 
@@ -105,11 +105,39 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 
 ## Screenshots
 
-| Windows 11 style | Windows 10 style | Mac style |
-|---|---|---|
-| ![Windows 11 style](docs/screenshots/windows.jpg) | ![Windows 10 style](docs/screenshots/classic.jpg) | ![Mac style](docs/screenshots/mac.jpg) |
+### The desktop
 
-Sam took these on December 27, 2026, on an installed system in VMware.
+| Windows 11 style | Windows 10 style |
+|---|---|
+| ![Windows 11 style](site/img/windows-074.webp) | ![Windows 10 style](site/img/classic-074.webp) |
+
+| Mac style | World map wallpaper |
+|---|---|
+| ![Mac style](site/img/mac-074.webp) | ![World map wallpaper](site/img/map-074.webp) |
+
+### Framewraith Hub
+
+| Welcome | Updates |
+|---|---|
+| ![Welcome](site/img/hub074-welcome.webp) | ![Updates](site/img/hub074-updates.webp) |
+
+| Apps | Privacy & Security |
+|---|---|
+| ![Apps](site/img/hub074-apps.webp) | ![Privacy & Security](site/img/hub074-privacy.webp) |
+
+| About this PC | Your PC |
+|---|---|
+| ![About this PC](site/img/hub074-about.webp) | ![Your PC](site/img/hub074-pc.webp) |
+
+| Streaming | Repair |
+|---|---|
+| ![Streaming](site/img/hub074-streaming.webp) | ![Repair](site/img/hub074-repair.webp) |
+
+### The startup menu
+
+<img src="site/img/startup-074.webp" alt="Startup menu with the Framewraith logo, the version before, and Windows" width="520">
+
+Sam took these on December 27, 2026, on an installed system in VMware. They're the same pictures as on [framewraith.com](https://framewraith.com).
 
 **New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
 
