@@ -591,7 +591,7 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | Startup menu of the ISO | **Works,** with the logo |
 | Start from the ISO to the welcome window | **Works.** Under 3 minutes, going by the times of his messages. Sam says it's a lot faster than on his laptop |
 | Processor's name on the panel | **Right:** AMD Ryzen 9 3900X |
-| Install, 80 GB virtual drive, 4 cores, 12 GB, 3D graphics off | **Works, "Done in 6 minutes".** Preparing 0:08, copying 3:31 (13.0 GB at 62 MB a second), startup and account 0:57, and then the apps. By the clocks in his pictures it was under 5 minutes 50 seconds. The laptop took 7 minutes |
+| Install, 80 GB virtual drive, 4 cores, 12 GB, 3D graphics off | **Works, "Done in 6 minutes".** Preparing 0:08, copying 3:31 (13.0 GB at 62 MB a second), startup and account 0:57, the apps 1:05. That adds up to 5 minutes 41 seconds. The laptop took 7 minutes |
 | Time left | **Too high.** It said 7 more minutes after a minute and a half, and it took a little over 4 |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
