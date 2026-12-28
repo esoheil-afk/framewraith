@@ -373,6 +373,7 @@ The build itself:
 
 First: the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware. The rest of this list comes with them or after them, and gets its own split before 0.8 starts.
 
+- [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
 - [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo
   - Chrome does this on Linux too, and Google calls it a web app. To test on our system: Chrome from Flathub keeps the app grouped under Chrome's own icon ([report](https://github.com/flathub/com.google.Chrome/issues/435)), and some people say that Brave's web apps don't show up in the menu on Linux ([report](https://community.brave.app/t/brave-pwas-on-linux-do-not-appear-in-application-menu-and-require-manual-launch-via-brave-apps/647785))
   - A website can't be installed that way by our button alone: the browser asks the person. Try making the window and the icon ourselves

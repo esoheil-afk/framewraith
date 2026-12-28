@@ -44,6 +44,8 @@ Found while testing 0.7.3:
 - The processor's speed belongs on About this PC
 - Konsole should be called Terminal, "this way people know what that is"
 - Another icon for Bazaar, and uBlock Origin's own icon on the Browsers page
+- He likes that Updates shows what's new before you click, because Windows doesn't always tell you
+- For the next build: show how long an update took when it's done
 - Speed gets its own round in the next version or two
 - Idea: a percentage next to the bar on the logo screen, from 0 to 100
 - 0.7.4 stays the beta for a while, and he asks some people to try it
