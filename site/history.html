@@ -33,7 +33,7 @@
 <main id="main" class="doc" tabindex="-1">
 <section>
   <h1>How it got here</h1>
-  <p class="lead">Every version, what went wrong, and what changed because of it.</p>
+  <p class="lead">What got better in every version, what went wrong, and what I did about it.</p>
   <p>Every build gets its own number, even the ones that never go out. The file name tells you which one you have: <code>framewraith-0.7.4-12272026.iso</code> is version 0.7.4, built on 12/27/2026.</p>
 </section>
 <section id="testing">
@@ -55,22 +55,40 @@
   <h2>0.7.4, built 12/27/2026, the current beta</h2>
   <p><a href="/download">The one you get today</a>. It lets you <a href="/dual-boot">keep Windows on its own drive</a>, and it looks a lot more like something you know.</p>
   <ul>
+    <li><strong>What got better:</strong> an About this PC page like the one in Windows, pause and history on the Updates page, a startup menu with the logo, and a Restarting screen after the install.</li>
     <li><strong>What worked:</strong> I updated to it from 0.7.3 on the new Updates page, twice. The welcome page, About this PC, the new desktop icons and the Hub all came up in my virtual machine. On my AMD desktop, also in a virtual machine, it installed in under 6 minutes.</li>
     <li><strong>What didn't, and got fixed the same evening:</strong> the Hub sat behind the taskbar on a small screen and couldn't get narrower, and our old ghost logo was still on one page.</li>
     <li><strong>Not tested yet:</strong> a real PC, a real graphics card and real games.</li>
   </ul>
 </section>
 <section>
-  <h2>0.6 to 0.7.3, built 12/25 and 12/26/2026, test only</h2>
+  <h2>0.7.3, built 12/26/2026, test only</h2>
   <ul>
-    <li><strong>What worked:</strong> Windows 11 and Framewraith on two drives, going back to Windows with BitLocker on, and installing with Secure Boot on in 7 minutes.</li>
-    <li><strong>What didn't:</strong> starting took more than 3 minutes in a virtual machine with a security chip, and the screen stayed empty for half a minute after an install. Both are fixed.</li>
+    <li><strong>What got better:</strong> Framewraith Hub in its new look, with a hello page when you first sign in and a search on every page. Updates show the version, the size and what's new before anything starts. The installer's window can be moved out of the way.</li>
+    <li><strong>What worked:</strong> going back to Windows with BitLocker on, and installing with Secure Boot on in 7 minutes.</li>
+    <li><strong>What didn't:</strong> the screen stayed empty for half a minute after an install. Fixed in 0.7.4.</li>
+  </ul>
+</section>
+<section>
+  <h2>0.7 to 0.7.2, built 12/25 and 12/26/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> Windows and Framewraith on one PC, each on its own drive. The installer says which drive has Windows, and one click restarts into it. The firewall got an on and off switch, and messages tell you when a setting changed.</li>
+    <li><strong>What worked:</strong> Windows 11 and Framewraith on two drives.</li>
+    <li><strong>What didn't:</strong> 0.7 couldn't start Windows from the startup menu, so nobody got it. 0.7.1 took more than 3 minutes to start in a virtual machine with a security chip. 0.7.2 fixed that.</li>
+  </ul>
+</section>
+<section>
+  <h2>0.6, built 12/25/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> one calm logo while it starts, a firewall that works like the one in Windows, a window that shows how protected you are, uninstalling apps from their card, and the apps' real icons.</li>
+    <li><strong>What worked:</strong> installed in 4 minutes 12 seconds in the automatic test.</li>
   </ul>
 </section>
 <section>
   <h2>0.5, built 12/24/2026</h2>
   <p>The beta before this one. It fixed what I ran into while testing 0.4.</p>
   <ul>
+    <li><strong>What got better:</strong> password managers and drive health on the Apps page, heat in the side panel, and more icons on the desktop.</li>
     <li><strong>Harder to get into:</strong> other PCs on your network are kept out unless you open the firewall.</li>
     <li><strong>Easier to undo:</strong> one Updates page, and going back to the version before now stays that way.</li>
     <li><strong>Less black text windows:</strong> apps install with a progress bar.</li>
@@ -80,39 +98,43 @@
 <section>
   <h2>0.4, built 12/24/2026, test only</h2>
   <ul>
-    <li><strong>What worked:</strong> installed in under 6 minutes on my laptop, with the clock right all the way. New welcome window, wallpapers for gaming and work, Lockdown, file backup, and updating from 0.3 and going back.</li>
+    <li><strong>What got better:</strong> a new welcome window, wallpapers for gaming and work, Lockdown, file backup, help you can search, and one click for apps like Discord and Zoom.</li>
+    <li><strong>What worked:</strong> installed in under 6 minutes on my laptop, with the clock right all the way. Updating from 0.3 and going back worked too.</li>
     <li><strong>What didn't:</strong> an updated PC lost its wallpaper and an icon, the privacy shield was blank, and copying a file from Windows didn't work.</li>
   </ul>
 </section>
 <section>
   <h2>0.3, built 12/24/2026, test only</h2>
   <ul>
-    <li><strong>What worked:</strong> a progress bar with the time left, and an install of about 7 minutes. After the first start, it's up in 27 seconds.</li>
+    <li><strong>What got better:</strong> the installer shows a progress bar, the time left and each step.</li>
+    <li><strong>What worked:</strong> an install of about 7 minutes. After the first start, it's up in 27 seconds.</li>
     <li><strong>What didn't:</strong> the clock was wrong once the installer opened, and some app icons opened as text. So it never went out.</li>
   </ul>
 </section>
 <section>
   <h2>0.2.2, built 12/23/2026, test only</h2>
   <ul>
+    <li><strong>What got better:</strong> its own welcome window, login screen and live side panel.</li>
     <li><strong>What worked:</strong> the first one with the fast install that I tried myself. About 12 minutes, down from an hour and a half.</li>
     <li><strong>What didn't:</strong> the clock jumped 5 hours during the install, and a black screen gave no sign of life.</li>
   </ul>
 </section>
 <section>
   <h2>0.2.1, built 12/23/2026, test only</h2>
-  <p>The first try at a new way to install. It copies a ready system to your disk instead of putting it together piece by piece. It passed an automatic test, and I moved on to the next one.</p>
+  <p><strong>What got better:</strong> a new way to install. It copies a ready system to your disk instead of putting it together piece by piece. It passed an automatic test, and I moved on to the next one.</p>
 </section>
 <section>
   <h2>0.2, built 12/23/2026, the first beta</h2>
   <p>The first one anyone could download. 0.5 replaced it.</p>
   <ul>
+    <li><strong>What got better:</strong> the name Framewraith, one download for AMD, Intel and Nvidia, privacy tools, and the <code>how</code> command.</li>
     <li><strong>What worked:</strong> it starts, installs, and all three desktop styles work.</li>
     <li><strong>What didn't:</strong> the install took about an hour and a half and looked stuck. It restarted by itself once, and some windows still said Bazzite.</li>
   </ul>
 </section>
 <section>
   <h2>0.1, built 12/22/2026, never out</h2>
-  <p>The first draft. It proved the idea could be built. I never put it out.</p>
+  <p>The first draft. It proved the idea could be built: three desktop styles, help with Windows programs, and an installer you can try first. I never put it out.</p>
 </section>
 <section>
   <h2>Want the details?</h2>
