@@ -302,6 +302,8 @@ One switch on the welcome page, off by default, for people who know Linux.
 
 ## 1.0 and later
 
+- [ ] **Make it yours, a build of its own** (Sam's idea, December 28): theme packs, icons, smaller icons, side panels you can change, a gamer tag, and icons in groups on the desktop. The list is in `docs/next-build.md`
+
 - [ ] **Hardware monitor with an HWiNFO-style layout**, written from scratch on top of Linux's own sensor drivers. Every sensor in one list, with minimum, maximum and logging.
 - [ ] More of the small Windows tools people miss, rebuilt as native apps
 - [ ] **A manager for Linux PCs, as its own project:** the parts people use in Active Directory (accounts, groups, group policy, one web page to run it) for any Linux distribution, installed as a normal package. Built on what exists, such as Samba and FreeIPA, instead of a new login protocol

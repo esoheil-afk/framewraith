@@ -134,6 +134,32 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [ ] Install on the second drive, and Windows still starts
 - [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
 
+## Moved to a build of its own, after 1.0: make it yours
+
+Sam's plan (December 28): people should be able to change everything about how it looks. What comes out of the box stays as it is. Nothing here is built, so the website only says it once it works. It needs his yes before it starts, because it's a big addition after 1.0.
+
+**Themes and icons**
+
+- [ ] Theme packs on the Appearance page of the Hub: wallpaper, colors, icons and pointer, with a preview and one click back to Framewraith's own look
+- [ ] More from KDE's store. **Limit:** global themes and widgets from there can run code, and one deleted a user's files in 2024 ([KDE's warning](https://discuss.kde.org/t/warning-global-themes-and-widgets-created-by-3rd-party-developers-for-plasma-can-and-will-run-arbitrary-code-you-are-encouraged-to-exercise-extreme-caution-when-using-these-products/12714)). So our Hub offers packs we've checked, not the whole store
+- [ ] Smaller desktop icons, as a setting in the Hub. KDE can already do it, but it's hard to find
+- [ ] Show people how to pin apps to the taskbar and the start menu. KDE can already do both: check that it works well in all three layouts
+
+**The side panel**
+
+- [ ] More designs to pick from, in the spirit of other Linux desktops with a live panel, like Kodachi. Our own designs. The one with round gauges is on the 0.8 list
+- [ ] Turn each part on or off, and move it: network, VPN, heat, addresses (the addresses have a switch since 0.7)
+- [ ] Hide the name Framewraith on the panel
+- [ ] A line for your own text or gamer tag, with a glow or a small animation. Measure what an animation costs in a game first
+
+**Icons in groups on the desktop, like Stardock Fences on Windows** (Sam uses it)
+
+- [ ] Compare: KDE's own Folder View widget, [paddocks](https://github.com/SonicP3L1C4N/paddocks), Cubbies and Tokri. None of them is tested yet
+
+**The website**
+
+- [ ] A section that says you can make it look the way you like, with pictures of different looks. Only after the parts above work
+
 ## Moved to a later version: permission for logos
 
 - [ ] Sam asks the streaming services if their icon can be on the button that installs their app (December 27). First look up where each one takes such requests, and write one short text he can send
@@ -401,6 +427,8 @@ The build itself:
 
 First: the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware. The rest of this list comes with them or after them, and gets its own split before 0.8 starts.
 
+- [ ] **Antivirus on the side panel, under Protection** (Sam, December 28): "Not installed", "Ready", or a warning when its virus list is too old. Our scanner (ClamTk) only works when someone starts it, so "running" wouldn't be true. Show the date of the last scan too, if ClamTk keeps one. First check: where its Flatpak keeps the virus list, how it updates, and after how many days it counts as old
+- [ ] **A second shield by the clock for antivirus** (Sam, December 28), like Windows Security: only when it's installed, green when the virus list is fresh, yellow with a message when it's old. It has to look different from privacy mode's shield. A click opens the scanner's card
 - [ ] The installer's time left is too high on a fast PC: 7 minutes shown, a little over 4 needed (Sam's desktop, December 28)
 - [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
 - [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo

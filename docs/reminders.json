@@ -1,5 +1,5 @@
 [
- {"date": "2026-12-26", "text": "Rename the Cloudflare worker from `paddock-os` to `framewraith`, together. It runs the live website."},
+ {"date": "2026-12-28", "text": "Rename the Cloudflare worker from `paddock-os` to `framewraith`, together. It runs the live website."},
  {"date": "2026-12-28", "text": "Sam installs 0.7.4 from the public ISO in VMware on his desktop (AMD Ryzen 9 3900X). The steps are in docs/next-build.md under \"0.7.4 on the desktop\"."},
  {"date": "2026-12-29", "text": "The first automatic weekly build runs this morning. Check that it passed, and that a PC with 0.5 gets the update."},
  {"date": "2027-01-18", "text": "Two weeks until the final version. Start the full review from the roadmap: every page, every button, the website and the README."},

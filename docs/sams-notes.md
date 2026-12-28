@@ -7,6 +7,11 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 ## December 28
 
 - First 0.7.4 in VMware on his AMD desktop. Then he backs the desktop up and installs Framewraith on its second drive, on the real hardware
+- For the next build: antivirus under Protection on the side panel, with a warning when it isn't up to date, and a shield for it by the clock, like Windows has
+- A build of its own later, to make the whole system customizable: themes, icons, wallpapers, icon size, pinning apps
+- The car on the wallpaper is only for out of the box. He doesn't want it to always be that
+- Different side panels to pick from. People can add and remove parts, hide the name, and show their gamer tag, even with a glow
+- Icons in groups on the desktop, like Stardock Fences, which he uses on Windows 11
 
 ## December 27, 2026
 
