@@ -38,6 +38,8 @@ Found while testing 0.7.3:
 - After Restart now in the installer, nothing happens on the screen for about half a minute
 - The blue Secure Boot screen came up, he enrolled it, and the desktop started. Windows isn't in the startup menu on that first start
 - Rufus for the USB stick on the website
+- The welcome page comes up when you sign in to Framewraith, not only the first time
+- The Hub sat too low after signing in, in a small window
 - Speed gets its own round in the next version or two
 - Idea: a percentage next to the bar on the logo screen, from 0 to 100
 - 0.7.4 stays the beta for a while, and he asks some people to try it

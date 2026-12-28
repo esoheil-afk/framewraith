@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Hub: every setting and tool of this system in one window. Its text and buttons
-live in welcome/pages.json. The first start opens on a page that says hello.
+live in welcome/pages.json. Signing in opens a page that says hello.
 
   switchkit-welcome           open it
   switchkit-welcome --login   open it, unless the person turned that off
@@ -25,7 +25,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
 TOOLS = Path(os.environ.get("SWITCHKIT_TOOLS", "/usr/share/yafti/yafti.yml"))
@@ -1743,14 +1743,15 @@ def find(entries, typed):
     return out[:30]
 
 
-def hello_page(name, go):
-    """What someone sees once, right after the first sign-in. Design: docs/design/hub-welcome."""
+def hello_page(name, go, show, short=False):
+    """What someone sees after signing in, until they turn that off. "show" is the switch
+    in the menu on the left. Design: docs/design/hub-welcome."""
     whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     whole.add_css_class("hello")
     picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome/header.jpg"))
     picture.set_content_fit(Gtk.ContentFit.COVER)
     picture.set_can_shrink(True)
-    banner = Gtk.Overlay(child=Gtk.Box(height_request=200))
+    banner = Gtk.Overlay(child=Gtk.Box(height_request=150 if short else 200))
     banner.add_overlay(picture)
     title = Gtk.Box(spacing=20, valign=Gtk.Align.CENTER, margin_start=64, margin_end=64)
     logo = Gtk.Image.new_from_file(str(SHARE / "art/logo-mark.svg"))
@@ -1765,7 +1766,7 @@ def hello_page(name, go):
     title.append(words)
     banner.add_overlay(Adw.Clamp(child=title, maximum_size=1264, tightening_threshold=1264))
 
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=64, margin_end=64, margin_top=24, margin_bottom=20)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=64, margin_end=64, margin_top=14 if short else 24, margin_bottom=16 if short else 20)
     row = Columns(2)
     row.set_column_spacing(16)
     row.set_row_spacing(16)
@@ -1798,15 +1799,19 @@ def hello_page(name, go):
         fourth[2].set_label("Keep Windows on its drive\nand pick at startup." if state.startswith("menu") else
                             "It's still on this PC.\nOpen Your PC here to go there.")
     ask(["/usr/libexec/switchkit/windows", "status"], windows)
-    begin = line_button("Set up this PC", "next-dark", lambda: go(True), after=True)
+    begin = line_button(f"Open {name} Hub" if GREETED.exists() else "Set up this PC", "next-dark", lambda: go(True), after=True)
     begin.add_css_class("next")
     begin.add_css_class("begin")
     begin.get_child().set_halign(Gtk.Align.CENTER)
-    begin.set_margin_top(32)
-    skip = plain_button("Skip for now", lambda: go(False), "quiet")
+    begin.set_margin_top(20 if short else 32)
+    skip = plain_button("Close" if GREETED.exists() else "Skip for now", lambda: go(False), "quiet")
     skip.set_margin_top(6)
-    end = label(f"You can open {name} Hub again from the start menu.", "small")
-    end.set_margin_top(26)
+    end = Gtk.Box(spacing=12, margin_top=12 if short else 22)
+    end.append(label("Show this when I sign in", "small"))
+    again = Gtk.Switch(valign=Gtk.Align.CENTER)
+    again.update_property([Gtk.AccessibleProperty.LABEL], ["Show this when I sign in"])
+    show.bind_property("active", again, "active", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL)
+    end.append(again)
     for one in (begin, skip, end):
         one.set_halign(Gtk.Align.CENTER)
         box.append(one)
@@ -1896,7 +1901,7 @@ class Welcome(Adw.Application):
         page = words[words.index("--page") + 1] if "--page" in words[:-1] else os.environ.get("SWITCHKIT_PAGE")
         if page in self.names or page == HISTORY:
             self.go(page)
-        elif "--hello" in words or not GREETED.exists():
+        elif "--hello" in words or "--login" in words or not GREETED.exists():
             self.outside.set_visible_child_name("hello")
         return 0
 
@@ -2140,7 +2145,7 @@ class Welcome(Adw.Application):
             outside.set_visible_child_name("hub")
             if not onward_too:
                 window.close()
-        outside.add_named(hello_page(name, greeted), "hello")
+        outside.add_named(hello_page(name, greeted, show, height < 754), "hello")
         # Nothing to go back to before someone has started.
         outside.connect("notify::visible-child-name", lambda *_: [
             back.set_visible(outside.get_visible_child_name() == "hub")])

@@ -639,7 +639,7 @@ class WelcomeWindow(unittest.TestCase):
     def fake():
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
-        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None,
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None, GObject=None,
                                                 Gtk=types.SimpleNamespace(Grid=object))
         return fake
 
