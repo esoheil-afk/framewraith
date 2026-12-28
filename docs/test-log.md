@@ -600,7 +600,8 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | About this PC | **Right.** AMD Ryzen 9 3900X, 4 cores, 3.80 GHz (the processor's base speed), 12 GB, 83 GB of storage with 13 GB used |
 | Updates, on the public version | **Works.** "You're up to date", with nothing to go back to yet, which is right for a new install |
 | Copy text and a PDF file from Windows | **Works,** better than on the laptop, Sam says. But the text still gets a stray character at the end, like on 0.5. The PDF came over as a real PDF |
-| Copy a file from Framewraith to Windows | **Doesn't work.** Paste is greyed out in Windows. Our clipboard helper only hands over text. Text in this direction isn't tested on this PC yet |
+| Copy a file from Framewraith to Windows | **Doesn't work.** Paste is greyed out in Windows. Our clipboard helper only hands over text |
+| Copy text from Framewraith to Windows | **Works,** from Kate to Notepad++. The stray character didn't come along |
 | YouTube in Firefox | **Works,** picture and sound, with 3D graphics off |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27

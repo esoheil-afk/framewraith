@@ -120,7 +120,7 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 - [x] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
 - [x] The Hub and Updates
 - [x] Sound, and copying text and files from Windows
-- [ ] Copying text from Framewraith to Windows: ask Sam
+- [x] Copying text from Framewraith to Windows
 - [ ] The first weekly update (December 29) reaches this virtual machine. It's the first one on the public version, so keep it
 - [x] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed

@@ -12,6 +12,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The car on the wallpaper is only for out of the box. He doesn't want it to always be that
 - Different side panels to pick from. People can add and remove parts, hide the name, and show their gamer tag, even with a glow
 - Icons in groups on the desktop, like Stardock Fences, which he uses on Windows 11
+- The website needs a way back to the home page that people can see
 
 ## December 27, 2026
 
