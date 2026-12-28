@@ -604,6 +604,20 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | Copy text from Framewraith to Windows | **Works,** from Kate to Notepad++. The stray character didn't come along |
 | YouTube in Firefox | **Works,** picture and sound, with 3D graphics off |
 
+### Next to Windows 11, with BitLocker on before the install
+
+The two-drive folder from the website. Windows is on an 86 GB drive, Framewraith goes on the 107 GB one.
+
+| Check | Result |
+|---|---|
+| The installer finds Windows | **Works** (13:18). "Windows is on this drive" under the right one |
+| What gets erased | **Clear** (13:19). "Windows on the 86 GB drive stays as it is" and "Everything on the 107 GB drive is erased" |
+| Install | **Works,** without any problem, Sam says |
+| Your PC, first time after the install | **Works** (13:30). "Found, and its drive is locked with BitLocker", with the Restart into Windows button |
+| Our own drive in Files | **Wrong name** (13:34): "framewraith" in place of "This PC (Framewraith)". Its Properties are those of the system folder `/etc`, and its right-click menu offers Unmount |
+| Right click on This PC on the desktop | "Open with Kate" comes first, and Properties shows a 243-byte file (13:44). About this PC is there too |
+| Restart into Windows | Next |
+
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
 `framewraith-0.7.4-12272026.iso`, 8,367,216,640 bytes, built from `54667e9`. No person has installed this file yet.

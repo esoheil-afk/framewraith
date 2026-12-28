@@ -21,6 +21,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The website shows how many builds and how much testing it took, so people can see it isn't something random
 - For February 1: say plainly that few people have tested it, and suggest a virtual machine or an older PC before the main one
 - The next test with Windows has BitLocker on before Framewraith is installed, because many PCs with Windows 11 Pro come that way
+- Properties and the right-click menus should look more like Windows. For 0.9, after a new design
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
 
 ## December 27, 2026

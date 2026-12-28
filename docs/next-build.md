@@ -129,8 +129,8 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 
 **Windows and Framewraith on two drives, on the desktop in VMware (Sam's idea, December 28).** So far BitLocker was only turned on after Framewraith was installed. Many PCs have it on before:
 
-- [ ] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
-- [ ] Install Framewraith on the second drive, with the steps on the website
+- [x] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
+- [x] Install Framewraith on the second drive, with the steps on the website
 - [ ] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
 - [ ] BitLocker is still on in Windows afterwards
 - [ ] The result goes on the website, as "tested in a virtual machine". A real PC comes after
@@ -503,6 +503,12 @@ Drives, the way Windows people expect them:
 - [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
 - [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
 
+From Sam's two-drive test on December 28:
+
+- [ ] Our own drive is called "framewraith" in Files on a new install, not "This PC (Framewraith)". Find out if the name only comes with the second start
+- [ ] No Unmount on our own drive
+- [ ] No "Open with Kate" on the desktop's own icons
+
 Apps and protection:
 
 - [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
@@ -527,6 +533,9 @@ Apps and protection:
 - [ ] **Theme cards in Settings, Quick Settings:** they show KDE's own Breeze, Breeze Dark and Automatic, with KDE's pictures. Not tested: does clicking one lose Framewraith's green, wallpaper or taskbar? If it does, add our own dark and light themes there
 - [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
 - [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
+
+- [ ] **Properties that look like Windows** (Sam, December 28). Our own window for drives, with used and free space as a ring, a name you can change, and nothing about system folders. Properties on This PC opens About this PC. For files and folders it stays KDE's window: its General page is built into KDE, but the extra tabs (xattrs, checksums) come as separate parts, so look if they can go. The new design comes first
+- [ ] Shorter right-click menus for desktop icons and drives, in Windows' words, as far as KDE allows it without patching
 
 Larger pieces. The first ones to wait if time runs out:
 
