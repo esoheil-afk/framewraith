@@ -679,3 +679,7 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] The loading screen went away much quicker than in VMware (not timed)
 - [x] The desktop comes up, much quicker than in VMware (not timed)
 - [ ] A warning says another Linux is on the first drive. There is none: it's HackBGRT, a program for the Windows boot logo. On the 0.8 list
+- [x] The panel knows the processor and the Radeon RX 400/500 card, shows the heat of both, and all of the 64 GB of memory
+- [x] Wi-Fi works without adding a driver: it lists the networks around it
+- [x] Both monitors show a picture
+- [x] The installer opens
