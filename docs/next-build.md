@@ -140,7 +140,7 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [x] Which disk is V: on, and is anything else on it? Alone on its own NVMe drive, and Windows doesn't start from it (December 28). Windows' drive is the same model and size, so the installer's line "Windows is on this drive" decides
 - [ ] A backup of the desktop, on a drive that isn't the second one
 - [ ] BitLocker: off, or the recovery key saved
-- [ ] The USB stick, made with Rufus. Nobody has tried that yet
+- [ ] The USB stick, made with Rufus 4.6. Written in DD Image mode in 5 minutes 15 on December 28. Still to see: does his PC start from it? Then [his three pictures](screenshots/rufus) go in the dual boot guide on the website. The middle one matters most, because Rufus recommends the other choice
 - [ ] Install on the second drive, and Windows still starts
 - [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
 

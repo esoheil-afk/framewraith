@@ -24,6 +24,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Properties and the right-click menus should look more like Windows. For 0.9. The new design has a This PC page, drive properties and short menus
 - Framewraith goes on the drive he calls V: on his desktop. He moves his files off it first
 - The roadmap on GitHub should be up to date
+- His pictures of Rufus go on the website, also the question about DD Image mode
 - A copy app like TeraCopy, as something people can install. For 0.9
 - 0.8 can be built now, but no ISO yet. First he installs 0.7.4 on his real desktop, then 0.8 gets finished, and he updates the desktop to it
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
