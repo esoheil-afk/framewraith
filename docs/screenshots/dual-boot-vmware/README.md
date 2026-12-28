@@ -30,6 +30,7 @@ From Sam's test of 0.7.1 on December 26, cut to the window itself. They go on th
 | `24-installing.png` | 29 percent, about 7 minutes left |
 | `25-installed-and-the-blue-screen.png` | Done in 7 minutes, with the steps for the blue screen |
 | `26-startup-menu-before.png` | The startup menu in 0.7.3, the last version with the plain one. For a before and after next to 0.7.4 |
+| `27-startup-menu-after.png` | The startup menu in 0.7.4, with Secure Boot on and a Windows drive that's locked with BitLocker |
 
 `site/dual-boot.html` uses 15 and 18 to 25. Before it goes live with 0.7.4: a new picture 18 and the new startup menu, and a check of the blue screen's 10 seconds.
 

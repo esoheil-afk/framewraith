@@ -581,6 +581,8 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Startup menu, the last changes | **Works** on the second start after the update, as planned (20:27:04): "Framewraith", "Framewraith, the version before", "Windows: start it from the Hub", 10 seconds |
+| Welcome page | "No online account" is there (20:26:22) |
 | Third update through the Updates page | **Works,** ready at 7:54 PM |
 | Startup menu with the logo, Secure Boot on | **Shows** (19:59:35), with the corners and the countdown. **But the names are wrong:** "Framewraith 0.7.2" and "0.7.1", on a PC with 0.7.4. And it was gone after about 5 seconds. Both changed, not tried yet |
 | Restarting | Only the logo, without a word (19:56:55). Changed, not tried yet |
