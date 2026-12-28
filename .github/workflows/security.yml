@@ -1,0 +1,87 @@
+name: Check for known vulnerabilities
+# Every morning, and after every public build: which serious known vulnerabilities
+# are fixed in the build PCs update to? It writes the answer on the website's
+# Security page and in an issue. See tools/security.py.
+#
+# It saves two files on "main" and nothing else: site/security.html and
+# docs/security-build.json. Neither of them starts a new system build.
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_run:
+    workflows: ["Build image"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      save:
+        description: "Write the result to the website and the issue"
+        type: boolean
+        default: true
+
+concurrency:
+  group: security
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Is there a new public build?
+        id: build
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+          skopeo inspect "docker://$image" > inspect.json
+          digest="$(jq -r .Digest inspect.json)"
+          echo "image=${image%:*}@$digest" >> "$GITHUB_OUTPUT"
+          if [[ "$(jq -r .digest docs/security-build.json 2>/dev/null)" != "$digest" ]]; then
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Free up disk space
+        if: steps.build.outputs.new == 'yes'
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: List what's in it
+        if: steps.build.outputs.new == 'yes'
+        env:
+          IMAGE: ${{ steps.build.outputs.image }}
+        run: |
+          podman pull -q "$IMAGE"
+          # The build only gets asked for its list. No network, and nothing of this job inside.
+          podman run --rm --network none --entrypoint rpm "$IMAGE" -qa --qf '%{NAME} %{EPOCH} %{VERSION} %{RELEASE}\n' > packages.txt
+          fedora="$(podman run --rm --network none --entrypoint rpm "$IMAGE" -E '%fedora')"
+          jq --arg fedora "$fedora" '{digest: .Digest, version: .Labels["io.github.switchkit.version"],
+            built: (.Labels["io.github.switchkit.build"] | "\(.[4:8])-\(.[0:2])-\(.[2:4])"), fedora: $fedora}' inspect.json > info.json
+          cat info.json
+          python3 tools/security.py packages info.json < packages.txt > new.json
+          mv new.json docs/security-build.json
+          grep -c . packages.txt
+      - name: Look up what's known
+        run: python3 tools/security.py check
+      - name: Save it
+        if: github.event_name != 'workflow_dispatch' || inputs.save
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/security.html docs/security-build.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Security page: today's check"
+          git remote set-url origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+      - name: Tell about what's still open
+        if: github.event_name != 'workflow_dispatch' || inputs.save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/security.py issue

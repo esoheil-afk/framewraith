@@ -24,7 +24,8 @@ IMAGES = ("ublue-os/bazzite-nvidia-open", "ublue-os/bazzite")
 PROJECTS = {"ublue-os/bazzite": "the system underneath and the ISO's installer",
             "ublue-os/titanoboa": "how the ISO is put together",
             "rfrench3/bazzite-updater": "the Updates window",
-            "goproslowyo/ovt-wayland": "copy and paste with VMware, planned for 0.8"}
+            "goproslowyo/ovt-wayland": "copy and paste with VMware, planned for 0.8",
+            "cisagov/kev-data": "which vulnerabilities are used in attacks, for the Security page"}
 PLACES = {"Website": "https://framewraith.com/", "Download": "https://dl.framewraith.com/framewraith.iso.sha256",
           "The server for \"The address websites see\"": "https://ipv4.icanhazip.com"}
 APP_FILES = ("system_files/usr/libexec/switchkit/install-flatpaks", "system_files/usr/share/switchkit/apps.json",
