@@ -596,6 +596,7 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | **Restart now** in the installer | **Works.** The full screen with Restarting came up. The first time a person clicked the real button |
 | Blue screen, Enroll MOK, with Secure Boot off | **Works** |
 | First start and sign-in | **Works.** The welcome page came up by itself, and with no Windows on the PC it says "Made to fit you" in place of "Windows can stay". Sam says it's very fast. 2.06 GB of memory in use |
+| Lockdown with Ctrl + Shift + F12 | **Works.** The screen locked, the network went off, and the question to turn it back on came up after signing in. So the failure in the automatic test was the test |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
@@ -607,7 +608,7 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | Startup menu, logo screen, desktop, Hub | **Work.** The welcome page has "no online account" and its switch |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 | Services that failed at startup | None |
-| Lockdown's shortcut | **Failed in the test,** and also in both tests before it (0.7.3 and the 0.7.4 test ISO), where nobody noticed. Most likely the test: since 0.7.3 it takes so long that the screen has locked itself by then. The next test unlocks it first. Sam tries the shortcut by hand to be sure |
+| Lockdown's shortcut | **Failed in the test,** and also in both tests before it (0.7.3 and the 0.7.4 test ISO), where nobody noticed. Most likely the test: since 0.7.3 it takes so long that the screen has locked itself by then. The next test unlocks it first. **Sam tried the shortcut by hand on December 28, and it works** |
 | Memory in use | 1.9 GB |
 
 ## 0.7.4, tested by Sam
