@@ -30,6 +30,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
 - The website gets a new look, a little like Kodachi's but not a copy. He saw the preview of the home page and liked it, so it went live the same day
 - The heat in the side panel should say what it belongs to, like CPU in parentheses. For 0.8
+- The installer shouldn't say "Currently installed: Windows" on drives without Windows. It should say that nothing was found there. For 0.8
+- About the page that lists the drives: "This is like bulletproof. You cannot mess this up"
 
 ## December 27, 2026
 

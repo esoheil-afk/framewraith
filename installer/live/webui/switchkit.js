@@ -164,7 +164,7 @@
     function driveHolds(drive) {
         if (drive.windows.length) return ["windows", "Windows is on this drive"];
         if (drive.locked.length) return ["windows", "Locked with BitLocker, most likely Windows"];
-        return drive.parts.length ? ["other", "Has something on it"] : ["empty", "Empty"];
+        return drive.parts.length ? ["other", "No Windows found, but it has something on it"] : ["empty", "Empty"];
     }
     if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds }; return; }   // for the tests
     const estimate = estimator(now);
@@ -181,11 +181,12 @@
 
     function markDrives() {
         for (const drive of drives) {
-            const text = drive.windows.length ? "Windows is on this drive"
-                : drive.locked.length ? "Locked with BitLocker, most likely Windows" : "";
+            const [kind, text] = driveHolds(drive);
             for (const start of ["anaconda-screen-method-disk-selection-menu-item-", "anaconda-screen-method-target-disk-"]) {
                 const row = el(start + drive.id);
-                if (row && text) row.setAttribute("data-sk-drive", text);
+                if (!row) continue;
+                row.setAttribute("data-sk-drive", text);
+                row.setAttribute("data-sk-kind", kind);
             }
         }
     }
