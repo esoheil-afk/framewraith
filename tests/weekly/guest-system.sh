@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016
 # Runs as root on a system made straight from the image, without an ISO. A person signs
 # in with a password, and then the things have to work that would leave someone stuck.
 exec > /dev/ttyS0 2>&1
@@ -14,7 +15,6 @@ check() { # words, command...
     local words="$1"; shift
     if "$@" > /tmp/check.log 2>&1; then echo "OK   $words"; else echo "FAIL $words"; tail -n 5 /tmp/check.log; bad=1; fi
 }
-# shellcheck disable=SC2009
 person() { runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus "$@"; }
 internet() { for _ in 1 2 3 4 5 6; do curl -fsSI --max-time 10 https://flathub.org && return; sleep 5; done; return 1; }
 hub() { person systemd-run --quiet --user --collect switchkit-welcome --page Updates; sleep 25; pgrep -u tester -f switchkit-welcome; }
