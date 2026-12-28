@@ -125,14 +125,18 @@ Sam took these on December 27, 2026, on an installed system in VMware.
 
 Run it in a virtual machine on Windows. Your files and your Windows stay as they are, and you delete it when you're done.
 
-VMware Workstation Pro does this, and you don't have to pay for it: [Broadcom made it free](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html) for personal, school and business use, with no license key. **[Download it from Broadcom](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)** (needs a free Broadcom account).
+VMware Workstation Pro does this, and **it's free now**. It used to need a paid license, until [Broadcom made it free](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html) for personal, school and business use, with no license key. **[Download it from Broadcom](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)** (needs a free Broadcom account).
 
 Two ways to set it up:
 
 1. **[Use the ready folder](https://framewraith.com/download#easy):** unzip it, put the ISO in it, double-click `Framewraith.vmx`. The same settings ran version 0.4 on the owner's laptop. [Say so](https://github.com/esoheil-afk/framewraith/issues) if it gives you an error. [This script](https://github.com/esoheil-afk/framewraith/blob/next/tools/make-vmware-folder.sh) makes it, so you can see what's in it.
 2. **[Set it up yourself](https://framewraith.com/download#manual),** page by page.
 
-The checksums for both files are [on the same page](https://framewraith.com/download).
+Want Windows 11 and Framewraith together? There's [a folder with two drives](https://framewraith.com/dual-boot#practice), with the steps in pictures.
+
+VirtualBox isn't tested. If you try it, build the virtual machine yourself and turn EFI on.
+
+The checksums for all files are [on the same page](https://framewraith.com/download).
 
 The settings are the same either way: Custom; Linux, Fedora 64-bit; UEFI with Secure Boot off; 4 processors with 1 core each; 12 GB (12288 MB) of memory; NAT networking; an 80 GB NVMe disk stored as a single file; side channel mitigations off; and 3D acceleration off, because a Linux driver bug makes it slow. It shows the desktop and the apps, not how games perform, because it can't use your real graphics card.
 

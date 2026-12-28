@@ -45,23 +45,31 @@
       <div><dt>SHA-256</dt><dd><code>ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7</code></dd></div>
       <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a>, <a href="#known">known problems</a> and <a href="/history">history</a></dd></div>
     </dl>
-    <h3>Ready VMware folder</h3>
-    <p>Optional. Every VMware setting is already done, so you only add the ISO. <a href="/files/framewraith-vm-0.7.4.zip" download>Get the VMware folder</a></p>
+    <h3>Ready VMware folders</h3>
+    <p>Optional. The VMware settings are already done. You add the ISO, double-click one file, and it opens in VMware. Pick one:</p>
+    <h4>Just Framewraith</h4>
+    <p>One empty drive. The quickest way to look around. <a href="/files/framewraith-vm-0.7.4.zip" download>Get the one-drive folder</a></p>
     <dl class="spec">
-      <div><dt>Size</dt><dd>20 KB. The ISO isn't in it</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4.zip</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4.zip</code>, 20 KB</dd></div>
+      <div><dt>SHA-256</dt><dd><code>7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613</code></dd></div>
+    </dl>
+    <h4>Windows 11 and Framewraith together</h4>
+    <p>Two empty drives, to practice having both on one PC. You bring your own Windows 11 ISO. <a href="/files/framewraith-vm-0.7.4-with-windows.zip" download>Get the two-drive folder</a></p>
+    <dl class="spec">
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4-with-windows.zip</code>, 40 KB</dd></div>
+      <div><dt>SHA-256</dt><dd><code>3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96</code></dd></div>
     </dl>
   </div>
 </section>
 <section>
   <h2>The short version</h2>
   <ol>
-    <li>Install <a href="#try">VMware Workstation Pro</a>. It's free, and it runs Framewraith in a window on Windows.</li>
-    <li>Download the ISO and the ready VMware folder from the box above.</li>
+    <li>Install <a href="#try">VMware Workstation Pro</a>. <strong>It's free now</strong>, with no license key, and it runs Framewraith in a window on Windows.</li>
+    <li>Download the ISO and the one-drive VMware folder from the box above.</li>
     <li><a href="#check">Check both files</a>. It takes about a minute.</li>
     <li>Follow <a href="#easy">option 1</a>. Want to build it yourself, or learn how VMware works? Use <a href="#manual">option 2</a>, with pictures of each setting.</li>
   </ol>
+  <p>Want Windows 11 and Framewraith side by side? Get the two-drive folder and follow <a href="/dual-boot#practice">these steps</a>.</p>
 </section>
 <section id="check">
   <h2>Check your downloads first</h2>
@@ -76,44 +84,44 @@
   <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
   <p>The ISO:</p>
   <pre>(Get-FileHash .\framewraith-0.7.4-12272026.iso).Hash -eq 'ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7'</pre>
-  <p>The VMware folder:</p>
-  <pre>(Get-FileHash .\framewraith-vm-0.7.4.zip).Hash -eq '58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3'</pre>
+  <p>The one-drive folder:</p>
+  <pre>(Get-FileHash .\framewraith-vm-0.7.4.zip).Hash -eq '7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613'</pre>
+  <p>The two-drive folder:</p>
+  <pre>(Get-FileHash .\framewraith-vm-0.7.4-with-windows.zip).Hash -eq '3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
   <h3>Windows, the shorter way</h3>
   <p>This one also works in Command Prompt. It shows the number, and you compare it yourself.</p>
   <pre>certutil -hashfile framewraith-0.7.4-12272026.iso SHA256</pre>
-  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For the VMware folder, use <code>framewraith-vm-0.7.4.zip</code> as the name.</p>
+  <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For a VMware folder, use its file name in place of the ISO's.</p>
   <h3>Linux</h3>
-  <p>Run this in the folder with both files:</p>
+  <p>Run this in the folder with your downloads:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
 ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7  framewraith-0.7.4-12272026.iso
-58dddec7dd0612f998ddebc6072aa259572d28ecd4633361cd50206e79e1afe3  framewraith-vm-0.7.4.zip
+7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613  framewraith-vm-0.7.4.zip
+3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96  framewraith-vm-0.7.4-with-windows.zip
 END</pre>
   <p>Each file should say <strong>OK</strong>.</p>
 </section>
 <section id="try">
   <h2>Try the beta without changing your PC</h2>
   <p>You can run it in a window on Windows. Your files and your Windows stay as they are, and you delete it when you're done.</p>
-  <p>VMware Workstation Pro does this, and you don't have to pay for it. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
+  <h3>VMware Workstation Pro is free now</h3>
+  <p>You used to have to buy a license, so a lot of people never tried it. That's over. <a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H2/release-notes/vmware-workstation-pro-26h2-release-notes.html">Broadcom made it free</a> for personal, school and business use, with no license key. <a href="https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&amp;freeDownloads=true">Download it from Broadcom</a>. You'll need a free Broadcom account.</p>
   <p>Then pick one of these two ways. Both end up with the same settings.</p>
+  <h3>Already use VirtualBox?</h3>
+  <p>You can try it, but I haven't tested Framewraith in VirtualBox. Make a new virtual machine there with the settings from <a href="#manual">option 2</a>, and tick <strong>Enable EFI</strong>. The ready folders are only for VMware. Some people <a href="https://universal-blue.discourse.group/t/bazzite-on-virtualbox/6802">got a black screen</a> with Bazzite in VirtualBox, the system under Framewraith, so if that happens to you, use VMware. I picked VMware because I've used it for years and all my tests run in it. If you get it working in VirtualBox, <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">tell me</a>.</p>
 </section>
 <section id="easy">
   <h2>Option 1: use the ready folder</h2>
   <p>For VMware Workstation 17 or newer. I used the same settings with version 0.4 on my own laptop, and it installed and ran. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
   <ol>
-    <li>Get the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.7.4.zip" download>VMware folder</a>.</li>
-    <li>Right-click the zip, choose <strong>Extract All</strong>, and pick a normal folder such as <code>C:\VMs</code>. Stay out of OneDrive, or it will try to upload the whole virtual machine.</li>
-    <li>Move the ISO into the <strong>framewraith-0.7.4-12272026</strong> folder. It has to be called <code>framewraith-0.7.4-12272026.iso</code>, because the virtual machine looks for that name.</li>
-    <li>Double-click <strong>Framewraith.vmx</strong>. It opens in VMware, but don't start it yet.</li>
-    <li>Check your PC's memory. The folder is set to use 12 GB.
-      <ul>
-        <li><strong>More than 16 GB:</strong> leave it alone.</li>
-        <li><strong>16 GB:</strong> open <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong> and change it to 8 GB.</li>
-        <li><strong>Less than 16 GB:</strong> don't try it this way. Windows and Framewraith would have to share it, and that isn't enough for both.</li>
-      </ul>
-    </li>
-    <li>Click <strong>Power on this virtual machine</strong>. If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
+    <li><strong>Download</strong> the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.7.4.zip" download>one-drive folder</a>.</li>
+    <li><strong>Unzip the folder.</strong> Right-click the zip, choose <strong>Extract All</strong>, and pick <code>C:\VMs</code>. Stay out of OneDrive, or it tries to upload the whole thing.</li>
+    <li><strong>Move the ISO</strong> into the <strong>framewraith-0.7.4-12272026</strong> folder. Don't rename it.</li>
+    <li><strong>Double-click Framewraith.vmx.</strong> It opens in VMware. If you don't see <code>.vmx</code>, it's the file called Framewraith with the type "VMware virtual machine configuration".</li>
+    <li><strong>Click Power on this virtual machine.</strong> If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
   </ol>
+  <p><strong>Check your PC's memory first.</strong> The folder uses 12 GB. With 16 GB in your PC, open <strong>VM</strong>, <strong>Settings</strong>, <strong>Memory</strong> and change it to 8 GB before you power it on. With less than 16 GB, don't try it this way: there isn't enough for Windows and Framewraith at the same time.</p>
 </section>
 <section id="manual">
   <h2>Option 2: set it up yourself</h2>

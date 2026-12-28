@@ -48,7 +48,7 @@ The build itself:
 
 **Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on, before dual boot goes public (Sam pointed out on December 26 that many people have it on, and in his test Windows did turn it on by itself). Round two, on the same virtual machine: save the recovery key, turn device encryption back on in Windows, then check that the menu leaves Windows out, that Your PC says why, and that Restart into Windows opens it without asking for the key. So far our code has only seen a pretend locked drive.
 
-**On the website after the dual boot test has passed, not before:** the steps to try Windows 11 and Framewraith together in VMware, with Sam's own pictures, and the folder with two drives as a download (Sam asked on December 26). The pictures are in [screenshots/dual-boot-vmware](screenshots/dual-boot-vmware). The folder needs the version that's on the website: 0.5 can't do this yet, so this goes up together with the first public version that has it.
+**On the website after the dual boot test has passed, not before:** the steps to try Windows 11 and Framewraith together in VMware, with Sam's own pictures, and the folder with two drives as a download (Sam asked on December 26). The pictures are in [screenshots/dual-boot-vmware](screenshots/dual-boot-vmware). The folder needs the version that's on the website: 0.5 can't do this yet, so this goes up together with the first public version that has it. **Done on December 27, with 0.7.4.** Nobody has followed the new steps from start to end yet, and VirtualBox is untested
 
 **After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
 
@@ -119,6 +119,7 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 - [ ] How long: the black screen, the install, and the first start, next to the laptop's times
 - [ ] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
 - [ ] The Hub, Updates, sound, copy and paste
+- [ ] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
 
 VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
