@@ -124,6 +124,14 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 
 VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
 
+**After VMware, on the real PC (Sam's decision, December 28):**
+
+- [ ] A backup of the desktop, on a drive that isn't the second one
+- [ ] BitLocker: off, or the recovery key saved
+- [ ] The USB stick, made with Rufus. Nobody has tried that yet
+- [ ] Install on the second drive, and Windows still starts
+- [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
+
 ## Moved to a later version: permission for logos
 
 - [ ] Sam asks the streaming services if their icon can be on the button that installs their app (December 27). First look up where each one takes such requests, and write one short text he can send
