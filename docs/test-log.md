@@ -581,6 +581,7 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Privacy mode, 0.7.4 | **Works.** The switch is on and the green shield shows near the clock (19:37:39) |
 | About this PC, the speed | **Works.** 4 cores, 3.11 GHz (19:29:39) |
 | About this PC, More details | Opens KDE's Info Center, with the old ghost, "Framewraith 45" and "NVIDIA Edition" on it (19:30:12). Fixed, not tried yet |
 | KDE's System Monitor | "This page is missing some sensors" at the top (19:31:32). It has no graphics card to measure in VMware. To check on a real PC |
