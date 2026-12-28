@@ -126,7 +126,8 @@ jobs:
           sudo podman run --rm --privileged --pid=host --security-opt label=disable \
             -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v /mnt/try:/out \
             "$image@$digest" bootc install to-disk --generic-image --via-loopback --skip-fetch-check \
-            --filesystem btrfs --target-imgref "$image:$tag" /out/disk.raw
+              --karg rootflags=compress=zstd:1 --karg bluetooth.disable_ertm=1 \
+              --filesystem btrfs --target-imgref "$image:$tag" /out/disk.raw
           sudo chown "$USER" /mnt/try/disk.raw
           sudo podman system prune -af > /dev/null
           qemu-img convert -O qcow2 /mnt/try/disk.raw /mnt/try/disk.qcow2 && rm /mnt/try/disk.raw

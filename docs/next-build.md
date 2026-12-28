@@ -449,7 +449,7 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 Updates that can't break a PC:
 
-- [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
+- [x] **Start and check each weekly system before PCs get it** (works on `next` since December 28: installed on a disk, started, signed in, ten checks passed, 22 minutes in all. It comes to `main` with 0.8) (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
 
 - [ ] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28)
@@ -461,17 +461,17 @@ Installer. All in one version, so it takes one new install to test:
 - [ ] The installer's time left is too high on a fast PC: 7 minutes shown, a little over 4 needed (Sam's desktop, December 28)
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
-- [ ] Copy the apps while the system is being put together. Could save about a minute
+- [x] (built, not measured in a real install yet) Copy the apps while the system is being put together. Could save about a minute
 - [ ] Find out if reading the ISO or writing small files holds the copy back
 - [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
 - [ ] Go through every installed app: keep, hide or change
 
 A faster start and less memory. Measured before and after, on the same PC:
 
-- [ ] A smaller startup file (153 MB today). It's what loads during the black screen
-- [ ] The index of help pages took 11 seconds on the first start. Make it while the system is built, or later when the PC is idle
+- [ ] A smaller startup file (153 MB today). Largest in it: the AMD, Intel and older Radeon drivers with their firmware, and 32-bit copies of system files nobody needs there. Time the black screen on Sam's AMD desktop before touching the AMD part. It's what loads during the black screen
+- [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
 - [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
-- [ ] List everything that starts by itself, and turn off what most people never use until they need it
+- [x] List everything that starts by itself, and turn off what most people never use until they need it. Listed on December 28: a later start takes about 14 seconds in GitHub's machine, and no single service that could go takes more than a second
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
 - [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
