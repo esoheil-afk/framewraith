@@ -91,6 +91,8 @@ From the owner's test of 0.2.2 on December 23:
   - Google Chrome, Steam, Spotify and OBS
   - VLC and a 7-Zip style archive tool come preinstalled, so they are ready from the start
 - [ ] **First install on real hardware,** next to Windows on a gaming laptop with an Nvidia card: graphics driver, Wi-Fi, sound, sleep, Steam, and one real game
+- [ ] **Website: how to try Windows 11 and Framewraith together in VMware,** step by step with pictures. After the test has passed, with the first public version that has dual boot
+- [x] **A ready VMware folder with two drives,** to try Windows 11 and Framewraith on one PC. Not tried by a person yet
 - [ ] **Ready-made VMware settings file** for testers, so nobody has to go through the setup pages by hand. Written (`tools/make-vmware-folder.sh`), not opened in VMware yet. Goes on the beta page once it works
 - [ ] A known issues list, and a plain answer to "why not just use Bazzite?"
 
@@ -112,7 +114,7 @@ Written and tested in parts. Not seen on a real system yet, unless it says so:
 - [x] Going back has to stick. Updates run by themselves in the background, so a PC that went back would get the same version again at a later restart. Hold updates after going back until there's a newer version than the one that was undone, and say so on the screen
 - [x] Going back, in plain words: the button is under "Other Utilities" and says "Rollback". People from Windows look for "Go back to the version before". The Updates page has that button now
 - [x] Drive health and drive speed on the Apps page (written, not seen yet). Health is KDE's own page, which also warns when a drive starts to fail. Speed is KDiskMark. To check on a real PC: a virtual machine hides the drive's health, and see how the Flathub version's numbers compare with CrystalDiskMark in Windows
-- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.6 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
+- [x] Update all your apps with one button, at the top of the Apps page (written, not seen on a real system yet). Next, for the 0.7 Update window: a list of what's new, with version numbers, and updating one app at a time, like UniGetUI
 - [x] Three more icons on the desktop: This PC, Documents and Settings (written, not seen yet). PCs that update get them too
 - [x] Help: more answers, like a wrong time or time zone, printers, Bluetooth and a second screen
 - [x] Side panel: plain names for the system's own programs, like "Desktop" for plasmashell
@@ -121,8 +123,39 @@ Left out on purpose: our own hardened kernel, because Easy Anti-Cheat only accep
 
 ## Next, 0.6: moved here from 0.5
 
-These need more work, or a look on a real PC first. The same rule about speed counts here.
+These need more work, or a look on a real PC first. The same rule about speed counts here. [The checklist](docs/next-build.md) has everything on one page.
 
+**0.6 got smaller on December 25,** so it can be tested the same day: the fixes from the 0.5 test, the pulsing logo and the black screen. Dual boot, copy and paste with VMware, the start menu, the drives page, the app review and the speed work moved to 0.7, which is the one for a real desktop. The exact list is in [the checklist](docs/next-build.md).
+
+**Split again on the evening of December 25,** with Sam's yes: 0.7 is dual boot with Windows ([the guide](docs/dual-boot.md)), the firewall switch and the fixes from the 0.6 test. Everything else below that says 0.7 comes in 0.8 or later. [The checklist](docs/next-build.md) has both lists.
+
+**Moved to 0.7** (agreed with Sam on December 25): the one Update window for everything, motherboard tools, getting files back, USB protection, "Scan this drive?", the fix buttons, the music and video group, and German for our own parts. Their notes stay below until then. New for 0.7: a right-click menu on apps that reads more like the one in Windows, and a main page for Settings that looks like the one in Windows 11 (the rest of Settings stays as it is), and an on/off switch for the firewall, like Windows has. Also asked for on December 25: a side panel with round gauges like in a car, the IP address in the side panel as a choice, and a task manager closer to the one in Windows 11. Later, no version set: a calmer notification area near the clock, with quick switches.
+
+- [ ] **First on the list: the pulsing starting screen.** One Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom. Sam picked this one from two previews. It was promised for 0.5 and didn't make it
+- [ ] **The black screen before it:** the name in green and "Loading", drawn with plain characters. A moving logo isn't possible there. Why, and what comes after, is in [the checklist](docs/next-build.md)
+- [ ] **A new look for Welcome,** starting with [the Your PC page](docs/design/your-pc.png), a search field and the new name Framewraith Hub. Every page is [designed](docs/design). The look and the name come in the next build together with the dual boot fixes, once Windows' encryption has passed its test. Search, the new Updates page and real numbers on Your PC are planned for the same build (Sam's wish, December 26), and move one later if they aren't solid in time
+- [ ] **A page "About this PC",** like System > About in Windows 11: processor, graphics card, memory, storage, the PC's name and model, and what version of Framewraith it has. Also an entry of its own in the start menu (Sam, December 27). In 0.7.4
+- [ ] **Network and Recycle Bin on the desktop,** next to This PC and Settings (Sam, December 27). In 0.7.4
+- [ ] **Drivers: it should just work** (Sam, December 26), after dual boot and the new look: a check of Wi-Fi, Bluetooth, sound and graphics before installing, older Broadcom Wi-Fi, older Nvidia cards, a "Get drivers" page, Bluetooth mice, keyboards and headsets that work in both systems, and printing over Wi-Fi. Details are in [the checklist](docs/next-build.md)
+- [ ] **Framewraith from the Rescue USB** (Sam, December 26): when a PC can't be saved, get the newest ISO, check it, and start our installer from the same stick. Plan in [the checklist](docs/next-build.md)
+- [ ] **More testers** (Sam, December 26): a ten-minute test from the stick without installing, and a list of tested PCs
+- [ ] **Windows apps in their own windows** (Sam, December 26), like VMware's Unity: make WinBoat one click, start it only when needed, and test it with Outlook and Acrobat. Later than 0.8. What we found is in [the checklist](docs/next-build.md)
+- [ ] **A Cancel button in the installer** (Sam, December 26): it warns, stops, cleans the drive and goes back to the live desktop
+- [ ] **A faster start on PCs with a TPM.** In VMware with a virtual TPM, the black loading screen of the ISO took more than 5 minutes on December 26. Find the cause and test it with another ISO. Details are in [the checklist](docs/next-build.md)
+- [ ] **A startup menu for Framewraith and Windows 11,** in our style, tested in VMware before it goes on Sam's desktop. The parts are in [the checklist](docs/next-build.md)
+- [ ] **Uninstall like in Windows:** on the app cards and on an "Installed apps" page
+- [ ] **Close a gap in the naming check:** the build stops when a file name was used before, but the same version with a new date still gets through. It should stop when the version was used at all
+- [ ] **Motherboard and gaming PC tools, asked for by Sam on December 24.** None of the makers' own programs runs here: Armoury Crate (ASUS), MSI Center, Gigabyte Control Center and ASRock's tools are made for Windows. A "Your motherboard" group in the Welcome window, one click each, nothing installed ahead of time, no terminal:
+  - ASUS laptops: ROG Control Center (asusctl). Only show it on ASUS laptops. It isn't made for desktop motherboards
+  - MSI laptops: look at MControlCenter. Check that it works with our kernel and Secure Boot before promising it
+  - Desktop boards of any brand: OpenRGB for the lights (already on the Games page) and CoolerControl for fans and pumps
+  - Bazzite has install recipes for asusctl, CoolerControl and OpenRGB. Use those, and test each one
+  - Say on the cards that it depends on the board. Some fan chips, on many Gigabyte and newer MSI boards, need a driver that may not be in our kernel. Without it the fans don't show up, and the BIOS is the place to set them
+  - OpenRGB's own notes say it once damaged the light controller on some MSI boards, and that they've guarded against it since. Read the current state before pointing MSI owners to it
+  - Bazzite's CoolerControl recipe runs in the background all the time, with full access to the PC. That's how it controls fans, but our rule is that nothing slows a game down. So it's opt-in, the card says it, and it gets measured
+  - Add rows for these programs to the website's app page, after testing
+  - Needs real PCs: a virtual machine has no motherboard lights or fans
+- [x] **The project watches itself** (Sam asked on December 25): a [Tracker](https://github.com/esoheil-afk/framewraith/issues/1), a morning check that everything we build on still exists under the same name, a rehearsal of the weekly build every Sunday, and a test sheet for each test ISO. How it fits together: [docs/quality.md](docs/quality.md)
 - [ ] **The weekly build looks after itself.** Done on December 24: a small weekly job switches the build on again, so GitHub's 60 days start over (`stay-on.yml`, the same trick as Rescue USB). Still to do: watch it get past 60 days without a change, start and check each weekly system before PCs get it, and send Sam an alert when a build fails
 - [ ] **The steps for moving to Bazzite by hand,** tested in a virtual machine and written down before the final version, because the website promises them
 - [ ] **Get your files back:** automatic snapshots of your home folder, and a simple way to restore a deleted or damaged file. The games folder is left out, so snapshots stay small. They're on the same disk, so they don't replace a backup
@@ -134,12 +167,19 @@ These need more work, or a look on a real PC first. The same rule about speed co
 - [ ] A window you can move and minimize. It runs in Firefox and its theme hides the title bar, so turn on the normal KDE one. No close button: closing it halfway through would leave a PC that can't start
 - [ ] Open the Welcome window to the left too, so people see the side panel change when they pick a style
 - [ ] Open the installer to the left, so the side panel stays readable. On a screen too small for both, hide the panel until the install is done
-- [ ] Starting screen: one Framewraith logo that pulses, with the name and the green bar under it. No spinning circle and no second logo at the bottom (Sam picked this one from two previews)
 - [ ] Start menu and the small notes over the taskbar icons (proposed): less see-through, so the window behind it doesn't mix with the text. The terminal stays the way it is
 - [ ] Lockdown's question: a lock icon in our colors, in the window and on the taskbar
 - [ ] Check on a real system: going back from the Updates window asks for the password in KDE's own window, and there's a clear message when there's no older version to go back to
 - [ ] No terminal for the rest either: the privacy check, the Fortnite check, OpenRGB, WinBoat, the security lab, and the pages More apps, Streaming, Manage, Tweaks and Repair. Some of those ask questions or a password, so each needs its own look
 - [ ] Copy and paste with VMware: files as well as text, and it has to survive suspending the virtual machine. Dragging files depends on VMware. If it can't be fixed, the beta page should say how to move a file
+  - Known problem in VMware's own Linux tools with KDE on Wayland, reported by many people: [issue 792](https://github.com/vmware/open-vm-tools/issues/792). It isn't only us
+  - The fix to try first is [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), made for Bazzite and Fedora. The plan is in the checklist
+- [x] **One Help, and it's ours** (Sam asked on December 25): KDE has its own Help Center in the start menu, full of KDE manuals. Hide it from the menu so "Help" always means our page, and keep it working when an app opens its own manual. "About KDE" stays as it is, because that's their credit
+- [ ] **A start menu organized like Windows** (Sam asked on December 25): opens on a grid of pinned apps with search on top, an "All apps" list from A to Z in place of the groups like Development and Multimedia, and the user name and power button at the bottom. Windows 10 style gets its list on the left. Sam sees a preview first
+  - KDE's own menu can't do all of it. Other people's Windows-style menus for KDE exist, but some broke after KDE updates, so whatever we use has to be tested in every build, with KDE's own menu as the way back
+  - Choose the pinned apps ourselves. "All Framewraith Tools" is still pinned in 0.4, although it's hidden everywhere else
+  - Leave Waydroid out of the first level of the menu
+- [ ] **Go through every app that comes installed** (Sam asked on December 25): list them from a fresh 0.5, then decide for each one: keep, hide from the menu, or change its look or name
 - [ ] Help: open it in a window of its own. Today it switches the open Welcome window to the Help page, which looks like nothing happened
 - [ ] Copy the apps while the system is being put together (first step of "An even faster install", below)
 
@@ -152,9 +192,11 @@ These need more work, or a look on a real PC first. The same rule about speed co
 
 - [ ] **Other languages, German first:** the installer already offers German with a German keyboard, and the KDE desktop comes with translations. Our own parts are English only: the Welcome window, Help, the side panel, the install slides, the desktop icons and our messages. To do: check a full German install, then make our texts translatable. Have a native speaker read them
 
+- [ ] **Loose ends from December 24:** a way to get help without a GitHub account (needs a contact address from Sam), measure what a fresh PC sends out before the website claims anything, and check EA and Battle.net before listing them. A forum is undecided
+
 ## Then: ready for other people
 
-- [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. Apps installed another way get listed too, with a plain note when they can't be updated from here
+- [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. It looks first and asks before it downloads: "0.7.2 is available, you have 0.7.1", with what's new and the size (Sam, December 26). Apps installed another way get listed too, with a plain note when they can't be updated from here
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
 - [ ] **Email that feels like Outlook:** Thunderbird is on the Apps page (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
 - [x] **Music and video apps:** YouTube, YouTube Music and Amazon Music open in the browser, next to Spotify and VLC (written, not seen yet)
@@ -175,6 +217,8 @@ These need more work, or a look on a real PC first. The same rule about speed co
   3. See what "Putting it together" does for 1 to 2 minutes, and do some of it while the ISO is built
   4. Only if that isn't enough: write a ready-made disk image instead of files. Likely the fastest, but the ISO can't share files with the live system then, so it gets a lot bigger
 - [ ] **Control Center, first version:** one window that opens the tools already in the system: updates, rollback, drivers, apps and hardware info
+- [ ] **Check it on a real PC,** once Framewraith is on Sam's desktop: logs, drivers, heat sensors and game problems
+- [ ] **One full review before the final version:** bugs, security, and anything that doesn't match these notes. Someone who knows Bazzite well should look too, if we can find one
 - [ ] First public release, planned for February 1, 2027, then a new ISO every month
 - [ ] Signed system images
 - [ ] Runs itself: weekly system builds and a monthly ISO without anyone touching them. GitHub pauses scheduled builds after 60 days without a change to the project, so this needs a safeguard and an alert when a build fails

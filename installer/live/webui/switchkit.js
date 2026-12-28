@@ -8,15 +8,16 @@
 
     // What the person sees, and which of the installer's phases belong to it.
     // USUAL is how long each phase takes compared to the others, from Sam's
-    // laptop. The copy shows how fast this PC is, and the rest follows from it.
-    // Faster PCs finish "deploy" much sooner than this. Better early than late.
+    // laptop with 0.4 and 0.5. The copy shows how fast this PC is, and the rest
+    // follows from it. Better early than late.
     const STEPS = [
         { text: "Preparing your disk", phases: ["waiting"] },
         { text: "Copying " + NAME, phases: ["copy"] },
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 12, copy: 205, deploy: 147, setup: 7, apps: 50, finish: 45 };
+    const USUAL = { waiting: 11, copy: 165, deploy: 95, setup: 7, apps: 65, finish: 45 };
+    const SAVING = 45;   // after the last file, until everything is on the disk
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
@@ -26,19 +27,19 @@
         ["Lockdown", "Ctrl+Shift+F12 cuts the network, clears the clipboard and locks the screen. It never deletes your files."],
         ["Privacy you can switch on", "Encrypted site lookups and a different hardware address on each Wi-Fi network. A green shield near the clock shows it's on."],
         ["You can always go back", "Updates keep the version before. If one causes trouble, go back from the Updates page. Your files stay."],
-        ["Back up your files", "Pika Backup copies them to a USB drive, by itself if you like. Install it from the welcome window."],
+        ["Back up your files", "Pika Backup copies them to a USB drive, by itself if you like. Install it from Your PC in @DISTRO@ Hub."],
         ["No Copilot. No AI unless you ask", NAME + " comes with no AI assistant. If you want one, you add it yourself."],
         ["Pick your look", "Windows 11, Windows 10 or Mac style, for gaming, work or a bit of both. Switch any time."],
         ["See your PC at work", "Command Center shows your processor, memory, disks and network on the desktop. One click turns it off."],
-        ["Stuck? Type a word", "Open Help in the start menu and type a word like clock, printer or internet."],
+        ["Need help later?", "Open Help in the start menu and type a word like clock, printer or internet."],
         ["Virtual machines built in", "Run another system in a window, at close to full speed."],
         ["Linux is already around you", "Android phones, the Steam Deck and all 500 of the world's fastest supercomputers run on Linux."],
         ["Where the name comes from", "A wraith is a ghost. " + NAME + " stays out of your way: quiet in the background, fast when you play."],
     ];
 
     let box = null, slide = -1, slideAt = 0, finished = false;
-    let begun = 0, phase = null, phaseAt = 0, slower = 1, lastPercent = 0, shownMinutes = 0;
-    let samples = [], times = [], copied = "";
+    let begun = 0, phase = null, phaseAt = 0, lastPercent = 0, shownMinutes = 0;
+    let times = [], copied = "";
     const el = id => document.getElementById(id);
     const size = n => (n / 1e9).toFixed(1);
     // Seconds since the page opened. The clock itself can jump during an
@@ -56,6 +57,10 @@
             '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="sk-bar"><i id="sk-fill"></i></div>' +
             '<div class="note" id="sk-step"></div></div>' +
             '<div id="sk-done" hidden><button class="main" id="sk-restart">Restart now</button><button id="sk-stay">Not yet</button></div>' +
+            '<div id="sk-key" hidden><b>A blue screen may come up once. It\'s for Secure Boot, and it waits only a few seconds.</b>' +
+            '<ol><li>Press any key, then pick <b>Enroll MOK</b>. Don\'t pick Continue boot: that skips it.</li>' +
+            '<li>"View key 0" is normal. Go down to <b>Continue</b>, then pick <b>Yes</b></li><li>Type <b>universalblue</b> and press Enter. Nothing shows while you type</li>' +
+            '<li>Pick <b>Reboot</b></li></ol></div>' +
             '<button id="sk-more" aria-expanded="false" aria-controls="sk-list">Show details</button><ol id="sk-list" hidden></ol></div>';
         document.body.appendChild(box);
         el("sk-name").textContent = "Installing " + NAME;
@@ -79,34 +84,183 @@
         box = null;
     }
 
-    // Bytes per second over the last 30 seconds, or 0 when it's too early to say.
-    function speed(data) {
-        samples.push([now(), data.done]);
-        while (samples.length > 2 && now() - samples[0][0] > 30) samples.shift();
-        const seconds = now() - samples[0][0];
-        return seconds < 8 ? 0 : (data.done - samples[0][1]) / seconds;
+    // Seconds left for the whole install, or null when it's too early to say.
+    // After the last file, the PC still saves everything to the disk for a while.
+    // The amount stands still then, and that must not count as a slow copy: 0.5
+    // said "87 minutes left" two minutes before the end.
+    function estimator(now) {
+        let phase = null, phaseAt = 0, fullAt = 0, slower = 1, samples = [];
+        return function (data) {
+            if (data.phase !== phase) {
+                phase = data.phase;
+                phaseAt = now();
+                fullAt = 0;
+                samples = [];
+            }
+            const here = now() - phaseAt, copying = data.total > 0;
+            let rate = 0;
+            if (copying && data.done < data.total) {
+                samples.push([now(), data.done]);
+                while (samples.length > 2 && now() - samples[0][0] > 90) samples.shift();
+            } else if (copying && !fullAt) {
+                fullAt = now();
+            }
+            if (samples.length > 1) {
+                const [first, last] = [samples[0], samples[samples.length - 1]];
+                if (last[0] - first[0] >= 8) rate = (last[1] - first[1]) / (last[0] - first[0]);
+            }
+            if (phase === "waiting") return { rest: null, rate };
+            if (phase === "copy" && rate > 0 && !fullAt) {
+                // Every copy starts slowly, so begin with the usual time and trust this
+                // PC's own speed more as more is copied. 0.6 said 13 minutes with 6 to go.
+                const share = data.done / data.total;
+                const seen = Math.max(0.3, here / share / USUAL.copy);
+                // The further it is from usual, the sooner it counts.
+                slower = 1 + (seen - 1) * share ** Math.max(0.6, 2.4 - 0.6 * seen);
+            }
+            if (phase === "copy" && here < 35) return { rest: null, rate };
+            const pace = slower;
+            let rest;
+            if (fullAt) rest = (phase === "copy" ? SAVING : 10) * pace - (now() - fullAt);
+            else if (phase === "copy") rest = (USUAL.copy * (1 - data.done / data.total) + SAVING) * pace;
+            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 3 * USUAL[phase] * pace);
+            else rest = USUAL[phase] * pace - here;
+            // A step can always take a bit longer than expected.
+            rest = Math.max(rest, 4);
+            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * pace;
+            return { rest, rate };
+        };
+    }
+    // One plain sentence per drive: what is erased, and what stays. "plan" has the
+    // drives picked for the install, with the parts that get deleted or smaller.
+    function driveWords(all, plan) {
+        if (!Object.keys(plan).length) return [];
+        const out = [];
+        for (const drive of all) {
+            const theirs = drive.windows.concat(drive.locked);
+            const system = !!theirs.length, sure = !!drive.windows.length;
+            const lost = sure ? "Windows" : "a part locked with BitLocker, most likely Windows";
+            const kept = sure ? "Windows on it" : "The part locked with BitLocker";
+            if (!(drive.id in plan)) {
+                if (system) out.push(["stays", (sure ? "Windows on the " + drive.name : "The " + drive.name + ", locked with BitLocker,") + " stays as it is. Nothing on that drive changes."]);
+                continue;
+            }
+            const { gone, smaller } = plan[drive.id];
+            const left = drive.parts.filter(part => !gone.includes(part));
+            const hit = theirs.some(part => gone.includes(part));
+            if (!left.length) {
+                out.push([system ? "windows" : "erased", "Everything on the " + drive.name + " is erased" + (system ? ", and that includes " + lost + ". You can't undo this." : ".")]);
+            } else if (gone.length) {
+                out.push([hit ? "windows" : "erased", "Part of the " + drive.name + " is erased: " + gone.join(", ") + "." + (hit ? " That includes " + lost + ". You can't undo this." : system ? " " + kept + " stays." : " The rest stays.")]);
+            } else {
+                out.push(["stays", "Nothing on the " + drive.name + " is erased." + (system ? " " + kept + " stays, next to " + NAME + "." : "")]);
+            }
+            if (smaller.length) out.push(["erased", "These parts of the " + drive.name + " get smaller: " + smaller.join(", ") + "."]);
+        }
+        return out;
+    }
+    // What's on a drive, in a few words.
+    function driveHolds(drive) {
+        if (drive.windows.length) return ["windows", "Windows is on this drive"];
+        if (drive.locked.length) return ["windows", "Locked with BitLocker, most likely Windows"];
+        return drive.parts.length ? ["other", "Has something on it"] : ["empty", "Empty"];
+    }
+    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds }; return; }   // for the tests
+    const estimate = estimator(now);
+
+    // Which drive has Windows, and what happens to each one. Our own look at the
+    // drives comes from "switchkit-drives.json", what gets deleted from the
+    // installer's own list on the review page. Without both, it says nothing.
+    let drives = null, asked = 0;
+    function findDrives() {
+        if (drives || asked++ > 30) return;
+        fetch("switchkit-drives.json", { cache: "no-store" }).then(reply => reply.json())
+            .then(all => { drives = all; }).catch(() => { /* not there yet */ });
     }
 
-    // Seconds left for the whole install, or null when it's too early to say.
-    function left(data, rate) {
-        const here = now() - phaseAt;
-        let rest;
-        if (data.phase === "waiting") return null;
-        if (data.phase === "copy") {
-            // The copy starts slowly, so go by the last 30 seconds, not all of it.
-            if (rate <= 0) return null;
-            slower = Math.max(0.3, data.total / rate / USUAL.copy);
-            if (here < 35) return null;
-            rest = (data.total - data.done) / rate;
-        } else if (data.phase === "apps" && rate > 0) {
-            rest = (data.total - data.done) / rate;
-        } else {
-            rest = USUAL[data.phase] * slower - here;
+    function markDrives() {
+        for (const drive of drives) {
+            const text = drive.windows.length ? "Windows is on this drive"
+                : drive.locked.length ? "Locked with BitLocker, most likely Windows" : "";
+            for (const start of ["anaconda-screen-method-disk-selection-menu-item-", "anaconda-screen-method-target-disk-"]) {
+                const row = el(start + drive.id);
+                if (row && text) row.setAttribute("data-sk-drive", text);
+            }
         }
-        // A step can always take a bit longer than expected.
-        rest = Math.max(rest, 4);
-        for (const later of ORDER.slice(ORDER.indexOf(data.phase) + 1)) rest += USUAL[later] * slower;
-        return rest;
+    }
+
+    // With two drives the installer picks none, and only says "No disks selected".
+    // People read that as "it can't find a drive". This shows them, with a real button.
+    function offerDrives() {
+        const link = el("anaconda-screen-method-change-destination-button");
+        let offer = el("sk-pick");
+        const picked = document.querySelector('[id^="anaconda-screen-method-target-disk-"]');
+        const group = link && link.closest(".pf-v6-c-form__group");
+        if (!group || picked || drives.length < 2) {
+            if (offer) offer.remove();
+            return;
+        }
+        if (offer) return;
+        offer = document.createElement("div");
+        offer.id = "sk-pick";
+        const title = document.createElement("b");
+        title.textContent = "This PC has " + drives.length + " drives. Choose the one for " + NAME + ".";
+        offer.appendChild(title);
+        for (const drive of drives) {
+            const row = document.createElement("p");
+            row.textContent = drive.name;
+            const what = document.createElement("span");
+            const [kind, text] = driveHolds(drive);
+            what.className = kind;
+            what.textContent = text;
+            row.appendChild(what);
+            offer.appendChild(row);
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Choose a drive";
+        button.addEventListener("click", () => link.click());
+        offer.appendChild(button);
+        group.parentNode.insertBefore(offer, group);
+    }
+
+    function reviewDrives() {
+        const place = el("anaconda-screen-review-target-storage");
+        let note = el("sk-drives");
+        // "Erase data and install" is only orange by itself when there is data to lose.
+        // It says "erase", so ours always is.
+        const install = el("installation-next-btn");
+        if (install) install.classList.toggle("sk-erase", !!place && /erase/i.test(install.textContent));
+        if (!place) {
+            if (note) note.remove();
+            return;
+        }
+        const plan = {};
+        for (const drive of drives) {
+            const table = el("storage-review-table-" + drive.id);
+            if (!el("disk-" + drive.id) || !table) continue;
+            const marked = kind => [...table.querySelectorAll(".storage-review-table-column-action-" + kind)]
+                .map(cell => cell.closest("tr").getAttribute("data-device"));
+            plan[drive.id] = { gone: marked("destroy"), smaller: marked("resize") };
+        }
+        const lines = driveWords(drives, plan);
+        const text = JSON.stringify(lines);
+        if (note && note.dataset.text === text) return;
+        if (note) note.remove();
+        if (!lines.length) return;
+        note = document.createElement("div");
+        note.id = "sk-drives";
+        note.dataset.text = text;
+        note.setAttribute("role", "status");
+        for (const [kind, words] of lines) {
+            const line = document.createElement("p");
+            line.className = kind;
+            line.textContent = words;
+            note.appendChild(line);
+        }
+        // Right under the page's title, where it can't be missed.
+        const page = place.closest(".pf-v6-l-stack");
+        if (page) page.insertBefore(note, page.children[1] || null);
     }
 
     function words(seconds) {
@@ -138,15 +292,13 @@
         if (data.phase !== phase) {
             phase = data.phase;
             phaseAt = now();
-            samples = [];
             if (!times[current]) {
                 const before = times[times.length - 1];
                 if (before) before.end = now();
                 times[current] = { start: now() };
             }
         }
-        const rate = data.total ? speed(data) : 0;
-        const rest = left(data, rate);
+        const { rest, rate } = estimate(data);
         const spent = now() - begun;
         const percent = rest === null ? 1 : Math.min(99, Math.floor(100 * spent / (spent + rest)));
         lastPercent = Math.max(lastPercent, percent);
@@ -184,10 +336,10 @@
         el("sk-name").textContent = NAME + " is installed";
         el("sk-h").textContent = "Done in " + (minutes < 2 ? "about a minute" : minutes + " minutes");
         el("sk-p").textContent = "Restart when you're ready, then sign in with the name and password you picked. " +
-            "If a blue screen asks to enroll a key, that's Secure Boot: pick Enroll MOK, Continue, Yes, and type universalblue. " +
             "If this installer comes up again, disconnect the ISO or the USB stick and restart once more.";
         el("sk-work").hidden = true;
         el("sk-done").hidden = false;
+        el("sk-key").hidden = false;
         rows(STEPS.length, "");
         el("sk-restart").addEventListener("click", () => {
             el("sk-restart").disabled = true;
@@ -200,6 +352,12 @@
     }
 
     async function tick() {
+        findDrives();
+        if (drives) {
+            markDrives();
+            offerDrives();
+            reviewDrives();
+        }
         const good = document.querySelector(".anaconda-screen-progress-status-success");
         const over = document.querySelector(".anaconda-screen-progress-status-danger, #critical-error-bz-report-modal, .pf-v6-c-modal-box");
         const installing = document.querySelector("[class*=anaconda-screen-progress-status]");

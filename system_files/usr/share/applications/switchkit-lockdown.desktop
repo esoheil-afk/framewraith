@@ -6,4 +6,5 @@ Exec=/usr/libexec/switchkit/lockdown
 Icon=system-lock-screen
 Categories=System;
 Keywords=panic;lock;privacy;disconnect;
+X-KDE-Shortcuts=Ctrl+Shift+F12
 Terminal=false

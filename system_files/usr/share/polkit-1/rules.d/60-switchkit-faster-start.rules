@@ -1,0 +1,8 @@
+// "Faster start" on the Tweaks page asks for the password: it changes what's checked while
+// the PC starts. This only lets the PC's own administrator use their own password.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && action.lookup("verb") == "start" &&
+        ["switchkit-faster-start-on.service", "switchkit-faster-start-off.service"].indexOf(action.lookup("unit")) >= 0 &&
+        subject.local && subject.active && subject.isInGroup("wheel"))
+        return polkit.Result.AUTH_SELF;
+});

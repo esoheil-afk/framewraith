@@ -10,5 +10,9 @@ maintainer's decisions.
 Framewraith is built on Bazzite by Universal Blue, Fedora and KDE Plasma.
 Those projects have their own copyright holders and licenses.
 
+The uBlock Origin icon (welcome/pictures/ublock-origin.png) is from
+https://github.com/gorhill/uBlock, by Raymond Hill and contributors, under the
+GNU General Public License version 3. That project isn't connected to this one.
+
 The Framewraith name and logo are not covered by the Apache License.
 See TRADEMARKS.md.

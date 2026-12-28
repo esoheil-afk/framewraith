@@ -18,7 +18,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - The project is Framewraith. Paddock OS and Umbrapex were earlier names: Paddock OS belongs to another distro, so never bring it back. The repo was renamed from `paddock-os` to `framewraith` on 2026-12-22; an old session may still need the old name for git and API calls.
 - `site/` is the plain HTML website for framewraith.com. Cloudflare publishes it from `main` using `wrangler.jsonc`. Change it, push, and it updates. Never put `[skip ci]` in a commit that changes `site/`: Cloudflare skips it too. System builds already ignore that folder.
 - After every website push, check that "Workers Builds: paddock-os" says success. On 2026-12-24 it said failure twice while the new text was live anyway, so read the live page before deciding. Cause unknown: Cloudflare's log can't be read from a session. Both times `main` and `next` were pushed together, so push `main` first and wait. The home page has version numbers in several places: the status line, the speed section, "Where it's going" and the picture captions.
-- Website rules: keep the logo, the Arteon photo, the fonts and the green and red corner borders. `site/download.html` holds the version, date, size, file name and SHA-256 as plain text: update them with every published ISO. The ISO's name is written inside `site/files/framewraith-vm-*.zip`, so make a new one too (`tools/make-vmware-folder.sh`, on `next`) and update its SHA-256, which is on the page twice for each file. `site/_headers` blocks inline styles, inline scripts and every outside host, so nothing on the site can call one. App claims in `site/apps.html` need checking before they change.
+- Website rules: keep the logo, the Arteon photo, the fonts and the green and red corner borders. `site/download.html` holds the version, date, size, file name and SHA-256 as plain text: update them with every published ISO. The ISO's name is written inside `site/files/framewraith-vm-*.zip`, so make a new one too (`tools/make-vmware-folder.sh`, on `next`) and update its SHA-256, which is on the page twice for each file. The two file names are in the `certutil` lines as well. `site/_headers` blocks inline styles, inline scripts and every outside host, so nothing on the site can call one. App claims in `site/apps.html` need checking before they change.
 - **Every test ISO comes with its ready VMware folder** (`framewraith-vm-VERSION.zip`), from 0.7 on made by the ISO build. Give the owner both. It only goes on the website with a published version.
 - Test ISOs: run "Build installer ISO" with publish off. They stay on GitHub as an artifact (free, 90 days) and never use the Cloudflare storage. Publish only versions the owner has tested.
 - The website and README say "under development", final version planned for February 1, 2027, current version is a beta for testing only. No big download buttons until the final release. The beta page and README explain trying it in VMware Workstation Pro, which is free (the owner asked for this).
@@ -26,7 +26,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Tone: lead with the owner and what Framewraith does. AI is disclosed calmly in README "Who makes this" and CONTRIBUTING, and nowhere claims AI did less than it did. This repo is public: never write security to-dos or private details in it.
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
-- **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. If something he was promised has to move to a later version, say so clearly at that moment.
+- **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
 
 ## Status, evening of 2026-12-24
 
@@ -45,19 +45,40 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Website changes, issues and code are fine from a Claude session. Editing releases, repo settings, packages and secrets isn't: ask the owner.
 - Claims about Windows need a source and exact wording. Copilot can be uninstalled since April 2026, so don't write that it can't.
 - The hardware monitor (HWiNFO-style) is worked on in a separate chat.
+- **Sam's ideas, decisions and test findings go in `docs/sams-notes.md`, by date, the moment he says them** (he asked for this on December 27, so people can see what's his). The checklist still gets the work itself. Only write down what he really said
+- **Design files: no names of other design tools in the notes from December 27 on** (his wish). Say "the new design". What's in there from before stays. Don't write that Claude or Sam drew them either: `docs/quality.md` says the drafts are made with AI tools, and that stays true
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
+
+## Next, from the evening of December 27
+
+- Sam tested 0.7.4 in his virtual machine, with four updates through the Updates page. Everything he found is fixed. `docs/test-log.md` has it all
+- **Publish 0.7.4 only after he writes a clear yes.** `main` is already merged into `next`, and the website, README, history and changelog on `next` are written for 0.7.4. Still to fill in with the final file: size, checksums, file names and the VMware folder in `site/download.html`
+- After that: check that framewraith.com and the download work, then tell Sam. An email to a YouTuber waits in his Gmail drafts, and he sends it himself. The Gmail connector turns every web address into a Google link
+- Then 0.8: "Moved to 0.8" in `docs/next-build.md`. A startup menu change shows on the second start after an update, not the first
 
 ## Where things stand, late on 2026-12-25
 
 - **The owner approved the split for 0.7 and 0.8 on the evening of December 25.** `docs/next-build.md` on `next` has both lists. 0.8 needs its own yes before it starts
 - **0.7 failed the automatic test (Windows from the startup menu), 0.7.1 has the fix.** `docs/builds.md` says if its ISO passed. Next is the owner's test: Windows 11 and Framewraith on two disks in VMware, then his desktop. `docs/dual-boot.md` is the guide
 - 0.6 was tested in VMware on December 25 and isn't published. The public version is still 0.5
+- **Sam updates his virtual machine to new builds (since December 26).** From scratch only when the installer changed, before a version goes public, and before February 1. He uses the snapshot "Windows only" for that. Details in `docs/next-build.md`
+- **0.7.3 was built on the night of December 26 with Sam's yes.** `docs/builds.md` says if it passed. His encryption test on 0.7.2 passed first. His next steps: snapshot "Encryption on", update the virtual machine from 0.7.2, then install from the ISO in a clone of "Windows only". A push to `next` without `[skip ci]` reaches his virtual machine
+- To see the Hub without a PC: `python3.12` with GTK 4 and Adwaita under Xvfb, with `SWITCHKIT_SHARE`, `SWITCHKIT_TOOLS`, `SWITCHKIT_SETS` and `SWITCHKIT_UPDATES` pointing at the repo and at made-up answers
 - Give him one test per message. Log each result, and check the line on the test sheet when he has seen it work. The Tracker puts unchecked "New in" lines on the next sheet by itself
 - `libexec/switchkit/windows` finds Windows, writes the menu line in `/boot/grub2/custom.cfg` and only ever reads Windows drives. The startup menu needs `connectefi pciroot` and then `sleep 3` before it can see a second drive (its cache keeps the old drive numbers for 2 seconds): many PCs and VMware only wake the one they start from
 - "Tools and tests only" changes on `main` need `[skip ci]`, or PCs get a new build
 
 Also never tested: Mac layout with real apps, `switchkit layout undo`, the Claude and ChatGPT containers, WinBoat, `setup-vms`, disk encryption, Secure Boot, real hardware, Nvidia cards and real games.
+
+## Where Sam goes on, evening of December 26
+
+- **0.7.2 passed the automatic test.** His virtual machine has 0.7.1. It can update to 0.7.2 from inside (the `test` image), and then the first start is still slow: the line that leaves the TPM out is written during that start. The one after it should be fast. The installer's fixes need the ISO
+- One test per message, in this order: Windows, Shift + Shut down, snapshot "Both work" (ask if he already took it). Then update, start twice and time the black screen. Then Restart into Windows again: the first time Windows stood still on its logo, cause unknown
+- **Evening of December 26: updating to 0.7.2 works, the black screen went from over 3 minutes to about 16 seconds in VMware, and Restart into Windows worked the second time.** The freezes on Windows' logo came from VMware's guest type (Fedora 64-bit). On Windows 11 it worked six times in a row, so leave it there
+- **Never leave out the TPM measurements on a real PC** (`rmmod tpm`): Fortnite's anti-cheat asks for measured boot. From the next build on it's only for virtual machines. The code is on `next`, not in a build yet. Don't put 0.7.2 on his desktop
+- Then round two: device encryption on in Windows, recovery key saved first
+- **His order (December 26): dual boot and a faster start first, in small builds. No looks before that works.** The new design and the name Framewraith Hub (approved) come after, see `docs/next-build.md`
 
 ## To do soon
 

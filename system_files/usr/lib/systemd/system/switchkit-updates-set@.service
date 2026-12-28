@@ -1,0 +1,6 @@
+[Unit]
+Description=Updates by themselves: %i
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/updates set %i

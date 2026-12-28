@@ -89,7 +89,7 @@ sed -i "s/Bazzite-Live/${DISTRO_SLUG}-live/g" "$IN/iso.yaml"
 
 # The start menu stays up long enough to read.
 sed -i -e 's/^\( *timeout:\) .*/\1 10/' -e 's/"Launch Bazzite Installer"/"Start Bazzite"/' \
-    -e 's/"Launch Bazzite Installer (Basic Graphics Mode)"/"Start Bazzite with basic graphics (if the screen stays black)"/' "$IN/iso.yaml"
+    -e 's/"Launch Bazzite Installer (Basic Graphics Mode)"/"Start with basic graphics"/' "$IN/iso.yaml"
 sed -i 's/Memory Test (memtest86+) (Turn off Secure Boot in BIOS\/UEFI Firmware Settings)/Test the memory (needs Secure Boot off)/' "$BUILD"
 
 # Names and support links people see. Our users shouldn't be sent to Bazzite's

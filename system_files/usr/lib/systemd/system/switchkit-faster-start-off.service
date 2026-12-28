@@ -1,0 +1,8 @@
+[Unit]
+Description=Have the TPM measure the startup menu again
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/windows faster off
+# If /boot has to be opened for writing, that's only for this program.
+PrivateMounts=yes

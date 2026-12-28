@@ -1,0 +1,6 @@
+[Unit]
+Description=Start Windows the next time this PC starts, once
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/windows next

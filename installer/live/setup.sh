@@ -41,8 +41,36 @@ qrencode -t SVG -m 1 -o "$web/qr-code-feedback.svg" "$SUPPORT_URL"
 install -m 0644 "$here/art/logo.png" /usr/share/cockpit/branding/fedora/logo.png
 sed -i -e 's/#0047ab/#0e1216/' -e 's/#8a2be2/#0b7d50/' /usr/share/cockpit/branding/fedora/branding.css
 
+# The installer runs in Firefox, and its theme hides the title bar. KDE draws a normal
+# one here, so the window can be moved and minimized. It opens in the top left corner, so
+# the panel with heat and speed stays in sight, and the taskbar shows our icon for it. It can't be closed: that would
+# leave a half finished install behind. (webui-desktop calls the window "liveinst".)
+opener=/usr/libexec/anaconda/webui-desktop
+theme=/usr/share/anaconda/firefox-theme/live/user.js
+[[ "$(grep -c 'MOZ_GTK_TITLEBAR_DECORATION=client' "$opener")" == 1 && "$(grep -c 'MOZ_APP_REMOTINGNAME="liveinst"' "$opener")" == 1 ]] ||
+    { echo "The installer's window is made differently now. Upstream changed." >&2; exit 1; }
+sed -i 's/MOZ_GTK_TITLEBAR_DECORATION=client/MOZ_GTK_TITLEBAR_DECORATION=system/' "$opener"
+test -f "$theme"
+echo 'user_pref("browser.tabs.inTitlebar", 0);' >> "$theme"
+kwriteconfig6 --file /etc/xdg/kwinrulesrc --group General --key count 1
+kwriteconfig6 --file /etc/xdg/kwinrulesrc --group General --key rules 1
+while read -r key value; do
+    kwriteconfig6 --file /etc/xdg/kwinrulesrc --group 1 --key "$key" "$value"
+done <<'RULE'
+Description Installer
+closeable false
+closeablerule 2
+position 0,0
+positionrule 3
+desktopfile liveinst
+desktopfilerule 2
+wmclass liveinst
+wmclassmatch 1
+RULE
+
 # The live desktop's clock follows the time zone the installer finds.
-python3 -c 'from pyanaconda.modules.common.constants.services import TIMEZONE
+python3 -c 'from pyanaconda.modules.common.constants.services import RUNTIME, TIMEZONE
+from pyanaconda.modules.common.structures.reboot import RebootData
 from pyanaconda.modules.common.structures.timezone import GeolocationData
 from pyanaconda.core.constants import ANACONDA_BUS_ADDR_FILE as f
 assert f == "/run/anaconda/bus.address", f'
@@ -63,14 +91,26 @@ ExecStart=/usr/libexec/switchkit-live/guess-zone
 [Install]
 WantedBy=multi-user.target
 UNIT
-command -v chronyc dmesg
-systemctl enable switchkit-watch-installer.service switchkit-guess-zone.service
+# Which drive has Windows on it, for the installer's pages. It only reads, and it's
+# done long before someone opens the installer.
+cat > /usr/lib/systemd/system/switchkit-drives.service <<'UNIT'
+[Unit]
+Description=Look at the drives for the installer
+[Service]
+ExecStart=/usr/bin/bash -c '/usr/libexec/switchkit/windows drives > /run/switchkit-drives.json && install -m 0644 /run/switchkit-drives.json /usr/share/cockpit/anaconda-webui/switchkit-drives.json'
+PrivateMounts=yes
+[Install]
+WantedBy=multi-user.target
+UNIT
+command -v chronyc dmesg losetup lsblk
+systemctl enable switchkit-watch-installer.service switchkit-guess-zone.service switchkit-drives.service
+systemctl disable switchkit-windows.service   # there's no startup menu to change here
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
 # These belong on an installed system. Here they hide the install window.
 rm -f /etc/xdg/autostart/switchkit-welcome.desktop /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
-rm /etc/skel/Desktop/{"Get your Windows apps",Welcome,"This PC",Documents,Settings}.desktop
+rm /etc/skel/Desktop/{"Get your Windows apps",Welcome,"This PC",Network,"Recycle Bin",Documents,Settings}.desktop
 icon=/usr/share/switchkit/art/logo-f.svg
 for f in /usr/share/applications/liveinst.desktop /usr/share/applications/anaconda.desktop; do
     if [[ -f "$f" ]]; then

@@ -23,6 +23,7 @@ dnf5 install -y \
     inxi \
     conky \
     wl-clipboard \
+    rsms-inter-fonts \
     xclip \
     open-vm-tools-desktop \
     qemu-guest-agent \
@@ -52,6 +53,8 @@ sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 
 # --- Our files -------------------------------------------------------------
 cp -a /ctx/system_files/. /
+# Our window is called after the distro.
+sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/applications/{switchkit-welcome,io.github.switchkit.Welcome}.desktop /etc/xdg/autostart/switchkit-welcome.desktop
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # Lets people find our wallpapers in the wallpaper settings too.
@@ -60,7 +63,7 @@ for w in gaming light work map arcade; do
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
@@ -76,6 +79,16 @@ systemctl is-enabled firewalld.service
 # Going back to an older version has to stick. See the file in uupd.service.d.
 systemctl cat uupd.service | grep '^ExecStart=/usr/bin/uupd' > /dev/null
 command -v skopeo
+fc-list : family | grep -w Inter > /dev/null   # the Hub's letters
+
+# Windows on the same PC. Our own service puts it in the startup menu, and leaves it
+# out when its drive is locked. Fedora's finder doesn't know about that, so it skips
+# Windows from now on. It still finds other Linux systems.
+finder=/etc/grub.d/30_os-prober
+[[ "$(grep -c 'os-prober | tr' "$finder")" == 1 ]] || { echo "The finder for other systems looks different. Upstream changed." >&2; exit 1; }
+sed -i "s,os-prober | tr,os-prober | grep -vi /EFI/Microsoft/ | tr," "$finder"
+bash -n "$finder"
+systemctl enable switchkit-windows.service switchkit-update-history.service
 
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
@@ -96,6 +109,9 @@ desktops().forEach(function (d) {
     d.wallpaperPlugin = "org.kde.image"
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]
     d.writeConfig("Image", "file://$WALLPAPER")
+    // Icons go down the left side, like in Windows.
+    d.currentConfigGroup = ["General"]
+    d.writeConfig("arrangement", 1)
 })
 JS
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
@@ -139,6 +155,74 @@ test -x /usr/libexec/uupd-update
 grep -q '^Name=Virtual Machine Manager$' /usr/share/applications/virt-manager.desktop
 sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /usr/share/applications/virt-manager.desktop
 
+# One Help: ours. KDE's own book is about KDE, and most of it isn't installed.
+{ grep -rlZ '^Exec=khelpcenter' /usr/share/applications || true; } |
+    xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+# "Files" says what it does. The program's own window keeps saying Dolphin.
+files=/usr/share/applications/org.kde.dolphin.desktop
+grep -q '^Name=Dolphin$' "$files"
+sed -i -e '/^Name\[/d' -e 's/^Name=Dolphin$/Name=Files/' "$files"
+# "Terminal", like in Windows. Searching for Konsole still finds it. The program's own
+# title bar keeps saying Konsole. Only the first part of the file: the rest are its actions.
+konsole=/usr/share/applications/org.kde.konsole.desktop
+grep -q '^Name=Konsole$' "$konsole"
+sed -i -e '1,/^\[Desktop Action/{/^Name\[/d;/^GenericName/d;/^Keywords/d;s/^Name=Konsole$/Name=Terminal\nGenericName=Command line\nKeywords=konsole;terminal;shell;prompt;command;cmd;powershell;/}' "$konsole"
+[[ "$(grep -c '^Name=Terminal$' "$konsole")" == 1 && "$(grep -c '^Keywords=' "$konsole")" == 1 ]]
+desktop-file-validate "$konsole" || true
+# The app store gets our own picture. The icon theme comes before the one the app brings.
+store=0
+for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
+    if [[ -d "$folder" ]]; then
+        rm -f "$folder/io.github.kolunmi.Bazaar.svg"
+        install -m 0644 /usr/share/switchkit/art/app-store.svg "$folder/io.github.kolunmi.Bazaar.svg"
+        store=$((store + 1))
+    fi
+done
+(( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
+for theme in /usr/share/icons/breeze{,-dark}; do
+    if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
+done
+# The Desktop folder had a pink picture between green ones.
+for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
+    desk="${folder%folder.svg}user-desktop.svg"
+    if [[ -f "$folder" && -f "$desk" && ! -L "$desk" ]]; then cat "$folder" > "$desk"; fi
+done
+
+# KDE reads a program's shortcut from the program's own file. The other ones from
+# Windows are KDE's own already: Windows + Shift + S and Windows + I.
+ln -s ../applications/switchkit-lockdown.desktop /usr/share/kglobalaccel/switchkit-lockdown.desktop
+for f in /usr/share/{applications,kglobalaccel}/org.kde.plasma-systemmonitor.desktop; do
+    if [[ -f "$f" && ! -L "$f" ]]; then sed -i 's/^X-KDE-Shortcuts=Meta+Esc$/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "$f"; fi
+    grep -qx 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' "$f"
+done
+
+# The apps' own pictures for the cards in the Welcome window. A new PC doesn't have
+# Flathub's list yet, and the card shows a plain sign when a picture is missing.
+mkdir -p /usr/share/switchkit/welcome/apps
+# Also the ones the Hub names for Bazzite's own tools (FLATHUB in switchkit-welcome).
+tool_apps="$(sed -n '/^FLATHUB = {/,/^}/p' /usr/bin/switchkit-welcome | grep -oE '": "[^"]+"' | cut -d'"' -f3)"
+test "$(wc -w <<< "$tool_apps")" -ge 5
+for app in $( (/usr/libexec/switchkit/install-flatpaks --list; echo "$tool_apps") | sort -u); do
+    picture="/usr/share/switchkit/welcome/apps/$app.png"
+    curl -fsS --retry 3 --max-time 30 -o "$picture" "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/$app.png" ||
+        { rm -f "$picture"; echo "No picture for $app"; }
+done
+find /usr/share/switchkit/welcome/apps -name "*.png" | wc -l
+# The same for the cards that open a website. Google's icon service hands out each
+# site's own icon in a good size. Only this build asks it, never someone's PC.
+mkdir -p /usr/share/switchkit/welcome/sites
+for site in $(jq -r '.. | .site? // empty' /usr/share/switchkit/welcome/pages.json | sort -u); do
+    picture="/usr/share/switchkit/welcome/sites/$site.png"
+    curl -fsSL --retry 3 --max-time 30 -o "$picture" "https://www.google.com/s2/favicons?domain=$site&sz=128" || true
+    # A tiny one looks blurry on a card. Then the card shows what the site is for.
+    python3 - "$picture" <<'PY' || { rm -f "$picture"; echo "No logo for $site"; }
+import sys
+data = open(sys.argv[1], "rb").read(24)
+sys.exit(not (data.startswith(b"\x89PNG") and int.from_bytes(data[16:20], "big") >= 48))
+PY
+done
+ls -l /usr/share/switchkit/welcome/sites
+
 # --- Name and identity -----------------------------------------------------
 bash /ctx/build_files/branding.sh
 DISTRO_NAME="$DISTRO_NAME" bash -x /ctx/build_files/debrand.sh
@@ -146,7 +230,6 @@ DISTRO_NAME="$DISTRO_NAME" bash -x /ctx/build_files/debrand.sh
 # Loading screen. It lives in the initramfs, which has to be built again.
 # Same options as Bazzite's build-initramfs.sh. The live image skips this: the
 # ISO build makes its own.
-install -m 0644 /usr/share/switchkit/art/boot-logo.png /usr/share/plymouth/themes/spinner/watermark.png
 bash /ctx/build_files/boot-screen.sh
 # The PC loads the whole startup file on the black "Booting" screen, so smaller
 # is quicker. These are for server storage and network drives. They stay on the
@@ -176,6 +259,7 @@ if [[ "$BOTH_DRIVERS" == yes ]]; then
         sort -rn | sed -n 1,25p
     # Without this a system can't find its own files and never starts.
     lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep ostree-prepare-root > /dev/null
+    lsinitrd "/usr/lib/modules/$kver/initramfs.img" | grep spinner/throbber-0045.png > /dev/null  # our pulsing logo
 fi
 
 # The terminal is barely see-through. The owner likes it that way: keep it. It
@@ -195,7 +279,7 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper; do
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then
@@ -215,7 +299,6 @@ if grep -rliE 'claude|chatgpt|copilot|ollama|gemini' /usr/share/applications /et
     echo "An AI app shows in the menu or starts by itself. Stopping." >&2
     exit 1
 fi
-ujust --list | grep regenerate-grub > /dev/null  # used by "Keep Windows too"
 ujust --show openrgb > /dev/null
 ujust --show check-anticheat > /dev/null  # the Fortnite button
 test -f /usr/share/applications/kcm_disks.desktop  # "Is my drive failing?" opens it

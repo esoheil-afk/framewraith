@@ -1,0 +1,6 @@
+[Unit]
+Description=Turn the firewall off until someone turns it back on
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl mask --now firewalld.service

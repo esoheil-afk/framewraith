@@ -5,3 +5,9 @@ Comment=Your files and drives
 Exec=dolphin
 Icon=computer
 Terminal=false
+Actions=about;
+
+[Desktop Action about]
+Name=About this PC
+Exec=switchkit-welcome --page "About this PC"
+Icon=switchkit-about

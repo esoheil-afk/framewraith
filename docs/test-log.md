@@ -257,6 +257,10 @@ On the owner's laptop (Intel i5-12500H, Hyper-V on in Windows).
 | Going back, from the terminal version of Updates | Asks for the password in the terminal. Sam wants a normal window. The new Updates window uses rpm-ostree, which should ask through KDE. To check in the next build |
 | Choosing Work | Works. Studio wallpaper, Protection first in the panel, and Steam leaves the taskbar |
 | Clock after suspending the virtual machine and resuming it | Right: 17:44:06, the same second as Windows |
+| Copy and paste of text from Windows, December 25 | Still doesn't work. A known problem in VMware's Linux tools, see issue 792 above. To test on a fresh 0.5, before and after suspending |
+| Start menu | Works. Sam wants it organized like Windows, for 0.6 |
+| Update in the background, December 25 | The updater (`bootc`) was busy at 10:24 and gone by 10:35. Not restarted yet, so what it fetched isn't checked |
+| KDE's Help Center | Opens next to our own Help, which is confusing: two helps, and this one is about KDE. Sam asked to change it, for 0.6 |
 
 ### Updating 0.3 to 0.4, on the laptop
 
@@ -302,3 +306,304 @@ Built again from `main`, squeezed smaller: 8.36 GB. It went onto the website aft
 | Services that failed | None |
 | Firewall | Closed |
 | Updates come from | The normal channel (`latest`) |
+
+## 0.5, VMware Workstation Pro, December 25
+
+On Sam's laptop (Intel i5-12500H), the public ISO in its own ready-made folder.
+
+| Check | Result |
+|---|---|
+| Starts from the ISO | Yes. "Booting Start Framewraith" with our loading message under it. Sam wants the name big and in green there too, for 0.6 |
+| Live desktop | Starts. The window says nothing is installed yet and the disk hasn't been touched. The side panel came a little later, within a minute |
+| Name | "Version 0.5 (12242026), live" in the panel and "Version 0.5 (build 12242026)" in the installer. Same as the file |
+| Clock | Right all the way: the same second as Windows at 11:15:52, 11:16:50, 11:18:29 and 11:19:19 |
+| Memory, live desktop | 1.62 GB of 11.7 (0.4: 1.64) |
+| Heat in the side panel | Its own line now, for the processor and the graphics card: "hidden in a virtual machine" |
+| Time left | **Wrong.** "About 87 minutes left" at 50%, in step 3, when about 2 were left. The install itself was fine. Cause found, see the [checklist](next-build.md) |
+| Install time | **7 minutes 43 seconds,** slower than 0.4 on the same laptop (5:50). Disk 0:11 (0:10), copy 3:41 (3:16), setup 1:49 (0:50), apps and finishing 2:02 (1:34). Not known why yet. The 0.4 virtual machine was suspended about a minute before, and one run each isn't proof |
+| Slides | Shorter, and nothing is cut off. "Stuck? Type a word" is a bad title on an install screen: it looks like the install is stuck |
+| Last page | "Done in 8 minutes", the step list, and what to pick on the blue Secure Boot screen |
+| Blue Secure Boot screen | Came up. Sam most likely picked the first line, "Continue boot", which skips adding the key. The last install page said to pick Enroll MOK, but in a paragraph that's easy to forget after the restart. No harm in this virtual machine |
+| Restart to the login screen | Under 1 minute 45 seconds. The black screen was about 30 of them (0.3: 46 on the first start) |
+| Login screen | Our picture, right time and date. The blurred name in the picture sits behind Restart and Shut Down, and the clock is 12-hour while the desktop uses 24-hour |
+| Desktop after signing in | Right. Five icons (Documents, Get your Windows apps, Settings, This PC, Welcome), version 0.5 in the panel, firewall on, updates automatic, Steam closed |
+| Clock on the installed system | Right: 11:31:20 and 11:31:35, the same second as Windows |
+| Memory, Welcome window minimized | 1.97 GB of 11.7 (0.4: 2.07) |
+| Welcome window | Opens by itself, says Version 0.5, and shows the three choices. **Too tall for this screen (1280 x 800): the bottom is behind the taskbar,** and only a strip of the Next button shows |
+| Copy and paste of text from Windows, before suspending | Works, in Kate. **But a stray character comes along:** a small box after the text. Pasting on the desktop makes a file called "pasted file" with an unknown type, most likely because of that same character |
+| Files (Dolphin) | Opens. The title says "Home - Dolphin". Sam asked what that is, and he won't be the only one |
+| Drives in Files | Confusing. One disk shows up as three: a line without a name and a full red bar (the read-only system), "bazzite_xboot" (startup files), and "framewraith", which opens the system's settings folder (`/etc`) instead of anything useful |
+| Copying a file from Windows | **Works.** `new 3.txt` arrived as the real file, with the right text. In 0.4 it became a file with an address in it |
+| Copying text to Windows, and after suspending | Not tested on purpose. Sam decided: 0.6 replaces this part, so the full test happens there |
+| Installing an app from its card (Thunderbird) | **The progress bar works.** "Installing 50%" on the card itself, and no terminal. The end of it, and opening the app, not seen yet |
+| Desktop icons in a column | Works by hand: right-click, Icons, Arrange, In Rows. Looks like Windows. Six icons fit in a column on this screen (1280 x 800) |
+| Thunderbird, after installing | Opens to its "Add your email address" page. No account added |
+| 1Password from its card | **Works.** "Installing 76%" on the card, no terminal, then the button says Open, and it opens to its sign-in page. Not signed in |
+| A window with KDE's logo next to 1Password | It looked like another password manager, says Sam. He closed it, and it didn't come back when he opened 1Password again. Most likely KDE's own password store (KWallet) asking to be set up |
+| Real app icons after closing and opening the Welcome window | Still missing, also for the two installed apps |
+| Welcome window, opened by hand | Fits this time: the steps, "Show at login" and the Next button all show above the taskbar. So it's only too tall when it opens by itself after signing in |
+| Privacy mode | **Works, and the green shield shows near the clock.** In 0.4 there was only an empty gap |
+| Lockdown's shortcut, Ctrl + Shift + F12 | **Doesn't work.** Most likely ours, not VMware's: KDE only reads an app's shortcut from its own folder (`/usr/share/kglobalaccel`), and ours is in a settings file it ignores |
+| Proton VPN from its card | Installs and opens to its sign-in page. The side panel says VPN off, which is right. Not signed in |
+| Update all your apps | Works. "Getting ready", then "Up to date" within 20 seconds. Everything was already current, so the progress bar during a real update has not been seen yet |
+| Right click on an app in the start menu | The menu opens and has "Uninstall or Manage Add-Ons...". The words aren't the ones Windows uses |
+| Uninstall or Manage Add-Ons, on Thunderbird | Opens the right page in Bazaar, no terminal. It said "Refreshing" first, and the page was up within about 30 seconds. The uninstall button is only a red trash can with no word on it |
+| Removing Thunderbird in Bazaar | **Works.** It asks first, with Keep User Data (already picked) or Delete All Data, and the page goes back to Install. Right after Remove, a large picture of Thunderbird opened over the page and had to be closed. That picture sits right behind the Remove button, so most likely a second click landed on it. That is Bazaar's own window, not ours |
+| The Thunderbird card in Welcome after that | **Works.** It went back to Install by itself, with Welcome only minimized, not reopened |
+| Firewall, Open to my network | The message says it's open. After OK, **nothing on the screen shows it**: the card looks the same, and the side panel says On either way. Sam thought nothing had happened |
+| "How protected am I?" | **Right on every line that can be checked here**, and it says the firewall is open, so the button worked. It opens in a terminal, which Sam says looks like hacking |
+| Firewall, Close | **Works.** The message says Closed, and the check after it says "The firewall is on, and closed to other PCs". On an earlier try the check still said open. No message was seen that time, so most likely the click hit something else. If it happens again, look into it |
+| Lockdown, from its button | **Works from start to end.** The screen locks, the network icon shows it's off, and the clipboard icon near the clock is gone. After signing in it asks to turn the internet back on, and Google opens in Firefox after that |
+| Waking the locked screen | Clicking the mouse did nothing. The sign-in came up only after typing. Not ours by design. Cause unknown: VMware or KDE |
+| The Updates page | Looks right: Update everything, Go back to the version before, Update only your apps. The buttons are tested next |
+| The window behind Update everything | Opens, and says Framewraith, not Bazzite. Last update December 24. Left over: a purple round icon at the top left that isn't ours. Two ways to start the same update, and words like "System Image" and "Toggle Console" |
+| Start update | **Works.** System, Brew and Flatpak each get a bar and a check mark, done in under 20 seconds after the first picture, with no terminal. Nothing new was out, but it says "System Updated!" |
+| Is my drive failing? | **Works.** Opens KDE's drive health page, which says VMware's disk works as expected. Sam: it's in the wrong place, tools don't belong in Apps |
+| Privacy mode in the side panel | Changes to On |
+
+## 0.6, automatic test on GitHub, December 25
+
+| What | Result |
+|---|---|
+| Install | 4 minutes 12 seconds. Nothing failed at startup |
+| Black screen | Our name large and in green, "Loading" under it |
+| Loading screen | One logo that gets lighter and darker, "Starting Framewraith", the green bar. No circle |
+| Login screen | The name is at the top right. The clock is still 12-hour, on the list for 0.7 |
+| Desktop | Icons in a column on the left, the Welcome window fits |
+| Lockdown's shortcut, Ctrl + Shift + F12 | Works: the network was off and the screen locked after pressing it. It didn't in 0.5 |
+| App pictures on the cards | 34 of them are in the system |
+| Startup files' drive | Marked as hidden |
+| Startup time | Missing from the log, which was cut too short. Fixed for the next build |
+
+## 0.6, VMware Workstation Pro, Sam's laptop
+
+December 25. All other virtual machines suspended.
+
+| What | Result |
+|---|---|
+| Download | Checksum and size match. The first try stopped halfway, the second one was fine |
+| The ready VMware folder | Finds the ISO and starts it |
+| ISO, black screen | **Works.** FRAMEWRAITH large and in green, "Loading" and the help line under it. The letters are made of # signs, so up close they look rough |
+| ISO, loading screen | **Works.** One logo that pulses, with a green glow, "Starting Framewraith" and the bar under it. No circle. It was up 24 seconds or less after the picture of the black screen. Sam: "very nice" |
+| ISO, speed | Started. Sam: "seems a little faster". Not measured |
+| ISO, live desktop | **Looks right.** Version 0.6 (12252026) matches the file name, the clock is right (14:26:09), 1.60 GB of memory in use, firewall on |
+| Side panel | **The gap works:** it's clear which Heat belongs to the processor and which to the graphics |
+| Welcome window on the ISO, "Opening..." | **Keeps its size.** But nothing moves while it waits, and everything turns gray. Sam: "it feels like something is frozen". The installer was there within 48 seconds |
+| Installer, first page | Version 0.6 (build 12252026), our name and colors. It still can't be minimized or moved, which is on the list for 0.7 |
+| Installer, Review and install | Names the disk (85.9 GB, VMware Virtual NVMe Disk), says "Use entire disk", and the button says "Erase data and install". Time zone found right. Clear with one disk. With two it needs plainer words, see the checklist |
+| "Files" on the taskbar | The file manager shows as Files, seen on the ISO |
+| Install time | **6 minutes 51 seconds.** Disk 0:11, copy 3:11 (68 MB a second), setup 1:27, apps and finishing 2:02. 0.5 took 7:43 and 0.4 took 5:50 on the same laptop. Faster than 0.5 in the copy and the setup, still slower than 0.4 in the setup and the apps. Three runs between 5:50 and 7:43, so call it about 7 minutes |
+| Minutes left | **No jump anymore.** From the setup step on it was right: it said 4 with 3:28 to go, and 2 with 2:15 and with 2:00 to go. **At the start it was twice too high:** 13 with 6:02 to go, and 12 with 5:41 to go, because the copy starts slowly. The moment where everything is saved to the disk isn't in a screenshot |
+| Last page | **Works.** "Done in 7 minutes", and the Secure Boot steps as a numbered list with "Don't pick Continue boot" |
+| Installed system, black screen | **Works.** Sam saw FRAMEWRAITH large and in green. The seconds were not counted |
+| Installed system, loading screen | **Works.** The same pulsing logo, "Starting Framewraith" and the bar. No circle |
+| Blue Secure Boot screen | **Didn't come up,** while it did with 0.5. Secure Boot is off in both virtual machines. Not known if it wasn't asked for, or if it came and went by itself: it only waits a few seconds. The new steps are not tested yet |
+| Login screen | **Works.** The name is at the top right, clear of the buttons, and the time is right. When the password box shows, KDE blurs the picture, and our name with it. The clock is still 12-hour (0.7) |
+| First desktop | The icons go down the left side. The clock is right. The Welcome window opens by itself and fits with its bottom row, but this screen is larger than the 1280 x 800 of the 0.5 test, so the small screen is still to try |
+| Side panel after signing in | **Works, a little late.** Missing in the first picture (14:43:53) and there by itself in the next one, about a minute later (14:44:56). Version 0.6, 1.98 GB of memory in use (0.5: 1.97), firewall on, updates automatic |
+| Speed in daily use, 0.5 and 0.6 | Sam: "pretty snappy and fast", with 3D graphics off in VMware. Only playing a video is laggy. To check on a real PC, where the graphics card does that work |
+| App icons on the Apps page | **Works for every app that gets installed:** Discord, Zoom, Telegram, Signal, Slack, Bitwarden, KeePassXC, 1Password, Spotify, VLC, OBS, Kdenlive, AnyDesk, RustDesk, Bottles and FileZilla. **The ones that open a website still have a plain globe or key:** Teams, WhatsApp, YouTube, YouTube Music, Amazon Music, TeamViewer and Proton Pass. Sam noticed that they have no logo |
+| Tools out of Apps | The Apps page now ends with "Windows programs and files", with two cards. The other pages are still to look at |
+| VLC from its card | **Works,** with the progress bar. At 22% at 14:50:31, 89% at 14:52:21, done by 14:52:55, so more than 2 minutes. Sam expected it to be faster. Most likely it brings shared parts with it the first time |
+| Uninstall on the card | **Works.** Open with Uninstall under it, then "Uninstall VLC?", with keeping its settings already picked. VLC was gone in about 20 seconds by Sam's count, nothing else popped up, and the card says Install again. Sam: "very nice" |
+| How protected am I? | **Works.** A window in our look, no terminal, with "Check again" (not pressed yet). Three things to look at: disk not encrypted, privacy mode off, Secure Boot off. No VPN is information, not a warning. Firewall closed, remote access off, updates automatic. It fits what the side panel shows and how this virtual machine is set up. Sam: "That's nice too" |
+| Firewall card | **Looks right:** "Firewall is on", with Public network marked, and the side panel says On. Sam noticed there is no way to turn it off, which Windows has. Switching to Private is the next test |
+| Switching to Private network | **Works.** Private network is marked, and the side panel says it in yellow. But the panel still said On at 15:01:34 and had changed by 15:02:07, and nothing popped up to say it worked. Sam: "I think something should pop up" |
+| Back to Public network | **Works.** The side panel says On again, and "How protected am I?" says the firewall is on, and closed to other PCs. Still to test: that someone without administrator rights is asked for a password |
+| Privacy mode on | **Works.** The switch is on, the green shield is near the clock, and a message says "Privacy mode is on". Sam: "This one looks great". The side panel still said Off in the picture, which was taken right after. A minute and a half later it said On |
+| Privacy mode off | **Works.** The switch is off, the shield is gone, and a message says so. The message still shows a green shield with a check, which looks like "protected". Now on the list for 0.7 |
+| Lockdown with Ctrl + Shift + F12 | **Works,** and it didn't in 0.5. The screen locked, and after signing in the network was off and the question came up. "Turn it on" brought the network back. Sam: "this time it worked perfectly" |
+| A lock on Lockdown's question | **Only half.** The lock is a small gray one in the title bar. The big picture is still KDE's purple question mark, and the taskbar shows a plain window |
+| Task manager with Ctrl + Shift + Esc | **Works.** Sam: "It looks nice and similar to windows 11". A red bar says the page is missing some sensors. Most likely the graphics card, which is empty in this virtual machine. To check on a real PC. The Welcome window used 306 MB while open |
+| Files window | **Two fixes seen:** the Desktop folder is green like the others, and "bazzite_xboot" is gone from the drives. Sam: "I do not know if much has changed here". Still there: the line without a name and its full red bar, our disk called "framewraith", and "Dolphin" in the title |
+| Restart | **Works.** The countdown from 30 with Restart Now and Cancel came up, then about 10 to 12 seconds of black by Sam's rough count, then the pulsing logo. After signing in, the icons, the clock and the side panel are there, the Welcome window opens by itself and fits the screen, and memory is at 1.76 GB. Sam: "it looks right to me". Shut down and sleep are still to test |
+| Tools moved to Repair and Your PC | **Works.** "Is my drive failing?" is the first card on the Repair page, and Open shows the disk with a green check. "How fast is my drive?" and "Hardware monitor" are on the Your PC page. The rest of this page comes from upstream and is hard to read for most people: "kernel panics", "prior deployment", "kill signal" |
+| Where Sam stopped on December 25, 21:26 | Next: shut down and sleep, then the rest of the test sheet, on 0.7 |
+
+## 0.7, automatic test on GitHub, December 25
+
+| What | Result |
+|---|---|
+| Install next to a pretend Windows drive | 4 minutes 12 seconds. The Windows drive is the same to the last byte |
+| Finding Windows | On the ISO and on the installed system |
+| Startup menu | Shows, in green, with "Start Windows". **Picking it failed:** "Windows was not found from here". Fixed in 0.7.1 |
+| Restart into Windows | **Works.** The firmware started the pretend Windows |
+| The PC's clock | Keeps local time now, like Windows |
+| Firewall | Off, on, off until turned back on, and on again: right each time |
+| Files | Our disk is "This PC (Framewraith)", and the line with the red bar is hidden |
+| Website logos | Six of seven. WhatsApp's was missing |
+| Not seen | The new windows on the installed system: the test couldn't open them. Fixed in the test |
+
+## 0.7.1, automatic test on GitHub, December 26
+
+| What | Result |
+|---|---|
+| Windows from the startup menu | **Works.** A line about a missing device shows first, then "Waking up the other drives", then the pretend Windows |
+| Windows from the button | **Works** |
+| Windows drive after the install | Unchanged to the last byte |
+| Install time | 8 minutes 52 seconds, and 38 seconds to start. 0.7 took 4:12 and 22 on a faster GitHub machine. The time on Sam's laptop is the one that counts |
+| Seen in the pictures | The Windows card on Your PC, "Private network" in yellow, the yellow wall near the clock, the PC's address and MAC in the side panel, Lockdown's own window with its lock on the taskbar, and the Teams logo |
+| Not seen in the pictures | The Privacy & Security page, the drives in Files, and what the installer says about each drive |
+| WhatsApp's logo | Still missing. The card shows a speech bubble |
+
+## 0.7.1, Windows 11 next to it in VMware, December 26
+
+| What | Result |
+|---|---|
+| The folder with two drives | Starts, and Windows Setup opens from its ISO. Setup stopped at "The PC must support TPM 2.0", and named nothing else. VMware's setting that should add a TPM by itself didn't. The folder's steps now add it by hand |
+| Adding the TPM by hand | **Works.** Encrypt first, then add it on the Hardware tab. Windows Setup then goes on and shows both drives, 80 GB and 100 GB |
+| Windows 11's own install, for comparison | About 12 and a half minutes from Next (about 10:06) to the first question (10:18:46), in the same virtual machine. Two restarts, both without reaching 100%: the counter stopped at 77%, started again at 0%, stopped at 62% and went on at 94%. Framewraith gets timed on the other drive next |
+| Windows 11's waiting after the first questions | Still not on the desktop at 10:24:30, about 18 and a half minutes after Next. The screens, one after another: "Please keep your PC on" (10:20:10), "Thanks for your patience" (10:20:50), "Sit back and relax while the magic happens" (10:21:28), "Getting things ready for you" (10:21:40), "Your PC will restart before you continue" (10:22:11), black (10:22:33), "Updates are underway" (10:23:03), the device name question (10:23:27), personal or work (10:23:51), "Checking for Windows updates" (10:24:11). That was restart number three |
+| Windows 11's update during setup | At 10:24:30 it wants to update and says "About 23 minutes" itself, with one more restart. That's Windows' own estimate, not measured. It has an "Update later" link, so a comparison has to say which one was picked. Sam picked "Update later" |
+| Windows 11 asks for a Microsoft account | 10:25:11, about 19 minutes after Next. The page has only a "Sign in" button, no way to skip it. It says that signing in turns on device encryption by itself. At 10:26:48 it asked for a security key in the USB port, which Sam doesn't have, so he was stuck there. Time spent stuck on this counts as sign-in, not as installing |
+| Windows 11 on the desktop | **10:33:19, about 27 minutes after Next (about 10:06), with updates skipped and three restarts.** 12 and a half minutes to the first question, then 14 and a half of questions and waiting. The sign-in took about 4 minutes of that (10:25:11 to 10:29:27), partly stuck at the security key. It worked with Cancel and then the Authenticator app. Taking pictures along the way cost a little time too, so do the same for Framewraith |
+| Windows 11's questions after installing | At least 15 pages that needed an answer: country, keyboard (no picture, Sam confirmed it), device name, personal or work, update, "Unlock your Microsoft experience", email, security key, Authenticator (no picture), privacy, restore a backup, phone, Edge browsing data, Microsoft 365, "Your PC is ready". No pictures of 10:18:46 to 10:20:10 and 10:26:48 to 10:29:27, and Sam says he didn't take a picture of every page, so the real number is higher. The privacy page has five switches, all on: location, find my device, optional diagnostic data, inking and typing, personalized offers. The pages before Next aren't counted. Count Framewraith's pages before and after its install |
+| Windows 11's encryption | **On by itself** after signing in with a Microsoft account during setup. Sam turned it off at 10:38 for the first round, and it was off and finished by 10:41:19 |
+| Shutting Windows 11 down | Shift + Shut down at about 10:42. It installed updates first ("Updates are underway", 10:42:40), though updates were skipped in setup. Off, with the snapshot "Windows only" taken, by 10:44. Not part of the 27 minutes |
+| Settings for Framewraith | Secure Boot off, and the Framewraith CD/DVD drive on. Sam also changed VMware's guest type from Windows 11 to Fedora 64-bit, so Framewraith is installed with that. Watch if Windows still starts well with it. The folder itself is made with the Windows 11 type |
+| Framewraith's ISO, black screen | **Too slow.** Up from 10:49:53 or earlier until after 10:55:03, so more than 5 minutes. It went on by itself, and at 10:55:14 the pulsing logo was there with the bar almost halfway. The likely reason is the virtual TPM, which earlier tests didn't have. Not proven yet. It's before the install, so it isn't in the time comparison, but it gets said next to it |
+| Framewraith's installer, first pages | Live desktop with the installer opening at 10:56:11, first page there by 10:56:55, so 44 seconds or less. The "Opening..." bar is there. The memory shows 1.76 GB of 11.7 |
+| Choosing a drive | **Not clear enough.** With two drives it picks none, says "No disks selected", and Sam read it as "it can't find a drive" (10:57:40). They're behind "Change destination" |
+| The installer marks the Windows drive | **Works, seen by Sam at 10:58:03 with a real Windows 11.** "Windows is on this drive" in orange on the 80 GB one, nothing on the empty 100 GB one. The sizes read 85.9 and 107 GB, so they don't match what VMware and Windows call them |
+| The installer says what gets erased | **Works, seen by Sam at 10:59:48.** "Windows on the 86 GB VMware Virtual NVMe Disk stays as it is. Nothing on that drive changes." and "Everything on the 107 GB VMware Virtual NVMe Disk is erased." The list under it only has the 100 GB drive |
+| The orange erase button | Green in Sam's picture (10:59:48). Not broken, but confusing: the installer only makes it a warning when the drive has something on it, and this one was empty. Always orange from 0.7.2 on |
+| Framewraith's install | **6:48 by its own clock,** started at about 11:00:12, "Done in 7 minutes". Disk 0:11, copying 3:16 (13.0 GB, 66 MB a second), startup and account 1:20, apps 2:01. The times on the pictures fit. The time to the desktop comes after the restart |
+| Minutes left | Better than 0.6, still too high: 7 with 6 to go (11:01:07), 6 with 3 and a half to go (11:03:23), 3 with 2 to go (11:05:01) |
+| Framewraith's pages before installing | The button in the live welcome window, then welcome, date and time, drive (with its own small window), storage, account, review |
+| Blue Secure Boot screen after the restart | Came up by 11:09:05, with Secure Boot off. The steps work: Enroll MOK, Continue, Yes, the password, Reboot at about 11:11. Sam read "View key 0" as zero keys, and asked at each page what to pick. It counts in our time |
+| First start | A startup menu showed only for a moment, then the black screen, up from 11:12:26 or earlier until about 11:15:13, so about 3 minutes |
+| Framewraith on the desktop | **About 16 minutes,** from about 11:00:12 to 11:16:21, when the wallpaper was there. The taskbar and icons weren't in that picture yet. Sam said the desktop had loaded at 11:17. Windows 11 took about 27, with its updates skipped. Ours has the blue Secure Boot screen (about 2 minutes) and the slow black screen (about 3) in it. Windows has about 4 minutes of signing in to Microsoft in it. One run each, same laptop, same virtual machine, with VMware's guest type changed in between |
+| Windows found by itself | **Works, seen by Sam at 11:19:47,** on the first start. Your PC says "Found, and it's in the startup menu when this PC starts. Or go there right now." The button is there, not clicked yet |
+| Start Windows from the startup menu | The menu has it as the last line (11:21:21). It showed "no such device" and "Waking up the other drives" (11:21:51), and the Windows logo was there at 11:22:11, 20 seconds later. Sam took the error for a failure. **Works: on the Windows desktop at 11:23:24,** no recovery key, no repair screen, his files there |
+| Clock in Windows after Framewraith ran | **Right.** 11:23 AM in Windows, 11:23:24 on the laptop |
+| Back to Framewraith after a restart from Windows | **The menu works:** Framewraith is on top, it counts down from 10 (9 seconds left at 11:26:26) and starts by itself. The black screen then took a bit more than 3 minutes, from about 11:26:36 to about 11:29:47. The first start took about the same |
+| Clock in Framewraith after Windows ran | **Right.** 11:30:50 in both |
+| The button Restart into Windows | **Not passed yet.** It goes to Windows, but Windows then stood still on its logo: at 11:33:19 with one dot of the circle, and the same dot at 11:36:38, 4 minutes after the logo came up. Sam reset it at about 11:37. From the menu it took a bit over a minute to the desktop. Cause not known. It asks first ("Save your work first. The start after that is Framewraith again."), at 11:32:22. The Windows logo was there at 11:32:39, 17 seconds later, with no menu and no error line. Sam: "that worked so good" |
+| Round one, encryption off | The startup menu works both ways. The button is open, see above. Round two, with device encryption on, comes after that |
+| After the reset | VMware cleared the memory first ("Clearing 4 GB", 11:37:35). Then Start Windows from our menu worked for the second time: error line 11:38:52, circle turning 11:39:20, desktop 11:40:20. Windows wasn't damaged, and its clock is right. Next: the button again. If it stops again, pick Windows in VMware's own firmware menu, which leaves our button out of it |
+| Updating 0.7.1 to 0.7.2 from inside | Started at 19:00:03 in the Updates window, which says "System Updated!" with System, Brew and Flatpak done at 19:26:36. The new system was ready at 19:07:39, so about 7 and a half minutes (read from the system itself). When the apps after it finished isn't known, Sam was away. Version not confirmed until the restart. He first clicked "Update only your apps" by mistake (18:58), and the window didn't say which version was coming |
+| The Updates window after being away | Sam had to sign in again, and only the Welcome window was there, not the Updates window. Cause not known. He couldn't tell if or when the update had finished |
+| The side panel after an update | **Works, seen by Sam at 19:29:36.** "Updates: Restart to finish" in orange, where it said "Automatic" before |
+| Restart after the update to 0.7.2 | The menu has 0.7.2 on top, 0.7.1 as the way back, and Windows (19:30:33). **Black screen a bit more than 3 minutes,** from about 19:30:39 to between 19:33:34 and 19:33:50, when the logo was there. Expected for this one start: the startup file on the PC is still the one 0.7.1 wrote. The start after this one is the real test |
+| The fix for the slow start, 0.7.2 | **Works, seen by Sam.** Menu with 10 seconds left at 19:37:53, green name at 19:38:05, logo there at 19:38:19. So the black screen took about 16 seconds or less, where it took a bit more than 3 minutes. Same virtual machine, TPM on, after an update from 0.7.1. "You did it. It worked." The ISO and a new install aren't timed by a person yet |
+| Restart into Windows, second time, on 0.7.2 | **Works, seen by Sam.** Windows' lock screen was there at 19:42:30, with the right time, and it didn't stop on its logo. So once stuck (0.7.1) and once fine (0.7.2). Nothing in 0.7.2 was meant to fix that, so the cause of the first one is still not known |
+| The desktop after clicking Restart into Windows | **Looks frozen for a few seconds.** Sam clicked on something, nothing reacted, and then it restarted by itself |
+| Back to Framewraith after Restart into Windows | **Works, seen by Sam.** A normal restart in Windows came back to Framewraith by itself: green name at 19:45:45, sign-in page by 19:46:30, clock right. So the button starts Windows once, as it says. The black screen was a few seconds, for the second start in a row |
+| Restart into Windows, third time, 0.7.2 | **Stuck again.** Same picture as in the morning: the logo with one dot, not moving (19:53). VMware's log: the firmware started Windows at 19:52:27, exactly as our button asked. Windows' own start began at 19:52:29, and the last sign of it is from 19:52:32. In the start that worked, the display came next, 2 seconds later. So it stops very early, before Windows' normal drivers for the display and the drives start |
+| The pattern so far | Stuck both times when Windows had restarted into Framewraith just before (morning, 19:52). Fine when Framewraith had restarted twice in a row (19:41). Three tries, so a clue only. From our startup menu it was fine both times |
+| How long the desktop looks frozen after the button | From VMware's log: about 41 seconds (19:40:54 to 19:41:35) and 15 seconds (19:52:06 to 19:52:21), counted from when VMware's tools had stopped. With a normal Restart it was 1 second (19:37) and 5 seconds (19:30) |
+| VMware's logs of all five Windows starts | Both that stopped (11:32 and 19:52) stop at the same place: about 3 seconds after Windows takes over, right after VMware lines up the clocks of the cores, and before Windows starts its display. An idea that it depends on how many cores get lined up (3 or 4) is **wrong**: both numbers are there in good starts and in stopped ones. What the five have in common: the guest type is Fedora 64-bit, which Sam set after Windows was installed. Next: back to Windows 11, as the folder comes |
+| Guest type back to Windows 11 | **Restart into Windows: six times in a row without stopping,** plus one after a fresh power on (Sam, 20:05 to 20:30). With the type on Fedora 64-bit it had stopped 2 times out of 3. If nothing had changed, six good ones would be about 1 in 700. So the setting is the cause as far as we can tell. Why VMware does that isn't known, and a real PC doesn't have that setting |
+| Framewraith with the guest type on Windows 11 | Starts fine, desktop at 20:03:56. It had only run with Fedora 64-bit before |
+| Round two, encryption on | Snapshot "0.7.2 works, encryption off" taken at 20:32. Device encryption isn't in Windows' settings (20:39), though it was there in the morning. What changed since then is Secure Boot, off since 10:49. Most likely the reason, not proven. Next: Secure Boot on, and see first if Framewraith starts with it. The key was added on the blue screen at 11:11 |
+| Framewraith with Secure Boot on | **Starts.** Sam ticked Secure Boot in VMware at 20:41 and powered on. Logo screen by 20:42:12, desktop and Welcome window by 20:43:15. Not yet confirmed from inside that Secure Boot reads as on. Sam said the first screen "took long", not timed |
+| White picture while starting | At 20:42:12 the logo screen was cut off, with white to the right and below. It cleared up by itself. First time seen, cause unknown |
+| Device encryption is back | **Yes, with Secure Boot on** (20:45). Secure Boot was the only setting changed, so that was the reason it was missing. The switch is off. Windows started fine with Secure Boot on. Next: turn it on, let it finish, save the recovery key, and only then restart |
+| Device encryption turned on | On at 20:46, with a yellow note: "temporarily suspended", and it resumes at the next restart. Reason for the note unknown. The recovery key gets saved before that restart |
+| Encryption after the restart | **Still suspended** (20:54). No key for this PC on Sam's Microsoft page, and C: still offers "Turn on BitLocker". Sam tried that, and it named a reason: "detected bootable media (CD or DVD)". The Framewraith ISO is still in the virtual DVD drive. Next: shut down, take both virtual DVD drives out, start again |
+| Encryption without the DVD | **It runs.** "Encryption is in progress" at 20:59, right after starting with the virtual DVD drives out. So the ISO in the drive was what held it up. Next: the recovery key on the Microsoft page, let it finish, then restart |
+| How long the encryption takes | Started by 20:59. 85.4% at 21:06, 85.6% at 21:10, 88.3% at 21:27. Fast at first, then slow |
+| Encryption finished | **100%, Protection On** (22:09), a bit over an hour after it started at about 20:59. Windows encrypted only the used part of the drive. The recovery key is saved outside the virtual machine. Next: restart, let Framewraith start, and see what Your PC says |
+| Your PC with a locked Windows | **Works, first time with a real one** (22:20). "Found, and its drive is locked with BitLocker. It isn't in the startup menu, because Windows would ask for your recovery key", with the Restart into Windows button |
+| Startup menu with a locked Windows | It went away "really fast" on this start (Sam), and the name in green came right away. It normally waits 10 seconds when Windows is in it. Not seen if the line was there. Look at the next start |
+| Restart into Windows with encryption on | **Asked for the recovery key** (22:23). The last line on the blue screen names two startup files, by the first and last digits of their codes: `9d5c...821f` and `f235...823a`. The first is Fedora's shim, the file every start of Framewraith and of our startup menu begins with. That's certain: shim-x64 16.1-7 gives exactly that code. So Windows' lock and this start came in by two different ways, one through our menu and one straight from the firmware. Most likely Windows was started from our menu at about 20:57, when the encryption began, and tied its key to that. Not confirmed by Sam yet |
+| Off by itself at the blue screen | The virtual machine was off by 22:25, about 2 minutes after the blue screen. Sam didn't do it. Most likely Windows turns the PC off when nobody types there. Nothing was typed yet |
+| How Windows was started when the encryption began | VMware's page says the last power on was at 20:57:28, and Windows' settings were open by 20:59. Framewraith's desktop alone took about a minute and a half to come up that evening (20:41 to 20:43:15). So going through Framewraith and the button hardly fits. "Start Windows" in the menu does |
+| Recovery key typed in | It opened the drive (by 22:36). Windows then finished an update and restarted by itself, which went to Framewraith. So a Windows update that restarts in the middle needs someone to go back to Windows with the button. Next: the button again, and see if it still asks for the key |
+| The button again, after the recovery key | **Windows didn't ask for the key** (22:39). No commands were needed. Not a full pass yet: an update had just run, and Windows can pause its protection for one restart then. Next: check that protection is on, and do it once more |
+| Protection after that start | **On** (22:41), and Windows' own page says "BitLocker on" (22:42). One more round with the button decides it |
+| Round two, encryption on | **Passed in VMware** (22:47). With protection on, a restart into Framewraith and the button, Windows opened without asking for the key. That's two in a row after the key was typed in once. An update ran in between, so it isn't certain which of the two made Windows accept the button. Still open: his desktop, and turning encryption on from a start with the button |
+
+## 0.7.3, tested by Sam
+
+Updated from 0.7.2 in the virtual machine with Windows 11 and encryption on, December 27. VMware on his laptop, snapshot "Encryption on" taken first.
+
+| What | Result |
+|---|---|
+| Updating 0.7.2 to 0.7.3 from inside | **6 minutes 11 seconds at most,** from 15:06:55 (Update Started) to 15:13:06, with System, Brew and Flatpak all done. Still the older window: the new one comes with 0.7.3. The version isn't confirmed until the restart |
+| Restart after the update | The black screen took about 20 seconds (Sam), with the old text, as expected for this one start. The logo came after it. Restart into the new text is the next check |
+| The hello page | **Opened by itself after signing in** (15:16:28). It noticed the Windows drive: "It's still on this PC. Open Your PC here to go there." |
+| Start page | **Works,** "Version 0.7.3" at the top left and in the side panel, so the update is confirmed (15:17:08) |
+| The new Updates page, nothing new out | **Works.** "You're up to date, Framewraith 0.7.3, Last checked today at 3:17 PM", all apps up to date, nothing started by itself, and the way back to 0.7.2 at the bottom (15:17:51) |
+| The Hub in a maximized window | **Fits** (15:34). Streaming and Updates fill the window. Streaming shows the same play sign on every row, where the design has each service's icon: on the 0.8 list |
+| Your PC in 0.7.3 | **Works.** 4 cores, 12 GB memory, 89 GB free of 105 GB, up to date, and Windows "found, and its drive is locked with BitLocker" (15:46:36). The titles on the cards don't line up, because some icons are wider than others |
+| Restart into Windows with encryption on, 0.7.3 | **Passed.** The message "Restarting into Windows, your apps close first" was there right away (15:46:36), Windows' logo 23 seconds later (15:46:59), then the sign-in page. No freeze, no recovery key (Sam) |
+| Windows restarts into Framewraith, 0.7.3 | **Works,** by itself (15:51) |
+| The new startup text | **Works after the update,** on the second start as planned (15:51:07). "Systems coming online", core system, graphics, storage, and the Secure Boot line, because it's on in this virtual machine. Sam: "it's great, this is better". He would like something that moves, like dots |
+
+### 0.7.3, a new install next to Windows
+
+December 27, in a full clone of the snapshot "Windows only", so without installing Windows again.
+
+| What | Result |
+|---|---|
+| Cloning a virtual machine with a TPM | **Works.** Started by 16:03:25, there at 16:04:11. Name, both drives and the TPM came along |
+| The ISO's SHA-256 | **Matches,** checked by Sam with `certutil` |
+| The ISO with Secure Boot on | **Starts** (16:23:52). The menu came up at 16:23:40, then the green name with the Secure Boot line. First try ever: until now it was always turned off for the install |
+| The installer's window, 0.7.3 | **Works.** It has our title bar, and Sam moved it to the left and minimized it (16:41:19). The side panel with processor and memory stays in sight then |
+| Choosing a drive, 0.7.3 | **Works.** "This PC has 2 drives. Choose the one for Framewraith.", with "Windows is on this drive" on the 86 GB one and "Empty" on the 107 GB one (16:42:49). Sam: "This is so good" |
+| The last page before the install, 0.7.3 | **Works.** "Windows on the 86 GB VMware Virtual NVMe Disk stays as it is", "Everything on the 107 GB one is erased", and the button is orange (16:44:03) |
+| Install with Secure Boot on | **Works, first time ever.** Started at about 16:45:12, "Done in 7 minutes" by 16:52:13. Disk 0:12, copying 3:24 (13.0 GB, 64 MB a second). The steps for the blue screen are on the last page. Sam: "It looks like a complete product" |
+| Restart now, at the end of the install | **Looks frozen.** The window closes, and the empty live desktop stays (16:55:38). Sam measured 30 to 34 seconds. Fixed for 0.7.4, not tried yet |
+| First start after the install, Secure Boot on | The green name with "Systems coming online" and the Secure Boot line (16:56:54) |
+| The blue Secure Boot screen | **Works.** It came up, and Sam went through it (Enroll MOK) |
+| Desktop after a new install with Secure Boot on | **Works.** Sign-in page at 16:58:23, then the desktop (Sam). The installer's restart was at about 16:55, so a bit over 3 minutes with the blue screen in it |
+| Windows in the startup menu on the first start | Not there, as before: our system looks for it during that first start. It should be there from the second one on |
+| Welcome page on the first sign-in of a new install | **Works.** It came up by itself (17:01:14) |
+| Restart into Windows, new install, Secure Boot on, Windows not locked with BitLocker | **Works.** Message at 17:06:52, Windows' logo at 17:07:11, 19 seconds later. No recovery key asked. Guest type Windows 11, checked by Sam. Your PC said "Found, and it's in the startup menu" during the first start already |
+| BitLocker in that copy | Off. No lock on the C: drive in File Explorer (17:08:59) |
+| Startup menu on the second start | **Works.** Windows restarted the normal way, and the menu has "Start Windows" as its last line (17:18:15). Framewraith started by itself after that. This was the last test of 0.7.3 |
+
+## 0.7.4, automatic test on GitHub, December 27
+
+No person has tried this one yet.
+
+| What | Result |
+|---|---|
+| Startup menu with the logo and corners | **Works** on the ISO and on the installed system, with "Start Windows" as the last line. This test runs without Secure Boot. With it on, only the menu by itself was tried |
+| The ISO's menu | One line was cut off: "Start Framewraith with basic graphics (if th". It says "Start with basic graphics" now |
+| An error from the menu | "can't find command `true`", three times in the text log, never on the screen. Fixed, and tried again with Fedora's signed startup file: gone |
+| Install | 5 minutes 2 seconds |
+| The Restarting screen | **Works.** It came up after the test set what the Restart now button sets. Nobody has clicked the real button yet |
+| The installer's window | At the top left, next to the side panel, with our icon in the title bar |
+| Sign-in page | Green and red corners are there |
+| Desktop icons | Network, Recycle Bin and This PC are there |
+| Updates page | Shows the options: update automatically, pause, history, go back |
+| About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
+| Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
+
+## 0.7.4, tested by Sam
+
+December 27, in the virtual machine with BitLocker on. It had 0.7.3.
+
+| What | Result |
+|---|---|
+| The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
+| A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
+| Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Restarting | **The word shows** under the logo (Sam, 20:31) |
+| About this System, behind More details | **Works,** our logo, "Framewraith 0.7.4", framewraith.com (20:30:12). The ghost is gone. It says "KDE" under the name now, which is what the system calls this edition |
+| **0.7.4 as the public beta** | Sam's yes at 20:31, after all of this: "this is one of the nicest builds so far" |
+| Startup menu, the last changes | **Works** on the second start after the update, as planned (20:27:04): "Framewraith", "Framewraith, the version before", "Windows: start it from the Hub", 10 seconds |
+| Welcome page | "No online account" is there (20:26:22) |
+| Third update through the Updates page | **Works,** ready at 7:54 PM |
+| Startup menu with the logo, Secure Boot on | **Shows** (19:59:35), with the corners and the countdown. **But the names are wrong:** "Framewraith 0.7.2" and "0.7.1", on a PC with 0.7.4. And it was gone after about 5 seconds. Both changed, not tried yet |
+| Restarting | Only the logo, without a word (19:56:55). Changed, not tried yet |
+| Privacy mode, 0.7.4 | **Works.** The switch is on and the green shield shows near the clock (19:37:39) |
+| About this PC, the speed | **Works.** 4 cores, 3.11 GHz (19:29:39) |
+| About this PC, More details | Opens KDE's Info Center, with the old ghost, "Framewraith 45" and "NVIDIA Edition" on it (19:30:12). Fixed, not tried yet |
+| KDE's System Monitor | "This page is missing some sensors" at the top (19:31:32). It has no graphics card to measure in VMware. To check on a real PC |
+| Repair, Is my drive failing? | **Works.** Both drives "working as expected" (19:33:42) |
+| Second update through the Updates page | **Works.** "A newer build of Framewraith 0.7.4 is available" (19:18:21), ready at 7:25 PM |
+| Network on the desktop | **Works.** It opens Shared Folders, Google Drive, Bluetooth and phones (19:24) |
+| Welcome page at every sign-in | **Works.** It came up by itself, in the middle and above the taskbar, with its switch (19:28:02) |
+| Our own picture for the app store | **Shows** in the taskbar right after the update (19:28:02) |
+| About this PC | **Works** (19:04:24). Processor, 4 cores, 12 GB, 105 GB, PC name. Sam missed the speed of the processor. Added, not tried by him yet |
+| Updates, the options | **Work so far** (19:04:58): "Framewraith 0.7.3 is still on this PC" under Go back. No button tried yet |
+| Streaming | Shows, with our own picture on most rows (19:05:15) |
+| Bazaar, the app store | **Opens** and shows apps (19:06:13) |
+| Resizing the Hub | It could not get narrower than 1142 pixels (Sam, 19:01). **Fixed:** "it does resize fine now" (19:33) |
+| Network, Recycle Bin and This PC after an update | **Work,** they came by themselves next to his own files (18:54:06) |
+| Welcome page after the update | Did not come up, because it only showed on the first sign-in. Sam expects it every time. Changed, not tried by him yet |
+| First start after the update | **Works,** version 0.7.4 (18:49:40). The green name was there at 18:46:33 |
+| The Hub right after signing in, in a small window (1282 x 800) | **Too low.** Its last centimeter sat behind the taskbar, and Repair was cut off. The Hub opens before the taskbar is there. Fixed, not tried by Sam yet |

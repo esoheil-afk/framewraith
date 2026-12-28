@@ -130,6 +130,25 @@ jobs:
           archive: false  # the ISO itself, not a zip. Its name comes from the file
           if-no-files-found: error
           retention-days: 90
+      - name: The ready VMware folder for this ISO
+        run: |
+          source distro.env
+          sudo apt-get update && sudo apt-get install -y qemu-utils zip
+          bash tools/make-vmware-folder.sh "$ISO" "$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION.zip"
+          echo "VM=$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION.zip" >> "$GITHUB_ENV"
+          # The same with two drives, to try it next to Windows.
+          bash tools/make-vmware-folder.sh "$ISO" "$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION-with-windows.zip" windows
+          echo "VM_WINDOWS=$RUNNER_TEMP/$DISTRO_SLUG-vm-$DISTRO_VERSION-with-windows.zip" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.VM }}
+          archive: false
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.VM_WINDOWS }}
+          archive: false
+          retention-days: 90
       - name: Publish on the Releases page
         if: needs.settings.outputs.publish == 'yes'
         env:
@@ -169,7 +188,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf genisoimage imagemagick
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf swtpm binutils genisoimage imagemagick ntfs-3g dosfstools grub-common grub-efi-amd64-bin fdisk
           sudo chmod 666 /dev/kvm
           sudo mkdir -p /mnt/try && sudo chown "$USER" /mnt/try
       - name: Get the ISO
@@ -191,3 +210,16 @@ jobs:
           name: install-test
           path: results
           retention-days: 30
+
+  # A build that another job started doesn't wake up the Tracker by itself.
+  tell:
+    needs: [iso, try]
+    if: always() && needs.iso.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run tracker.yml --repo "$GITHUB_REPOSITORY" --ref main -f after="$GITHUB_RUN_ID"

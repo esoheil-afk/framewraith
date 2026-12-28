@@ -9,6 +9,9 @@ dnf install -y squashfs-tools xorriso yq mtools dosfstools
 
 config=/rootfs/usr/lib/bootc-image-builder/iso.yaml
 label="$(yq '.label' "$config")"
+live=/rootfs/usr/libexec/switchkit-live
+# shellcheck source=/dev/null
+source "$live/names"   # DISTRO_NAME
 mkdir -p /work/iso/{boot/grub2,images/pxeboot,LiveOS}
 cd /work
 
@@ -33,6 +36,8 @@ set default=0
 function load_video { insmod all_video; }
 load_video
 set gfxpayload=keep
+# The TPM measures every file that loads here. That took 5 minutes in VMware.
+if [ "\$grub_platform" = "efi" ]; then rmmod tpm; fi
 insmod gzio
 insmod part_gpt
 insmod chain
@@ -40,13 +45,14 @@ search --no-floppy --set=root -l '$label'
 set color_normal=light-gray/black
 set menu_color_normal=light-gray/black
 set menu_color_highlight=black/light-green
+set look=(\$root)/boot/grub2/switchkit-look
+if [ -f \$look/look.cfg ]; then source \$look/look.cfg; fi
 CFG
     for i in $(yq '.grub2.entries | keys | .[]' "$config"); do
         echo "menuentry '$(yq ".grub2.entries[$i].name" "$config")' {"
         # Loading takes a while and GRUB shows nothing by itself. It looks broken.
-        echo "  echo"
-        echo "  echo '  Loading. This usually takes a minute or two, longer on a slow PC.'"
-        echo "  echo '  Still here after 5 minutes? Restart and pick the basic graphics choice.'"
+        /rootfs/usr/libexec/switchkit/boot-text "$DISTRO_NAME" \
+            "Black screen after this one? Restart and pick basic graphics."
         echo "  linux $(yq ".grub2.entries[$i].linux" "$config")"
         initrd="$(yq ".grub2.entries[$i].initrd" "$config")"
         if [[ "$initrd" != null ]]; then echo "  initrd $initrd"; fi
@@ -55,6 +61,8 @@ CFG
 } | tee grub.cfg
 for dir in EFI/* iso/boot/grub2; do cp grub.cfg "$dir/grub.cfg"; done
 cp -aT EFI iso/EFI
+mkdir -p iso/boot/grub2/switchkit-look
+cp /rootfs/usr/share/switchkit/startup-menu/* iso/boot/grub2/switchkit-look/
 
 truncate -s 100M uefi.img
 mkfs.fat -F32 uefi.img

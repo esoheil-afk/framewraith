@@ -1,0 +1,9 @@
+[Unit]
+Description=Notice when a system update is done
+PartOf=graphical-session.target
+
+[Path]
+PathModified=/run/switchkit/update-finished
+
+[Install]
+WantedBy=graphical-session.target

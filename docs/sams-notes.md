@@ -1,0 +1,107 @@
+# Sam's notes
+
+Framewraith is Sam's project. These are his ideas, decisions and test findings, by date. What became of each one is in the [checklist](next-build.md), the [list of builds](builds.md) and the [test log](test-log.md).
+
+The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
+
+## December 27, 2026
+
+Decisions:
+
+- 0.7.4 gets the whole new design and goes public. The rest of the 0.7.3 test comes first
+- The Hub should look as close to Windows as possible, so people who switch know where things are
+- New pictures of what stands out go on the website, so people can see how far it has come since 0.2
+- A clean install every second version. In between, the virtual machine updates itself like everyone else's PC
+- His own desktop waits until more is polished
+- No streaming logo without permission. Our own picture until then, and he asks the services himself
+- framewraith.com stays the main address. www only forwards to it
+
+Ideas:
+
+- A page "About this PC" like the one in Windows 11, which also opens as its own app
+- Automatic updates, pause and update history on the Updates page, like Windows Update
+- The real icon of each service on the Streaming page
+- Network and Recycle Bin on the desktop from the start
+- The dual boot guide on the website, with Shift + Shut down as a step in it
+- Something that moves on the black startup screen, like dots
+- The startup menu with the logo goes in 0.7.4, and the sign-in screen gets the same green and red corners
+- YouTube, Disney and the others as web apps from Chrome or Brave, in place of unofficial apps
+- Pictures for the website of how to start the ISO in VMware next to Windows
+- The installer opens beside the side panel, so people can watch speed and heat while it installs
+- The website says why to check the download (SHA-256) before installing. On the download page the same day, with the shorter `certutil` line he prefers
+
+Found while testing 0.7.3:
+
+- Restart into Windows works with encryption on: no freeze, no recovery key
+- The new startup text shows after updating
+- The first install with Secure Boot on works, in 7 minutes
+- After Restart now in the installer, nothing happens on the screen for about half a minute
+- The blue Secure Boot screen came up, he enrolled it, and the desktop started. Windows isn't in the startup menu on that first start
+- Rufus for the USB stick on the website
+- The welcome page comes up when you sign in to Framewraith, not only the first time
+- The Hub sat too low after signing in, in a small window
+- The Hub didn't resize right
+- The processor's speed belongs on About this PC
+- Konsole should be called Terminal, "this way people know what that is"
+- Another icon for Bazaar, and uBlock Origin's own icon on the Browsers page
+- He likes that Updates shows what's new before you click, because Windows doesn't always tell you
+- For the next build: show how long an update took when it's done
+- The screen should say Restarting, and the startup menu went away too fast
+- Speed gets its own round in the next version or two
+- Idea: a percentage next to the bar on the logo screen, from 0 to 100
+- 0.7.4 stays the beta for a while, and he asks some people to try it
+- The website should say what happens with BitLocker off and on: off, Windows just starts. On, people save their key before they start and keep it handy
+- His pictures from today go on the website as steps: "Our audience are not so much computer savvy. They're the people that been using Windows for years"
+- The Your PC page came without the color pictures from the design
+- Every row on the Streaming page had the same play sign
+
+## December 26, 2026
+
+Decisions:
+
+- Dual boot and a faster start first, looks after that
+- The window that welcomes people is called Framewraith Hub from now on
+- One virtual machine per build, named after the build
+- Windows' encryption has to be tested before dual boot goes public, because many people have it on
+
+Ideas:
+
+- The black startup screen talks like a movie computer: "Systems coming online"
+- Faster start as a switch on the Tweaks page
+- Updates should look first, say which version is there, and then ask. And say when they finished
+- The installer window can be moved and minimized, and gets a Cancel button
+- A VMware folder with two drives, ready for Windows and Framewraith
+- Windows apps in their own windows next to Linux apps
+- Drivers, Bluetooth and printers that work without looking for anything
+- Framewraith from the Rescue USB, for PCs that can't be saved
+
+Found while testing:
+
+- The startup screen stood still for 3 to 5 minutes with a TPM in the PC. Fixed in 0.7.2: about 16 seconds in the same virtual machine
+- Restart into Windows looked frozen before it restarted
+- A Windows update that restarts lands in Framewraith in the middle of it
+
+## December 25, 2026
+
+Decisions:
+
+- 0.7 is dual boot and fixes, 0.8 the larger pieces
+- Test the new version, not the one it replaces
+
+Ideas:
+
+- A side panel with round gauges, like a car's instrument cluster
+- A Performance page in the task manager, like the one in Windows 11. The Overview page stays as it is
+- A main page for Settings in the style of Windows 11
+- Right click on an app with the words Windows uses
+- Every weekly system gets started and checked before PCs get it
+- A picture of the task manager on the website
+
+## December 24, 2026
+
+Decisions:
+
+- How builds are named: `framewraith-VERSION-MMDDYYYY.iso`. File, screen, GitHub and website always match
+- Security can't cost performance: no virus scanner that always runs, no changed kernel, nothing running during a game
+- Every build gets a row in the list, failed ones too
+- Trying it in VMware Workstation is explained for everyone, because it's free

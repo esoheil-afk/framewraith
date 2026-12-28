@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Tells the side panel to look again now, and not only at its next turn.
+date +%s%N > "${XDG_RUNTIME_DIR:-/tmp}/switchkit-changed"

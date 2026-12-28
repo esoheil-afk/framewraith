@@ -1,0 +1,3 @@
+# Only startup files are on this one, and its name confuses people. It stays out of
+# the file manager's list. Tools for disks still see it.
+SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="bazzite_xboot", ENV{UDISKS_IGNORE}="1"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Link
+Name=Recycle Bin
+Comment=Files you deleted. Right-click to empty it
+URL=trash:/
+Icon=user-trash-full
+EmptyIcon=user-trash

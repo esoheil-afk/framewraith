@@ -34,15 +34,19 @@ swap "$ART/logo-f.svg" "$icons"/scalable/places/{bazzite,distributor}-logo*.svg 
 for size in 16 22 24 32 36 48 96 256; do
     swap "$BRAND/icon-$size.png" "$icons/${size}x${size}/bazzite-logo-icon.png" "$icons/${size}x${size}"/*/bazzite-logo*.png
 done
+# The Updates window's own icon. The app itself is credited on its About page.
+swap "$ART/logo-f.svg" "$icons"/scalable/apps/io.github.rfrench3.bazzite-updater.svg
 swap "$BRAND/icon-256.png" "$ROOT"/usr/share/pixmaps/{system-logo-white,fedora-logo-sprite}.png
 swap "$BRAND/wide.png" "$ROOT"/usr/share/pixmaps/{fedora-gdm-logo,fedora-logo-small,fedora-logo,fedora_logo_med,fedora_whitelogo_med}.png
 swap "$BRAND/logo.txt" "$ROOT/usr/share/ublue-os/bazzite/logo.txt"
 echo "Replaced $replaced pictures"
 
-# The ghost is the signature: it signs the "About this system" page.
+# The "About this system" page in KDE's own Info Center (More details on About this PC).
+# Our logo, our version in place of Fedora's, and no "NVIDIA Edition": every PC gets the same one.
 about="$ROOT/etc/xdg/kcm-about-distrorc"
 if [[ -f "$about" ]]; then
-    sed -i 's|^LogoPath=.*|LogoPath=/usr/share/switchkit/art/logo.svg|' "$about"
+    sed -i -e '/^LogoPath=/d' -e '/^Variant=/d' -e '/^UseOSReleaseVersion=/d' \
+        -e 's|^Name=.*|&\nLogoPath=/usr/share/switchkit/art/logo-mark.svg\nUseOSReleaseVersion=true|' "$about"
 fi
 # Bazzite's portal isn't in our menu anymore, but "ujust" can still open it. Nothing depends on this, so a change upstream doesn't stop the build.
 if [[ -z "$ROOT" ]]; then

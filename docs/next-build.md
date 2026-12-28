@@ -1,0 +1,530 @@
+# Checklist for 0.7 and 0.8
+
+What Sam asked for, in one place. The details are in the [roadmap](../ROADMAP.md), and his ideas and decisions by date are in [Sam's notes](sams-notes.md).
+
+**Before a build starts,** every line for it is either checked off or moved to a later version, and Sam has seen the list. A check mark means it's written. Whether it works goes in the [test log](test-log.md). A test build stops by itself when a line here is still open.
+
+Sam said yes to this split on the evening of December 25. 0.7 is the one for his desktop: dual boot, and the fixes from the 0.6 test. 0.8 gets the look and the larger pieces.
+
+## In 0.7
+
+Windows and Framewraith on one PC:
+
+- [x] Windows is found by itself at every start, on any drive in the PC, and gets its own line in the startup menu. When Windows is gone, so is the line. It stays there after updates
+- [x] The startup menu shows for 10 seconds when there's a Windows to pick, in our green. Framewraith starts when nobody picks. Without Windows it stays hidden, as before
+- [x] A "Restart into Windows" button on the Your PC page. It asks the PC's own firmware to start Windows once, so a drive locked with BitLocker opens normally
+- [x] When a drive is locked with BitLocker, Windows stays out of the startup menu, because starting it from there makes it ask for the recovery key ([Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2049849), [Bazzite's issue](https://github.com/ublue-os/bazzite/issues/3591)). The card says why, and has the button in its place
+- [x] The clock in Windows stays right after using Framewraith. Windows keeps local time in the PC's clock and Linux doesn't, so without this it's 5 hours off in New York
+- [x] The installer says which drive has Windows on it, in the list of drives and before anything is erased, in one sentence: what is erased and what stays. The button that erases is orange, not green
+- [x] A short guide: save the BitLocker key, back up, and which drive to pick. It's in [dual-boot.md](dual-boot.md), and in Help in a few words
+
+Protection:
+
+- [x] An on/off switch for the firewall at the top of its card, with Public and Private under it. Turning it off asks "Until I restart" (already picked) or "Until I turn it back on". While it's off, the card and the side panel say so in yellow, "How protected am I?" lists it, and one click turns it back on with the same network as before. Turning it off asks for the password, so no program can do it unseen
+- [x] A message when a setting changed: the firewall both ways, privacy mode, Steam and the addresses. The side panel changes right away too
+- [x] A firewall icon, our own brick wall, on the card and in its messages. Near the clock it shows in yellow only while the network is Private or the firewall is off
+- [x] "Privacy mode is off" comes with a gray shield
+- [x] Lockdown's questions in our own window with a big lock, also on the taskbar
+
+Desktop:
+
+- [x] "Show my addresses" for the side panel, off by default: the local address, the VPN's address and the MAC. The address websites see is a second switch, because it asks a server, and it says which one
+- [x] The websites' own logos on their cards, with a small globe in the corner. When one is missing, the card shows what it's for. In 0.7.1 that's WhatsApp
+- [x] Files: the line with the red bar is gone, and our disk is called "This PC (Framewraith)"
+
+Installer:
+
+- [x] "Opening..." moves the whole time, and the text stays bright
+- [x] Minutes left starts from the usual time and moves to this PC's own speed as more is copied. The 0.6 install replayed: it said 13 with 6 to go
+
+The build itself:
+
+- [x] The automatic test has a second drive with a pretend Windows. The install has to leave it unchanged to the last byte, and it has to start from the menu and from the button
+- [x] The Tracker puts lines nobody has checked on the last test sheet on the next one, for every version (Sam asked on December 25)
+
+- [x] A second ready VMware folder with two drives, one for Windows and one for Framewraith (Sam asked on December 26). Made by hand for 0.7.1, by the ISO build after that. The one with one drive stays, for people who only want to try Framewraith
+
+**Found while writing it:** many PCs, and VMware, only wake the drive they start from, so the startup menu can't see Windows on another one ([Red Hat's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2189087)). Our line wakes the other drives first. 0.7 did that and still failed, because the menu remembered the old drive numbers. 0.7.1 waits until it has forgotten them.
+
+**Sam tests in 0.7, next to the usual list:** Windows 11 on one disk and Framewraith on another in VMware, before his desktop. Then with BitLocker on, before dual boot goes public (Sam pointed out on December 26 that many people have it on, and in his test Windows did turn it on by itself). Round two, on the same virtual machine: save the recovery key, turn device encryption back on in Windows, then check that the menu leaves Windows out, that Your PC says why, and that Restart into Windows opens it without asking for the key. So far our code has only seen a pretend locked drive.
+
+**On the website after the dual boot test has passed, not before:** the steps to try Windows 11 and Framewraith together in VMware, with Sam's own pictures, and the folder with two drives as a download (Sam asked on December 26). The pictures are in [screenshots/dual-boot-vmware](screenshots/dual-boot-vmware). The folder needs the version that's on the website: 0.5 can't do this yet, so this goes up together with the first public version that has it.
+
+**After the dual boot test, on its own:** VMware's 3D graphics on, with a snapshot first. Only the switch changes, on an installed system, so the result says something about 3D and nothing else. Last tried with 0.2, where the driver (`vmwgfx`) kept failing. If it works now, a video may play smoother.
+
+## In 0.7.4
+
+**Sam decided this on December 27, 15:45:** the whole new design goes into 0.7.4, with the Hub as close to Windows as possible, and 0.7.4 is the one that goes public, with his new pictures on the website. The rest of the 0.7.3 test comes first, so its bugs can be fixed here. Nothing else gets added. How the installer works stays the same, unless the test finds something. The start gets the new menu, which Sam added at 16:28.
+
+- [x] **A page "About this PC", like System > About in Windows 11** (Sam, December 27, with pictures of the Windows one). Its own page in the Hub, first under Tools, and its own entry and icon in the start menu, so it opens like an app. It's one page behind both, so there's only one thing to keep up. A click on the System box on Your PC opens it too, and so does the search. Windows words that find it: system, about, specs, properties, my computer. Your PC itself stays short, and its System box gets the processor's name
+  - Four boxes on top: processor, graphics card, memory, storage with how much is used. Two graphics cards are both named, where Windows only says "Multiple GPUs installed"
+  - The PC's name with its maker and model under it, and Rename this PC
+  - Device specifications, with a Copy button: name, processor, memory, graphics, 64-bit, touch or pen
+  - Framewraith specifications, with a Copy button: version and build, installed on, the Fedora and Bazzite it's built on, kernel, Secure Boot on or off
+  - Support: the maker, with a link to its website if we know the right one
+  - Every name comes from the PC itself, so there's no list of processor families to keep up. No serial numbers or IDs on the page or in Copy, so a picture of it is safe to share
+  - A chip icon of our own. No Intel or AMD logos (settled with Sam): Intel wants a license or written permission, and AMD's permission is only for advertising and selling products with an AMD chip in them
+  - KDE's own Info Center stays reachable at the bottom, for everything else
+  - **Right-click on This PC, then Properties,** is how Sam gets there in Windows. KDE's menu already has a Properties line, for the icon's own file. Look for a way to add "About this PC" to that menu without changing KDE's program
+  - [The design](design/about). Written on December 27, seen with made-up numbers only
+- [x] **The rest of the Updates page, closer to Windows Update** (Sam, December 27, after seeing it in 0.7.3). There already: look first, the version and what's new, Update now or Later, each app, going back. New, as four lines under it:
+  - Update by itself, on or off. It's on today, but only the older window can change it
+  - Pause updates for 1 week, with the date they start again
+  - Update history: each version with its date and if it worked
+  - Go back to the version before, moved here from the bottom of the page
+  - The page in 0.7.3 follows the newer design ([round 1](design/hub-round-1/6.png)), except for the check mark next to "All your apps are up to date". The PC picture with a sign for each state, "Last updated" and going back as a full row are from the [earlier design](design/updates/5.png). Sam likes that one, so they come back. "More options" follows Windows Update (Sam, December 27, with a picture)
+  - [The new design](design/updates-2)
+  - Then the older window behind Show details can go, once a real update through the new page has worked
+- [x] **Each service's own icon on the Streaming page** (Sam, December 27). The design has it that way ([page 5](design/hub-round-3/5.png)), but 0.7.3 was built with the same play sign on every row. Fetch the icons while the system is built, like for the website cards, so a PC never asks for them. A row without a good icon keeps the play sign. Looked up on December 27: [YouTube](https://www.youtube.com/howyoutubeworks/resources/brand-resources/) wants every use of its logo approved first, and [Netflix](https://help.netflix.com/legal/notices) doesn't want its marks used in a way that looks like it backs us. The others aren't looked up yet. **Sam decided the same day:** our own picture in 0.7.4, a screen with a play sign, and the real logos once the services say yes. He asks them
+  - Jellyfin, Plex and YouTube (the VacuumTube app) are real apps from Flathub, so they get the app's own icon. The same goes for six rows on More apps, like OpenRGB and Visual Studio Code. Written on December 27, the pictures come with the build
+- [x] **The color pictures on Your PC** (Sam, December 27, who expected them in 0.7.3): a screen, a drive, the update arrows with a check, a folder with a clock, a screen with a pulse line, a gauge, and small arrows on the three boxes, as in [the design](design/your-pc.png). 0.7.3 has the layout, the numbers and the texts from it, but the plain line icons from round 1, and Sam wasn't told. For Windows, our own window picture in color, not Microsoft's logo
+- [x] **Hold every Hub page next to its design,** so nothing like the Streaming icons gets missed again. Done on December 27 for all pages: the layout and the words match. On More apps, the apps that aren't on Flathub keep one plain sign, where the design has their own icons
+- [x] **Network and Recycle Bin on the desktop from the start,** like in Windows (Sam, December 27, with a picture of This PC, Network, Recycle Bin and Control Panel). This PC is there already, and Settings is our Control Panel. The Recycle Bin shows if it's full. Our own or KDE's icons, not Microsoft's. PCs that are already installed get each new icon once
+- [x] A faint lighter square behind the logo on the hello page, hardly visible (December 27)
+- [x] On Tweaks, the long line under the title runs over the northern lights and is hard to read (0.7.3's test pictures)
+- [x] The titles on the Your PC cards line up, and on every other page. In 0.7.3 some start further right, because their icons are wider (Sam's picture, December 27)
+- [x] The Streaming page said that each one gets an icon in the start menu. That's wrong: Bazzite's tool puts most of them in the Steam library. It says so now (found on December 27 while reading the tool)
+- [x] **The startup menu with our logo** (Sam, December 27: "just like that"), like [the preview](design/startup-menu/preview.png). Tried the same day with Fedora's own signed files (shim 16.1-7, grub2 2.12-84) in a virtual PC with Secure Boot on:
+  - The background, the logo, the corners and the green bar show. Our own letters are refused ("prohibited by secure boot policy"), and the built-in ones take over by themselves. The menu keeps working
+  - So: our letters when Secure Boot is off, the built-in ones when it's on
+  - The places have to be in percent. On a small screen the lines sat too low and two texts lay on top of each other
+  - No small pictures in front of the lines: the system's own ones can't have any, and one with and three without looks wrong
+  - The ISO gets it too, because that's the first thing people see
+  - If the look can't load, the plain menu comes up. Tried with Secure Boot on and off, on two screen sizes, and with files missing. With a damaged picture it shows an error first and waits for a key, so each file is written completely before it gets its name
+- [x] **The green and red corners on the sign-in screen,** to match (Sam, December 27)
+- [x] **The installer opens in the top left corner,** so the panel with speed and heat stays in sight (Sam, December 27). Its own icon on the taskbar in place of Firefox's
+- [x] **After "Restart now" in the installer, a full screen says "Restarting"** until the PC restarts (Sam, December 27: "It needs the same treatment"). In 0.7.3 the window closed and the empty desktop stayed for about half a minute
+- [x] What the rest of the 0.7.3 test finds: the empty desktop after Restart now. It's fixed above
+- [x] The Hub's lowest part sat behind the taskbar right after signing in, on a small screen (Sam, December 27). It leaves room on both sides now, and the menu on the left is tighter so all of it shows
+- [x] **The welcome page comes up at every sign-in** (Sam, December 27), not only the first time. A switch on the page turns it off. After the first time it says Open Framewraith Hub in place of Set up this PC. Opened from an icon, the Hub still starts on Start
+- [x] **The Hub can be made narrower** (Sam, December 27: "resizing is not working right"). It stopped at 1142 pixels, because three cards next to each other held it wide. Now they move under each other, down to about 890, so it fits on half of a normal screen
+- [x] **About this PC shows the processor's speed** in GHz, like Windows (Sam, December 27). The normal one, and the highest where the PC says it
+- [x] **Konsole is called Terminal,** like in Windows (Sam, December 27). Searching for Konsole still finds it. Its own title bar still says Konsole
+- [x] **Our own picture for Bazaar,** the app store (Sam, December 27): a shopping bag with an arrow. The app keeps its name
+- [x] **uBlock Origin's own icon** on the Browsers page (Sam, December 27). It's free software, and NOTICE says whose it is
+- [x] **The ghost is gone** (Sam, December 27: "not sure where the ghost came back from"). It was still on KDE's own page behind "More details" on About this PC. Now it has our logo, our version in place of "45", no "NVIDIA Edition", and framewraith.com as the link
+- [x] YouTube, YouTube Music and Amazon Music on the Apps page line up with the others again (seen in Sam's picture)
+- [x] The welcome page says "no online account" in place of "no account needed" (Sam, December 27: "we still need a local account")
+- [x] **"Restarting" and "Shutting down" under the logo** on the way down (Sam, December 27). There was only the logo
+- [x] **The startup menu stays up for 10 seconds** when Windows is on the PC, also when its drive is locked (Sam, December 27: "that screen goes away too fast"). With a locked Windows it was 5
+- [x] **Right names in the startup menu.** In Sam's picture 0.7.4 was still called 0.7.2: the system only writes a new name when an update brings a new kernel ([someone else found the same](https://github.com/vincent-pochet/noctiri/pull/25)). Now it says "Framewraith" and "Framewraith, the version before", which is always right
+- [x] **A locked Windows has a line in the startup menu too** (Sam, December 27: "I also think windows is missing"): "Windows: start it from the Hub". It says why, and where the button is
+
+## Moved to a later version: permission for logos
+
+- [ ] Sam asks the streaming services if their icon can be on the button that installs their app (December 27). First look up where each one takes such requests, and write one short text he can send
+  - **Looked up on December 27, after Sam asked if free software is treated differently:** YouTube and Netflix don't say so in what we could read. US law does let people use a name to point to the real product, free or not, as long as nobody thinks the owner is behind it. Courts look closer when it's the logo and not only the name. This isn't legal advice
+  - **The rows on Streaming aren't the services' own apps.** YouTube is VacuumTube, an unofficial app that also blocks ads, and most others come from a community launcher that Bazzite's tool downloads. The page says so from 0.7.4 on. So the logos would sit on someone else's app, and that's the wrong thing to ask YouTube about
+  - Better to ask about: the cards on Apps that open the real website, like YouTube and YouTube Music. YouTube has its own [request form](https://support.google.com/youtube/contact/brand_request?hl=en)
+  - No place to ask found yet for Netflix. Disney+ has a press contact on its press site
+
+## In 0.7.3
+
+Written on the evening of December 26. Built that night with Sam's yes, after the test with Windows' encryption passed on 0.7.2. **It passed the automatic test, and no person has tried it yet.**
+
+- [x] Restart into Windows shows right away that something happens, lets apps ask about unsaved work, and can be stopped
+- [x] The faster start only in a virtual machine, so Fortnite's check stays whole on a real PC. A switch "Faster start" on the Tweaks page, only shown in a virtual machine
+- [x] The line of a Windows that's gone leaves the startup menu. The automatic test takes the drive out and looks
+- [x] Welcome is now Framewraith Hub, in the new look on every page ([designs](design)). An older account's desktop icon gets the new name too
+- [x] The first sign-in opens on a page that says hello ([design](design/hub-welcome)), with "Set up this PC"
+- [x] Updates looks first: the version, the date, the size and what's new. Then Update now or Later. It shows how far it is, goes on when the window is closed or the screen is locked, and leaves a message with the time when it's done
+- [x] Every app with its old and new version, one at a time or all together. The older update window is still there, under Show details
+- [x] Search on every page ("Find a setting or tool"), also with Windows words like task manager. It goes to the right place and runs nothing
+- [x] Your PC shows the real processor cores, memory, free space, and if there's an update
+- [x] Repair, Manage and Tweaks in plain words, tools for experts at the end, and one "Go back" in place of two
+- [x] New cards: Scan paper (Skanpage) and GitHub Desktop. WinBoat's card says it needs a Windows license
+- [x] Help: Windows' encryption and the USB stick, and a keyboard that does nothing in the startup menu
+- [x] The black screen at startup says what's really happening, in the voice of a movie computer (Sam's idea, December 26): "Systems coming online", the core system, graphics, storage, and Secure Boot when it's on. PCs that are already installed get it too
+- [x] Your PC and Help say how to turn on Windows' encryption without being asked for the recovery key, and what to do when Windows asks
+- [x] The installer's window can be moved and minimized. Its close button is off on purpose
+
+**Not in it:** the startup menu with our logo. The signed startup file has all the parts for it, but whether Secure Boot takes our letters needs its own try in a virtual machine, and a mistake there stops a PC from starting. WhatsApp's logo and the order of the desktop icons aren't in it either.
+
+## In 0.7.2
+
+**Sam decided the order on December 26: dual boot and a faster start first, looks after that.** "We need to nail the dual boot before we move into the cosmetic and looks." So this build only has the problems from his dual boot test.
+
+- [x] The black screen with a TPM: the startup menu doesn't have the TPM measure every file anymore, on the ISO, on new installs and on PCs that update. It took more than 5 minutes on the ISO and about 3 at every start in VMware. The TPM itself stays on for Linux and Windows, and Secure Boot isn't touched
+- [x] "Start Windows" doesn't show the error line about a missing device first. It says "Starting Windows"
+- [x] With two drives, the installer shows them on the page itself, with what's on each one and a button "Choose a drive"
+- [x] The button "Erase data and install" is always orange. In 0.7.1 it was only orange when the drive had something on it, and Sam's was empty
+- [x] The installer's steps for the blue Secure Boot screen say that "View key 0" is normal
+- [x] The black screen says that nothing moves there, and no longer sends people to basic graphics after 5 minutes
+
+**Found on December 26, after Sam asked if the faster start is harmless: on a real PC it would most likely stop Fortnite.** Epic's anti-cheat for Linux asks for "measured boot", which is exactly what the faster start leaves out. Bazzite's own check (`ujust check-anticheat`) looks for it too. 0.7.2 does it on every PC, and only Sam's virtual machine has 0.7.2. Not public.
+
+## Moved to the next small build, before his desktop
+
+- [x] The faster start only in a virtual machine. Real PCs keep the measurements, and get them back if they had 0.7.2. Written on December 26, not tested on a real PC
+- [x] When Windows is gone from a PC, its line in the startup menu goes too. That was promised in 0.7, but the checker for the menu turned down what was left, so the old line would have stayed. Found on December 26, tested with the checker only
+- [x] The automatic test takes the pretend Windows drive out and looks if its line is gone. Written on December 26, runs with the next build
+- [ ] **Turning on Windows' encryption after starting Windows from our menu:** Windows ties its key to how the PC was started that time. Our menu is part of that then, so the normal way in may ask for the recovery key later. **Seen for real on December 26, 22:23, most likely this:** Restart into Windows asked for the recovery key, and the blue screen named our startup file (see the test log). Before it's certain: how Windows was started when the encryption began, and if it works after tying the key again from a start with the button. To add then: Your PC and Help say it before someone turns encryption on, and how to repair it (suspend and resume BitLocker after coming in with the button). If it's true, the guide and Your PC have to say: use Restart into Windows first, then turn encryption on
+- [x] **"Faster start" as a switch on the Tweaks page** (Sam's idea, December 26). In a virtual machine it's on by itself, and the switch can turn it off. On a real PC it's off, and turning it on asks first: "This skips a security check while your PC starts. Fortnite will most likely stop working, because its anti-cheat asks for that check. You can turn it off again here." Turning it off brings the check back at the next start. The choice stays after updates. Today the system decides by itself at every start, so the choice has to win over that. On a real PC, only show the switch if his desktop turns out to be slow there: without a gain it's only a way to break Fortnite
+- [ ] Time the black screen on his desktop. If a real TPM is slow too, look for another way: a smaller startup file, or a switch that says it turns Fortnite off
+- [ ] `ujust check-anticheat` on his desktop: "Measured boot" has to pass
+
+## Moved to the tests before dual boot goes public
+
+- [x] **"Restart into Windows" looks frozen before it restarts.** Written on December 26, not tried on a real desktop yet, the automatic test does that in the next build. (Sam, December 26): for a few seconds nothing reacts, then the PC restarts. Our button tells the system to restart directly, so the desktop stays on the screen while everything behind it already stops. Do it like the normal Restart: set Windows for the next start, then let the desktop close itself. That shows right away that something happens ("Restarting into Windows"), and apps get to ask about unsaved work, which they don't now. If someone cancels there, take Windows off the next start again. VMware's log says it's worse than a few seconds: 41 and 15 seconds, and 1 to 5 with the normal Restart
+- [x] **Windows stood still after "Restart into Windows"** (December 26, 2 times out of 3). It was VMware's guest type: Sam had changed it to Fedora 64-bit. Back on Windows 11, it worked six times in a row. Our button did its part each time. The note in the VMware folder says to leave it on Windows 11, and the website's dual boot steps have to say it too
+- [ ] **The black screen, after 0.7.2:** in VMware about 16 seconds or less, it was over 3 minutes (Sam, December 26). How long is it on his desktop? Sam: "it does not tell the end user if its working or not". A percentage isn't likely: GRUB has a part for it (`progress`), but Fedora's signed startup file comes without it (looked up on December 26). With Secure Boot on, nothing can be added. What helps is getting to the pulsing logo sooner. The startup file is 153 MB. The AMD graphics driver is the largest thing in it (52 MB before packing), and could load from the disk a moment later like Nvidia's does. Only try that on his desktop, which has an AMD card
+- [x] Round two of the test: device encryption on in Windows. Passed on December 26 at 22:47, after typing the recovery key once. See the test log
+- [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
+- [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
+- [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
+- [ ] **Something that moves on the black startup screen, like dots** (Sam, December 27). GRUB can't draw while it loads a file, and loading is all it does there, so dots would stand still too. Showing the lines one after another would work, but each one makes the start a second longer. Better to make the screen shorter: a smaller startup file, so the pulsing logo comes sooner
+- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
+- [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
+- [x] Secure Boot: Framewraith starts with it on (December 26, VMware), and installs with it on (December 27, VMware). The website's steps have to say so. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
+- [ ] His desktop, on its second drive. Time the start there too. Sam, December 27: this waits until more is polished, and 0.7.3 can go public before it if its tests pass. The website then says that dual boot hasn't been tried on a real PC yet
+
+## Moved to every build: update or install from scratch?
+
+Sam's idea, December 26, 21:25: update his virtual machine to each new build in place of installing it again. It saves him time, and it's how people get every version after the first one.
+
+- **Normally: update.** Same virtual machine, a snapshot before each update
+- **From scratch every second version** (Sam, December 27), and also when the installer changed, before a version goes public, and before the final one on February 1. The automatic test still installs every ISO from scratch by itself, next to a pretend Windows
+- **The next build gets both:** first the update from 0.7.2, then an install from the ISO. Nobody has seen 0.7.2's installer changes yet (the drive box, the orange button, the blue screen steps)
+- **No new Windows install for that:** go back to the snapshot "Windows only" (December 26, 10:44: Windows 11, encryption off, Framewraith's drive empty). It was made before Secure Boot was turned off, so it also tests installing with Secure Boot on. Take a snapshot of the current state first. Sam wants one virtual machine per build in VMware's list, named after the build, like `framewraith-0.7.1-12252026-with-windows`. So first try a full clone of "Windows only" under the new name: the old one stays untouched. Not tried yet with a TPM. If VMware refuses, go back to the snapshot in the same machine and rename it
+
+- **Windows' encryption: off in the clones, on in one machine** (Sam, December 26, 21:31). "Windows only" has it off, so cloning it can't bring up the recovery key. The machine from December 26 keeps it on. It gets each update, so Restart into Windows is tested with encryption on every time, without waiting for it again. Sam took the snapshot "Encryption on" on December 27, before updating to 0.7.3. Never clone that one. From scratch with encryption on: once before dual boot goes public, and once before February 1
+
+## Moved to when Sam says yes: the website
+
+- [ ] In the VMware steps: how to start the ISO next to Windows, with Sam's pictures [19 and 20](screenshots/dual-boot-vmware) (December 27). Without "Power On to Firmware" people land in Windows and get confused
+- [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
+- [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
+- [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
+
+## Moved to after dual boot: the new look
+
+**Sam's wish, December 26 at 21:09: the Hub in the next build, together with dual boot, if possible.** It starts once Windows' encryption has passed its test. What goes in the next build:
+
+1. The dual boot fixes from "Moved to the next small build, before his desktop", and the desktop that looks frozen
+2. The new look and the name Framewraith Hub on every page of the window
+3. The startup menu with our logo, only if the signed startup file can show it with Secure Boot on. If not, the plain menu stays for now and Sam hears that before the build
+
+4. **The new Updates page, search, and the real numbers on Your PC** (Sam asked on December 26 at 21:11 to have these in the next build too). Checked in the code: our background check already asks the server about the newest system without downloading it, so "0.7.3 is available, you have 0.7.2" can work. The build has to write its version and short notes on the system image for that. Not checked yet: the exact download size, and how fine the progress can be. Everything under "Look first, then ask" and "When you were away" goes in
+   - The old update window stays reachable until the new page has done a real update in the test, from one version to the next. A broken Updates page would cut people off from the fix for it
+
+5. **Small things that touch the same pages anyway** (Sam asked on December 26 what else fits without overloading the build). Only words, cards and icons, nothing in how the system starts or installs:
+   - Repair in plain words, and only one "Go back"
+   - The WinBoat card says it needs a Windows license
+   - Two new cards: GitHub Desktop, and a scan app (Skanpage). Both are on Flathub, seen on December 26. Add them to the daily check
+   - Help: take the DVD or USB stick out before turning Windows' encryption on, a Bluetooth keyboard doesn't work in the startup menu, and where C: went
+   - WhatsApp's logo on its card
+   - Desktop icons in Sam's order, with the new name Framewraith Hub
+
+6. **The installer window can be moved and minimized** (Sam again, December 26, 21:25), with its title bar and our icon. It's in this build because he installs from the ISO this time anyway. If Firefox's hidden title bar can't be brought back safely, it waits, and he hears it before the build
+
+Order while building: 1 first, then 2, 4 and 3, each with its own test. What isn't solid in time moves to the build after, and Sam hears it before the build starts. Not in this build, because each needs its own careful test: the installer's Cancel button (0.8), drivers and Bluetooth, Windows apps in their own windows, the Rescue USB.
+
+The design for Welcome (Sam had ChatGPT make it, December 26):
+
+- [x] **The Your PC page as in the design:** [picture](design/your-pc.png) and [notes](design/your-pc-notes.png). Three tiles on top (System, Storage, Updates) with this PC's real numbers, "PC tools" under them, short descriptions, a picture on each card, Back and "Finish setup" at the bottom. The order: Windows, backup, hardware monitor, drive speed. Our own window picture in place of Microsoft's logo
+- [x] **The question before Windows starts:** "This starts Windows once. Your usual startup choice stays the same.", with a green button that says Restart into Windows
+- [x] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
+- [x] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
+- [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
+- [ ] **A good-looking startup menu, with our logo** (Sam asked on December 26, with a picture of 0.7.1's plain green one). A still picture behind it, the logo, the name, and clear lines: Framewraith, Windows, PC settings (now "UEFI Firmware Settings"). No GRUB version on top, and the countdown stays. **The design is made:** [picture](design/startup-menu/preview.png) and [files](design/startup-menu). It works in a plain GRUB without Secure Boot, not tried in Framewraith. In this order:
+  1. **Done, and it's good news** (December 26): Fedora's signed startup file (grub2-efi-x64 2.12-84.fc45) has all five parts a theme needs: `gfxmenu`, `gfxterm`, `png`, `jpeg` and `font`. The automatic test looks at the one in our own system too
+  2. Try the theme in the virtual machine with Secure Boot off and on, and with an update in between. Fonts from outside were refused with Secure Boot in [Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2144113), so the words may have to be part of the picture
+  3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
+  4. Then Sam's laptop and desktop: real screens have other sizes than VMware
+- [x] **All pages of the window in one new design** (Sam, December 26): ChatGPT draws them, and the name on them is Framewraith Hub
+  - **Done: Start and Updates** ([pictures and rules](design/hub-round-1), page 8 has the rules), **and "Your PC"** with its "Restart into Windows?" question ([picture](design/your-pc.png)). Round 1 sets the look for all pages: Inter, the colors our window has now, the title in the middle. Suggested to Sam, it's closest to what we have. The search box and the Back button come from "Your PC"
+  - An [earlier Updates design](design/updates) has three things worth keeping: "Last updated" with the time, the version that "Go back" returns to, and "Available after restart"
+  - **Done: Appearance, Browsers, Apps, Games, Privacy & Security** ([pictures and notes](design/hub-round-2)). Every title and button of today's pages is in them, checked against `pages.json`. While building: mark the network that's on under the firewall (the design marks none, because the pictures we gave it didn't either), and give apps their own color icons like on Updates
+  - **Done: the 7 long lists** ([pictures](design/hub-round-3), page 9 has the rules, page 10 has plainer wording). One design for Virtual machines, Help, More apps, Streaming, Manage, Tweaks and Repair. Build the rows from the real list, never from the pictures
+  - **Four rows in the pictures of round 3 aren't in Framewraith:** Antigravity (AI) and "Move to the stable update track", "Move to the testing update track" and "Move to a 'verified' image" (they move a PC to Bazzite's own system). The build leaves them out. They're drawn because the example pages given to ChatGPT were made from Bazzite's list before that step. Skip their plainer wording too
+  - The plainer wording on page 10: check each line against what the button does. "Your Windows drive appears separately" is only true with Windows on the PC
+  - Missing in the Updates design: a button that updates all apps at once. We have that today, so keep it, next to "App updates"
+  - Start has new sentences under the three choices. Check that they're true before using them, also "only starts when you open it": Games has a switch that starts Steam with the PC
+  - Building Updates needs the version, date, size and notes from the system image, and the real progress. Check first that we can get them (see "Look first, then ask"). Building the look comes after dual boot
+- [x] **Welcome becomes Framewraith Hub** (Sam said yes on December 26, because it does far more than welcome people). It changes everywhere at once: the start menu, desktop, window, messages, Help, installer texts, the startup menu's message, website and guides. The first steps still say "Welcome to Framewraith", and searching for "Welcome" still finds it. In the code it's "@DISTRO@ Hub"
+
+## Moved to after the new look: drivers, so it works right away
+
+Sam, December 26: people shouldn't have to worry about drivers when they switch. Dual boot first, then looks, then this. The one exception is his own desktop: its Wi-Fi has to work before he dual boots there.
+
+What we found on December 26 ([linux-hardware.org](https://github.com/linuxhw/Trends), about 7,100 Linux PCs, December 2025). Windows users aren't in it, so it's a guide, not the whole market:
+
+- Wi-Fi: Intel 44%, Realtek 18%, MediaTek 12%, Qualcomm 9%, Broadcom 7%
+- Network cable: Realtek 55%, Intel 28%
+- PC makers: ASUS 18%, Lenovo 14%, HP 11%, Dell 9%, Gigabyte and MSI 8% each, ASRock 4%
+- Linux keeps drivers in the kernel, so a new kernel matters more than a large ISO. Ours was 7.3.9 on December 26. MediaTek MT7902 (many ASUS laptops) needs 7.1, MT7927 (new ASUS and Gigabyte boards) needs 7.2
+
+**What our own system said (0.7.2, kernel 7.3.9, December 26).** This looks up each chip in the installed system. It doesn't prove that a chip works, only that its driver is there:
+
+- Network cable: a driver for all 15 chips we looked up, 10 Gbit included
+- Wi-Fi: a driver for the Realtek, MediaTek and Qualcomm chips, and Intel from 3168 to Wi-Fi 7. MT7902 and MT7927 are covered, with their firmware files
+- Graphics: Intel and AMD, old and new. Nvidia's driver 620.85.02 is in
+- **Broadcom Wi-Fi: the drivers are there, but both kinds are switched off.** Broadcom's own package blocks the free ones (`brcmfmac`, `bcma`, `b43`), and Bazzite blocks Broadcom's (`wl`). So no Broadcom Wi-Fi card works by itself. The first test said "ok" there, and that was wrong
+- Intel 7265 and 8265 and the ASIX AX88179 cable adapter have their drivers too. The first run said no, because the test asked in the wrong way
+- Printing: CUPS, the search on the network, USB printers without a driver, HP's drivers, brlaser for Brother lasers, Gutenprint and Samsung's are in and ready. 10,787 printer models in the list. Scanning over the network is in too, and so is KDE's Printers page (`plasma-print-manager`)
+- Not in: Epson's own driver (`epson-inkjet-printer-escpr`) and KDE's scan app (Skanpage)
+
+- [x] **See what our own system knows.** The second run is the one that counts: 74 chips looked up, 68 with a driver that starts by itself. The other 6 are all Broadcom Wi-Fi, switched off
+- [ ] **Sam's desktop:** board model and Wi-Fi chip from Device Manager, checked against our system before he installs. Then start the ISO on it without installing, and see if Wi-Fi, sound and Bluetooth work
+- [ ] **Try before installing:** a check in the live welcome window that says what works on this PC: Wi-Fi, cable, Bluetooth, sound, graphics. In plain words, before anything is erased
+- [ ] **Older Broadcom Wi-Fi** (older HP and Dell laptops, and Macs). Every Broadcom driver is switched off, see above. Bazzite's command `ujust configure-broadcom-wl` should turn one on, but people report that it didn't help on some Macs. Turn on the right one by itself, only on PCs with that chip. Then try it on a real one
+- [ ] **Older Nvidia cards: GTX 900 and 10 series.** Our image has Nvidia's new driver, for GTX 16 and RTX and up. Bazzite has another image for the older ones. Decide: a second image, or say it clearly before installing
+- [ ] **"Get drivers" page, like Windows Update:** looks at the PC, says what's missing, and offers what can be added. Linux can't fetch any driver from the web the way Windows does, because most are already in the kernel. What can be fetched: firmware updates for the PC and its parts (fwupd, Dell, HP and Lenovo take part), the Broadcom driver, printer drivers. Never from an unknown website
+- [ ] **Bluetooth as easy as on Windows** (Sam, December 26): mice, keyboards, headsets, controllers. It's in the system already (Bazzite turns it on, and KDE has the window for it), but no person has tried it on Framewraith. Test on a real PC: pair, restart, sleep and wake, and type the password on the login screen with a Bluetooth keyboard. Then an "Add a device" button in the Hub and near the clock
+- [ ] **Bluetooth in both systems without pairing again.** Every dual boot PC has this problem: a device keeps only its newest key, so pairing it in Windows breaks it in Linux and the other way round. Projects like [bt-dualboot-sync](https://github.com/Dm1stry/bt-dualboot-sync) copy the key from Windows to Linux. That only reads the Windows drive, which is our rule. It can't work when that drive is locked with BitLocker. Offer it as a button, never by itself, and look at the project's code first
+- [ ] **The startup menu can't use a Bluetooth keyboard,** because Bluetooth only starts with the system. Keyboards on a cable or with their own USB receiver work there. Say so in the dual boot guide. Framewraith starts by itself after 10 seconds anyway, and Restart into Windows needs no keyboard
+- [ ] **A "Mice, keyboards and headsets" page:** show the right app for what's plugged in. Logitech: Solaar. Many gaming mice (Logitech G, SteelSeries, ASUS and others): Piper. Razer: OpenRazer, Bazzite has a recipe. Lights: OpenRGB, already on the Games page. Headset battery and sidetone: HeadsetControl. The makers' own apps (G Hub, Synapse, iCUE) don't exist for Linux. Check each app and its list of devices before adding it
+- [ ] Bluetooth sound: LDAC and AAC come with Fedora, aptX doesn't. The microphone lowers the sound quality on most Bluetooth headsets, and Bazzite has a switch for that. Put it in plain words on the page
+- [ ] **Printing over Wi-Fi, without looking for drivers** (Sam, December 26): HP, Brother, Canon, Epson. Printers from about 2010 on that can do AirPrint, Mopria or IPP Everywhere need no driver: the PC finds them by itself on the network. Our firewall lets that through on a public network too (it allows "mdns"). Test it with a real printer: print, scan, and after a restart. Help already says how to add one
+- [ ] **Older printers,** mostly Brother lasers like the HL-L2300D: people on Bazzite had to install Brother's own file by hand. brlaser is already in (0.7.2), and it's made for lasers like that, so try that first. Worth adding: Epson's driver and a scan app. It has to work without a terminal
+- [ ] **No internet at all?** Say so and offer the way out: a phone by USB cable shares its internet, and works like a network card
+- [ ] Fingerprint readers: the second most common thing without a driver in those numbers. See which ones work, and say it honestly
+- [ ] A page on the website: what works, what doesn't, tested by whom
+
+## Moved to a later version: Windows apps in their own windows, like VMware's Unity
+
+Sam's idea, December 26: Outlook, Acrobat and other apps that don't exist for Linux, next to Linux apps on the same desktop. "Then it really makes it compelling for people to switch."
+
+What we found that day:
+
+- It exists, and we already offer it: [WinBoat](https://github.com/winboat-org/winboat) on the Virtual machines page. A real Windows runs hidden in a virtual machine, and each app gets its own window through Microsoft's own remote app feature. Still a beta. [WinApps](https://github.com/winapps-org/winapps) does the same with more to set up by hand
+- **Nobody has tried it on Framewraith.** It's also on the list of things never tested
+- VMware took Unity out of Workstation with version 17.6
+- Kubernetes and OpenShift can run a Windows virtual machine too, but with the same KVM underneath that WinBoat uses. They're made to run many machines on servers. On one PC they only add memory use and moving parts
+- Wine doesn't cover it: Microsoft 365 doesn't run in it reliably, and CrossOver stopped supporting Office with version 26. Wine and Bottles stay the first choice for smaller programs, because they need no Windows and no license
+- The limits: a Windows license, WinBoat asks for at least 4 GB of memory, and 32 GB of disk, no real graphics card inside it, so no games and no heavy 3D or video work
+
+- [ ] **Try WinBoat on a real PC:** install it from our page, then Outlook, Acrobat Reader and Word. Time the first start, see how it feels, how much memory it takes, and if printing, copy and paste and files work
+- [x] Our WinBoat card didn't say that it needs a Windows license. Only the page in More apps does
+- [ ] **One click for the whole thing,** if it's good enough: check if the PC can do it, say what it needs, set it up in our own window without a terminal
+- [ ] Windows apps in the start menu and a double click on a file that opens in them
+- [ ] It stops by itself when no Windows app is open, so it costs nothing during a game
+- [ ] **One "Open this Windows app" helper** that picks the way: a Linux version when there is one, then the website, then Bottles, and WinBoat only when nothing else works
+- [ ] **Ready-made Windows apps, like ThinApp did it** (Sam, December 26): install an app once on a clean system, pack it with its DLLs and settings, and it opens on other PCs without an installer. ThinApp itself is no help: it needs Windows underneath, and its newer packages didn't run in Wine (reports from 2010 and 2011). The Linux way is a Wine folder with the app in it, packed with the exact Wine version it was tested with. CrossOver does this as .rpm and .deb, and flatpak-wine-runtime as a Flatpak. It only helps for apps that Wine can run, so not for Microsoft 365. First try: one free app, packed on one PC and opened on another. Only pack what the maker allows us to pass on, or let the package fetch the maker's own installer
+  - **Notepad++ is the first one to pack.** Tried on December 26 in the work session, not on Framewraith and not packed yet: the portable 8.9.9.1 with Wine 9.0 opened in about 2 seconds, and a typed line was saved. The Wine folder took 690 MB, so one shared Wine for all apps is better than one each. It's free software, so we may pass it on
+  - **Adobe Acrobat Reader is the second one to try.** Reports disagree: a guide says it works with Wine 11.11, WineHQ's own page says it wouldn't install with 10.2. Adobe wants an agreement from anyone who hands Reader out, so the package has to download it from Adobe. Adobe makes no Linux version
+  - Acrobat Pro: try it in WinBoat, not Wine. We found no report of it working in Wine
+  - Visual Studio: WinBoat too. Newer versions are rated "will not install" in CrossOver on the Mac. Visual Basic 6 had limited success in old tests
+  - Not needed: GitHub Desktop and Visual Studio Code have Linux versions (GitHub's is made by volunteers, on Flathub). VS Code is already on our list. Add GitHub Desktop there
+- [ ] Say it honestly on the website: which apps work which way, tested by us
+
+## Moved to a later version: Framewraith on the Rescue USB
+
+Sam, December 26: someone whose Windows can't be saved, or who doesn't want it anymore, should be able to go to Framewraith from the same stick. The work is in the [Rescue USB](https://github.com/esoheil-afk/rescue-usb) project. Its own hardware test comes first, and Framewraith's first tested final version.
+
+The safest way we see: the Rescue USB doesn't install anything itself. It gets the ISO, checks it and puts it on the stick. Then the PC restarts into Framewraith's own installer, the one that gets tested. People make the Rescue USB with Ventoy, so a second ISO on the same stick shows up in its menu.
+
+- [ ] **A menu entry on the Rescue USB: "Replace this system with Framewraith (free Linux)".** One page: what it is, what it can't do, the website. An entry from the same author, no pop-up and no banner, because the Rescue USB promises no ads
+- [ ] **Before that, in this order:** is the drive healthy? Offer to copy the files off first. Say plainly that installing erases the drive, or can go next to Windows once dual boot is public
+- [ ] **Get the newest version by itself:** one small file on framewraith.com with the version, size, link and SHA-256. Signed, like the Rescue USB's online scripts: a checksum from the same website only finds a broken download, not a swapped one
+- [ ] Is there room? The ISO is almost 9 GB and the Rescue USB about 2 GB, so a 16 GB stick is close to full. Check before the download, go on after a lost connection, and clean up a failed one
+- [ ] Say on the Rescue USB page which Ventoy to get: Bazzite's guide asks for 1.1.18 or newer for systems based on Fedora 45, and ours is one ([guide](https://docs.bazzite.gg/General/Installation_Guide/install-guide/), read on December 27)
+- [ ] **Try Framewraith's ISO from a Ventoy stick on a real PC,** with Secure Boot on and off. Never tried. Everything above depends on it
+
+## Moved to a later version: more testers
+
+Sam tests alone, December 26. More PCs find more bugs.
+
+- [ ] **"Test it on your PC" page on the website:** start from the stick without installing, look at five things (Wi-Fi, sound, Bluetooth, screen, sleep), send the result. Ten minutes, nothing gets erased
+- [ ] A button in the live system that fills in the report: PC model and chips, no names, serial numbers or addresses. The person reads it before sending
+- [ ] A list on the website: which PCs were tested, by whom, what worked. Good and bad
+- [ ] Ask for testers when 0.7 is public, and start small, with 5 to 10 people
+
+## In 0.6
+
+Starting up:
+
+- [x] One logo that pulses, no spinning circle, on the ISO and on the installed system. The PC maker's own logo is off, so there's only one
+- [x] The black screen before it: our name big and in green, with "Loading" under it, on both. PCs that update keep the old line, because the installer writes it
+
+Installer:
+
+- [x] "About 87 minutes left" when about 2 were left. A replay of that install now stays within a minute
+- [x] The blue Secure Boot screen explained as numbered steps, with "Don't pick Continue boot"
+- [x] Slide "Stuck? Type a word" is now "Need help later?"
+- [x] The Welcome window on the ISO no longer gets wider when it says "Opening..."
+
+Welcome window:
+
+- [x] Fits a small screen when it opens by itself after signing in
+- [x] "How protected am I?" is a window in our look, not a terminal. No VPN is information, not a warning. Has "Check again"
+- [x] The firewall like Windows 11: "Firewall is on", then Public network (recommended) or Private network, with the one that's on marked. The side panel says "Private network" in yellow. Someone without administrator rights is asked for a password
+- [x] Uninstall on each installed app's card. It asks first, keeps the app's data unless you say otherwise, and a double click can't hit something behind it
+- [x] The apps' own icons on the cards, put in while the system is built. Proton Pass has a key like its neighbors
+- [x] Tools out of Apps: "Is my drive failing?" is in Repair, "How fast is my drive?" and "Hardware monitor" in Your PC
+
+Desktop:
+
+- [x] Desktop icons in columns down the left side. They go by name, not in the order Sam picked: that takes more than a setting, so the order moved to 0.7
+- [x] The file manager is "Files" in the start menu
+- [x] The Desktop folder is green like the others
+- [x] "bazzite_xboot" is out of the list of drives
+- [x] KDE's Help Center is out of the start menu. Ours is the only Help
+- [x] Shortcuts: Ctrl + Shift + F12 for Lockdown and Ctrl + Shift + Esc for the task manager, put where KDE looks for them. Windows + Shift + S and Windows + I are KDE's own already. The automatic test presses Lockdown's
+- [x] A lock on Lockdown's questions
+- [x] A gap in the side panel, so it's clear which heat is which
+- [x] Login screen: the name is at the top right, not behind the buttons
+- [x] The Updates window has our icon in place of the purple one
+
+The build itself:
+
+- [x] Stops when a version was used before, on any date
+- [x] Stops when a line for this version is still open
+
+**Not tested on 0.5, so test on 0.6:** drive speed, Help, Gaming and Work on the Start page, the theme cards in Settings, the time of the black screen on a second start, the install time with nothing else running (0.5 took 7:43, 0.4 took 5:50), and updating the old virtual machine with Go back. Also if the mouse wakes a dark, locked screen: on 0.5 only a key did.
+
+## Moved to 0.8
+
+First: the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware. The rest of this list comes with them or after them, and gets its own split before 0.8 starts.
+
+- [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
+- [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo
+  - Chrome does this on Linux too, and Google calls it a web app. To test on our system: Chrome from Flathub keeps the app grouped under Chrome's own icon ([report](https://github.com/flathub/com.google.Chrome/issues/435)), and some people say that Brave's web apps don't show up in the menu on Linux ([report](https://community.brave.app/t/brave-pwas-on-linux-do-not-appear-in-application-menu-and-require-manual-launch-via-brave-apps/647785))
+  - A website can't be installed that way by our button alone: the browser asks the person. Try making the window and the icon ourselves
+  - Needs Chrome or Brave on the PC. If neither is there, say so and offer to install one
+  - Try each service signed in before it goes on the page. Disney+ is known to have had trouble with copy protection on Linux
+  - VacuumTube stays as a second choice for YouTube, under its own name and icon
+- Motherboard tools: ASUS and MSI laptops, lights, fans
+- Get deleted files back
+- USB protection, and "Scan this drive?"
+- Music and video studio group
+- German for our own parts
+- A fix button next to each item in "How protected am I?"
+- **One Update window for everything:** each app with its old and new version, updating one at a time. It was promised for 0.6. Sam agreed on December 25 to move it here. 0.6 cleans up the window we have
+- **Right click on an app, more like Windows** (Sam asked on December 25). KDE's menu for Thunderbird today: Write New Message, Open the Address Book, Add to Favorites, Add to Desktop, Pin to Task Manager, Add to Steam, Edit Application, Uninstall or Manage Add-Ons. Ideas to check with him first:
+  - Windows words: Pin to Start, Pin to taskbar, Uninstall
+  - Add to Steam only on games, Edit Application out of the way
+  - Check what KDE lets us change without patching it, so an update can't break it
+- **Settings that looks like the one in Windows 11** (Sam asked on December 25, with a screenshot of the Windows one):
+  - The same order on the left: Home, System, Bluetooth & devices, Network & internet, Personalization, Apps, Accounts, Time & language, Gaming, Accessibility, Privacy & security, Updates. A search box above it
+  - A Home page with the PC's name and model, network, updates, Bluetooth devices with their battery, and wallpapers
+  - No cloud storage box, no account to sign in to, no ads
+  - Likely way: our own window in front, like Welcome, that opens KDE's pages behind each item. Changing KDE's own Settings app would mean patching it, and every update could break that. Check this before promising more
+  - Our own icons and colors, not Microsoft's. KDE's full Settings stays reachable for everything else
+  - "Installed apps" (on the 0.6 list) goes under Apps here
+  - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
+
+
+Also written down on December 25:
+
+- [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
+- [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
+- [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
+- [ ] Go through every installed app: keep, hide or change
+- [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
+- [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
+- [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
+- [ ] **Installing an app feels long** (Sam, December 25: VLC took more than 2 minutes). Find out how much of it is the download, the shared parts that come with the first app, and saving it to the disk. Show it on the card, like "Downloading, 120 of 300 MB"
+- [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
+- [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
+- [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
+- [ ] **A side panel with round gauges, like a car's instrument cluster** (Sam, December 25), as a choice next to the one with bars: processor, graphics, memory and heat, with a needle. Our own design. First check that the panel program in the image can draw it, and measure that it costs no more than the bars
+- [ ] **The task manager, closer to the one in Windows 11** (Sam sent pictures of both on December 25). **Keep the Overview page with its round gauges as it is: he loves it.** Add a Performance page next to it: processor, memory, each disk, each network and each graphics card, with a graph of the last 60 seconds. For a disk: how busy it is, read and write speed, size and model. For a graphics card: how busy and how hot. Also a way to startup apps, which KDE keeps in Settings. Check first what its pages allow without changing KDE's program
+- [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
+- [x] **The Repair page in plain words** (seen on December 25). "Rollback to the prior Framewraith deployment" does nearly the same as Go back on the Updates page: keep one. "Terminate all Wine/Proton processes" becomes something like "Close a stuck Windows game". "Restart PipeWire service" becomes "Fix the sound". Tools for experts, like saving kernel panics, go below the rest
+- [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
+- [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
+- [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
+- [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
+- [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
+- [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
+- [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
+- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
+- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
+- [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
+- [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
+- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
+- [ ] **Theme cards in Settings, Quick Settings:** they show KDE's own Breeze, Breeze Dark and Automatic, with KDE's pictures. Not tested: does clicking one lose Framewraith's green, wallpaper or taskbar? If it does, add our own dark and light themes there
+- [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
+- [ ] **The Updates window** (seen on December 25):
+  - Use the wide logo with the name Framewraith in place of the square one (Sam's idea). The app has a square space for it, so the wide one would be tiny there. It goes in our own Update window
+  - One clear button, "Check for updates", like Windows. Now there are two for the same thing: "Start update" and "Click to update System Image and Software"
+  - **Look first, then ask** (Sam, December 26, updating 0.7.1 to 0.7.2): "it should first scan, say new update available and then give the option. This is going to update without even saying what version we are going to." So:
+    1. Opening the window only looks. It downloads nothing
+    2. "Framewraith 0.7.2 is available. You have 0.7.1", with the build date, the size of the download, and what's new in a few lines
+    3. Two buttons: **Update now** and **Later**. The apps are listed under it with their own versions
+    4. While it runs: what it's doing and how far it is. At the end: "Ready. Restart to start using 0.7.2", with **Restart now** and **Later**
+    5. No internet, or the check failed: say that, never "You're up to date"
+    - For this the system image has to carry its version, date and short notes, so the window can read them without downloading it. Check what `bootc upgrade --check` gives
+    6. **When you were away** (Sam, December 26: "I can't tell when it finished"): a message that stays until you've seen it, "0.7.2 is ready since 7:14 PM. Restart to use it". The page shows the same after signing in again, with the time it started, the time it finished and if it worked. Find out why the window was gone after the screen had locked
+  - Sam first clicked "Update only your apps" by mistake, because it's on the same page and looks alike. With one window that goes away
+  - "Brew" and "Flatpak" mean nothing to someone from Windows: "Command-line tools" and "Apps"
+  - When nothing was new, say "You're up to date" and don't offer a restart. "System Updated!" sounds like something changed
+  - "Toggle Console" becomes "Show details", and "Reboot System" becomes "Restart". If the app can't be changed safely, do this in our own one Update window instead
+
+### Windows and Framewraith on one PC, the rest
+
+- [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
+- [ ] Our name on top of the startup menu, in place of "GNU GRUB". It needs a theme, and Secure Boot may refuse its files
+- [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
+
+### Drives, the way Windows people expect them
+
+Sam asked on December 25, after opening Files on 0.5. A known problem of Fedora's read-only desktops ([Fedora KDE](https://pagure.io/fedora-kde/SIG/issue/624)).
+
+- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
+- [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
+- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
+- [ ] "This PC" on the desktop opens a page with your folders and all drives, like in Windows
+- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
+
+### Copy and paste with VMware
+
+The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt open-vm-tools with builds for Fedora 45 and Bazzite. It says text, pictures, files and dragging work both ways on KDE.
+
+- **Why it moved out of 0.6 (December 25):** its newest releases have no files for Fedora 45, which is what we use. Its December 7, 15 and 21 releases have files for older Fedoras only. For 0.7, build it ourselves from its source with Fedora's own package, on GitHub
+- No cost on a real PC: the VMware service only starts inside VMware
+- One person keeps it up, and the changes are large. Use one fixed version, check its checksum, and never download "latest"
+- If it doesn't fit a newer Fedora, the build uses Fedora's own version again instead of stopping
+- Our own clipboard helper goes away when this works, so two things don't fight over the clipboard
+
+**The full test, on the version that has it** (Sam's decision on December 25: test the new version, not the one it replaces). Every line gets a result in the test log. Use new text each time, so an old copy can't pass for a new one:
+
+- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5
+- [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
+- [ ] Text from Framewraith to Windows
+- [ ] A picture, both ways
+- [ ] A file and a folder, both ways. A file from Windows already works in 0.5, so this can't get worse
+- [ ] Dragging a file, both ways
+- [ ] All of it again after suspending and resuming, and after a restart
+- [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
+- [ ] A real PC, or a virtual machine without VMware: the service isn't running
+- [ ] **Framewraith on a USB stick made with Rufus.** Never tried: every test so far used the ISO in VMware. The website names Rufus (Sam's choice, December 27), so try it before his desktop, with Secure Boot on
+
+### Faster
+
+**The rule:** measure first, change one thing, measure again on the same PC. What makes no difference gets left out. The kernel stays as it is, because anti-cheat depends on it.
+
+Measured on 0.5 in GitHub's virtual machine: startup 23 seconds, 1.8 GB of memory in use, install 4 minutes 12.
+
+Startup:
+
+- [ ] The index of help pages took 11 seconds on the first start. Make it while the system is built, or later when the PC is idle
+- [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
+- [ ] A smaller startup file (153 MB today). It's what loads during the black screen
+- [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
+- [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
+- [ ] List everything that starts by itself, and turn off what most people never use until they need it
+
+Memory:
+
+- [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
+
+Install:
+
+- [ ] Copy the apps while the system is being put together. Could save about a minute
+- [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
+- [ ] Find out if reading the ISO or writing small files holds the copy back
+
+Games:
+
+- [ ] Measure one real game on a real PC before changing anything
+
+### The black screen at startup
+
+It belongs to the startup menu (GRUB), before Linux runs. It does one thing at a time, and that's loading the system, so an animation can't run next to it. The pulsing logo starts on the next screen.
+
+
+1. **Done in 0.6:** the name drawn with plain characters in green, and "Loading" under it. Needs nothing extra, and works with Secure Boot
+2. **Make it shorter:** 23 seconds in VMware on Sam's laptop, 46 on the first start. The startup file (153 MB) is what loads. How long it takes on a real PC isn't measured
+3. **Real picture of the logo:** only after a test with Secure Boot on. People report that pictures and themes there were ignored, and some that the PC hung after an update. A PC that doesn't start is worse than a plain screen

@@ -25,6 +25,26 @@ function conky_net_down() return words(speed('downspeedf')) end
 function conky_net_up() return words(speed('upspeedf')) end
 function conky_net_graph() return speed('downspeedf') end
 
+-- Runs a block of switchkit-info every so often, and right away when one of our
+-- switches says something changed. Looking at that note costs nothing.
+local info = os.getenv('SWITCHKIT_INFO') or 'switchkit-info'
+local note = (os.getenv('XDG_RUNTIME_DIR') or '/tmp') .. '/switchkit-changed'
+local kept = {}
+function conky_block(name, seconds)
+  local f = io.open(note)
+  local stamp = f and f:read('*l') or ''
+  if f then f:close() end
+  local old = kept[name]
+  if not old or old.stamp ~= stamp or os.time() - old.at >= tonumber(seconds) then
+    local out = io.popen(info .. ' ' .. name)
+    local text = out and out:read('*a') or ''
+    if out then out:close() end
+    old = { stamp = stamp, at = os.time(), text = (text:gsub('%s+$', '')) }
+    kept[name] = old
+  end
+  return old.text
+end
+
 -- Plain names for the system's own programs. Apps keep theirs.
 local plain = {
   kwin_wayland = 'Windows on screen', plasmashell = 'Desktop and taskbar', conky = 'This panel',

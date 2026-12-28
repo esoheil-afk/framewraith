@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lockdown
+Exec=/usr/libexec/switchkit/lockdown
+Icon=/usr/share/switchkit/welcome/icons/lock-amber.svg
+Terminal=false
+NoDisplay=true

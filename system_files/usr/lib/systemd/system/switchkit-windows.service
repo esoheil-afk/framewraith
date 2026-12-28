@@ -1,0 +1,15 @@
+[Unit]
+Description=Look for Windows and put it in the startup menu
+After=local-fs.target
+
+[Service]
+# Not "oneshot": the start of the PC never waits for this.
+Type=exec
+ExecStart=/usr/libexec/switchkit/windows setup
+# If /boot has to be opened for writing, that's only for this program.
+PrivateMounts=yes
+Nice=10
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

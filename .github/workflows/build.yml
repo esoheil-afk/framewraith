@@ -62,6 +62,7 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Build
         run: |
+          source distro.env   # the version goes on the image, so the Updates page can read it first
           # Fedora's servers sometimes don't answer for a moment. Try three times.
           for try in 1 2 3; do
             podman build --pull=newer \
@@ -71,6 +72,9 @@ jobs:
               --build-arg IMAGE_TAG="$TAG" \
               --build-arg PROJECT_URL="https://github.com/${{ github.repository }}" \
               --build-arg BOTH_DRIVERS="${{ matrix.both }}" \
+              --label io.github.switchkit.version="$DISTRO_VERSION" \
+              --label io.github.switchkit.build="$(TZ=America/New_York date +%m%d%Y)" \
+              --label io.github.switchkit.notes="$(grep -v '^#' whats-new.txt | grep . | paste -sd '|')" \
               --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
               --tag "$REF:$TAG" --tag "$REF:$DATED" . && exit 0
             echo "Try $try didn't work."
@@ -86,6 +90,8 @@ jobs:
           podman push "$REF:$TAG"
           podman push "$REF:$DATED"
 
+  # The push has to change something besides notes, tests/vm or the website, or this
+  # workflow never starts (that happened with 0.7.4 on December 27).
   # On the "next" branch, a commit with [iso] in its message also makes a test
   # ISO once the images are ready. It stays on GitHub and is never published.
   test-iso:
@@ -105,10 +111,14 @@ jobs:
             echo "::error::Add a row for $DISTRO_VERSION to docs/builds.md first."
             exit 1
           fi
-          name="$DISTRO_SLUG-$DISTRO_VERSION-$(TZ=America/New_York date +%m%d%Y).iso"
-          used="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq .total_count)"
-          if [[ "$used" != 0 ]]; then
-            echo "::error::$name exists already. Raise DISTRO_VERSION in distro.env."
+          if awk '/^## /{moved = /[Mm]oved to/} /^ *- \[ \]/ && !moved' docs/next-build.md | grep .; then
+            echo "::error::docs/next-build.md still has open lines. Check them off, or move them to a later version."
+            exit 1
+          fi
+          # On any date: two builds of one version would be mixed up.
+          if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[].name' |
+              grep "^$DISTRO_SLUG-$DISTRO_VERSION-[0-9]*\.iso"; then
+            echo "::error::Version $DISTRO_VERSION exists already. Raise DISTRO_VERSION in distro.env."
             exit 1
           fi
       - env:

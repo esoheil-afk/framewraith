@@ -9,8 +9,10 @@ import subprocess
 import sys
 import tempfile
 import types
+import time
 import unittest
 import unittest.mock
+import xml.dom.minidom
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
@@ -29,6 +31,7 @@ def load(name, path):
 
 openexe = load("openexe", SYS / "usr/bin/switchkit-open-exe")
 portal = load("portal", ROOT / "build_files/patch-portal.py")
+os.environ["SWITCHKIT_SHARE"] = str(SYS / "usr/share/switchkit")
 os.environ["SWITCHKIT_LAYOUTS"] = str(SYS / "usr/share/switchkit/layouts")
 switchkit = load("switchkit", SYS / "usr/bin/switchkit")
 APPS = json.loads((SYS / "usr/share/switchkit/apps.json").read_text())["apps"]
@@ -88,7 +91,7 @@ class Portal(unittest.TestCase):
     def test_inserted_first_and_only_once(self):
         once = portal.patch(self.upstream, self.ours, "Testo")
         data = yaml.safe_load(once)
-        self.assertEqual(data["title"], "Testo Welcome")
+        self.assertEqual(data["title"], "Testo Tools")
         self.assertEqual([s["title"] for s in data["screens"]], ["Switching to Testo", "Privacy and Security", "Help and Apps"])
         self.assertEqual(portal.patch(once, self.ours, "Testo"), once)
 
@@ -98,8 +101,7 @@ class Portal(unittest.TestCase):
 
     def test_portal_only_calls_recipes_that_exist(self):
         recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text()
-        # Bazzite's own command. build.sh checks that it is still there.
-        for name in set(re.findall(r"ujust ([a-z-]+)", self.ours)) - {"regenerate-grub"}:
+        for name in set(re.findall(r"ujust ([a-z-]+)", self.ours)):
             self.assertRegex(recipes, rf"(?m)^{name}\b")
 
 
@@ -126,34 +128,365 @@ class Branding(unittest.TestCase):
 
 
 class BootScreen(unittest.TestCase):
-    def test_bar_only_changes_normal_starts(self):
-        text = ("[two-step]\nTitleVerticalAlignment=.382\nProgressBarBackgroundColor=0x606060\n"
-                "ProgressBarForegroundColor=0xffffff\n\n[boot-up]\nUseEndAnimation=false\n\n"
-                "[shutdown]\nUseEndAnimation=false\n")
+    def test_one_pulsing_logo_and_a_bar(self):
+        text = ("[two-step]\nImageDir=/usr/share/plymouth/themes/spinner\nTitleVerticalAlignment=.382\nVerticalAlignment=.7\n"
+                "ProgressBarBackgroundColor=0x606060\nProgressBarForegroundColor=0xffffff\n\n[boot-up]\nUseEndAnimation=false\n"
+                "UseFirmwareBackground=true\n\n[shutdown]\nUseEndAnimation=false\n")
         with tempfile.TemporaryDirectory() as root:
             for name in ("spinner", "bgrt"):
                 folder = Path(root) / "usr/share/plymouth/themes" / name
                 folder.mkdir(parents=True)
                 (folder / f"{name}.plymouth").write_text(text)
+            circle = folder.parent / "spinner"
+            for old in ("throbber-0001.png", "throbber-0099.png", "watermark.png"):
+                (circle / old).write_text("old")
             subprocess.run(["bash", str(ROOT / "build_files/boot-screen.sh")], check=True,
                            env={**os.environ, "ROOT": root, "ENV_FILE": str(ROOT / "distro.env")})
             theme = configparser.ConfigParser(strict=True)
             theme.optionxform = str
             theme.read(folder / "bgrt.plymouth")
+            self.assertEqual(sorted(p.name for p in circle.glob("*.png")), [f"throbber-{n:04d}.png" for n in range(1, 46)])
         self.assertEqual(theme["boot-up"]["UseProgressBar"], "true")
+        self.assertEqual(theme["boot-up"]["UseFirmwareBackground"], "false")
         self.assertEqual(theme["boot-up"]["SubTitle"], "Starting Framewraith")
+        self.assertEqual(theme["reboot"]["SubTitle"], "Restarting")
+        self.assertEqual(theme["shutdown"]["SubTitle"], "Shutting down")
         self.assertEqual(theme["two-step"]["ProgressBarForegroundColor"], "0x2fe39b")
         self.assertNotIn("UseProgressBar", theme["shutdown"])
-        # The text, the spinner and the bar sit above both logos, without touching.
-        at = {key: float(theme["two-step"][key]) for key in
-              ("TitleVerticalAlignment", "VerticalAlignment", "ProgressBarVerticalAlignment")}
-        for logo in (SYS / "usr/share/switchkit/art/boot-logo.png", ROOT / "installer/live/art/boot-logo.png"):
-            tall = int.from_bytes(logo.read_bytes()[20:24], "big")
-            for screen in (768, 800, 1080, 1440):
-                title, spinner, bar = at.values()
-                self.assertGreater((screen - tall) * .96 - screen * bar, 15)
-                self.assertGreater(screen * (bar - spinner), 40)
-                self.assertGreater(screen * (spinner - title), 40)
+        # From top to bottom: the logo, the text, the bar, and on the ISO a note. None of them touch.
+        at = {key: float(theme["two-step"][key]) for key in ("VerticalAlignment", "TitleVerticalAlignment", "ProgressBarVerticalAlignment")}
+        tall = {f: int.from_bytes(f.read_bytes()[20:24], "big") for f in
+                (ROOT / "build_files/brand/pulse/throbber-0001.png", ROOT / "installer/live/art/boot-logo.png")}
+        logo, note = tall.values()
+        for screen in (768, 800, 1080, 1440):
+            middle, title, bar = (screen * value for value in at.values())
+            self.assertGreater(title - (middle + logo / 2), 15)
+            self.assertGreater(bar - title, 40)
+            self.assertGreater((screen - note) * .96 - bar, 15)
+
+    def test_black_screen_draws_the_name(self):
+        out = subprocess.run(["bash", str(ROOT / "system_files/usr/libexec/switchkit/boot-text"), "Framewraith", "One more."],
+                             check=True, capture_output=True, text=True).stdout
+        drawn = [line for line in out.splitlines() if "#" in line]
+        self.assertEqual(len(drawn), 5)
+        for line in out.splitlines():
+            # Fits the smallest screen.
+            self.assertRegex(line, r"^  (clear|set color_normal=[a-z-]+/black|echo( '[^']{0,79}')?|if \[ \"\$shim_lock\" = \"y\" \]; then echo \"[^\"]{0,79}\"; fi)$")
+        # It's all drawn before anything has loaded, so nothing may claim to be finished.
+        self.assertNotRegex(out.lower(), r"\b(done|complete|completed|ready|finished|secured|verified)\b")
+
+
+class MinutesLeft(unittest.TestCase):
+    """The 0.5 install on Sam's laptop said "87 minutes left" two minutes before the end."""
+    def test_stays_close_even_while_everything_is_saved(self):
+        code = """let t = 0; const say = require(process.argv[1]).estimator(() => t), G = 13e9, end = 463, off = [];
+            const at = s => s < 11 ? {phase: "waiting"} : s < 232 ? {phase: "copy", total: G, done: Math.min(G, G * (s - 11) / 160)} :
+                s < 334 ? {phase: "deploy"} : s < 341 ? {phase: "setup"} :
+                s < 418 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 1e8 * (s - 341))} : {phase: "finish"};
+            for (; t < end; t++) { const rest = say(at(t)).rest; if (rest !== null) off.push(Math.abs(rest - (end - t))); }
+            console.log(Math.max(...off));"""
+        worst = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True)
+        self.assertLess(float(worst.stdout), 60)
+
+
+    def test_the_start_is_not_twice_too_high(self):
+        """The 0.6 install on the same laptop: slow at first, then faster. And a PC three times as slow."""
+        code = """const { estimator } = require(process.argv[1]), G = 13e9;
+            const points = [[0, 0], [37, 1.6e9], [59, 2.9e9], [165, G], [191, G]];
+            const copied = s => { const i = points.findIndex(p => p[0] > s); if (i < 0) return G;
+                const [a, b] = [points[i - 1], points[i]]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
+            for (const slow of [1, 3]) { let t = 0; const say = estimator(() => t), end = 411 * slow, off = [];
+                const at = s => s < 11 ? {phase: "waiting"} : s < 202 ? {phase: "copy", total: G, done: copied(s - 11)} :
+                    s < 283 ? {phase: "deploy"} : s < 289 ? {phase: "setup"} :
+                    s < 354 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 6e9 * (s - 289) / 60)} : {phase: "finish"};
+                for (; t < end; t++) { const rest = say(at(t / slow)).rest; if (rest !== null) off.push([Math.abs(rest - (end - t)) / slow, t]); }
+                console.log(Math.max(...off.map(o => o[0]))); }"""
+        out = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True).stdout.split()
+        self.assertLess(float(out[0]), 75)
+        self.assertLess(float(out[1]), 200)
+
+
+class WhichDrive(unittest.TestCase):
+    """The installer's sentence about each drive. A wrong one could cost someone their Windows."""
+    WINDOWS = {"id": "nvme0n1", "name": "2 TB WD", "parts": ["nvme0n1p1", "nvme0n1p2", "nvme0n1p3"], "windows": ["nvme0n1p1", "nvme0n1p3"], "locked": []}
+    EMPTY = {"id": "nvme1n1", "name": "1 TB Samsung", "parts": [], "windows": [], "locked": []}
+    LOCKED = {"id": "sda", "name": "500 GB Drive", "parts": ["sda1"], "windows": [], "locked": ["sda1"]}
+
+    def say(self, drives, plan):
+        code = "console.log(JSON.stringify(require(process.argv[1]).driveWords(JSON.parse(process.argv[2]), JSON.parse(process.argv[3]))))"
+        return json.loads(subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js"), json.dumps(drives), json.dumps(plan)],
+                                         check=True, capture_output=True, text=True).stdout)
+
+    def test_the_other_drive_keeps_windows(self):
+        self.assertEqual(self.say([self.WINDOWS, self.EMPTY], {"nvme1n1": {"gone": [], "smaller": []}}),
+                         [["stays", "Windows on the 2 TB WD stays as it is. Nothing on that drive changes."],
+                          ["erased", "Everything on the 1 TB Samsung is erased."]])
+
+    def test_says_it_loudly_when_windows_goes(self):
+        gone = {"nvme0n1": {"gone": self.WINDOWS["parts"], "smaller": []}}
+        self.assertEqual(self.say([self.WINDOWS], gone), [["windows", "Everything on the 2 TB WD is erased, and that includes Windows. You can't undo this."]])
+        some = self.say([self.WINDOWS], {"nvme0n1": {"gone": ["nvme0n1p3"], "smaller": []}})
+        self.assertEqual(some[0][0], "windows")
+        locked = self.say([self.LOCKED], {"sda": {"gone": ["sda1"], "smaller": []}})
+        self.assertEqual(locked[0][0], "windows")
+        self.assertIn("most likely Windows", locked[0][1])
+
+    def test_next_to_windows_and_nothing_known(self):
+        beside = self.say([self.WINDOWS], {"nvme0n1": {"gone": [], "smaller": ["nvme0n1p3"]}})
+        self.assertEqual([kind for kind, _ in beside], ["stays", "erased"])
+        self.assertEqual(self.say([self.WINDOWS], {}), [])
+
+
+class Windows(unittest.TestCase):
+    """Windows on the same PC."""
+    tool = load("windows_tool", SYS / "usr/libexec/switchkit/windows")
+    E = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+
+    def disk(self, name, *parts, **more):
+        kids = [{"name": f"{name}p{n}", "path": f"/dev/{name}p{n}", "type": "part", "fstype": f, "parttype": self.E if f == "vfat" else "x",
+                 "uuid": f"{name.upper()}-{n}", "partuuid": f"part-{name}-{n}"} for n, f in enumerate(parts, 1)]
+        return {"name": name, "type": "disk", "size": 1000204886016, "model": "Samsung SSD 980 1TB", "rm": False, "tran": "nvme", "children": kids, **more}
+
+    @staticmethod
+    def has(*names):
+        return lambda part, _file: part["name"] in names
+
+    def test_names_people_recognize(self):
+        two = self.tool.drives([self.disk("nvme0n1", "vfat", "ntfs"), self.disk("nvme1n1")], self.has("nvme0n1p1"))
+        self.assertEqual([d["name"] for d in two], ["1 TB Samsung SSD 980 (nvme0n1)", "1 TB Samsung SSD 980 (nvme1n1)"])
+        self.assertEqual([d["windows"] for d in two], [["nvme0n1p1"], []])
+        self.assertEqual(self.tool.size(85899345920), "86 GB")
+        self.assertEqual(self.tool.size(2000398934016), "2 TB")
+
+    def test_states(self):
+        see = self.has("nvme0n1p1")
+        open_one, locked = self.disk("nvme0n1", "vfat", "ntfs"), self.disk("nvme0n1", "vfat", "BitLocker")
+        stick = self.disk("sdb", "vfat", "BitLocker", tran="usb")
+        for tree, line, expected in ([[open_one], "0001", "menu"], [[open_one], None, "menu-only"], [[locked], "0001", "locked"],
+                                     [[locked], None, "locked-only"], [[self.disk("nvme1n1", "vfat", "btrfs")], "0001", "none"],
+                                     [[open_one, stick], "0001", "menu"], [[self.disk("nvme1n1", "BitLocker")], None, "none"]):
+            self.assertEqual(self.tool.state(*self.tool.look(tree, see), line), expected)
+
+    def test_firmware_line(self):
+        text = ("BootCurrent: 0001\nBootOrder: 0001,0000,0003\nBoot0000* Windows Boot Manager\tHD(1,GPT,AAAA-1,0x800,0x32000)/\\EFI\\Microsoft\\Boot\\bootmgfw.efi\n"
+                "Boot0001* Framewraith\tHD(1,GPT,BBBB,0x800)/\\EFI\\fedora\\shimx64.efi\nBoot0003* Windows Boot Manager\tHD(1,GPT,part-nvme0n1-1,0x800)\n")
+        self.assertEqual(self.tool.firmware_line(text, ["PART-nvme0n1-1"]), "0003")
+        self.assertEqual(self.tool.firmware_line(text, []), "0000")
+        self.assertIsNone(self.tool.firmware_line("Boot0001* Framewraith\n", []))
+
+    def test_menu_keeps_what_was_there_and_comes_off_again(self):
+        before = "function load_video {\n  insmod all_video\n}\n"
+        found, _ = self.tool.look([self.disk("nvme0n1", "vfat", "ntfs")], self.has("nvme0n1p1"))
+        once = self.tool.menu(before, found)
+        self.assertTrue(once.startswith(before))
+        self.assertIn("search --no-floppy --fs-uuid --set=root NVME0N1-1", once)
+        self.assertIn("menuentry 'Start Windows' ", once)
+        self.assertRegex(once, r"connectefi pciroot\n    sleep [3-9]\n    search")   # without the pause it finds nothing
+        self.assertNotRegex(once, r"echo '[^']{80}")   # fits the smallest screen
+        self.assertEqual(self.tool.menu(once, found), once)
+        self.assertEqual(self.tool.menu(once, []), before)
+        fast = self.tool.without_tpm_wait(once, True)
+        self.assertEqual(self.tool.without_tpm_wait(fast, True), fast)   # not once more at every start
+        self.assertIn("rmmod tpm", fast)
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(self.tool, "FASTER", Path(temp, "f")):
+            for virtual in (True, False):   # nobody chose: only a virtual machine has it
+                with unittest.mock.patch.object(self.tool, "in_a_virtual_machine", return_value=virtual):
+                    self.assertEqual(self.tool.faster_start(), virtual)
+                    for way in ("on", "off"):
+                        Path(temp, "f").write_text(way + "\n")
+                        self.assertEqual(self.tool.faster_start(), way == "on")
+                    Path(temp, "f").unlink()
+        # A real PC keeps the measurements, because Fortnite asks for them, and gets them back.
+        self.assertEqual(self.tool.without_tpm_wait(fast, False), once)
+        self.assertEqual(self.tool.without_tpm_wait(once, False), once)
+        self.assertTrue(fast.endswith(once))
+        # The error line from the first look stays out of sight.
+        self.assertRegex(once, r"color_normal=black/black\n  if search .*\n    set color_normal=light-gray/black\n    clear")
+        if shutil.which("grub-script-check"):
+            # With Windows, without it (only our loading screen is left), and with a mistake.
+            for text, good in ((once, True), (before, True), (once + "if true; then\n", False)):
+                self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode == 0, good)
+
+    def test_older_pcs_get_the_new_words(self):
+        old = ("# Written by the Testo installer.\nfunction load_video {\n  insmod all_video\n  clear\n  echo 'Loading. This can take a minute.'\n}\n"
+               "# mine\nset x=1\n")
+        with unittest.mock.patch.object(self.tool, "our_name", return_value="Testo"):
+            new = self.tool.with_our_screen(old)
+            self.assertNotIn("This can take a minute", new)
+            self.assertIn("Systems coming online.", new)
+            self.assertTrue(new.endswith("}\n# mine\nset x=1\n"))
+            self.assertEqual(self.tool.with_our_screen(new), new)
+            for other in ("", "set x=1\n", "function load_video {\n  insmod all_video\n}\n"):
+                self.assertEqual(self.tool.with_our_screen(other), other)
+        if shutil.which("grub-script-check"):
+            self.assertEqual(self.tool.check_menu(new, "grub-script-check").returncode, 0)
+
+    def test_restart_into_windows(self):
+        """KDE does the restart. When someone stops it, the next start is ours again."""
+        def press(kde, session, stopping=False, no_line=False):
+            with tempfile.TemporaryDirectory() as temp:
+                log = Path(temp, "log")
+                fakes = {
+                    "systemctl": f"""echo "systemctl $*" >> {log}
+                        case "$*" in *is-system-running) echo {'stopping' if stopping else 'running'} ;;
+                        *is-active*) {session} ;; "start switchkit-boot"*) exit {int(no_line)} ;; esac""",
+                    "busctl": f"""case "$*" in *NameHasOwner*) echo "b false" ;;
+                        *) echo "$*" >> {log}; {kde} ;; esac""",
+                    "notify-send": f'echo "says $5" >> {log}', "sleep": "exit 0"}
+                for name, text in fakes.items():
+                    Path(temp, name).write_text(f"#!/usr/bin/env bash\n{text}\n")
+                    Path(temp, name).chmod(0o755)
+                subprocess.run(["bash", SYS / "usr/libexec/switchkit/restart-into-windows"], check=False,
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "XDG_RUNTIME_DIR": temp})
+                return log.read_text()
+        for ends in (press("true", "exit 3"), press("true", "exit 0", stopping=True)):
+            self.assertIn("logoutAndReboot", ends)
+            self.assertIn("says Restarting into Windows", ends)
+            self.assertNotIn("stay-here", ends)
+            self.assertNotIn("systemctl reboot", ends)
+        stopped = press("true", "exit 0")
+        self.assertIn("start switchkit-stay-here.service", stopped)
+        self.assertIn("says Not restarting", stopped)
+        self.assertIn("systemctl reboot", press("exit 1", "exit 0"))   # no KDE there
+        nothing = press("true", "exit 0", no_line=True)
+        self.assertNotIn("logoutAndReboot", nothing)
+        self.assertIn("says Windows can't be started from here", nothing)
+
+    def test_taking_windows_off_the_next_start(self):
+        for text, calls in (("BootNext: 0003\nBootOrder: 0001\n", 2), ("BootOrder: 0001\n", 1)):
+            with unittest.mock.patch.object(self.tool, "run", return_value=types.SimpleNamespace(stdout=text)) as ran:
+                self.assertEqual(self.tool.main("stay"), 0)
+                self.assertEqual(ran.call_count, calls)
+
+    def test_the_look_is_copied_once_and_has_all_its_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            to = Path(temp, "switchkit-look")
+            self.tool.writable = lambda: None   # /boot, which this PC may not have
+            self.tool.copy_look(to)
+            for theme in ("open.txt", "secure.txt"):
+                text = (to / theme).read_text()
+                for name in re.findall(r'"([\w-]+\.png)"', text):
+                    self.assertTrue((to / name).is_file(), name)
+            self.assertNotIn("FW ", (to / "secure.txt").read_text())   # Secure Boot refuses our letters
+            before = {one.name: one.stat().st_mtime_ns for one in to.iterdir()}
+            self.tool.copy_look(to)
+            self.assertEqual({one.name: one.stat().st_mtime_ns for one in to.iterdir()}, before)
+            if shutil.which("grub-script-check"):
+                self.assertEqual(self.tool.check_menu((to / "look.cfg").read_text(), "grub-script-check").returncode, 0)
+
+    def test_the_installer_writes_the_same_tpm_lines(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for name in ("installer/live/libexec/boot-message",):
+                shutil.copy(ROOT / name, temp)
+            Path(temp, "names").write_text('DISTRO_NAME="Framewraith"\n')
+            fake = Path(temp, "systemd-detect-virt")
+            for virtual in (True, False):
+                fake.write_text(f"#!/bin/sh\nexit {int(not virtual)}\n")
+                fake.chmod(0o755)
+                subprocess.run(["bash", f"{temp}/boot-message", f"{temp}/grub"], check=True,
+                               env={**os.environ, "PATH": f"{temp}:{os.environ['PATH']}", "TOOLS": str(SYS / "usr/libexec/switchkit"),
+                                    "LOOK": str(SYS / "usr/share/switchkit/startup-menu")})
+                text = Path(temp, "grub/custom.cfg").read_text()
+                # The same look too, so the first start doesn't rewrite the file.
+                self.assertEqual(self.tool.without_tpm_wait(self.tool.with_look(text), virtual), text)
+                self.assertTrue(Path(temp, "grub/switchkit-look/look.cfg").is_file())
+                self.assertEqual("rmmod tpm" in text, virtual)
+                self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
+                if shutil.which("grub-script-check"):
+                    self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode, 0)
+
+    def test_our_lines_get_names_that_stay_right(self):
+        def entry(n, title):
+            return f"title {title}\nversion {n}\noptions root=UUID=x ostree=/ostree/boot.1/default/abc/{n}\nlinux /vmlinuz\n"
+        files = {"ostree-1.conf": entry(1, "Framewraith 0.7.1 (ostree:1)"), "ostree-2.conf": entry(2, "Framewraith 0.7.2 (ostree:0)")}
+        out = self.tool.named(files, "Framewraith")
+        self.assertEqual(out["ostree-2.conf"], entry(2, "Framewraith"))
+        self.assertEqual(out["ostree-1.conf"], entry(1, "Framewraith, the version before"))
+        self.assertEqual(self.tool.named(out, "Framewraith"), {})
+        self.assertEqual(self.tool.named(files, "Framewraith", {1})["ostree-1.conf"], entry(1, "Framewraith, the newer version"))
+
+    def test_a_locked_windows_gets_a_line_that_says_where_to_start_it(self):
+        with unittest.mock.patch.object(self.tool, "our_name", lambda: "Testo"):
+            text = self.tool.menu("set x=1\n", [], True)
+            self.assertEqual(self.tool.menu(text, [], True), text)
+            self.assertEqual(self.tool.menu(text, []), "set x=1\n")
+        self.assertIn("set timeout=10\n", text)
+        self.assertIn("open Testo Hub, then Your PC", text)
+        self.assertNotIn("chainloader", text)
+
+
+class Drives(unittest.TestCase):
+    """The read-only system leaves the list of drives in Files."""
+    def test_hidden_once_and_never_again(self):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window2", SYS / "usr/bin/switchkit-welcome")
+        ours = SYS / "etc/skel/.local/share/user-places.xbel"
+        old = ours.read_text().replace("    <IsHidden>true</IsHidden>\n", "")
+        for start in (None, old, old.replace("fstab/overlay/", "something-else")):
+            with tempfile.TemporaryDirectory() as temp:
+                window.CONFIG, places = Path(temp, "config"), Path(temp, "share/user-places.xbel")
+                if start:
+                    places.parent.mkdir()
+                    places.write_text(start)
+                window.hide_system_drive(ours, places)
+                text = places.read_text()
+                xml.dom.minidom.parseString(text)
+                self.assertRegex(text, r"fstab/overlay/</UDI>\s*(<isSystemItem>true</isSystemItem>\s*)?<IsHidden>true")
+                places.write_text("mine")
+                window.hide_system_drive(ours, places)
+                self.assertEqual(places.read_text(), "mine")
+
+
+class Addresses(unittest.TestCase):
+    info = load("info2", SYS / "usr/bin/switchkit-info")
+
+    def test_card_and_vpn_but_no_bridges(self):
+        def link(name, address, kind=None, flags=()):
+            return {"ifname": name, "address": "aa:bb", "flags": list(flags), "linkinfo": {"info_kind": kind} if kind else {},
+                    "addr_info": [{"family": "inet", "local": address, "scope": "global"}]}
+        rows = self.info.own_addresses([link("lo", "127.0.0.1"), link("proton0", "10.2.0.2", "wireguard"), link("virbr0", "192.168.122.1", "bridge"),
+                                        link("enp1s0", "192.168.1.5"), link("docker0", "172.17.0.1", "bridge")], {"enp1s0"})
+        self.assertEqual(rows, [("This PC", "192.168.1.5"), ("MAC", "aa:bb"), ("VPN", "10.2.0.2")])
+
+    def test_websites_address_is_asked_only_when_something_changed(self):
+        asked = []
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(self.info, "run", lambda *a: asked.append(a) or "203.0.113.9\n"):
+            home, vpn = [("This PC", "192.168.1.5")], [("This PC", "192.168.1.5"), ("VPN", "10.2.0.2")]
+            for rows, now in ((home, 0), (home, 300), (vpn, 310), (vpn, 320), (vpn, 1000)):
+                self.assertEqual(self.info.public_address(rows, now, temp), "203.0.113.9")
+        self.assertEqual(len(asked), 3)
+
+    def test_off_unless_someone_turns_it_on(self):
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)):
+            self.assertEqual(switchkit.addresses_shown(), "")
+        self.assertIn("os.getenv('SWITCHKIT_ADDRESSES')", (SYS / "usr/share/switchkit/panel/panel.conf").read_text())
+
+
+class FirewallScript(unittest.TestCase):
+    def status(self, active, zone="", masked=False):
+        text = (SYS / "usr/libexec/switchkit/firewall").read_text()
+        with tempfile.TemporaryDirectory() as temp:
+            mask = Path(temp, "mask")
+            if masked:
+                mask.symlink_to("/dev/null")
+            Path(temp, "firewall").write_text(text.replace("/etc/systemd/system/firewalld.service", str(mask)))
+            for name, code in {"systemctl": f"exit {0 if active else 3}", "firewall-cmd": f"echo {zone}"}.items():
+                Path(temp, name).write_text(f"#!/usr/bin/env bash\n{code}\n")
+                Path(temp, name).chmod(0o755)
+            return subprocess.run(["bash", f"{temp}/firewall", "status"], capture_output=True, text=True,
+                                  env={"PATH": f"{temp}:{os.environ['PATH']}"}).stdout.strip()
+
+    def test_every_answer(self):
+        self.assertEqual([self.status(True, "switchkit"), self.status(True, "FedoraWorkstation"), self.status(True, "home"),
+                          self.status(False), self.status(False, masked=True)], ["closed", "open", "other", "off", "off-stay"])
+
+    def test_the_card_knows_every_answer(self):
+        page = next(p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] if p["name"] == "Privacy & Security")
+        card = next(c for c in page["cards"] if "switch" in c)
+        self.assertEqual(set(card["switch"]["off"]), set(card["texts"]))
+        states = next(c for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] for c in cards(p) if "states" in c)["states"]
+        self.assertEqual(set(states), {"none", "menu", "menu-only", "locked", "locked-only"})
 
 
 class Steam(unittest.TestCase):
@@ -217,12 +550,132 @@ class VmClipboard(unittest.TestCase):
         self.assertIsNone(self.copy("text/plain\\n", "secret", "sensitive"))
 
 
+class Updates(unittest.TestCase):
+    """The Updates page looks first and asks. What it says has to be true in every state."""
+    tool = load("updates_tool", SYS / "usr/libexec/switchkit/updates")
+
+    @classmethod
+    def setUpClass(cls):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            cls.window = load("window3", SYS / "usr/bin/switchkit-welcome")
+
+    HERE = {"booted": True, "container-image-reference": "ostree-unverified-registry:ghcr.io/someone/testo:test",
+            "container-image-reference-digest": "sha256:old", "checksum": "a", "serial": 0, "timestamp": 1}
+
+    def look(self, server, extra=()):
+        def answer(*command, limit=90):
+            if command[0] == "rpm-ostree":
+                return {"deployments": [*extra, self.HERE]}
+            self.assertEqual(command[:3], ("skopeo", "inspect", "--no-tags"))
+            found = server[command[3]]
+            if isinstance(found, Exception):
+                raise found
+            return found
+        with unittest.mock.patch.object(self.tool, "answer", answer), \
+                unittest.mock.patch.object(self.tool, "version_of", lambda one: (one.get("v", "0.7.2"), "12262026")):
+            return self.tool.look()
+
+    NEW = {"Digest": "sha256:new", "LayersData": [{"Digest": "a", "Size": 5}, {"Digest": "b", "Size": 700}],
+           "Labels": {"io.github.switchkit.version": "0.7.3", "io.github.switchkit.build": "12272026", "io.github.switchkit.notes": "One|Two"}}
+    PLACE = "docker://ghcr.io/someone/testo"
+
+    def test_look(self):
+        old = {"Digest": "sha256:old", "LayersData": [{"Digest": "a", "Size": 5}]}
+        found = self.look({f"{self.PLACE}:test": self.NEW, f"{self.PLACE}@sha256:old": old})
+        self.assertEqual((found["state"], found["new"]["version"], found["new"]["size"], found["new"]["notes"]), ("new", "0.7.3", 700, ["One", "Two"]))
+        # The old one can be gone from the server. Then no size, and never a wrong one.
+        self.assertIsNone(self.look({f"{self.PLACE}:test": self.NEW, f"{self.PLACE}@sha256:old": RuntimeError("gone")})["new"]["size"])
+        self.assertEqual(self.look({f"{self.PLACE}:test": {"Digest": "sha256:old"}})["state"], "none")
+        lost = self.look({f"{self.PLACE}:test": RuntimeError("dial tcp: lookup ghcr.io: no such host")})
+        self.assertEqual((lost["state"], lost["why"]), ("error", "offline"))
+        self.assertEqual(self.look({f"{self.PLACE}:test": RuntimeError("500")})["why"], "server")
+        self.assertEqual(self.look({}, [{"staged": True, "v": "0.7.3"}])["state"], "ready")
+
+    def test_progress(self):
+        start = ("Pulling manifest: ostree-unverified-registry:ghcr.io/x/y:test\nostree chunk layers already present: 31\n"
+                 "ostree chunk layers needed: 2 (60.0 MB)\ncustom layers needed: 1 (1.94 GB)\n")
+        one = "[0/3] Fetching ostree chunk 597ed862bdf6 (20.0 MB)... done\n"
+        self.assertEqual(self.tool.progress(""), (0.0, "Looking at what's new"))
+        self.assertAlmostEqual(self.tool.progress(start + one)[0], 0.95 * 20 / 2000, places=2)
+        # A large part says nothing while it comes in, so the network's own count fills in.
+        middle = start + one + "[1/3] Fetching layer 5acd287c8fa2 (1.94 GB)..."
+        self.assertAlmostEqual(self.tool.progress(middle, 1_000_000_000)[0], 0.475, places=2)
+        self.assertLessEqual(self.tool.progress(middle, 99_000_000_000)[0], 0.95)
+        self.assertEqual(self.tool.progress(middle + " done\nStaging deployment...")[1], "Getting it ready")
+
+    def test_get_writes_down_how_it_ended(self):
+        with tempfile.TemporaryDirectory() as temp:
+            here = Path(temp, "update.json")
+            for text, code, state, why in (("Staging deployment... done", 0, "ready", ""), ("No upgrade available.", 0, "none", ""),
+                                           ("error: No space left on device", 1, "failed", "full"), ("error: Transaction in progress: upgrade", 1, "failed", "busy")):
+                with unittest.mock.patch.multiple(self.tool, NOW=here, FINISHED=Path(temp, "finished"), HISTORY=Path(temp, "history.json"), look=lambda: {}, bytes_received=lambda: 0):
+                    with unittest.mock.patch("builtins.print"):
+                        self.assertEqual(self.tool.get(["sh", "-c", f"echo '{text}'; exit {code}"]), code)
+                now = json.loads(here.read_text())
+                self.assertEqual((now["state"], now["why"]), (state, why))
+                self.assertTrue(Path(temp, "finished").exists())
+
+    def test_words(self):
+        def say(found, job=None):
+            return self.window.update_words(found, job or {}, "Testo")
+        base = {"version": "0.7.2", "checked": 100}
+        new = {**base, "state": "new", "new": {"version": "0.7.3", "build": "12272026", "size": 1_420_000_000}}
+        self.assertEqual(say(new)[1], "Testo 0.7.3 is available")
+        self.assertIn("You have 0.7.2.", say(new)[2])
+        self.assertIn("1.4 GB to download", say(new)[2])
+        self.assertEqual(say(new)[3:], ("Update now", "Later"))
+        self.assertIn("newer build", say({**new, "new": {"version": "0.7.2"}})[1])
+        self.assertEqual(say({**base, "state": "none"})[1], "You're up to date")
+        # Not being able to look must never read as being up to date.
+        for why in ("offline", "server", "strange"):
+            self.assertEqual(say({**base, "state": "error", "why": why})[1], "Couldn't check for updates")
+        self.assertIsNone(say({})[3])
+        self.assertIsNone(say(new, {"state": "running", "version": "0.7.3"})[3])
+        self.assertEqual(say(new, {"state": "ready", "version": "0.7.3", "finished": 1})[3], "Restart now")
+        self.assertEqual(say(new, {"state": "failed", "finished": 200, "why": "full"})[3], "Try again")
+        self.assertEqual(say(new, {"state": "failed", "finished": 50})[3], "Update now")   # looked again since
+
+    def test_notes_fit_on_the_page(self):
+        notes = [line for line in (ROOT / "whats-new.txt").read_text().splitlines() if line and not line.startswith("#")]
+        self.assertTrue(1 <= len(notes) <= 5)
+        self.assertFalse([one for one in notes if len(one) > 90 or "|" in one])
+
+    def test_search(self):
+        everything = {p["name"]: p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]}
+        entries = self.window.index(everything)
+        for typed, first in (("task manager", "Hardware monitor"), ("bitlocker", "Turn on Windows' encryption (BitLocker) next to this system"),
+                             ("printer", "Add a printer"), ("windows update", "Check for updates"), ("outlook", "Email, like Outlook"),
+                             ("firewall", "Firewall is on"), ("rollback", "Go back to the version before"), ("dual boot", "Windows on this PC")):
+            found = self.window.find(entries, typed)
+            self.assertIn(first, [title for _page, title, _text in found[:3]], typed)
+        self.assertEqual(self.window.find(entries, "   "), [])
+        self.assertEqual(self.window.find(entries, "qwertz"), [])
+        titles = [(page, title) for page, title, *_ in entries]
+        self.assertEqual(len(titles), len(set(titles)))   # the search finds a card by its title
+
+
 class WelcomeWindow(unittest.TestCase):
-    def test_tools_show_under_our_name(self):
+    @staticmethod
+    def fake():
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
-        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None,
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None, GObject=None,
                                                 Gtk=types.SimpleNamespace(Grid=object))
+        return fake
+
+    def test_cards_move_under_each_other(self):
+        fake = self.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            fit = load("window4", SYS / "usr/bin/switchkit-welcome").fitting
+        self.assertEqual(fit([272, 260, 250], 3, 14, 850, True), 3)
+        self.assertEqual(fit([272, 260, 250], 3, 14, 602, True), 2)
+        self.assertEqual(fit([272, 260, 250], 3, 14, 400, True), 1)
+        self.assertEqual(fit([200, 200, 130, 150], 4, 12, 760, False), 4)
+        self.assertEqual(fit([], 3, 14, 600, True), 3)
+
+    def test_tools_show_under_our_name(self):
+        fake = self.fake()
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
             window = load("window", SYS / "usr/bin/switchkit-welcome")
         found = window.tool_pages("Testo", """
@@ -277,22 +730,41 @@ screens:
         for file, page in (("usr/share/applications/switchkit-apps.desktop", "Apps"),
                            ("usr/share/applications/switchkit-help.desktop", "Help"),
                            ("usr/share/switchkit/portal/switching.yml", "Apps"),
-                           ("usr/libexec/switchkit/privacy-icon", "Privacy & Security")):
+                           ("usr/libexec/switchkit/tray-icon", "Privacy & Security")):
             text = (SYS / file).read_text()
             self.assertTrue(f"--page {page}" in text or f'"--page", "{page}"' in text, file)
             self.assertIn(page, pages)
 
+    def test_protection_check_speaks_the_windows_language(self):
+        out = subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/privacy-check"), "--lines"], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            kind, answer, _advice = line.split("\t")
+            self.assertIn(kind, ("good", "look", "info"))
+            self.assertTrue(answer)
+
+    def test_only_our_own_apps_can_be_uninstalled_from_a_card(self):
+        script = SYS / "usr/libexec/switchkit/install-flatpaks"
+        self.assertEqual(subprocess.run(["bash", str(script), "--remove", "org.kde.Platform"], capture_output=True).returncode, 2)
+
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nregenerate-grub\nopenrgb\ncheck-anticheat"
-        for page in json.loads((share / "pages.json").read_text())["pages"]:
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nopenrgb\ncheck-anticheat"
+        everything = json.loads((share / "pages.json").read_text())
+        for page in everything["pages"] + [{"cards": c} for c in everything["extra"].values()]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]
             for item in tiles:
                 self.assertTrue((share / item["image"]).exists(), item["image"])
                 self.assertIn(item["run"].split()[2], switchkit.USES + switchkit.DESKTOPS + tuple(switchkit.BUTTONS))
             for item in tiles + cards(page):
-                if "toggle" in item:
+                if "icon" in item:
+                    self.assertTrue((share / f"icons/{item['icon']}.svg").exists(), item["icon"])
+                if "gate" in item:
+                    self.assertTrue(os.access(SYS / item["gate"].split()[0].lstrip("/"), os.X_OK))
+                    for way in ("on", "off"):
+                        unit = item["turn"].format(way).split()[-1]
+                        self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
+                elif "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
                                     f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
                 elif "install" in item:
@@ -304,6 +776,20 @@ screens:
                 elif "buttons" in item:
                     for one in item["buttons"]:
                         self.assertTrue((SYS / one["run"].split()[0].lstrip("/")).exists(), one["run"])
+                elif "choices" in item:
+                    for command in [item["status"], *(one["run"] for one in item["choices"])]:
+                        self.assertTrue((SYS / command.split()[0].lstrip("/")).exists(), command)
+                    if "switch" in item:
+                        for command in [item["switch"]["on"], *(one["run"] for one in item["switch"]["answers"])]:
+                            self.assertIn(command.split()[1], ("on", "off", "off-stay"))
+                elif "states" in item:
+                    self.assertTrue((SYS / item["status"].split()[0].lstrip("/")).exists(), item["status"])
+                    script = SYS / item["run"].split()[0].lstrip("/")
+                    self.assertTrue(os.access(script, os.X_OK), item["run"])
+                    for unit in re.findall(r"switchkit-[\w-]+\.service", script.read_text()):
+                        self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
+                elif "check" in item:
+                    self.assertTrue((SYS / item["check"].split()[0].lstrip("/")).exists(), item["check"])
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])
                 for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):
@@ -470,6 +956,91 @@ class GuessZone(unittest.TestCase):
         self.assertIsNone(self.guess(-5, wrong_by=420))
         self.assertIsNone(self.guess(-24 * 400))
         self.assertIsNone(self.zone.difference("nothing here", 180, self.DECEMBER))
+
+
+class About(unittest.TestCase):
+    def setUp(self):
+        self.about = load("about", SYS / "usr/libexec/switchkit/about")
+
+    def test_processor_names_as_people_say_them(self):
+        for long, short in (("12th Gen Intel(R) Core(TM) i5-12500H", "Intel Core i5-12500H"),
+                            ("AMD Ryzen 9 3900X 12-Core Processor", "AMD Ryzen 9 3900X"),
+                            ("Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz", "Intel Core i7-8700K"),
+                            ("AMD Ryzen 7 7840U w/ Radeon 780M Graphics", "AMD Ryzen 7 7840U"),
+                            ("AMD Ryzen Threadripper PRO 7995WX 96-Cores", "AMD Ryzen Threadripper PRO 7995WX")):
+            self.assertEqual(self.about.processor(f"processor : 0\nmodel name\t: {long}\n"), short)
+
+    def test_processor_speed(self):
+        def speed(text, **files):
+            with tempfile.TemporaryDirectory() as root:
+                for name, words in files.items():
+                    place = Path(root) / "sys/devices/system/cpu/cpu0" / name.replace("__", "/")
+                    place.parent.mkdir(parents=True, exist_ok=True)
+                    place.write_text(words)
+                with unittest.mock.patch.object(self.about, "ROOT", Path(root)):
+                    return self.about.speed(text)
+        self.assertEqual(speed("model name\t: Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz\n", cpufreq__cpuinfo_max_freq="4700000"), (3.7, 4.7))
+        self.assertEqual(speed("", cpufreq__base_frequency="2500000", cpufreq__cpuinfo_max_freq="4500000"), (2.5, 4.5))
+        self.assertEqual(speed("", acpi_cppc__nominal_freq="3800", cpufreq__cpuinfo_max_freq="4672070"), (3.8, 4.67))
+        self.assertEqual(speed("flags\t\t: fpu hypervisor\ncpu MHz\t\t: 3110.399\n"), (3.11, None))
+        self.assertEqual(speed("flags\t\t: fpu\ncpu MHz\t\t: 800.1\n"), (None, None))
+
+    def test_both_graphics_cards_and_the_real_one_first(self):
+        text = ('00:02.0 "VGA compatible controller" "Intel Corporation" "Alder Lake-P GT2 [Iris Xe Graphics]" -r0c "ASUS" "Device"\n'
+                '01:00.0 "3D controller" "NVIDIA Corporation" "GA107M [GeForce RTX 3050 Mobile]" -ra1 "ASUS" "Device"\n'
+                '02:00.0 "Ethernet controller" "Realtek" "RTL8111" "" ""\n')
+        self.assertEqual(self.about.graphics(text), ["NVIDIA GeForce RTX 3050", "Intel Iris Xe"])
+        self.assertEqual(self.about.graphics(""), [])
+
+    def test_makers(self):
+        self.assertEqual(self.about.maker_of("ASUSTeK COMPUTER INC."), ("ASUS", "https://www.asus.com"))
+        self.assertEqual(self.about.maker_of("Micro-Star International Co., Ltd.")[0], "MSI")
+        self.assertEqual(self.about.maker_of("Someone Small"), ("Someone Small", None))
+
+    def test_nothing_private_is_on_the_page(self):
+        text = (SYS / "usr/libexec/switchkit/about").read_text()
+        for word in ("product_serial", "board_serial", "product_uuid", "machine-id", "/address"):
+            self.assertNotIn(word, text)
+
+
+class UpdateOptions(unittest.TestCase):
+    def setUp(self):
+        self.updates = load("updates_options", SYS / "usr/libexec/switchkit/updates")
+        self.place = Path(tempfile.mkdtemp())
+        self.updates.KEPT, self.updates.HISTORY, self.updates.PAUSED = self.place, self.place / "h.json", self.place / "p"
+
+    def test_a_pause_ends_by_itself(self):
+        self.assertEqual(self.updates.paused_until(), 0)
+        self.updates.choose("pause")
+        now = time.time()
+        self.assertTrue(self.updates.paused_until(now))
+        self.assertEqual(self.updates.paused_until(now + 8 * 24 * 3600), 0)
+        self.updates.choose("resume")
+        self.assertEqual(self.updates.paused_until(now), 0)
+
+    def test_a_broken_or_endless_pause_counts_for_nothing(self):
+        for strange in ("", "forever", str(time.time() + 9e8)):
+            self.updates.PAUSED.write_text(strange)
+            self.assertEqual(self.updates.paused_until(), 0)
+
+    def test_history_knows_new_back_and_failed(self):
+        here = {"booted": True, "checksum": "a", "timestamp": 10}
+        self.updates.answer = lambda *_a, **_k: {"deployments": [here]}
+        self.updates.version_of = lambda one: ({"a": "1", "b": "2"}[one["checksum"]], "12272026")
+        self.updates.booted()
+        self.updates.booted()   # the same version again: no second line
+        self.updates.add("2", "12282026", "failed")
+        here.update(checksum="b", timestamp=20)
+        self.updates.booted()
+        here.update(checksum="a", timestamp=10)
+        self.updates.booted()
+        self.assertEqual([(one["version"], one["state"]) for one in self.updates.history()],
+                         [("1", "back"), ("2", "installed"), ("2", "failed"), ("1", "installed")])
+
+    def test_only_these_four_can_be_started_without_a_password(self):
+        rule = (SYS / "usr/share/polkit-1/rules.d/60-switchkit-update.rules").read_text()
+        self.assertIn('["on", "off", "pause", "resume"]', rule)
+        self.assertEqual(self.updates.choose("anything"), 2)
 
 
 if __name__ == "__main__":
