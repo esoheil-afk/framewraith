@@ -616,7 +616,8 @@ The two-drive folder from the website. Windows is on an 86 GB drive, Framewraith
 | Your PC, first time after the install | **Works** (13:30). "Found, and its drive is locked with BitLocker", with the Restart into Windows button |
 | Our own drive in Files | **Wrong name** (13:34): "framewraith" in place of "This PC (Framewraith)". Its Properties are those of the system folder `/etc`, and its right-click menu offers Unmount |
 | Right click on This PC on the desktop | "Open with Kate" comes first, and Properties shows a 243-byte file (13:44). About this PC is there too |
-| Restart into Windows, BitLocker on before the install | **Works.** Windows' logo came up and it didn't ask for the recovery key (14:25). On the laptop it asked once, and there BitLocker was turned on after Framewraith was installed. Sam thinks that's the reason, and it fits what the blue screen named then. Next: is protection still on, then once more |
+| Restart into Windows, BitLocker on before the install | **Works.** Windows' logo came up and it didn't ask for the recovery key (14:25). On the laptop it asked once, and there BitLocker was turned on after Framewraith was installed. Sam thinks that's the reason, and it fits what the blue screen named then. The second try is next |
+| BitLocker after that start | **Protection On,** 100% encrypted, used space only, key kept in the TPM (14:28). So Windows didn't skip the question because protection was paused |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 

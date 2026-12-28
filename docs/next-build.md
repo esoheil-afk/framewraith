@@ -132,7 +132,7 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [x] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
 - [x] Install Framewraith on the second drive, with the steps on the website
 - [ ] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
-- [ ] BitLocker is still on in Windows afterwards
+- [x] BitLocker is still on in Windows afterwards
 - [ ] The result goes on the website, as "tested in a virtual machine". A real PC comes after
 
 **After VMware, on the real PC (Sam's decision, December 28):**
@@ -448,6 +448,8 @@ Updates that can't break a PC:
 
 - [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
+
+- [ ] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28)
 
 Installer. All in one version, so it takes one new install to test:
 
