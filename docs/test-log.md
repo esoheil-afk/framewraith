@@ -572,6 +572,18 @@ No person has tried this one yet.
 | About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 
+## 0.7.4, the public ISO, automatic test on GitHub, December 27
+
+`framewraith-0.7.4-12272026.iso`, 8,367,216,640 bytes, built from `54667e9`. No person has installed this file yet.
+
+| What | Result |
+|---|---|
+| Install | **Works,** in 12 minutes 3 seconds. The test ISO took 5:02 the same day. Compare it with the next one before blaming the ISO |
+| Startup menu, logo screen, desktop, Hub | **Work.** The welcome page has "no online account" and its switch |
+| Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
+| Services that failed at startup | None |
+| Memory in use | 1.9 GB |
+
 ## 0.7.4, tested by Sam
 
 December 27, in the virtual machine with BitLocker on. It had 0.7.3.
