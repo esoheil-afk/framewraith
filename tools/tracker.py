@@ -29,7 +29,7 @@ COLORS = ["--allow-escape-sequences"] if "--allow-escape-sequences" in subproces
 SIGNS = {"ok": "✅", "look": "👀", "fixed": "🔧", "problem": "❌", "unknown": "❔"}
 WATCHED = {"build.yml": "System build", "build-iso.yml": "ISO and install test", "single-iso.yml": "Publishing the ISO",
            "rehearsal.yml": "Rehearsal of the weekly build", "upstream.yml": "Watching what we build on",
-           "stay-on.yml": "Keeping the weekly build on"}
+           "stay-on.yml": "Keeping the weekly build on", "security.yml": "Check for known vulnerabilities"}
 
 
 def gh(path, *more, body=None, text=False):

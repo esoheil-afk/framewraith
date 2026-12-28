@@ -116,30 +116,32 @@ def kernel_state(record, ours):
     """Does a kernel with this version have the hole? Reads the CVE record:
     "fixed", "open", or "unknown" when the record has no version numbers."""
     mine = numbers(ours)
-    lists = [x for x in record["containers"]["cna"].get("affected", [])
-             if any(v.get("versionType") != "git" for v in x.get("versions", []))]
-    if not lists:
-        return "unknown"
-    state = "fixed" if lists[0].get("defaultStatus") == "unaffected" else "open"
-    for entry in lists[0]["versions"]:
-        low = numbers(entry["version"]) or [0]
-        top = entry.get("lessThanOrEqual") or entry.get("lessThan")
+
+    def hit(entry):
+        low, top = numbers(entry["version"]) or [0], entry.get("lessThanOrEqual") or entry.get("lessThan")
         if top is None:
-            hit = mine[:len(low)] == low and len(low) >= 3
-        elif top == "*":
-            hit = mine >= low
-        elif top.endswith(".*"):
-            line = numbers(top)
-            hit = mine[:len(line)] == line and mine >= low
-        elif "lessThan" in entry:
-            hit = low <= mine < numbers(top)
-        else:
-            hit = low <= mine <= numbers(top)
-        if hit:
-            state = "fixed" if entry["status"] == "unaffected" else "open"
-            if state == "fixed":
-                return state
-    return state
+            return len(low) >= 3 and mine[:len(low)] == low
+        if top == "*":
+            return mine >= low
+        if top.endswith(".*"):
+            return mine[:len(numbers(top))] == numbers(top) and mine >= low
+        return low <= mine < numbers(top) if "lessThan" in entry else low <= mine <= numbers(top)
+
+    # One list has git's own names for changes, sometimes with a few versions between them
+    # that say where a broken change was copied to. The other list is the full one, by version.
+    full = None
+    for listed in record["containers"]["cna"].get("affected", []):
+        plain = [v for v in listed.get("versions", []) if v.get("versionType") != "git"]
+        if plain and len(plain) == len(listed["versions"]):
+            full = full or (listed.get("defaultStatus"), plain)
+        elif any(v["status"] == "affected" and hit(v) for v in plain):
+            return "open"
+    if not full:
+        return "unknown"
+    found = [v["status"] for v in full[1] if hit(v)]
+    if "unaffected" in found:
+        return "fixed"
+    return "open" if "affected" in found or full[0] != "unaffected" else "fixed"
 
 
 def fixed_in(record, ours):
@@ -300,7 +302,7 @@ def row(one):
     elif one["state"] == "unknown":
         state = "Can't tell yet: the record has no version numbers"
     elif one["fix"]:
-        state = '<strong class="wait">Fix is out,</strong> and comes with one of the next builds'
+        state = '<strong class="wait">Fix is out,</strong> in one of the next builds'
     else:
         state = '<strong class="wait">Waiting</strong> for a fix from the kernel team'
     attacks = ' <span class="wait">Used in real attacks.</span>' if one["attacks"] else ""
@@ -310,10 +312,10 @@ def row(one):
             f'<td data-on="Score">{points}</td><td data-on="This build">{state}</td></tr>')
 
 
-def table(rows, caption):
-    return (f'  <table class="cves">\n    <caption>{caption}</caption>\n    <thead><tr><th scope="col">Number</th><th scope="col">Part</th>'
+def table(rows, caption, more=""):
+    return (f'  <details class="list"><summary>{caption}</summary>\n  <table class="cves">\n    <thead><tr><th scope="col">Number</th><th scope="col">Part</th>'
             '<th scope="col">What it is</th><th scope="col">Score</th><th scope="col">This build</th></tr></thead>\n    <tbody>\n'
-            + "\n".join(row(x) for x in rows) + "\n    </tbody>\n  </table>")
+            + "\n".join(row(x) for x in rows) + "\n    </tbody>\n  </table>\n" + (f'  <p class="small">{more}</p>\n' if more else "") + "  </details>")
 
 
 def section(found, build, now):
@@ -332,15 +334,13 @@ def section(found, build, now):
       <div><dt>Not in this build yet</dt><dd>{len(late)}</dd></div>
     </dl>''']
     if late:
-        text.append(table(late[:40], "Not fixed in this build yet"))
-        if len(late) > 40:
-            text.append(f'  <p class="small">And {len(late) - 40} more.</p>')
+        text.append(table(late[:40], f"See the {len(late)} that aren't fixed in this build yet" if len(late) > 1 else "See the one that isn't fixed in this build yet",
+                          f"And {len(late) - 40} more." if len(late) > 40 else ""))
     else:
         text.append("  <p>Everything on today's list is fixed in this build. That covers what this check can see. It's not a promise that nothing else is wrong.</p>")
     if shown:
-        text.append(table(shown, "The newest ones that are fixed"))
-        if len(fixed) > len(shown):
-            text.append(f'  <p class="small">And {len(fixed) - len(shown)} more that are fixed.</p>')
+        text.append(table(shown, "See the newest ones that are fixed",
+                          f"And {len(fixed) - len(shown)} more that are fixed." if len(fixed) > len(shown) else ""))
     return "\n".join(text)
 
 

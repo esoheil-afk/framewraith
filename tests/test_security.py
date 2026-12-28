@@ -44,6 +44,22 @@ class Versions(unittest.TestCase):
         self.assertEqual(security.kernel_state({"containers": {"cna": {"affected": NFS["containers"]["cna"]["affected"][:1]}}}, "7.3.9"), "unknown")
 
 
+    def test_a_broken_change_that_was_copied_to_older_kernels(self):
+        # The version part of CVE-2026-99388, a bit shorter.
+        record = {"containers": {"cna": {"affected": [
+            {"defaultStatus": "unaffected", "versions": [
+                {"version": "c5aa", "lessThan": "94b9", "status": "affected", "versionType": "git"},
+                {"version": "ebdb", "status": "affected", "versionType": "git"},
+                {"version": "6.1.52", "lessThan": "6.1.193", "status": "affected", "versionType": "semver"}]},
+            {"defaultStatus": "affected", "versions": [
+                {"version": "6.6", "status": "affected"},
+                {"version": "0", "lessThan": "6.6", "status": "unaffected", "versionType": "semver"},
+                {"version": "7.3.2", "lessThanOrEqual": "7.3.*", "status": "unaffected", "versionType": "semver"},
+                {"version": "7.4", "lessThanOrEqual": "*", "status": "unaffected", "versionType": "original_commit_for_fix"}]}]}}}
+        for version, state in (("7.3.9-ogc1.1.fc45", "fixed"), ("7.3.1", "open"), ("6.1.60", "open"), ("6.1.200", "fixed"), ("5.10.1", "fixed")):
+            self.assertEqual(security.kernel_state(record, version), state, version)
+
+
 class System(unittest.TestCase):
     def test_only_packages_we_have_and_only_security_updates(self):
         updates = security.read_updates(UPDATES)
