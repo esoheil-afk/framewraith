@@ -90,6 +90,17 @@ sed -i "s,os-prober | tr,os-prober | grep -vi /EFI/Microsoft/ | tr," "$finder"
 bash -n "$finder"
 systemctl enable switchkit-windows.service switchkit-update-history.service
 
+# The index of help pages is made in the background, see the file in its .service.d.
+# That only works for a service with one command.
+index=fedora-atomic-desktop-mandb-update.service
+systemctl cat "$index"
+[[ "$(systemctl cat "$index" | grep -c '^ExecStart=')" == 1 ]] || { echo "$index looks different. Upstream changed." >&2; exit 1; }
+systemd-analyze verify "$index"
+# What starts by itself, to see what most people never need.
+systemctl list-unit-files --state=enabled --no-pager --no-legend | awk '{print $1}' | paste -sd ' '
+systemctl --global list-unit-files --state=enabled --no-pager --no-legend | awk '{print $1}' | paste -sd ' '
+ls /etc/xdg/autostart
+
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
 JUST_IMPORT='import "/usr/share/ublue-os/just/70-switchkit.just"'

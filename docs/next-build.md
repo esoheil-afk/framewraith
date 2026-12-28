@@ -445,6 +445,8 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 ## Moved to 0.8: safety, speed and the installer
 
+**Started on December 28 with Sam's yes.** The parts get ready on `next`, without an ISO. The ISO comes after his install on the real desktop, with what that shows.
+
 Updates that can't break a PC:
 
 - [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates

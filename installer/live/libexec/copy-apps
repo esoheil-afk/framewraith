@@ -1,9 +1,35 @@
 #!/usr/bin/env bash
-# Copies the preinstalled apps (Flatpaks) to the new system.
+# Puts the preinstalled apps (Flatpaks) on the new system. "deploy" has already
+# started copying them next to the system, so most of the time this only waits for the
+# rest and moves the folder into place. If anything about that went wrong, it copies
+# them the normal way.
 set -euo pipefail
 here=/usr/libexec/switchkit-live
+progress=/usr/share/cockpit/anaconda-webui/switchkit-progress.json
+early=/mnt/sysimage/switchkit-apps
+state=/run/switchkit-apps
+target=/mnt/sysroot/var/lib/flatpak
 # shellcheck source=/dev/null
 source /switchkit-payload/info
-"$here/fastcopy" /var/lib/flatpak /mnt/sysroot/var/lib/flatpak "$APPS_BYTES" \
-    /usr/share/cockpit/anaconda-webui/switchkit-progress.json apps
+
+if [[ -f "$state.pid" ]]; then
+    while [[ ! -s "$state.status" ]] && kill -0 "$(< "$state.pid")" 2> /dev/null; do
+        if [[ -s "$state.json" ]]; then cat "$state.json" 1<> "$progress"; fi
+        sleep 1
+    done
+    cat "$state.log"
+    rmdir "$target" 2> /dev/null || true   # an empty one would be in the way
+    # The same folder, by the path that leads there on the same mount. Only then is
+    # moving it a matter of a moment.
+    inside="/mnt/sysimage/ostree/deploy/default/var/lib"
+    if [[ "$(cat "$state.status" 2> /dev/null)" == 0 && ! -e "$target" && "$inside" -ef "${target%/flatpak}" ]] &&
+        mv -T "$early" "$inside/flatpak"; then
+        echo "The apps were copied while the system was being set up"
+        "$here/phase" finish
+        exit 0
+    fi
+    echo "Copying the apps again, the normal way"
+    rm -rf "$early"
+fi
+"$here/fastcopy" /var/lib/flatpak "$target" "$APPS_BYTES" "$progress" apps
 "$here/phase" finish

@@ -7,17 +7,18 @@
     const VERSION = "@VERSION@";
 
     // What the person sees, and which of the installer's phases belong to it.
-    // USUAL is how long each phase takes compared to the others, from Sam's
-    // laptop with 0.4 and 0.5. The copy shows how fast this PC is, and the rest
-    // follows from it. Better early than late.
+    // USUAL is how long each phase takes, from Sam's laptop and desktop and GitHub's
+    // machine. The copy shows how fast this PC is. The apps are copied while the
+    // system is set up, so their own step is only what's left of them.
     const STEPS = [
         { text: "Preparing your disk", phases: ["waiting"] },
         { text: "Copying " + NAME, phases: ["copy"] },
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 11, copy: 165, deploy: 95, setup: 7, apps: 65, finish: 45 };
-    const SAVING = 45;   // after the last file, until everything is on the disk
+    const USUAL = { waiting: 11, copy: 165, deploy: 55, setup: 7, apps: 14, finish: 36 };
+    const LATER = 0.6;   // a PC that copies three times as slowly isn't three times as slow at the rest
+    const SAVING = 40;   // after the last file, until everything is on the disk
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
@@ -118,16 +119,16 @@
                 // The further it is from usual, the sooner it counts.
                 slower = 1 + (seen - 1) * share ** Math.max(0.6, 2.4 - 0.6 * seen);
             }
-            if (phase === "copy" && here < 35) return { rest: null, rate };
-            const pace = slower;
+            if (phase === "copy" && (here < 35 || (data.done < 0.06 * data.total && here < 120))) return { rest: null, rate };
+            const pace = slower, after = slower ** LATER;
             let rest;
             if (fullAt) rest = (phase === "copy" ? SAVING : 10) * pace - (now() - fullAt);
             else if (phase === "copy") rest = (USUAL.copy * (1 - data.done / data.total) + SAVING) * pace;
-            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 3 * USUAL[phase] * pace);
-            else rest = USUAL[phase] * pace - here;
+            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 6 * USUAL[phase] * after);
+            else rest = USUAL[phase] * after - here;
             // A step can always take a bit longer than expected.
             rest = Math.max(rest, 4);
-            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * pace;
+            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * after;
             return { rest, rate };
         };
     }

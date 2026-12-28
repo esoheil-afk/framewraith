@@ -87,15 +87,93 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | podman login ghcr.io --username "${{ github.actor }}" --password-stdin
-          podman push "$REF:$TAG"
-          podman push "$REF:$DATED"
+          # Under a waiting name. PCs only look at "latest" and "test".
+          podman push "$REF:$TAG" "$REF:$TAG-waiting"
+
+  # Starts the new system in a virtual machine, signs in and checks what matters. If it
+  # fails, nothing else happens: PCs keep the version they have, and GitHub sends an email.
+  check:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.get.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Free up disk space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf swtpm genisoimage imagemagick
+          sudo chmod 666 /dev/kvm
+      - name: Put the new system on a disk
+        id: get
+        run: |
+          source distro.env
+          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; else tag=test; fi
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$DISTRO_SLUG"
+          digest="$(skopeo inspect "docker://$image:$tag-waiting" --format '{{.Digest}}')"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          df -h / /mnt
+          sudo podman pull -q "$image@$digest"
+          sudo mkdir -p /mnt/try && sudo chown "$USER" /mnt/try
+          truncate -s 40G /mnt/try/disk.raw
+          sudo podman run --rm --privileged --pid=host --security-opt label=disable \
+            -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v /mnt/try:/out \
+            "$image@$digest" bootc install to-disk --generic-image --via-loopback --skip-fetch-check \
+            --filesystem btrfs --target-imgref "$image:$tag" /out/disk.raw
+          sudo chown "$USER" /mnt/try/disk.raw
+          sudo podman system prune -af > /dev/null
+          qemu-img convert -O qcow2 /mnt/try/disk.raw /mnt/try/disk.qcow2 && rm /mnt/try/disk.raw
+          df -h / /mnt
+      - name: Start it and sign in
+        timeout-minutes: 30
+        run: python3 tests/weekly/try-system.py /mnt/try/disk.qcow2 results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: system-check
+          path: results
+          retention-days: 30
+
+  # Gives the checked system its real name. From here on PCs get it.
+  release:
+    needs: check
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECKED: ${{ needs.check.outputs.digest }}
+        run: |
+          source distro.env
+          if [[ "$GITHUB_REF_NAME" == main ]]; then tag=latest; dated=""; else tag=test; dated="test-"; fi
+          dated="$dated$(date -u +%Y%m%d)"
+          owner="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          echo "$TOKEN" | skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin
+          # The live session for the ISO comes along. PCs don't use that one.
+          for name in "$DISTRO_SLUG-live:$tag-waiting" "$DISTRO_SLUG@$CHECKED"; do
+            to="${name%%[:@]*}"
+            skopeo copy --preserve-digests "docker://$owner/$name" "docker://$owner/$to:$dated"
+            skopeo copy --preserve-digests "docker://$owner/$name" "docker://$owner/$to:$tag"
+          done
 
   # The push has to change something besides notes, tests/vm or the website, or this
   # workflow never starts (that happened with 0.7.4 on December 27).
   # On the "next" branch, a commit with [iso] in its message also makes a test
   # ISO once the images are ready. It stays on GitHub and is never published.
   test-iso:
-    needs: build
+    needs: release
     if: github.event_name == 'push' && github.ref == 'refs/heads/next' && contains(github.event.head_commit.message, '[iso]')
     runs-on: ubuntu-24.04
     permissions:

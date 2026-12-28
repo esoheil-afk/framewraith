@@ -177,33 +177,35 @@ class BootScreen(unittest.TestCase):
 
 
 class MinutesLeft(unittest.TestCase):
-    """The 0.5 install on Sam's laptop said "87 minutes left" two minutes before the end."""
-    def test_stays_close_even_while_everything_is_saved(self):
-        code = """let t = 0; const say = require(process.argv[1]).estimator(() => t), G = 13e9, end = 463, off = [];
-            const at = s => s < 11 ? {phase: "waiting"} : s < 232 ? {phase: "copy", total: G, done: Math.min(G, G * (s - 11) / 160)} :
-                s < 334 ? {phase: "deploy"} : s < 341 ? {phase: "setup"} :
-                s < 418 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 1e8 * (s - 341))} : {phase: "finish"};
-            for (; t < end; t++) { const rest = say(at(t)).rest; if (rest !== null) off.push(Math.abs(rest - (end - t))); }
-            console.log(Math.max(...off));"""
-        worst = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True)
-        self.assertLess(float(worst.stdout), 60)
+    """Replays real installs, with the apps copied while the system is set up (since 0.8).
+    0.5 said "87 minutes left" two minutes before the end, and 0.7.4 said 7 with 4 to go."""
+    G = 13e9
+    # Name: start, points of the copy (seconds, bytes), setting up, account, apps, finish, how far off it may be
+    INSTALLS = {
+        "0.5 on the laptop": (11, [[0, 0], [160, G], [221, G]], 102, 7, 77, 45, 70),
+        "0.6 on the laptop": (11, [[0, 0], [37, 1.6e9], [59, 2.9e9], [165, G], [191, G]], 81, 6, 60, 57, 70),
+        "0.7.4 on the desktop": (8, [[0, 0], [190, G], [211, G]], 50, 7, 40, 25, 70),
+        "0.7.4 on GitHub": (22, [[0, 0], [9, .22e9], [98, 2.3e9], [199, 5e9], [299, 7.9e9], [399, 10.3e9], [480, 12.8e9], [486, G]], 45, 15, 113, 35, 200),
+        "a PC three times as slow": (33, [[0, 0], [111, 1.6e9], [177, 2.9e9], [495, G], [573, G]], 243, 18, 180, 171, 450),
+    }
+    REPLAY = """const { estimator } = require(process.argv[1]);
+        const [wait, points, deploy, setup, apps, finish] = JSON.parse(process.argv[2]), G = 13e9, A = 6.5e9;
+        const copied = s => { const i = points.findIndex(p => p[0] > s); if (i < 0) return G;
+            const [a, b] = [points[i - 1], points[i]]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
+        const c = points[points.length - 1][0], d = wait + c, e = Math.max(deploy + setup, apps), end = d + e + finish;
+        const at = s => s < wait ? {phase: "waiting"} : s < d ? {phase: "copy", total: G, done: copied(s - wait)} :
+            s < d + deploy ? {phase: "deploy"} : s < d + deploy + setup ? {phase: "setup"} :
+            s < d + e ? {phase: "apps", total: A, done: A * (s - d) / apps} : {phase: "finish"};
+        let t = 0, off = 0, when = 0; const say = estimator(() => t);
+        for (; t < end; t++) { const rest = say(at(t)).rest; if (rest !== null && Math.abs(rest - (end - t)) > Math.abs(off)) { off = rest - (end - t); when = t; } }
+        console.log(off, when, end);"""
 
-
-    def test_the_start_is_not_twice_too_high(self):
-        """The 0.6 install on the same laptop: slow at first, then faster. And a PC three times as slow."""
-        code = """const { estimator } = require(process.argv[1]), G = 13e9;
-            const points = [[0, 0], [37, 1.6e9], [59, 2.9e9], [165, G], [191, G]];
-            const copied = s => { const i = points.findIndex(p => p[0] > s); if (i < 0) return G;
-                const [a, b] = [points[i - 1], points[i]]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
-            for (const slow of [1, 3]) { let t = 0; const say = estimator(() => t), end = 411 * slow, off = [];
-                const at = s => s < 11 ? {phase: "waiting"} : s < 202 ? {phase: "copy", total: G, done: copied(s - 11)} :
-                    s < 283 ? {phase: "deploy"} : s < 289 ? {phase: "setup"} :
-                    s < 354 ? {phase: "apps", total: 6e9, done: Math.min(6e9, 6e9 * (s - 289) / 60)} : {phase: "finish"};
-                for (; t < end; t++) { const rest = say(at(t / slow)).rest; if (rest !== null) off.push([Math.abs(rest - (end - t)) / slow, t]); }
-                console.log(Math.max(...off.map(o => o[0]))); }"""
-        out = subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js")], check=True, capture_output=True, text=True).stdout.split()
-        self.assertLess(float(out[0]), 75)
-        self.assertLess(float(out[1]), 200)
+    def test_real_installs(self):
+        for name, (*install, limit) in self.INSTALLS.items():
+            out = subprocess.run(["node", "-e", self.REPLAY, str(ROOT / "installer/live/webui/switchkit.js"), json.dumps(install)],
+                                 check=True, capture_output=True, text=True).stdout.split()
+            print(f"{name}: {float(out[0]):.0f} seconds off at {out[1]} of {out[2]}")
+            self.assertLess(abs(float(out[0])), limit, name)
 
 
 class WhichDrive(unittest.TestCase):

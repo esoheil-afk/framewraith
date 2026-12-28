@@ -28,7 +28,8 @@ head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce
 systemd-analyze
-systemd-analyze blame --no-pager | head -15
+systemd-analyze blame --no-pager | grep -v "\.device$" | head -25
+systemd-analyze critical-chain --no-pager graphical.target plasmalogin.service | head -40
 journalctl -b -u bazzite-hardware-setup --no-pager | tail -20
 ls -l /usr/lib/modules/*/initramfs.img
 systemctl --failed --no-legend --plain

@@ -51,6 +51,12 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
 
+## 0.8, since the afternoon of December 28
+
+- **Sam said yes to building the parts of 0.8, but no ISO** until he has installed 0.7.4 on his real desktop. Never put `[iso]` in a commit before that
+- A build is now pushed as `latest-waiting` or `test-waiting`, started in a virtual machine (`tests/weekly`), and only then named `latest` or `test`. On `next` first. `main` gets it together with 0.8
+- His desktop will follow `latest`, like everyone's. To test 0.8 on it before it's public, it has to be switched to `test`, and back afterwards
+
 ## Next, from the evening of December 27
 
 - Sam tested 0.7.4 in his virtual machine, with four updates through the Updates page. Everything he found is fixed. `docs/test-log.md` has it all

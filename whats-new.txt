@@ -1,7 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-A startup menu with our logo, in place of plain text
-About this PC: your hardware and your version, on one page
-Updates can be paused for a week, and there's a history
-Network and Recycle Bin on the desktop, like in Windows
-Color pictures in the Hub, and a terminal that's called Terminal
+Every weekly update is started and checked before your PC gets it
+A lighter first start after an install or an update
+A quicker install, with a better guess of the time left
+The newest security fixes from Fedora and Bazzite

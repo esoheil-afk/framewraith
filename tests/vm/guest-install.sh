@@ -42,11 +42,15 @@ uid="$(id -u liveuser)"
 export PKEXEC_UID="$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus"
 anaconda --liveinst --cmdline --kickstart=/tmp/test.ks > /tmp/anaconda-console.log 2>&1 &
 pid=$!
+# Where the time goes: "wa" is waiting for a disk or the ISO, "us" and "sy" is the processor.
+vmstat -t 30 60 | sed "s/^/VMSTAT /" &
+meter=$!
 while kill -0 $pid 2> /dev/null; do
     echo "TEST progress $((SECONDS - start))s $(tr -s ' ' < $progress)"
     sleep 10
 done
 wait $pid; status=$?
+kill $meter 2> /dev/null
 echo "TEST install-end status=$status seconds=$((SECONDS - start))"
 if [[ $status != 0 ]]; then
     tail -n 60 /tmp/anaconda-console.log
