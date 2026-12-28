@@ -593,6 +593,9 @@ Started on December 28. The first test on an AMD PC, and the first time a person
 | Processor's name on the panel | **Right:** AMD Ryzen 9 3900X |
 | Install, 80 GB virtual drive, 4 cores, 12 GB, 3D graphics off | **Works, "Done in 6 minutes".** Preparing 0:08, copying 3:31 (13.0 GB at 62 MB a second), startup and account 0:57, the apps 1:05. That adds up to 5 minutes 41 seconds. The laptop took 7 minutes |
 | Time left | **Too high.** It said 7 more minutes after a minute and a half, and it took a little over 4 |
+| **Restart now** in the installer | **Works.** The full screen with Restarting came up. The first time a person clicked the real button |
+| Blue screen, Enroll MOK, with Secure Boot off | **Works** |
+| First start and sign-in | **Works.** The welcome page came up by itself, and with no Windows on the PC it says "Made to fit you" in place of "Windows can stay". Sam says it's very fast. 2.06 GB of memory in use |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
