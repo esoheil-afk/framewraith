@@ -618,6 +618,7 @@ The two-drive folder from the website. Windows is on an 86 GB drive, Framewraith
 | Right click on This PC on the desktop | "Open with Kate" comes first, and Properties shows a 243-byte file (13:44). About this PC is there too |
 | Restart into Windows, BitLocker on before the install | **Works.** Windows' logo came up and it didn't ask for the recovery key (14:25). On the laptop it asked once, and there BitLocker was turned on after Framewraith was installed. Sam thinks that's the reason, and it fits what the blue screen named then. The second try is next |
 | BitLocker after that start | **Protection On,** 100% encrypted, used space only, key kept in the TPM (14:28). So Windows didn't skip the question because protection was paused |
+| Restart into Windows, second time | **Works,** no recovery key (14:33). Sam does a third one to be sure |
 
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 

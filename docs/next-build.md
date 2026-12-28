@@ -131,9 +131,9 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 
 - [x] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
 - [x] Install Framewraith on the second drive, with the steps on the website
-- [ ] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
+- [x] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
 - [x] BitLocker is still on in Windows afterwards
-- [ ] The result goes on the website, as "tested in a virtual machine". A real PC comes after
+- [x] The result goes on the website, as "tested in a virtual machine". A real PC comes after
 
 **After VMware, on the real PC (Sam's decision, December 28):**
 
