@@ -6,9 +6,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
 
-![The Framewraith 0.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
+![The Framewraith 0.7.4 desktop, with a silver car under the Framewraith name and the live info panel](docs/screenshots/desktop-work.jpg)
 
-<sub>A real screenshot of version 0.4, running in VMware. The beta to download is 0.7.4.</sub>
+<sub>A real screenshot of version 0.7.4, running in VMware.</sub>
 
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**, and isn't finished. Items marked *planned* below don't exist yet.
 
@@ -109,7 +109,7 @@ It doesn't hide your IP address. For that, use the VPN or Tor Browser.
 |---|---|---|
 | ![Windows 11 style](docs/screenshots/windows.jpg) | ![Windows 10 style](docs/screenshots/classic.jpg) | ![Mac style](docs/screenshots/mac.jpg) |
 
-These were taken in a test setup, not on an installed system.
+Sam took these on December 27, 2026, on an installed system in VMware.
 
 **New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
 

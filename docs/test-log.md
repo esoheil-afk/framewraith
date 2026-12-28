@@ -581,6 +581,8 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | The new Updates page finds a new version | **Works, first time.** "Framewraith 0.7.4 is available, you have 0.7.3, 312 MB to download", with what's new under it. Nothing started by itself (18:40:06) |
 | A real update through that page | **Works, first time.** Still "Looking at what's new" at 18:42:17, ready at 6:43 PM. One piece of 311.8 MB was new, 257 were already there. It asks for the restart and doesn't do it by itself |
 | Labels above the taskbar | "Steam" and then "Bazaar" stay on the screen while the mouse is outside the virtual machine. Same with 0.7.3. Not looked into yet |
+| Windows 11, Windows 10 and Mac style | **All three work,** switched one after another within two minutes (20:42 to 20:43). The dock and the bar on top are right, and the icons and the panel stay |
+| World map desktop | **Works,** with the Mac style (20:43:48) |
 | Restarting | **The word shows** under the logo (Sam, 20:31) |
 | About this System, behind More details | **Works,** our logo, "Framewraith 0.7.4", framewraith.com (20:30:12). The ghost is gone. It says "KDE" under the name now, which is what the system calls this edition |
 | **0.7.4 as the public beta** | Sam's yes at 20:31, after all of this: "this is one of the nicest builds so far" |
