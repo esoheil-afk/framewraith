@@ -18,6 +18,11 @@ for name in spinner bgrt; do
         -e 's/^UseFirmwareBackground=.*/UseFirmwareBackground=false/' \
         -e '/^\[two-step\]$/a ProgressBarBackgroundColor=0x1c262c\nProgressBarForegroundColor=0x2fe39b\nProgressBarHorizontalAlignment=.5\nProgressBarVerticalAlignment=.68\nProgressBarHeight=6\nTitleVerticalAlignment=.6\nVerticalAlignment=.4' \
         -e "/^\[boot-up\]\$/a UseProgressBar=true\nUseAnimation=true\nSubTitle=Starting $DISTRO_NAME" "$theme"
+    # On the way down there was only the logo, so nobody could tell what it was doing.
+    for part in "reboot Restarting" "shutdown Shutting down"; do
+        grep -q "^\[${part%% *}\]\$" "$theme" || printf '\n[%s]\nUseAnimation=true\n' "${part%% *}" >> "$theme"
+        sed -i "/^\[${part%% *}\]\$/a SubTitle=${part#* }" "$theme"
+    done
 done
 # The turning circle is a row of pictures. Ours take their place, so nothing in
 # the program itself changes. Both looks read them from the first one's folder.

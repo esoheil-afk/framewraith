@@ -105,6 +105,9 @@ The build itself:
 - [x] **The ghost is gone** (Sam, December 27: "not sure where the ghost came back from"). It was still on KDE's own page behind "More details" on About this PC. Now it has our logo, our version in place of "45", no "NVIDIA Edition", and framewraith.com as the link
 - [x] YouTube, YouTube Music and Amazon Music on the Apps page line up with the others again (seen in Sam's picture)
 - [x] The welcome page says "no online account" in place of "no account needed" (Sam, December 27: "we still need a local account")
+- [x] **"Restarting" and "Shutting down" under the logo** on the way down (Sam, December 27). There was only the logo
+- [x] **The startup menu stays up for 10 seconds** when Windows is on the PC, also when its drive is locked (Sam, December 27: "that screen goes away too fast"). With a locked Windows it was 5
+- [x] **Right names in the startup menu.** In Sam's picture 0.7.4 was still called 0.7.2: the system only writes a new name when an update brings a new kernel ([someone else found the same](https://github.com/vincent-pochet/noctiri/pull/25)). Now it says "Framewraith" and "Framewraith, the version before", which is always right
 
 ## Moved to a later version: permission for logos
 

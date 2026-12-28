@@ -149,6 +149,8 @@ class BootScreen(unittest.TestCase):
         self.assertEqual(theme["boot-up"]["UseProgressBar"], "true")
         self.assertEqual(theme["boot-up"]["UseFirmwareBackground"], "false")
         self.assertEqual(theme["boot-up"]["SubTitle"], "Starting Framewraith")
+        self.assertEqual(theme["reboot"]["SubTitle"], "Restarting")
+        self.assertEqual(theme["shutdown"]["SubTitle"], "Shutting down")
         self.assertEqual(theme["two-step"]["ProgressBarForegroundColor"], "0x2fe39b")
         self.assertNotIn("UseProgressBar", theme["shutdown"])
         # From top to bottom: the logo, the text, the bar, and on the ISO a note. None of them touch.
@@ -392,6 +394,23 @@ class Windows(unittest.TestCase):
                 self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
                 if shutil.which("grub-script-check"):
                     self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode, 0)
+
+    def test_our_lines_get_names_that_stay_right(self):
+        def entry(n, title):
+            return f"title {title}\nversion {n}\noptions root=UUID=x ostree=/ostree/boot.1/default/abc/{n}\nlinux /vmlinuz\n"
+        files = {"ostree-1.conf": entry(1, "Framewraith 0.7.1 (ostree:1)"), "ostree-2.conf": entry(2, "Framewraith 0.7.2 (ostree:0)")}
+        out = self.tool.named(files, "Framewraith")
+        self.assertEqual(out["ostree-2.conf"], entry(2, "Framewraith"))
+        self.assertEqual(out["ostree-1.conf"], entry(1, "Framewraith, the version before"))
+        self.assertEqual(self.tool.named(out, "Framewraith"), {})
+        self.assertEqual(self.tool.named(files, "Framewraith", {1})["ostree-1.conf"], entry(1, "Framewraith, the newer version"))
+
+    def test_a_locked_windows_gives_time_to_read_and_no_line(self):
+        text = self.tool.menu("set x=1\n", [], True)
+        self.assertIn("set timeout=10\n", text)
+        self.assertNotIn("menuentry", text)
+        self.assertEqual(self.tool.menu(text, [], True), text)
+        self.assertEqual(self.tool.menu(text, []), "set x=1\n")
 
 
 class Drives(unittest.TestCase):
