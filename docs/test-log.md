@@ -572,6 +572,54 @@ No person has tried this one yet.
 | About this PC, Update history, Streaming | They opened during the test, but no picture shows them. Sam looks at them |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 
+## 0.7.4, the public ISO, on Sam's desktop in VMware, December 28
+
+Started on December 28. The first test on an AMD PC, and the first time a person installs the public ISO.
+
+| Part | What it is |
+|---|---|
+| Processor | AMD Ryzen 9 3900X, 12 cores and 24 threads |
+| Motherboard | ASUS ROG Crosshair VIII Hero (Wi-Fi), X570, BIOS 5302 from 10/03/2025 |
+| Memory | 64 GB DDR4-3200, in dual channel |
+| Graphics card | XFX Radeon RX 580, 8 GB. VMware doesn't show it to Framewraith |
+
+### Results
+
+| Check | Result |
+|---|---|
+| The one-drive VMware folder from the website | **Works.** Opened with a double-click, and found the ISO by itself. VMware didn't ask if it was moved or copied |
+| Startup menu of the ISO | **Works,** with the logo |
+| Start from the ISO to the welcome window | **Works.** Under 3 minutes, going by the times of his messages. Sam says it's a lot faster than on his laptop |
+| Processor's name on the panel | **Right:** AMD Ryzen 9 3900X |
+| Install, 80 GB virtual drive, 4 cores, 12 GB, 3D graphics off | **Works, "Done in 6 minutes".** Preparing 0:08, copying 3:31 (13.0 GB at 62 MB a second), startup and account 0:57, the apps 1:05. That adds up to 5 minutes 41 seconds. The laptop took 7 minutes |
+| Time left | **Too high.** It said 7 more minutes after a minute and a half, and it took a little over 4 |
+| **Restart now** in the installer | **Works.** The full screen with Restarting came up. The first time a person clicked the real button |
+| Blue screen, Enroll MOK, with Secure Boot off | **Works** |
+| First start and sign-in | **Works.** The welcome page came up by itself, and with no Windows on the PC it says "Made to fit you" in place of "Windows can stay". Sam says it's very fast. 2.06 GB of memory in use |
+| Lockdown with Ctrl + Shift + F12 | **Works.** The screen locked, the network went off, and the question to turn it back on came up after signing in. So the failure in the automatic test was the test |
+| About this PC | **Right.** AMD Ryzen 9 3900X, 4 cores, 3.80 GHz (the processor's base speed), 12 GB, 83 GB of storage with 13 GB used |
+| Updates, on the public version | **Works.** "You're up to date", with nothing to go back to yet, which is right for a new install |
+| Copy text and a PDF file from Windows | **Works,** better than on the laptop, Sam says. But the text still gets a stray character at the end, like on 0.5. The PDF came over as a real PDF |
+| Copy a file from Framewraith to Windows | **Doesn't work.** Paste is greyed out in Windows. Our clipboard helper only hands over text |
+| Copy text from Framewraith to Windows | **Works,** from Kate to Notepad++. The stray character didn't come along |
+| YouTube in Firefox | **Works,** picture and sound, with 3D graphics off |
+
+### Next to Windows 11, with BitLocker on before the install
+
+The two-drive folder from the website. Windows is on an 86 GB drive, Framewraith goes on the 107 GB one.
+
+| Check | Result |
+|---|---|
+| The installer finds Windows | **Works** (13:18). "Windows is on this drive" under the right one |
+| What gets erased | **Clear** (13:19). "Windows on the 86 GB drive stays as it is" and "Everything on the 107 GB drive is erased" |
+| Install | **Works,** without any problem, Sam says |
+| Your PC, first time after the install | **Works** (13:30). "Found, and its drive is locked with BitLocker", with the Restart into Windows button |
+| Our own drive in Files | **Wrong name** (13:34): "framewraith" in place of "This PC (Framewraith)". Its Properties are those of the system folder `/etc`, and its right-click menu offers Unmount |
+| Right click on This PC on the desktop | "Open with Kate" comes first, and Properties shows a 243-byte file (13:44). About this PC is there too |
+| Restart into Windows, BitLocker on before the install | **Works.** Windows' logo came up and it didn't ask for the recovery key (14:25). On the laptop it asked once, and there BitLocker was turned on after Framewraith was installed. Sam thinks that's the reason, and it fits what the blue screen named then. The second try is next |
+| BitLocker after that start | **Protection On,** 100% encrypted, used space only, key kept in the TPM (14:28). So Windows didn't skip the question because protection was paused |
+| Restart into Windows, second time | **Works,** no recovery key (14:33). "It's solid, for sure", Sam says |
+
 ## 0.7.4, the public ISO, automatic test on GitHub, December 27
 
 `framewraith-0.7.4-12272026.iso`, 8,367,216,640 bytes, built from `54667e9`. No person has installed this file yet.
@@ -582,7 +630,7 @@ No person has tried this one yet.
 | Startup menu, logo screen, desktop, Hub | **Work.** The welcome page has "no online account" and its switch |
 | Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
 | Services that failed at startup | None |
-| Lockdown's shortcut | **Failed in the test,** and also in both tests before it (0.7.3 and the 0.7.4 test ISO), where nobody noticed. Most likely the test: since 0.7.3 it takes so long that the screen has locked itself by then. The next test unlocks it first. Sam tries the shortcut by hand to be sure |
+| Lockdown's shortcut | **Failed in the test,** and also in both tests before it (0.7.3 and the 0.7.4 test ISO), where nobody noticed. Most likely the test: since 0.7.3 it takes so long that the screen has locked itself by then. The next test unlocks it first. **Sam tried the shortcut by hand on December 28, and it works** |
 | Memory in use | 1.9 GB |
 
 ## 0.7.4, tested by Sam

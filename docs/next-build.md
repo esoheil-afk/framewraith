@@ -114,15 +114,61 @@ The build itself:
 
 Sam's plan (December 27): install it in VMware on his desktop, which has an AMD Ryzen 9 3900X. Every test so far ran on his Intel laptop. One test per message.
 
-- [ ] Install from the public ISO, downloaded from framewraith.com, checksum first. It's also the first try of the download page
-- [ ] After **Restart now** in the installer: the full screen that says Restarting. Nobody has clicked the real button since it was added
+- [x] Install from the public ISO, downloaded from framewraith.com, checksum first. It's also the first try of the download page
+- [x] After **Restart now** in the installer: the full screen that says Restarting. Nobody has clicked the real button since it was added
 - [ ] How long: the black screen, the install, and the first start, next to the laptop's times
-- [ ] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
-- [ ] The Hub, Updates, sound, copy and paste
-- [ ] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
+- [x] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
+- [x] The Hub and Updates
+- [x] Sound, and copying text and files from Windows
+- [x] Copying text from Framewraith to Windows
+- [ ] The first weekly update (December 29) reaches this virtual machine. It's the first one on the public version, so keep it
+- [x] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
 
 VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
+
+**Windows and Framewraith on two drives, on the desktop in VMware (Sam's idea, December 28).** So far BitLocker was only turned on after Framewraith was installed. Many PCs have it on before:
+
+- [x] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
+- [x] Install Framewraith on the second drive, with the steps on the website
+- [x] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
+- [x] BitLocker is still on in Windows afterwards
+- [x] The result goes on the website, as "tested in a virtual machine". A real PC comes after
+
+**After VMware, on the real PC (Sam's decision, December 28):**
+
+- [ ] Which disk is V: on, and is anything else on it? Windows' own startup files too. The installer erases the whole disk, not one letter
+- [ ] A backup of the desktop, on a drive that isn't the second one
+- [ ] BitLocker: off, or the recovery key saved
+- [ ] The USB stick, made with Rufus. Nobody has tried that yet
+- [ ] Install on the second drive, and Windows still starts
+- [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
+
+## Moved to a build of its own, after 1.0: make it yours
+
+Sam's plan (December 28): people should be able to change everything about how it looks. What comes out of the box stays as it is. Nothing here is built, so the website only says it once it works. It needs his yes before it starts, because it's a big addition after 1.0.
+
+**Themes and icons**
+
+- [ ] Theme packs on the Appearance page of the Hub: wallpaper, colors, icons and pointer, with a preview and one click back to Framewraith's own look
+- [ ] More from KDE's store. **Limit:** global themes and widgets from there can run code, and one deleted a user's files in 2024 ([KDE's warning](https://discuss.kde.org/t/warning-global-themes-and-widgets-created-by-3rd-party-developers-for-plasma-can-and-will-run-arbitrary-code-you-are-encouraged-to-exercise-extreme-caution-when-using-these-products/12714)). So our Hub offers packs we've checked, not the whole store
+- [ ] Smaller desktop icons, as a setting in the Hub. KDE can already do it, but it's hard to find
+- [ ] Show people how to pin apps to the taskbar and the start menu. KDE can already do both: check that it works well in all three layouts
+
+**The side panel**
+
+- [ ] More designs to pick from, in the spirit of other Linux desktops with a live panel, like Kodachi. Our own designs. The one with round gauges is on the 0.8 list
+- [ ] Turn each part on or off, and move it: network, VPN, heat, addresses (the addresses have a switch since 0.7)
+- [ ] Hide the name Framewraith on the panel
+- [ ] A line for your own text or gamer tag, with a glow or a small animation. Measure what an animation costs in a game first
+
+**Icons in groups on the desktop, like Stardock Fences on Windows** (Sam uses it)
+
+- [ ] Compare: KDE's own Folder View widget, [paddocks](https://github.com/SonicP3L1C4N/paddocks), Cubbies and Tokri. None of them is tested yet
+
+**The website**
+
+- [ ] A section that says you can make it look the way you like, with pictures of different looks. Only after the parts above work
 
 ## Moved to a later version: permission for logos
 
@@ -185,10 +231,7 @@ Written on the evening of December 26. Built that night with Sam's yes, after th
 - [x] Round two of the test: device encryption on in Windows. Passed on December 26 at 22:47, after typing the recovery key once. See the test log
 - [x] **Say in the guide and the VMware READ ME: take the DVD or USB stick out, and have Secure Boot on, before turning Windows' encryption back on** (December 26). Without Secure Boot the page was missing. With the Framewraith ISO still in the drive, BitLocker refused and named the DVD as the reason. Write it once the test without the DVD has worked
 - [x] **A Windows update that restarts goes to Framewraith in the middle of it** (Sam, December 26, 22:36). Every dual boot PC does that, because our system is first in line. Say it in the guide and in Help: go back with Restart into Windows and let it finish. Later, see if Framewraith can notice it and offer the way back
-- [ ] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
-- [ ] **Something that moves on the black startup screen, like dots** (Sam, December 27). GRUB can't draw while it loads a file, and loading is all it does there, so dots would stand still too. Showing the lines one after another would work, but each one makes the start a second longer. Better to make the screen shorter: a smaller startup file, so the pulsing logo comes sooner
-- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
-- [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
+- [x] **A real update through the new Updates page,** from 0.7.3 to the version after it. Keep the older window until that has worked
 - [x] Secure Boot: Framewraith starts with it on (December 26, VMware), and installs with it on (December 27, VMware). The website's steps have to say so. If that works too, the dual boot steps don't have to turn it off at all, and Windows' encryption page stays where it is
 - [ ] His desktop, on its second drive. Time the start there too. Sam, December 27: this waits until more is polished, and 0.7.3 can go public before it if its tests pass. The website then says that dual boot hasn't been tried on a real PC yet
 
@@ -205,10 +248,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
-- [ ] In the VMware steps: how to start the ISO next to Windows, with Sam's pictures [19 and 20](screenshots/dual-boot-vmware) (December 27). Without "Power On to Firmware" people land in Windows and get confused
-- [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
-- [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
 ## Moved to after dual boot: the new look
 
@@ -240,7 +280,7 @@ The design for Welcome (Sam had ChatGPT make it, December 26):
 - [x] **A search field in Welcome,** "Find a setting or tool". It knows Windows words, like Task Manager, and takes you to the right place without running anything. The largest piece. If the title bar can't hold it, it goes above the list on the left
 - [x] The list on the left and the page scroll separately, and Show at login and the bottom row always stay visible. Check at 1280 x 720, at 150% and with only the keyboard
 - [ ] Sam may have ChatGPT design more pages. Save each one in `docs/design`, and make them all with the same parts
-- [ ] **A good-looking startup menu, with our logo** (Sam asked on December 26, with a picture of 0.7.1's plain green one). A still picture behind it, the logo, the name, and clear lines: Framewraith, Windows, PC settings (now "UEFI Firmware Settings"). No GRUB version on top, and the countdown stays. **The design is made:** [picture](design/startup-menu/preview.png) and [files](design/startup-menu). It works in a plain GRUB without Secure Boot, not tried in Framewraith. In this order:
+- [x] **A good-looking startup menu, with our logo** (Sam asked on December 26, with a picture of 0.7.1's plain green one). A still picture behind it, the logo, the name, and clear lines: Framewraith, Windows, PC settings (now "UEFI Firmware Settings"). No GRUB version on top, and the countdown stays. **The design is made:** [picture](design/startup-menu/preview.png) and [files](design/startup-menu). It works in a plain GRUB without Secure Boot, not tried in Framewraith. In this order:
   1. **Done, and it's good news** (December 26): Fedora's signed startup file (grub2-efi-x64 2.12-84.fc45) has all five parts a theme needs: `gfxmenu`, `gfxterm`, `png`, `jpeg` and `font`. The automatic test looks at the one in our own system too
   2. Try the theme in the virtual machine with Secure Boot off and on, and with an update in between. Fonts from outside were refused with Secure Boot in [Fedora's bug](https://bugzilla.redhat.com/show_bug.cgi?id=2144113), so the words may have to be part of the picture
   3. If anything is missing or fails, the plain green menu comes up by itself. A PC that doesn't start is worse than a plain menu
@@ -387,17 +427,155 @@ The build itself:
 
 **Not tested on 0.5, so test on 0.6:** drive speed, Help, Gaming and Work on the Start page, the theme cards in Settings, the time of the black screen on a second start, the install time with nothing else running (0.5 took 7:43, 0.4 took 5:50), and updating the old virtual machine with Go back. Also if the mouse wakes a dark, locked screen: on 0.5 only a key did.
 
-## Moved to 0.8
+## The way to 1.0 (Sam, December 28)
 
-First: the panel with round gauges, the Performance page, the start menu, the notification area, the one Update window, the "This PC" page with all drives, the Installed apps page, and copy and paste with VMware. The rest of this list comes with them or after them, and gets its own split before 0.8 starts.
+What's heavy and needs the most testing comes first, looks come later. Small builds, so when something breaks we know where it came from.
 
+| Version | What it is | How Sam tests it |
+|---|---|---|
+| 0.8 | Safety, speed and the installer | One new install |
+| 0.8.1 | Things people do every day: copy and paste, drives, apps, antivirus | One update, no new install |
+| 0.9 | Looks and comfort | One update |
+| 0.9.1 | Release candidate: only fixes from here on. Real PCs, real games, other people | One new install from the USB stick |
+| 1.0 | February 1, 2027. The release candidate with its fixes | |
+
+Whatever can't be finished and tested in time moves to after 1.0. The date stays, the list gets shorter.
+
+**On the website for 1.0:** it says that few people have tested it so far, and to try it in a virtual machine or on an older PC first, with a backup, before it goes on the main PC.
+
+## Moved to 0.8: safety, speed and the installer
+
+Updates that can't break a PC:
+
+- [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
+- [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
+
+- [ ] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28)
+
+Installer. All in one version, so it takes one new install to test:
+
+- [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
+- [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
+- [ ] The installer's time left is too high on a fast PC: 7 minutes shown, a little over 4 needed (Sam's desktop, December 28)
+- [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
+- [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
+- [ ] Copy the apps while the system is being put together. Could save about a minute
+- [ ] Find out if reading the ISO or writing small files holds the copy back
+- [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
+- [ ] Go through every installed app: keep, hide or change
+
+A faster start and less memory. Measured before and after, on the same PC:
+
+- [ ] A smaller startup file (153 MB today). It's what loads during the black screen
+- [ ] The index of help pages took 11 seconds on the first start. Make it while the system is built, or later when the PC is idle
+- [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
+- [ ] List everything that starts by itself, and turn off what most people never use until they need it
+- [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
+- [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
+- [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
+- [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
+
+Starting and Secure Boot:
+
+- [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
+- [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
+- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
+- [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
+- [ ] Whatever the install on his real desktop finds
+
+## Moved to 0.8.1: every day
+
+Copy and paste with VMware. The plan is further down:
+
+- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
+- [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
+- [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
+- [ ] Text from Framewraith to Windows
+- [ ] A picture, both ways
+- [ ] A file and a folder, both ways. A file from Windows already works in 0.5, so this can't get worse
+- [ ] Dragging a file, both ways
+- [ ] All of it again after suspending and resuming, and after a restart
+- [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
+- [ ] A real PC, or a virtual machine without VMware: the service isn't running
+
+Drives, the way Windows people expect them:
+
+- [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
+- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
+- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
+- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
+
+From Sam's two-drive test on December 28:
+
+- [ ] Our own drive is called "framewraith" in Files on a new install, not "This PC (Framewraith)". Find out if the name only comes with the second start
+- [ ] No Unmount on our own drive
+- [ ] No "Open with Kate" on the desktop's own icons
+
+Apps and protection:
+
+- [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
+- [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
+- [ ] **Installing an app feels long** (Sam, December 25: VLC took more than 2 minutes). Find out how much of it is the download, the shared parts that come with the first app, and saving it to the disk. Show it on the card, like "Downloading, 120 of 300 MB"
+- [ ] **Antivirus on the side panel, under Protection** (Sam, December 28): "Not installed", "Ready", or a warning when its virus list is too old. Our scanner (ClamTk) only works when someone starts it, so "running" wouldn't be true. Show the date of the last scan too, if ClamTk keeps one. First check: where its Flatpak keeps the virus list, how it updates, and after how many days it counts as old
+- [ ] **A second shield by the clock for antivirus** (Sam, December 28), like Windows Security: only when it's installed, green when the virus list is fresh, yellow with a message when it's old. It has to look different from privacy mode's shield. A click opens the scanner's card
+- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
+- [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
 - [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
+
+## Moved to 0.9: looks and comfort
+
+- [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
+- [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
+- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
+- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
+- [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
+- [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
+- [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
+- [ ] **Something that moves on the black startup screen, like dots** (Sam, December 27). GRUB can't draw while it loads a file, and loading is all it does there, so dots would stand still too. Showing the lines one after another would work, but each one makes the start a second longer. Better to make the screen shorter: a smaller startup file, so the pulsing logo comes sooner
+- [ ] **Theme cards in Settings, Quick Settings:** they show KDE's own Breeze, Breeze Dark and Automatic, with KDE's pictures. Not tested: does clicking one lose Framewraith's green, wallpaper or taskbar? If it does, add our own dark and light themes there
+- [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
+- [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
+
+
+**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
+
+- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
+- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
+- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
+- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
+- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
+- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
+
+Larger pieces. The first ones to wait if time runs out:
+
+- [ ] **The task manager, closer to the one in Windows 11** (Sam sent pictures of both on December 25). **Keep the Overview page with its round gauges as it is: he loves it.** Add a Performance page next to it: processor, memory, each disk, each network and each graphics card, with a graph of the last 60 seconds. For a disk: how busy it is, read and write speed, size and model. For a graphics card: how busy and how hot. Also a way to startup apps, which KDE keeps in Settings. Check first what its pages allow without changing KDE's program
+- [ ] **A side panel with round gauges, like a car's instrument cluster** (Sam, December 25), as a choice next to the one with bars: processor, graphics, memory and heat, with a needle. Our own design. First check that the panel program in the image can draw it, and measure that it costs no more than the bars
 - [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo
   - Chrome does this on Linux too, and Google calls it a web app. To test on our system: Chrome from Flathub keeps the app grouped under Chrome's own icon ([report](https://github.com/flathub/com.google.Chrome/issues/435)), and some people say that Brave's web apps don't show up in the menu on Linux ([report](https://community.brave.app/t/brave-pwas-on-linux-do-not-appear-in-application-menu-and-require-manual-launch-via-brave-apps/647785))
   - A website can't be installed that way by our button alone: the browser asks the person. Try making the window and the icon ourselves
   - Needs Chrome or Brave on the PC. If neither is there, say so and offer to install one
   - Try each service signed in before it goes on the page. Disney+ is known to have had trouble with copy protection on Linux
   - VacuumTube stays as a second choice for YouTube, under its own name and icon
+- [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
+- [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
+
+Website:
+
+- [ ] In the VMware steps: how to start the ISO next to Windows, with Sam's pictures [19 and 20](screenshots/dual-boot-vmware) (December 27). Without "Power On to Firmware" people land in Windows and get confused
+- [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
+- [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
+
+## Moved to after 1.0
+
+- [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
+- [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
+- The main page of Settings in the style of Windows 11, motherboard tools, deleted files, USB protection, the music and video group, German. Details are in the older list below
+- Everything under "make it yours", Windows apps in their own windows, the Rescue USB entry, and the driver pages, each with its own list in this file
+
+## Moved to other versions: the older 0.8 list, for the details
+
+What was open here is in the lists above since December 28.
+
 - Motherboard tools: ASUS and MSI laptops, lights, fans
 - Get deleted files back
 - USB protection, and "Scan this drive?"
@@ -418,39 +596,10 @@ First: the panel with round gauges, the Performance page, the start menu, the no
   - "Installed apps" (on the 0.6 list) goes under Apps here
   - **Sam narrowed it the same day:** KDE's Settings looks great and has a lot of good settings, so it stays as it is. Only the main page should look like Windows 11, matching its style. Everything behind it is KDE's own pages
 
-
 Also written down on December 25:
 
-- [ ] **Start and check each weekly system before PCs get it** (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
-- [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
-- [ ] WhatsApp's logo on its card. The icon service has none for either of its addresses (0.7 and 0.7.1), so take it from another place
-- [ ] Go through every installed app: keep, hide or change
-- [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
-- [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
-- [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
-- [ ] **Installing an app feels long** (Sam, December 25: VLC took more than 2 minutes). Find out how much of it is the download, the shared parts that come with the first app, and saving it to the disk. Show it on the card, like "Downloading, 120 of 300 MB"
-- [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
-- [ ] The task manager shows a red "missing some sensors" bar in a virtual machine, most likely because there's no graphics card to read. See if it's there on a real PC, and leave out what can't be read
-- [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
-- [ ] **A side panel with round gauges, like a car's instrument cluster** (Sam, December 25), as a choice next to the one with bars: processor, graphics, memory and heat, with a needle. Our own design. First check that the panel program in the image can draw it, and measure that it costs no more than the bars
-- [ ] **The task manager, closer to the one in Windows 11** (Sam sent pictures of both on December 25). **Keep the Overview page with its round gauges as it is: he loves it.** Add a Performance page next to it: processor, memory, each disk, each network and each graphics card, with a graph of the last 60 seconds. For a disk: how busy it is, read and write speed, size and model. For a graphics card: how busy and how hot. Also a way to startup apps, which KDE keeps in Settings. Check first what its pages allow without changing KDE's program
-- [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
 - [x] **The Repair page in plain words** (seen on December 25). "Rollback to the prior Framewraith deployment" does nearly the same as Go back on the Updates page: keep one. "Terminate all Wine/Proton processes" becomes something like "Close a stuck Windows game". "Restart PipeWire service" becomes "Fix the sound". Tools for experts, like saving kernel panics, go below the rest
-- [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
-- [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
-- [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
-- [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
-- [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
-- [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
-- [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
-- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
-- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
-- [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
-- [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
-- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
-- [ ] **Theme cards in Settings, Quick Settings:** they show KDE's own Breeze, Breeze Dark and Automatic, with KDE's pictures. Not tested: does clicking one lose Framewraith's green, wallpaper or taskbar? If it does, add our own dark and light themes there
-- [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
-- [ ] **The Updates window** (seen on December 25):
+- [x] **The Updates window** (seen on December 25):
   - Use the wide logo with the name Framewraith in place of the square one (Sam's idea). The app has a square space for it, so the wide one would be tiny there. It goes in our own Update window
   - One clear button, "Check for updates", like Windows. Now there are two for the same thing: "Start update" and "Click to update System Image and Software"
   - **Look first, then ask** (Sam, December 26, updating 0.7.1 to 0.7.2): "it should first scan, say new update available and then give the option. This is going to update without even saying what version we are going to." So:
@@ -468,19 +617,11 @@ Also written down on December 25:
 
 ### Windows and Framewraith on one PC, the rest
 
-- [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
-- [ ] Our name on top of the startup menu, in place of "GNU GRUB". It needs a theme, and Secure Boot may refuse its files
-- [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
+- [x] Our name on top of the startup menu, in place of "GNU GRUB". It needs a theme, and Secure Boot may refuse its files
 
 ### Drives, the way Windows people expect them
 
 Sam asked on December 25, after opening Files on 0.5. A known problem of Fedora's read-only desktops ([Fedora KDE](https://pagure.io/fedora-kde/SIG/issue/624)).
-
-- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
-- [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
-- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
-- [ ] "This PC" on the desktop opens a page with your folders and all drives, like in Windows
-- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
 
 ### Copy and paste with VMware
 
@@ -494,18 +635,9 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 
 **The full test, on the version that has it** (Sam's decision on December 25: test the new version, not the one it replaces). Every line gets a result in the test log. Use new text each time, so an old copy can't pass for a new one:
 
-- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5
-- [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
-- [ ] Text from Framewraith to Windows
-- [ ] A picture, both ways
-- [ ] A file and a folder, both ways. A file from Windows already works in 0.5, so this can't get worse
-- [ ] Dragging a file, both ways
-- [ ] All of it again after suspending and resuming, and after a restart
-- [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
-- [ ] A real PC, or a virtual machine without VMware: the service isn't running
-- [ ] **Framewraith on a USB stick made with Rufus.** Never tried: every test so far used the ISO in VMware. The website names Rufus (Sam's choice, December 27), so try it before his desktop, with Secure Boot on
-
 ### Faster
+
+**Looked up on December 28:** Bazzite's kernel, its two gaming schedulers and compressed memory are in our build already. A tester measured Bazzite's start at 14.8 seconds, and plain Fedora 45 at 11.1 ([source](https://computingforgeeks.com/fedora-vs-bazzite/)), so about 4 seconds are in what starts by itself. Tweak guides promise more frames without showing how they measured. Those stay out until our own test says something else.
 
 **The rule:** measure first, change one thing, measure again on the same PC. What makes no difference gets left out. The kernel stays as it is, because anti-cheat depends on it.
 
@@ -513,22 +645,9 @@ Measured on 0.5 in GitHub's virtual machine: startup 23 seconds, 1.8 GB of memor
 
 Startup:
 
-- [ ] The index of help pages took 11 seconds on the first start. Make it while the system is built, or later when the PC is idle
-- [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
-- [ ] A smaller startup file (153 MB today). It's what loads during the black screen
-- [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
-- [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
-- [ ] List everything that starts by itself, and turn off what most people never use until they need it
-
 Memory:
 
-- [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
-
 Install:
-
-- [ ] Copy the apps while the system is being put together. Could save about a minute
-- [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
-- [ ] Find out if reading the ISO or writing small files holds the copy back
 
 Games:
 
@@ -537,7 +656,6 @@ Games:
 ### The black screen at startup
 
 It belongs to the startup menu (GRUB), before Linux runs. It does one thing at a time, and that's loading the system, so an animation can't run next to it. The pulsing logo starts on the next screen.
-
 
 1. **Done in 0.6:** the name drawn with plain characters in green, and "Loading" under it. Needs nothing extra, and works with Secure Boot
 2. **Make it shorter:** 23 seconds in VMware on Sam's laptop, 46 on the first start. The startup file (153 MB) is what loads. How long it takes on a real PC isn't measured

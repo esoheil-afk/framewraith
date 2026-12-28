@@ -4,6 +4,28 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## December 28
+
+- First 0.7.4 in VMware on his AMD desktop. Then he backs the desktop up and installs Framewraith on its second drive, on the real hardware
+- For the next build: antivirus under Protection on the side panel, with a warning when it isn't up to date, and a shield for it by the clock, like Windows has
+- A build of its own later, to make the whole system customizable: themes, icons, wallpapers, icon size, pinning apps
+- The car on the wallpaper is only for out of the box. He doesn't want it to always be that
+- Different side panels to pick from. People can add and remove parts, hide the name, and show their gamer tag, even with a glow
+- Icons in groups on the desktop, like Stardock Fences, which he uses on Windows 11
+- The website needs a way back to the home page that people can see
+- A Security page that looks official, like the big ones have: how Framewraith handles security, what it gets from Fedora and Bazzite, known vulnerabilities and that the build has the fix, links to NIST. GitHub looks for the serious ones by itself (8.5 or 9 and up) and updates the website. A fix should reach PCs within about 30 days
+- 0.8 should already have a lot of what 1.0 gets. 0.9 is the release candidate, like Microsoft, VMware and NetApp do it. 1.0 goes public on February 1
+- Heavy work that needs the most testing goes in 0.8, looks and the easier things in 0.9. Smaller builds in between are fine. Don't do too much at once, so it stays right
+- Combine his tests where possible, because he's the only tester and each one takes long
+- The history page shows what got better in each build, not only the problems
+- The website shows how many builds and how much testing it took, so people can see it isn't something random
+- For February 1: say plainly that few people have tested it, and suggest a virtual machine or an older PC before the main one
+- The next test with Windows has BitLocker on before Framewraith is installed, because many PCs with Windows 11 Pro come that way
+- Properties and the right-click menus should look more like Windows. For 0.9. The new design has a This PC page, drive properties and short menus
+- Framewraith goes on the drive he calls V: on his desktop. He moves his files off it first
+- The roadmap on GitHub should be up to date
+- Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
+
 ## December 27, 2026
 
 Decisions:
