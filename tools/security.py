@@ -180,7 +180,9 @@ def kernel_holes(today):
         page = json.loads(fetch(f"{NVD}?sourceIdentifier={KERNEL_TEAM}&pubStartDate={since}&pubEndDate={until}&startIndex={start}"))
         for item in page["vulnerabilities"]:
             cve = item["cve"]
-            best = max((m["cvssData"]["baseScore"] for kind in cve.get("metrics", {}).values() for m in kind), default=0)
+            # Some entries under "metrics" aren't scores.
+            best = max((m["cvssData"]["baseScore"] for kind in cve.get("metrics", {}).values()
+                        for m in kind if "baseScore" in m.get("cvssData", {})), default=0)
             if best >= LIMIT and cve.get("vulnStatus") != "Rejected":
                 out[cve["id"]] = {"score": best, "date": cve["published"][:10]}
         start += page["resultsPerPage"]
