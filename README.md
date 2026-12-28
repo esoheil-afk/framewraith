@@ -187,7 +187,7 @@ The settings are the same either way: Custom; Linux, Fedora 64-bit; UEFI with Se
 | AMD and Nvidia | Install the driver yourself | Separate downloads | Not its focus | One download |
 | Desktop styles | One | KDE or GNOME | Its own | Windows 11, Windows 10 or Mac |
 | Privacy tools | Few | Install them yourself | VPN and Tor for all traffic | Optional, one click each |
-| Undo an update | Limited | Yes | No | Yes |
+| Undo an update | Limited | Yes | Yes, [since version 10](https://github.com/WMAL/kodachios) | Yes |
 
 ## Similar projects
 
