@@ -8,8 +8,8 @@ make() {   # make NAME LOOK_FOLDER
     for d in BOOT fedora; do mcopy -i "$1.img" /boot/efi/EFI/fedora/grubx64.efi ::/EFI/$d/; mcopy -i "$1.img" try/grub.cfg ::/EFI/$d/grub.cfg; done
     mcopy -i "$1.img" /boot/efi/EFI/fedora/shimx64.efi ::/EFI/BOOT/BOOTX64.EFI
     mcopy -i "$1.img" try/custom.cfg ::/grub2/; mcopy -i "$1.img" "$2"/* ::/grub2/switchkit-look/
-    printf 'title Framewraith 0.7.4 (ostree:0)\nversion 2\noptions x\nlinux /vmlinuz\n' > a.conf
-    printf 'title Framewraith 0.7.3 (ostree:1)\nversion 1\noptions x\nlinux /vmlinuz\n' > b.conf
+    printf 'title Framewraith\nversion 2\noptions x\nlinux /vmlinuz\n' > a.conf
+    printf 'title Framewraith, the version before\nversion 1\noptions x\nlinux /vmlinuz\n' > b.conf
     mcopy -i "$1.img" a.conf ::/loader/entries/ostree-2.conf; mcopy -i "$1.img" b.conf ::/loader/entries/ostree-1.conf
 }
 key() { echo "$1" | socat - unix-connect:mon >/dev/null; sleep "${2:-.4}"; }
