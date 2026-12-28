@@ -194,6 +194,10 @@ These need more work, or a look on a real PC first. The same rule about speed co
 
 - [ ] **Loose ends from December 24:** a way to get help without a GitHub account (needs a contact address from Sam), measure what a fresh PC sends out before the website claims anything, and check EA and Battle.net before listing them. A forum is undecided
 
+## The way to 1.0
+
+0.8 is the last version with new things, 0.9 is the release candidate and only gets fixes, and 1.0 is planned for February 1, 2027. What goes where is in [the checklist](docs/next-build.md).
+
 ## Then: ready for other people
 
 - [ ] **One Update window for everything,** like Windows Update and winget together. The system and the apps already update by themselves in the background, but nobody can see it. The window shows the system and every app with its old and new version, has **Check now**, **Update all**, one-by-one updates and **Go back**, and says when it last ran. It looks first and asks before it downloads: "0.7.2 is available, you have 0.7.1", with what's new and the size (Sam, December 26). Apps installed another way get listed too, with a plain note when they can't be updated from here

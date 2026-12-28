@@ -14,6 +14,10 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Icons in groups on the desktop, like Stardock Fences, which he uses on Windows 11
 - The website needs a way back to the home page that people can see
 - A Security page that looks official, like the big ones have: how Framewraith handles security, what it gets from Fedora and Bazzite, known vulnerabilities and that the build has the fix, links to NIST. GitHub looks for the serious ones by itself (8.5 or 9 and up) and updates the website. A fix should reach PCs within about 30 days
+- 0.8 should already have a lot of what 1.0 gets. 0.9 is the release candidate, like Microsoft, VMware and NetApp do it. 1.0 goes public on February 1
+- The website shows how many builds and how much testing it took, so people can see it isn't something random
+- For February 1: say plainly that few people have tested it, and suggest a virtual machine or an older PC before the main one
+- The next test with Windows has BitLocker on before Framewraith is installed, because many PCs with Windows 11 Pro come that way
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
 
 ## December 27, 2026

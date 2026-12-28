@@ -127,6 +127,14 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 
 VMware doesn't show the real graphics card, so this says nothing about AMD graphics, games or heat. That needs an install on the desktop's second drive, with a USB stick, and is the test after this one.
 
+**Windows and Framewraith on two drives, on the desktop in VMware (Sam's idea, December 28).** So far BitLocker was only turned on after Framewraith was installed. Many PCs have it on before:
+
+- [ ] BitLocker on in Windows, 100% done, recovery key saved outside the virtual machine, Windows restarted once without asking for it. Then a snapshot
+- [ ] Install Framewraith on the second drive, with the steps on the website
+- [ ] Your PC says that Windows is found and locked, and Restart into Windows opens it. Does it ask for the recovery key? Do it twice
+- [ ] BitLocker is still on in Windows afterwards
+- [ ] The result goes on the website, as "tested in a virtual machine". A real PC comes after
+
 **After VMware, on the real PC (Sam's decision, December 28):**
 
 - [ ] A backup of the desktop, on a drive that isn't the second one
@@ -423,6 +431,20 @@ The build itself:
 - [x] Stops when a line for this version is still open
 
 **Not tested on 0.5, so test on 0.6:** drive speed, Help, Gaming and Work on the Start page, the theme cards in Settings, the time of the black screen on a second start, the install time with nothing else running (0.5 took 7:43, 0.4 took 5:50), and updating the old virtual machine with Go back. Also if the mouse wakes a dark, locked screen: on 0.5 only a key did.
+
+## The way to 1.0 (Sam, December 28)
+
+| Version | What it is |
+|---|---|
+| 0.8 | The last one with new things. It has most of what 1.0 gets. Split below, still to be approved |
+| 0.9 | Release candidate. Only fixes from here on. Tested on real PCs, with real games, and by other people if we find some |
+| 1.0 | February 1, 2027. 0.9 with its fixes |
+
+**On the website for 1.0:** it says that few people have tested it so far, and to try it in a virtual machine or on an older PC first, with a backup, before it goes on the main PC.
+
+**Proposed for 0.8:** faster start and install, signed images, each weekly system started and checked before PCs get it, copy and paste with VMware, antivirus on the side panel and by the clock, streaming services as web apps, the area near the clock, the start menu, Installed apps with Uninstall, "This PC" with all drives, a Cancel button and the right time left in the installer, how long an update took, no second password manager, and whatever the test on the real desktop finds.
+
+**Proposed for after 1.0:** the panel with round gauges, the main page of Settings, the Performance page, motherboard tools, deleted files, USB protection, the music and video group, German, and the "make it yours" build.
 
 ## Moved to 0.8
 
