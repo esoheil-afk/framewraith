@@ -22,6 +22,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - For February 1: say plainly that few people have tested it, and suggest a virtual machine or an older PC before the main one
 - The next test with Windows has BitLocker on before Framewraith is installed, because many PCs with Windows 11 Pro come that way
 - Properties and the right-click menus should look more like Windows. For 0.9. The new design has a This PC page, drive properties and short menus
+- Framewraith goes on the drive he calls V: on his desktop. He moves his files off it first
+- The roadmap on GitHub should be up to date
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
 
 ## December 27, 2026

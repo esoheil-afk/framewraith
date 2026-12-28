@@ -137,6 +137,7 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 
 **After VMware, on the real PC (Sam's decision, December 28):**
 
+- [ ] Which disk is V: on, and is anything else on it? Windows' own startup files too. The installer erases the whole disk, not one letter
 - [ ] A backup of the desktop, on a drive that isn't the second one
 - [ ] BitLocker: off, or the recovery key saved
 - [ ] The USB stick, made with Rufus. Nobody has tried that yet
