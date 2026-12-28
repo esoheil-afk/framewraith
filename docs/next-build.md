@@ -119,7 +119,8 @@ Sam's plan (December 27): install it in VMware on his desktop, which has an AMD 
 - [ ] How long: the black screen, the install, and the first start, next to the laptop's times
 - [x] About this PC: is the processor's name right (Ryzen 9 3900X), and its speed
 - [x] The Hub and Updates
-- [ ] Sound, copy and paste
+- [x] Sound, and copying text and files from Windows
+- [ ] Copying text from Framewraith to Windows: ask Sam
 - [ ] The first weekly update (December 29) reaches this virtual machine. It's the first one on the public version, so keep it
 - [x] Lockdown with Ctrl + Shift + F12, because the automatic test says it failed
 - [ ] Windows Memory Integrity on or off on the desktop, because it changes VMware's speed
@@ -533,7 +534,7 @@ The plan: [ovt-wayland](https://github.com/goproslowyo/ovt-wayland), a rebuilt o
 
 **The full test, on the version that has it** (Sam's decision on December 25: test the new version, not the one it replaces). Every line gets a result in the test log. Use new text each time, so an old copy can't pass for a new one:
 
-- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5
+- [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
 - [ ] Text from Framewraith to Windows
 - [ ] A picture, both ways
