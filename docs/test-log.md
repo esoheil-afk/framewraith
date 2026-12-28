@@ -670,3 +670,12 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | Welcome page after the update | Did not come up, because it only showed on the first sign-in. Sam expects it every time. Changed, not tried by him yet |
 | First start after the update | **Works,** version 0.7.4 (18:49:40). The green name was there at 18:46:33 |
 | The Hub right after signing in, in a small window (1282 x 800) | **Too low.** Its last centimeter sat behind the taskbar, and Repair was cut off. The Hub opens before the taskbar is there. Fixed, not tried by Sam yet |
+
+## 0.7.4, first start on a real PC, Sam's desktop, December 28
+
+AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus in DD mode. Nothing installed yet.
+
+- [x] The PC starts from the stick. The first time Framewraith ran outside a virtual machine
+- [x] The loading screen went away much quicker than in VMware (not timed)
+- [x] The desktop comes up, much quicker than in VMware (not timed)
+- [ ] A warning says another Linux is on the first drive. There is none: it's HackBGRT, a program for the Windows boot logo. On the 0.8 list

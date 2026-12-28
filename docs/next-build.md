@@ -449,6 +449,7 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 Updates that can't break a PC:
 
+- [ ] The live system says "Existing Linux bootloader detected" on a PC that only has Windows (Sam's desktop, December 28). HackBGRT, a program that changes the Windows boot logo, keeps a file called `grubx64.efi` in `EFI/HackBGRT`, and the check in `on_gui_login.sh` takes any `grub*.efi` for a Linux. Skip that folder, and write the warning in plain words: which drive it's about, and that the other drives are fine
 - [x] **Start and check each weekly system before PCs get it** (works on `next` since December 28: installed on a disk, started, signed in, ten checks passed, 22 minutes in all. It comes to `main` with 0.8) (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
 - [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
 
