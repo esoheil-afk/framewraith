@@ -54,6 +54,10 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - When 0.8 is the public beta, the website and GitHub get everything that's new in it
 - Installing an app should never open a console, also not from the search. It can go in 0.9, and so can whatever he finds from here on while 0.8 is being built
 - Dual boot on his real desktop: "This is major. It's working as expected"
+- OpenRGB found the lights on his mainboard, memory, keyboard and mouse, and that's a big deal: many people keep Armoury Crate just for that. But setting it up feels very advanced
+- He misses one-click presets: rainbow, static, pulsing, random colors and holiday themes. On Windows he has ASUS's Christmas lights on, and it can make a light show from a few words. Maybe an add-on, a change to OpenRGB or our own app. Not now, for later
+- Fan control for ASUS mainboards would be useful. Overclocking matters less
+- For the first game: he only had Call of Duty on Windows. It should be a known game that runs on both systems
 
 ## December 27, 2026
 

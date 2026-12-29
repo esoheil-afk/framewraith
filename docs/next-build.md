@@ -143,6 +143,7 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [ ] The USB stick, made with Rufus 4.6. Written in DD Image mode in 5 minutes 15 on December 28. Still to see: does his PC start from it? Then [his three pictures](screenshots/rufus) go in the dual boot guide on the website. The middle one matters most, because Rufus recommends the other choice
 - [ ] Install on the second drive, and Windows still starts
 - [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
+  - First game: Shadow of the Tomb Raider. It has its own benchmark, runs on both systems and cost $3.99 in the Steam sale that ends on January 4 (read on December 28)
 
 ## Moved to a build of its own, after 1.0: make it yours
 
@@ -600,6 +601,14 @@ Website:
 - [ ] In the VMware steps: how to start the ISO next to Windows, with Sam's pictures [19 and 20](screenshots/dual-boot-vmware) (December 27). Without "Power On to Firmware" people land in Windows and get confused
 - [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
+
+- [ ] **A "Lights" page with one-click themes** (Sam, December 28; for later, he hasn't picked a version). OpenRGB stays the engine. Read on December 28:
+  - OpenRGB is open source (GPL 2) and can be changed, but we don't have to: it takes commands from other programs, so the Hub can have the buttons
+  - Its own Effects Plugin has rainbow wave, breathing, color cycling, music and moving pictures. 1.1 is from October 16, 2026, with a file for Linux. The plugin's API number has to match OpenRGB's (1.0 and 1.1 use 5): check which OpenRGB Bazzite's recipe installs
+  - First step: install the plugin together with OpenRGB. Second: themes like Christmas and Halloween that we make ourselves, never ASUS's files
+  - ASUS's lights from a few words use AI. Ours wouldn't, or only if someone turns it on
+  - Someone wrote that two OpenRGB windows at once can break ASUS lights. Not confirmed: check it, and only let one open
+- [ ] **Fans: CoolerControl in the Hub, opt-in** (Sam, December 28). Bazzite has a recipe. Linux knows his board, the ROG Crosshair VIII Hero (Wi-Fi), for heat and fan speed. If it can also change the speed is a test on his desktop. The BIOS can always do it
 
 ## Moved to after 1.0
 
