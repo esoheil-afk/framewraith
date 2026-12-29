@@ -248,6 +248,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [x] The pages for work and for power users, their two cards on the home page, and GitHub's icon at the top of every page (Sam's idea, December 28). Live since that evening
 - [ ] **Pages for gaming, work and power users,** and three picture cards on the home page that lead to them (Sam's idea, December 28, after seeing Bazzite's website). The draft is on the branch `three-pages`. The gaming page gets real frame rates from his desktop first. He found the first draft too still next to Bazzite's, so the second one moves (neon, rain, a headline that changes)
 - [ ] A short clip of a real game on his desktop, with the frame rate on screen, for the gaming page. The website needs `media-src 'self'` in `_headers` for it, and one file can't be over 25 MB on Cloudflare
 - [ ] **Windows 11's install time next to ours** (Sam, December 28). Only with our own measurement: a new Windows 11 virtual machine in VMware on his desktop, same settings as Framewraith's, which took 5:41. Both timed from the click on Install to the first desktop. Found on the web: usually 15 to 25 minutes on an NVMe drive, and people who race it did Windows 11 in about 3 minutes. So never "the fastest"
