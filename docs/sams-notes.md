@@ -45,6 +45,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - On the Work page the LED bar itself should pulse, from bright green to dim and back, with the light going across the car. No glow next to it. When it lights up, it should be much brighter
 - On the Power page, dots travel along the lines between the continents, like data, and made-up IP addresses pop up every few seconds
 - On the Security page the LED bar pulses red: green when it's dim, bright red when it lights up
+- On the download page the northern lights should move across the page
 - On his iPhone he couldn't tap "On the home page" in the website's menu, and asked what it was. It was only a heading
 - Credit for Bazzite goes at the bottom of a help page. The page itself shouldn't send people away
 - The car on the home page goes from color to black and white and back, while a light runs back and forth through its LED strips, like in Knight Rider. He saw a version with a green tint first, and asked for this one instead
