@@ -395,6 +395,7 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 - [ ] Get listed where people look for distros (Sam asked on December 29): DistroWatch has a form and a waiting list, DistroSea lets people try a distro in the browser. With 1.0, not with the beta. Ask DistroSea first if a system this big works there
 - [x] A second game: DOOM from his library, a Windows game through Proton. Works, December 29
 - [ ] Maybe a racing game with a benchmark after that
+- [ ] A YouTube channel (Sam, December 29: after the website). First videos: about a minute each of Tomb Raider and DOOM from his recordings, then the 60 to 90 second desktop video. He makes the channel himself
 - [ ] People can send in a video of their own PC (Sam's idea, December 29). Think about how, without an account and without collecting data
 
 Sam tests alone, December 26. More PCs find more bugs.
