@@ -717,3 +717,18 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] The PC goes to sleep (19:50)
 - [ ] Waking up: Wi-Fi, sound and both monitors come back
 - [x] Sam's first evening on it: "very snappy and fast", and faster than his Windows on the same PC. That's how it feels, not a measurement
+
+## 0.8, automatic test on GitHub, December 28
+
+No person has tried this one yet. It ran in a virtual machine with a pretend Windows drive.
+
+| What | Result |
+|---|---|
+| Windows in the startup menu | **There from the very first start.** Before, it took until the second one |
+| Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
+| The Windows drive after the install | Exactly as it was before |
+| Second start without the Windows drive | Works, and the menu line is gone |
+| Install | 8 minutes 12 seconds. The same test took between 4 and 12 minutes for earlier versions, so this says nothing about 0.8 being slower |
+| Desktop | Welcome page, Files, Apps, Streaming and Lockdown open. Network, Recycle Bin and This PC are at the top left |
+| Not in any picture | The page where you choose a drive, with "Use entire disk" picked and the plainer words. The test installs without clicking through the pages, so a person has to look |
+| Updating a real PC from 0.7.4 to 0.8 | Not tried yet. Sam's desktop is first |
