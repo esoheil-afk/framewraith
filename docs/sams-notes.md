@@ -44,6 +44,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - An app like GlassWire, to see what each program does on the network
 - GIMP and Blender in the Hub, for people who want them. Nothing preinstalled
 - The app like GlassWire goes in 0.9
+- DaVinci Resolve in the Hub too, for 0.9, if it's free and runs on Linux
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
