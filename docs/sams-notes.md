@@ -26,6 +26,9 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Two games in videos, maybe one of them a racing game. People could send in a video from their own PC
 - An older card like his RX 580 may be the best test there is. It shows people with older hardware what to expect, more than a $1,000 card does
 - Ideas for 0.8.2 or 0.9: cloud backup apps like Proton's, Canva, ready links in the browser, PowerShell, easy commands of our own with a list of them, and a cheat sheet that puts Windows and Linux commands side by side. The point of the whole system is to make things simple
+- His goal: narrow the gap and get as close to Windows as possible
+- `space` should show free space so that someone from Windows understands it, and then name the Linux command, so people learn by seeing both
+- Older versions of a file, like Time Machine on a Mac
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

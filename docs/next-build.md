@@ -609,8 +609,15 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] **Canva:** an app for Linux, or its website as an app with its own window and icon, like the streaming services
 - [ ] Ready links in the browser to sites like these, one click each. Compare with web apps from the Hub first: those work in any browser and don't change someone's bookmarks. No sponsored links
 - [ ] **PowerShell** as a choice for people who know it from Windows, in the same terminal
-- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` could work
+- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` it is (Sam, December 29)
+  - `space` prints something people from Windows understand at a glance: each drive by its name, a bar, how much is free and of how much. No `/`, `/var` or `tmpfs`. A Windows drive may say C:, our own doesn't (decided before, because there would be two)
+  - The same for memory, in the way PowerShell shows things: `memory` or a better word
+  - Under the answer one line: "The Linux command for this is `df -h`". That's how people learn it, by seeing both
+  - These commands only show things. Nothing in them can delete or overwrite a file
 - [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
+- [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
+- [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
+- [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
 - [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
 ## Moved to 0.9: looks and comfort
