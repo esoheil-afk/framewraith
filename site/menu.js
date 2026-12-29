@@ -9,8 +9,12 @@ if (menu) {
   });
 }
 
-// Screenshots are small on a phone. A tap shows the whole picture, and Back returns.
+// Screenshots are small on a phone. A tap, or Enter on a keyboard, shows the whole picture, and Back returns.
 document.querySelectorAll('.bracket img, img.vm').forEach(img => {
   img.classList.add('big');
-  img.addEventListener('click', () => { location.href = img.currentSrc || img.src; });
+  const open = () => { location.href = img.currentSrc || img.src; };
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.addEventListener('click', open);
+  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
