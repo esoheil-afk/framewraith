@@ -699,3 +699,4 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] About this PC: the right processor, speed, drive and mainboard (ASUS ROG Crosshair VIII Hero)
 - [ ] It says 66 GB of memory, and the PC has 64. Fixed for 0.8
 - [ ] The graphics card's name lists seven cards. Fixed for 0.8
+- [x] "Your PC" found Windows on the other drive by itself: "Found, and it's in the startup menu"

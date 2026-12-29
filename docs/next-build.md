@@ -450,6 +450,7 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 Updates that can't break a PC:
 
+- [ ] One number for the same thing: "Your PC" says 63 GB of memory where About this PC will say 64, and 983 GB free where the side panel says 915G (Sam's desktop, December 28)
 - [x] About this PC said 66 GB of memory on Sam's desktop, and it has 64 (December 28). Fixed and tested here, not on his PC
 - [x] The graphics card's own name, like "AMD Radeon RX 580", and not all seven that share a number. Tested here, not on his PC
 - [x] The side panel shows the processor speed in MHz, of the fastest core. Its use gets a decimal under 10%: on Sam's 24 threads it said 0% in every picture (December 28). Counted by us now. Tried with the panel program itself, not on his PC
