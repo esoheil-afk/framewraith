@@ -391,6 +391,8 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 
 - [ ] **A gamer who tries it on a strong PC and shows it to people** (Sam, December 28). His own card, a Radeon RX 400/500, isn't made for high frame rates
 - [ ] **Show that games run, instead of comparing with Windows** (Sam decided this on December 29, it replaces the comparison planned before). The Gaming page gets a clip and the numbers of each game, with his hardware next to them: an older PC, so people know what to expect. Never write that it's as fast as Windows, because that isn't measured. A comparison can come later, maybe with a better graphics card
+  - The Gaming page is live since December 29, with Tomb Raider's numbers and two photos. The clip comes when Sam sends it, then DOOM
+- [ ] Get listed where people look for distros (Sam asked on December 29): DistroWatch has a form and a waiting list, DistroSea lets people try a distro in the browser. With 1.0, not with the beta. Ask DistroSea first if a system this big works there
 - [ ] A second game: DOOM from his library, a Windows game through Proton. Maybe a racing game with a benchmark after that
 - [ ] People can send in a video of their own PC (Sam's idea, December 29). Think about how, without an account and without collecting data
 
