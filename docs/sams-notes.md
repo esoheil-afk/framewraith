@@ -4,6 +4,10 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## December 29, 2026
+
+- Never write "no account". There is one, on your own PC. Say "no online account": nothing on someone else's web server
+
 ## December 28
 
 - First 0.7.4 in VMware on his AMD desktop. Then he backs the desktop up and installs Framewraith on its second drive, on the real hardware

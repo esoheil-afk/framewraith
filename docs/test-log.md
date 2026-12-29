@@ -732,3 +732,7 @@ No person has tried this one yet. It ran in a virtual machine with a pretend Win
 | Desktop | Welcome page, Files, Apps, Streaming and Lockdown open. Network, Recycle Bin and This PC are at the top left |
 | Not in any picture | The page where you choose a drive, with "Use entire disk" picked and the plainer words. The test installs without clicking through the pages, so a person has to look |
 | Updating a real PC from 0.7.4 to 0.8 | Not tried yet. Sam's desktop is first |
+
+## First automatic weekly build, December 29
+
+Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `latest` by 7:04 AM. It's 0.7.4 built again from the newest Bazzite, and the kernel is still 7.3.9. Nobody started it before it went out: that check comes with 0.8.
