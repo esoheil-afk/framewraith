@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Windows drives and games on Framewraith</title>
+<meta name="description" content="What works with NTFS drives, why games need their own drive, and how to keep Windows and Framewraith out of each other's way.">
+<meta property="og:title" content="Your Windows drives and games on Framewraith">
+<meta property="og:description" content="What works with NTFS drives, why games need their own drive, and how to keep Windows and Framewraith out of each other's way.">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silver car with green headlights, the Framewraith logo and framewraith.com">
+<meta property="og:url" content="https://framewraith.com/windows-drives">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/windows-drives">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <a class="gh" href="https://github.com/esoheil-afk/framewraith" aria-label="Framewraith on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" fill="currentColor"/></svg></a>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/work">For work and school</a></li><li><a href="/power">For power users</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/windows-drives" aria-current="page">Your Windows drives</a></li><li><a href="/download">Try the beta</a></li><li><a href="/security">Security</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#look">The desktop</a></li><li><a href="/#everyday">Everyday use</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li><li><a href="/#why">Next to Windows 11</a></li><li><a href="/#light">Lighter on your PC</a></li><li><a href="/#linux">Why Linux</a></li><li><a href="/#secure">Security</a></li><li><a href="/#inside">What's inside</a></li><li><a href="/#bazzite">Built on Bazzite</a></li><li><a href="/#plan">The plan</a></li></ul></div></div></details>
+</header>
+
+<main id="main" class="doc" tabindex="-1">
+<section>
+  <h1>Your Windows drives</h1>
+  <p class="lead"><strong>The short answer:</strong> you can copy your files over from a Windows drive. Don't run your games from one.</p>
+  <p>Framewraith is built on Bazzite, so its rules for drives count here too. This is the part that matters when you come from Windows, in plain words. The links go to Bazzite's own pages.</p>
+</section>
+<section id="ntfs">
+  <h2>What each kind of drive is good for</h2>
+  <p>Windows drives almost always use a format called NTFS. You don't see it, but Linux and Windows handle it differently.</p>
+  <table class="apps">
+    <thead><tr><th scope="col">Format</th><th scope="col">Good for</th><th scope="col">Games on Framewraith</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">NTFS, your Windows drives</th><td>Copying your files over</td><td><strong class="no">No</strong> Some won't start, and it can damage the files on that drive in time.</td></tr>
+      <tr><th scope="row">exFAT, most USB sticks</th><td>Moving files between both systems</td><td><strong class="no">No</strong> Steam's Windows games need something it can't do. Don't keep your only copy of anything on it.</td></tr>
+      <tr><th scope="row">Btrfs, what Framewraith uses</th><td>The system, your files, and games on an SSD</td><td><strong class="ok">Yes</strong> Windows can't read it by itself.</td></tr>
+      <tr><th scope="row">Ext4</th><td>Games on an older hard disk</td><td><strong class="ok">Yes</strong> Windows can't read it by itself.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">From <a href="https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/#storage-filesystems">Bazzite's page about drives</a>. A guide on <a href="https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows">Valve's wiki</a> says the same about Steam and NTFS: not recommended, and not officially supported.</p>
+</section>
+<section id="games">
+  <h2>What to do with your games</h2>
+  <ol>
+    <li><strong>Install them again on the Framewraith drive.</strong> Don't point Steam at your Windows library. It can look fine at first and cause trouble later.</li>
+    <li><strong>Check your saves first.</strong> Many games keep them in the Steam Cloud, but not all of them. If yours doesn't, copy the save files before you delete anything on Windows.</li>
+    <li><strong>Keep Windows' copy</strong> if you still play there. Each system has its own.</li>
+  </ol>
+  <p><strong>Want to give a whole drive to Framewraith?</strong> Copy everything off it, then format it as Btrfs for an SSD or Ext4 for a hard disk. <strong>That erases the drive.</strong> <a href="https://docs.bazzite.gg/Advanced/Auto-Mounting_Secondary_Drives/">Bazzite shows how to set it up</a>.</p>
+  <p class="small">There is an unofficial program that lets Windows read Btrfs. Bazzite warns that it still has bugs, so I don't suggest it for files you care about.</p>
+</section>
+<section id="fast">
+  <h2>Turn off Fast Startup in Windows</h2>
+  <p>With it on, Shut down doesn't fully shut Windows down. Part of it stays asleep, and holds on to your drives and sometimes your network. Bazzite names it as a likely reason when Wi-Fi works in Windows and not in Linux.</p>
+  <ol>
+    <li>In Windows, open <strong>Control Panel</strong>, then <strong>Hardware and Sound</strong>.</li>
+    <li>Under <strong>Power Options</strong>, click <strong>Change what the power buttons do</strong>.</li>
+    <li>Click <strong>Change settings that are currently unavailable</strong>.</li>
+    <li>Untick <strong>Turn on fast startup</strong> and save.</li>
+  </ol>
+  <p>Don't want to change it? <strong>Restart</strong> does a full stop too, and so does holding Shift while you click Shut down.</p>
+  <p class="small">With pictures, <a href="https://docs.bazzite.gg/General/issues_and_resolutions/#no-network-connection-in-bazzite-when-dual-booting-with-windows">on Bazzite's page</a>.</p>
+</section>
+<section id="both">
+  <h2>Two systems, two drives</h2>
+  <ul>
+    <li><strong>Give each one its own drive.</strong> Bazzite recommends that too when you have the room. It's the only way I've tested. <a href="/dual-boot">Here are the steps</a>.</li>
+    <li><strong>Windows doesn't show the Framewraith drive.</strong> That's normal. If it offers to format or initialize that disk, click <strong>Cancel</strong>.</li>
+    <li><strong>Installing Windows again later?</strong> Unplug the Framewraith drive first. Windows' installer can put its startup files on the wrong one.</li>
+    <li><strong>Framewraith doesn't start anymore after that?</strong> Look for it in your PC's own startup list. If it's gone, start from the Framewraith stick and choose <strong>Repair the startup menu of an installed system</strong>.</li>
+  </ul>
+</section>
+<section id="trouble">
+  <h2>When the installer has trouble</h2>
+  <div class="qa">
+    <details><summary>My drive isn't in the list</summary><p>Many Intel laptops have a storage setting called RST or VMD turned on, and Linux can't see the drive behind it. Don't just switch it off when Windows is on that PC: Windows can stop starting. <a href="https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/#storage-is-not-showing-up-in-the-installer">Read this first</a>.</p></details>
+    <details><summary>It doesn't start from the stick</summary><p>Your PC has to use UEFI. The old way of starting, called Legacy or CSM, doesn't work. Very old PCs only have the old way.</p></details>
+    <details><summary>"Error code 1"</summary><p>The most common reason is another Linux that was on the same drive before. A drive that never had one works. <a href="https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/#error-code-1">All the reasons and fixes</a>.</p></details>
+    <details><summary>"No space left on device", but there is plenty</summary><p>Often it means memory, not the drive. Installing needs at least 8 GB.</p></details>
+  </div>
+</section>
+<section id="more">
+  <h2>More from Bazzite</h2>
+  <p>They've written a lot, and most of it works the same here. If something doesn't match what you see, <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">ask me</a>, not them: Framewraith isn't theirs to support.</p>
+  <ul>
+    <li><a href="https://docs.bazzite.gg/General/FAQ/">Questions and answers</a></li>
+    <li><a href="https://docs.bazzite.gg/Gaming/Common_gaming_issues/">When a game doesn't start</a></li>
+    <li><a href="https://docs.bazzite.gg/Gaming/Game_Launchers/">Epic, GOG and other game stores</a></li>
+    <li><a href="https://docs.bazzite.gg/General/issues_and_resolutions/">Common problems: controllers, Wi-Fi, sleep</a></li>
+  </ul>
+  <p class="small">I haven't tried every step on this page myself. What I have tested is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">test log</a>.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/trademarks">Using the name and logo</a></p></footer>
+<script src="/menu.js" defer></script>
+</body>
+</html>
