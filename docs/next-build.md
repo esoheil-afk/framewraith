@@ -504,6 +504,9 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- [ ] The terminal's window should say Terminal (Sam, December 29). It says "~ : bash — Konsole". A profile setting changes the first part (tab title format). The program's name behind it is built in: Konsole's code sets it and Qt adds it to every title, so only a changed copy of the program could remove it, and we don't want one
+- [ ] In the start menu our icon is cut off: "All Framewraith ...". Give it a shorter name
+
 - [ ] **1Password from the Hub: copying doesn't work** (Sam, December 29). The app from Flathub can't copy on Plasma since Fedora 45 (Flathub issue 20). `flatpak override --user --socket=x11 com.onepassword.OnePassword` may fix it, but don't build that in for everyone yet: if the window itself moves to X11, other X11 programs could read what someone types, also the master password. First find out if the window stays on Wayland. Until then the page should say: add 1Password to your browser, it fills everything in, and copying from the app doesn't work right now
 - [ ] Say on the Passwords page that a passkey from a phone doesn't work in Firefox on Linux, and what does
 
