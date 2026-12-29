@@ -11,6 +11,8 @@
   windows faster on|off|status   leave the TPM out of the startup menu. By itself that's
                    only on in a virtual machine: a real PC would lose Fortnite
   windows drives   every drive and what's on it, for the installer
+  windows first FOLDER   for the installer, when it's done: Windows in the new system's startup
+                   menu, so it's there from the first start. FOLDER has its custom.cfg
 
 Windows drives are only ever read. The menu line goes in custom.cfg, which the
 startup menu (GRUB) reads by itself, so its real settings are never touched.
@@ -343,6 +345,22 @@ def write_menu(found, locked=False):
     print("The startup menu was updated,", "with Windows in it" if found else "without Windows")
 
 
+def first_menu(folder):
+    """The same lines as at every start, one start earlier. Any trouble leaves the file as it was."""
+    file = Path(folder) / "custom.cfg"
+    found, locked = look(lsblk())
+    before = file.read_text(encoding="utf-8")
+    after = menu(before, [] if locked else found, bool(found and locked))
+    if after == before:
+        return 0
+    checked = check_menu(after)
+    if checked.returncode != 0:
+        print(f"Windows isn't in the startup menu yet: {checked.stderr.strip()}", file=sys.stderr)
+        return 1
+    file.write_text(after, encoding="utf-8")
+    return 0
+
+
 def set_clock(found):
     """Windows keeps local time in the PC's clock. Does the same, once, so nobody who
     changes it back gets it changed again."""
@@ -421,6 +439,8 @@ def main(what):
     if what == "drives":
         print(json.dumps(drives(lsblk())))
         return 0
+    if what.startswith("first "):
+        return first_menu(what.split(" ", 1)[1])
     if what in ("faster on", "faster off"):
         return set_faster(what.split()[1])
     if what == "faster status":

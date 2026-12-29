@@ -1564,13 +1564,14 @@ def rename_window(old, after):
 RESTART = "busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot || systemctl reboot"
 
 
-def this_pc():
-    """What the System and Storage tiles say, from the PC itself."""
+def this_pc(gigabytes=None):
+    """What the System and Storage tiles say, from the PC itself. The memory is what programs
+    can use, until "about" has counted what's really in the PC."""
     memory = re.search(r"MemTotal:\s+(\d+)", Path("/proc/meminfo").read_text(encoding="utf-8"))
     cores = {tuple(re.findall(r"^(?:physical id|core id)\s*:\s*(\d+)", one, re.M)) for one in Path("/proc/cpuinfo").read_text(encoding="utf-8").split("\n\n") if one.strip()}
     many = len(cores) if cores and all(cores) else os.cpu_count()
     space = shutil.disk_usage(Path.home())
-    return {"system": f"{many} core{'s' if many != 1 else ''}  \u2022  {round(int(memory[1]) / 1024 ** 2)} GB memory",
+    return {"system": f"{many} core{'s' if many != 1 else ''}  \u2022  {gigabytes or round(int(memory[1]) / 1024 ** 2)} GB memory",
             "storage": f"{space.free / 1e9:.0f} GB free of {space.total / 1e9:.0f} GB", "full": 1 - space.free / space.total}
 
 
@@ -1603,7 +1604,7 @@ def pc_tiles(box):
     box.append(row)
 
     def look(*_):
-        here = this_pc()
+        here = this_pc(fresh.get("memory"))
         fresh["system"].set_label(here["system"])
         fresh["storage"].set_label(here["storage"])
         bar.set_fraction(here["full"])
@@ -1614,7 +1615,15 @@ def pc_tiles(box):
             "Restart to finish" if "ready" in (job.get("state"), last.get("state")) and (job or not old) else
             f"{(last.get('new') or {}).get('version') or 'A new version'} is available" if last.get("state") == "new" else
             "Up to date" if last.get("state") == "none" and not old else "Check for updates")
+
+    def counted(good, text):
+        try:
+            fresh["memory"] = json.loads(text)["memory"] if good else None
+        except (ValueError, KeyError):
+            return
+        look()
     box.connect("map", look)
+    ask([ABOUT], counted)
     look()
 
 

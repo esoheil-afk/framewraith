@@ -40,10 +40,11 @@ An Nvidia PC and other people's PCs come after that.
 ## 0.8: safety, speed and the installer
 
 - [ ] Every weekly build is started and checked before PCs get it
-- [ ] Signed system images
 - [ ] The newest security fixes, with a list of what they fix
 - [ ] A faster start and less memory, measured before and after
-- [ ] A faster install, a Cancel button, and the right time left
+- [ ] A faster install, and the right time left
+- [ ] The right numbers everywhere, and plainer words about each drive in the installer
+- Moved to 0.8.1: signed system images. Moved to the next version with a new installer: the Cancel button
 - [ ] Whatever the first real PC shows
 
 ### Install times so far

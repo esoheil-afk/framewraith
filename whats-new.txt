@@ -2,5 +2,5 @@
 # short lines, one thing each, in plain words. Change it with every new version.
 Every weekly update is started and checked before your PC gets it
 A lighter first start after an install or an update
-A quicker install, with a better guess of the time left
+About this PC and the side panel show your real memory, graphics card and processor speed
 The newest security fixes from Fedora and Bazzite

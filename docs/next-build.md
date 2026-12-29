@@ -444,54 +444,54 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 **On the website for 1.0:** it says that few people have tested it so far, and to try it in a virtual machine or on an older PC first, with a backup, before it goes on the main PC.
 
-## Moved to 0.8: safety, speed and the installer
+## In 0.8
 
-**Started on December 28 with Sam's yes.** The parts get ready on `next`, without an ISO. The ISO comes after his install on the real desktop, with what that shows.
+**Sam said yes to the build on the evening of December 28,** after his first real install. He updates his desktop to it. The lines he can see for himself come first. "Tested here" means with our own checks, not on a PC.
 
-Updates that can't break a PC:
+After an update:
 
-- [ ] One number for the same thing: "Your PC" says 63 GB of memory where About this PC will say 64, and 983 GB free where the side panel says 915G (Sam's desktop, December 28)
-- [x] About this PC said 66 GB of memory on Sam's desktop, and it has 64 (December 28). Fixed and tested here, not on his PC
-- [x] The graphics card's own name, like "AMD Radeon RX 580", and not all seven that share a number. Tested here, not on his PC
-- [x] The side panel shows the processor speed in MHz, of the fastest core. Its use gets a decimal under 10%: on Sam's 24 threads it said 0% in every picture (December 28). Counted by us now. Tried with the panel program itself, not on his PC
-- [ ] The list of drives says "Currently installed: Windows" on every drive that only has files from Windows (Sam's desktop, December 28). Hidden in the code now, and each drive gets our own line: "Windows is on this drive", "No Windows found, but it has something on it" or "Empty". Needs a look in the real installer, because it comes with the ISO. "Use entire disk" should also be the choice from the start when Windows is on another drive: now it's "Share disk"
-- [x] The side panel says whose heat it is: Heat (CPU) and Heat (GPU). Sam asked on his desktop on December 28 if the number was the processor or the motherboard. In the code, not seen on a screen yet
-- [ ] The live system says "Existing Linux bootloader detected" on a PC that only has Windows (Sam's desktop, December 28). HackBGRT, a program that changes the Windows boot logo, keeps a file called `grubx64.efi` in `EFI/HackBGRT`, and the check in `on_gui_login.sh` takes any `grub*.efi` for a Linux. Skip that folder, and write the warning in plain words: which drive it's about, and that the other drives are fine
+- [x] "Your PC" and About this PC say the same memory (64 GB), and "Your PC" and the side panel say the same free space. On his desktop it was 63 and 66, and 983 GB and 915G
+- [x] About this PC shows the graphics card's own name, like "AMD Radeon RX 580", and not all seven that share a number
+- [x] The side panel says whose heat it is: Heat (CPU) and Heat (GPU)
+- [x] The side panel shows the processor's speed in MHz, of the fastest core, and its use with a decimal under 10%
+- [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
+
+Only with a new install, because it comes with the ISO:
+
+- [x] Every drive says what's really on it: "Windows is on this drive", "No Windows found, but it has something on it" or "Empty". The installer's own "Currently installed: Windows" is gone, in the list and on the page
+- [x] "Use entire disk" is the choice from the start when Windows is on another drive, and never on a drive that has Windows or a locked part. A choice made by hand stays. Review and install still says what gets erased before anything happens
+- [x] No warning about another Linux because of HackBGRT, and plainer words when there really is one
+- [x] Windows is in the startup menu from the very first start
+- [x] A better guess of the time left. It said 7 minutes with a little over 4 to go
+- [x] (built, not measured in a real install yet) Copy the apps while the system is being put together. Could save about a minute
+
+The build itself:
+
 - [x] **Start and check each weekly system before PCs get it** (works on `next` since December 28: installed on a disk, started, signed in, ten checks passed, 22 minutes in all. It comes to `main` with 0.8) (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
-- [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
+- [x] List everything that starts by itself, and turn off what most people never use until they need it. Listed on December 28: a later start takes about 14 seconds in GitHub's machine, and no single service that could go takes more than a second
+- [x] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28). Looked at on December 28: a fix is out for 13 of the 14 serious ones. The build takes what Bazzite and Fedora have that day, and the page checks 0.8 by itself once it's public
 
-- [ ] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28)
-
-Installer. All in one version, so it takes one new install to test:
+## Moved to the next version with a new installer
 
 - [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
-- [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
-- [ ] The installer's time left is too high on a fast PC: 7 minutes shown, a little over 4 needed (Sam's desktop, December 28)
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
-- [x] (built, not measured in a real install yet) Copy the apps while the system is being put together. Could save about a minute
 - [ ] Find out if reading the ISO or writing small files holds the copy back
+
+## Moved to 0.8.1: the rest of the 0.8 list
+
+- [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
 - [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
 - [ ] Go through every installed app: keep, hide or change
-
-A faster start and less memory. Measured before and after, on the same PC:
-
 - [ ] A smaller startup file (153 MB today). Largest in it: the AMD, Intel and older Radeon drivers with their firmware, and 32-bit copies of system files nobody needs there. Time the black screen on Sam's AMD desktop before touching the AMD part. It's what loads during the black screen
-- [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
 - [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
-- [x] List everything that starts by itself, and turn off what most people never use until they need it. Listed on December 28: a later start takes about 14 seconds in GitHub's machine, and no single service that could go takes more than a second
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
 - [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
 - [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
-
-Starting and Secure Boot:
-
 - [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
-- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
-- [ ] Whatever the install on his real desktop finds
 
 ## Moved to 0.8.1: every day
 

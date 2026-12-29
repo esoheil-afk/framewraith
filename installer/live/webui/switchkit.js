@@ -166,7 +166,16 @@
         if (drive.locked.length) return ["windows", "Locked with BitLocker, most likely Windows"];
         return drive.parts.length ? ["other", "No Windows found, but it has something on it"] : ["empty", "Empty"];
     }
-    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds }; return; }   // for the tests
+    // "Share disk" is the installer's first choice, and on a full drive it leads to a window
+    // where people delete things by hand. With Windows on another drive, the whole drive is
+    // what they came for. Never for a drive that may have Windows itself.
+    function wantsWhole(all, picked) {
+        const has = drive => drive.windows.length + drive.locked.length > 0;
+        const mine = all.filter(drive => picked.includes(drive.id));
+        return mine.length > 0 && mine.length === picked.length && !mine.some(has) &&
+            all.some(drive => !picked.includes(drive.id) && has(drive));
+    }
+    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds, wantsWhole }; return; }   // for the tests
     const estimate = estimator(now);
 
     // Which drive has Windows, and what happens to each one. Our own look at the
@@ -224,6 +233,19 @@
         button.addEventListener("click", () => link.click());
         offer.appendChild(button);
         group.parentNode.insertBefore(offer, group);
+    }
+
+    // Once for each choice of drives, so another choice made by hand stays.
+    let wholeFor = "";
+    function preferWhole() {
+        const start = "anaconda-screen-method-target-disk-";
+        const picked = [...document.querySelectorAll('[id^="' + start + '"]')].map(row => row.id.slice(start.length));
+        const group = document.querySelector(".anaconda-screen-method-scenario-group");
+        const whole = el("anaconda-screen-method-scenario-erase-all");
+        if (!picked.length || !group || !whole || whole.disabled || !group.dataset.scenario) return;
+        if (wholeFor === picked.join()) return;
+        wholeFor = picked.join();
+        if (group.dataset.scenario === "use-free-space" && wantsWhole(drives, picked)) whole.click();
     }
 
     function reviewDrives() {
@@ -358,6 +380,7 @@
         if (drives) {
             markDrives();
             offerDrives();
+            preferWhole();
             reviewDrives();
         }
         const good = document.querySelector(".anaconda-screen-progress-status-success");

@@ -233,6 +233,20 @@ class WhichDrive(unittest.TestCase):
         self.assertEqual(locked[0][0], "windows")
         self.assertIn("most likely Windows", locked[0][1])
 
+    def test_the_whole_drive_only_when_windows_is_on_another(self):
+        def whole(drives, *picked):
+            code = "console.log(require(process.argv[1]).wantsWhole(JSON.parse(process.argv[2]), JSON.parse(process.argv[3])))"
+            return subprocess.run(["node", "-e", code, str(ROOT / "installer/live/webui/switchkit.js"), json.dumps(drives), json.dumps(picked)],
+                                  check=True, capture_output=True, text=True).stdout.strip() == "true"
+        old = {**self.EMPTY, "parts": ["nvme1n1p1"]}
+        self.assertTrue(whole([self.WINDOWS, old], "nvme1n1"))
+        self.assertTrue(whole([self.LOCKED, self.EMPTY], "nvme1n1"))
+        self.assertFalse(whole([self.WINDOWS, old], "nvme0n1"))
+        self.assertFalse(whole([self.WINDOWS, old], "nvme0n1", "nvme1n1"))
+        self.assertFalse(whole([self.WINDOWS, self.LOCKED, old], "sda"))
+        self.assertFalse(whole([old], "nvme1n1"))
+        self.assertFalse(whole([self.WINDOWS, old], "nvme1n1", "not-known"))
+
     def test_next_to_windows_and_nothing_known(self):
         beside = self.say([self.WINDOWS], {"nvme0n1": {"gone": [], "smaller": ["nvme0n1p3"]}})
         self.assertEqual([kind for kind, _ in beside], ["stays", "erased"])
@@ -396,6 +410,24 @@ class Windows(unittest.TestCase):
                 self.assertEqual(self.tool.without_tpm_wait(text, virtual), text)
                 if shutil.which("grub-script-check"):
                     self.assertEqual(self.tool.check_menu(text, "grub-script-check").returncode, 0)
+
+    def test_the_installer_puts_windows_in_the_menu(self):
+        disk = self.disk("nvme0n1", "vfat", "ntfs")
+        good = subprocess.CompletedProcess([], 0, "", "")
+        bad = subprocess.CompletedProcess([], 1, "", "a mistake")
+        with tempfile.TemporaryDirectory() as temp:
+            file = Path(temp, "custom.cfg")
+            for found, locked, checked, wanted in (([(disk, disk["children"][0])], False, good, "'Start Windows'"),
+                                                   ([(disk, disk["children"][0])], True, good, "start it from the Hub"),
+                                                   ([(disk, disk["children"][0])], False, bad, None), ([], False, good, None)):
+                file.write_text("function load_video {\n}\n")
+                with unittest.mock.patch.object(self.tool, "lsblk", return_value=[]), unittest.mock.patch.object(self.tool, "look", return_value=(found, locked)), \
+                        unittest.mock.patch.object(self.tool, "our_name", return_value="Framewraith"), unittest.mock.patch.object(self.tool, "check_menu", return_value=checked):
+                    self.tool.main(f"first {temp}")
+                text = file.read_text()
+                self.assertTrue(text.startswith("function load_video {\n}\n"))
+                self.assertEqual("Windows: begin" in text, wanted is not None)
+                self.assertIn(wanted or "load_video", text)
 
     def test_our_lines_get_names_that_stay_right(self):
         def entry(n, title):
