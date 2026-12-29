@@ -169,7 +169,7 @@ END</pre>
   </ol>
   <p>This lets your PC trust the system's kernel. The password is the same for everyone and it's public. It comes from Universal Blue, the project behind Bazzite. It isn't your own password.</p>
   <p><strong>Picked Continue boot with Secure Boot on?</strong> The PC may stop with "bad shim signature". Turn Secure Boot off in your PC's settings, start Framewraith, open the terminal and run <code>ujust enroll-secure-boot-key</code>. Then turn Secure Boot back on, restart, and follow the three steps above.</p>
-  <p class="small">These steps worked for me in VMware, with Secure Boot on. They come from <a href="https://docs.bazzite.gg/General/Installation_Guide/secure_boot/">Bazzite's guide</a>. I haven't tried them on a real PC yet.</p>
+  <p class="small">These steps worked for me with Secure Boot on, in VMware and on my real desktop. They come from <a href="https://docs.bazzite.gg/General/Installation_Guide/secure_boot/">Bazzite's guide</a>.</p>
 </section>
 <section id="messages">
   <h2>Messages you may see</h2>
@@ -187,18 +187,18 @@ END</pre>
 </section>
 <section id="known">
   <h2>Known problems in this beta</h2>
-  <p>This is version 0.7.4. It passed the automatic test, which installs it and starts it. I use it in VMware on my own laptop, but I haven't gone through every part of it yet. That's what this beta is for.</p>
+  <p>This is version 0.7.4. It passed the automatic test, which installs it and starts it. I use it in VMware on my laptop, and it's installed on my real desktop next to Windows, but I haven't gone through every part of it yet. That's what this beta is for.</p>
   <ul>
     <li><strong>Dragging files from Windows into the VMware window</strong> doesn't work. Copy the file in Windows and paste it instead. That worked in my test. If it fails, send the file to yourself through a website or a USB stick.</li>
     <li><strong>Copying a file from Framewraith to Windows</strong> doesn't work in VMware yet. The other way does. To get a file out, send it to yourself through a website or a USB stick.</li>
     <li><strong>Text pasted from Windows</strong> can get one extra character at the end in VMware, shown as a small box. Delete it, above all in a password.</li>
     <li><strong>The clipboard can stop working</strong> after you suspend the virtual machine.</li>
-    <li><strong>Windows and Framewraith on one PC</strong> has only been tested in a virtual machine. <a href="/dual-boot">Read this first</a>.</li>
+    <li><strong>Windows and Framewraith on one PC</strong> works on my real desktop, but that's one PC. <a href="/dual-boot">Read this first</a>.</li>
     <li><strong>System Monitor</strong> says some sensors are missing when it runs in VMware.</li>
     <li><strong>A few tools still open a black text window,</strong> like the privacy check. That's normal. A few places still say Bazzite, the project Framewraith is built on.</li>
     <li><strong>GTX 10-series and older Nvidia cards</strong> don't have a driver in it yet.</li>
   </ul>
-  <p>I haven't tested it on a real AMD or Nvidia PC yet, or with real games.</p>
+  <p>It runs on one real PC so far, my desktop with an AMD Radeon card. I haven't tested it on a PC with an Nvidia card yet, or with real games.</p>
 </section>
 <section>
   <h2>What's coming</h2>

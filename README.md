@@ -27,7 +27,7 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 | What you want | Where to go |
 |---|---|
 | **Try it without changing your PC** | [Run it in a window on Windows](https://framewraith.com/download#easy). VMware Workstation Pro does this, and it's free |
-| **Keep Windows and add Framewraith** | [Windows on one drive, Framewraith on another](https://framewraith.com/dual-boot). Tested in a virtual machine, not on a real PC yet |
+| **Keep Windows and add Framewraith** | [Windows on one drive, Framewraith on another](https://framewraith.com/dual-boot). Works on my real desktop. That's one PC so far, so back up first |
 | **Find out if your apps work** | [Look them up](https://framewraith.com/apps), and [check your games](https://areweanticheatyet.com) |
 | **Know what's wrong with it first** | [Known problems in the beta](https://framewraith.com/download#known) |
 

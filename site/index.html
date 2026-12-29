@@ -58,7 +58,7 @@
 <section class="numbers" aria-label="Framewraith in numbers">
   <div><strong>13</strong><span>versions built since December 22, and 3 good enough to go public</span></div>
   <div><strong>400+</strong><span>test results and notes, good and bad, all public</span></div>
-  <div><strong>6 min</strong><span>to install in my virtual machine. The first beta took about 90</span></div>
+  <div><strong>2:54</strong><span>minutes to install on my real desktop. The first beta took about 90, in VMware</span></div>
   <div><strong>0</strong><span>ads, online accounts and AI assistants</span></div>
 </section>
 
@@ -128,24 +128,25 @@
 </section>
 
 <section id="speed" class="speed">
-  <div class="section-head"><h2>From an hour and a half to 7 minutes or less</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
+  <div class="section-head"><h2>From an hour and a half to 3 minutes</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
   <div class="race">
-    <div class="lane"><span>0.2, on my laptop</span><b></b><strong>About 90 minutes</strong></div>
-    <div class="lane new"><span>0.7.3, same laptop</span><b></b><strong>7 minutes</strong></div>
-    <div class="lane new six"><span>0.7.4, my desktop</span><b></b><strong>6 minutes</strong></div>
+    <div class="lane"><span>0.2, laptop, VMware</span><b></b><strong>About 90 minutes</strong></div>
+    <div class="lane new"><span>0.7.3, laptop, VMware</span><b></b><strong>7 minutes</strong></div>
+    <div class="lane new six"><span>0.7.4, desktop, VMware</span><b></b><strong>6 minutes</strong></div>
+    <div class="lane new fastest"><span>0.7.4, desktop, real PC</span><b></b><strong>3 minutes</strong></div>
   </div>
   <div class="pair">
-    <figure><div class="bracket"><img src="/img/installed-073.webp" width="906" height="748" alt="Framewraith is installed. Done in 7 minutes, with a Restart now button and the steps for the blue Secure Boot screen" loading="lazy"></div><figcaption><strong>Laptop, 7 minutes.</strong> Intel Core i5-12500H, version 0.7.3, December 27, 2026.</figcaption></figure>
-    <figure><div class="bracket"><img src="/img/installed-074-desktop.webp" width="906" height="818" alt="Framewraith is installed. Done in 6 minutes: preparing the disk 0:08, copying 3:31, startup and account 0:57, apps 1:05" loading="lazy"></div><figcaption><strong>Desktop, 6 minutes.</strong> AMD Ryzen 9 3900X, about 7 years old, version 0.7.4, December 28, 2026.</figcaption></figure>
+    <figure><div class="bracket"><img src="/img/installed-074-desktop.webp" width="906" height="818" alt="Framewraith is installed. Done in 6 minutes: preparing the disk 0:08, copying 3:31, startup and account 0:57, apps 1:05" loading="lazy"></div><figcaption><strong>In VMware: 5:41.</strong> With 4 cores and 12 GB of memory, version 0.7.4, December 28, 2026.</figcaption></figure>
+    <figure><div class="bracket"><img src="/img/installed-074-real.webp" width="906" height="818" alt="Photo of a monitor: Framewraith is installed. Done in 3 minutes: preparing the disk 0:20, copying 1:07, startup and account 0:35, apps 0:52" loading="lazy"></div><figcaption><strong>On the real PC: 2:54.</strong> A photo of my monitor, the same evening. Started from a USB stick, installed on a second drive.</figcaption></figure>
   </div>
-  <p class="small">Real screenshots. Both ran inside VMware Workstation with 4 cores and 12 GB of memory. That's a PC running inside another PC, with Windows and its Hyper-V layer still running underneath, <a href="https://knowledge.broadcom.com/external/article/417896/">which slows VMware down</a>. I expect a real PC to be faster, and the numbers go here once I've tested on one. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
+  <p class="small">The same desktop both times: AMD Ryzen 9 3900X, about 7 years old. VMware runs a PC inside another PC, and with Windows and its Hyper-V layer underneath <a href="https://knowledge.broadcom.com/external/article/417896/">it gets slower</a>. This is one install on one PC, so yours can take longer, above all with a slow drive or USB stick. Every test, good or bad, goes in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p>
 </section>
 
 <section id="switch" class="paths">
   <div class="section-head"><h2>Switch at your own pace</h2><p>You don't have to give up Windows to find out if you like this.</p></div>
   <div class="three cards">
     <div class="on"><h3>Look around</h3><p>Run it in a window on Windows, with VMware. It's free, with no license key. Nothing on your PC changes, and you delete it when you're done.</p><p><a href="/download#try">See the steps</a></p></div>
-    <div><h3>Keep both</h3><p>Put Framewraith on a second drive and pick one when the PC starts. It works in my virtual machine, but I haven't tested it on a real PC yet, so wait for the final version.</p><p><a href="/dual-boot">See the steps</a></p></div>
+    <div><h3>Keep both</h3><p>Put Framewraith on a second drive and pick one when the PC starts. It works on my real desktop, next to Windows. It's still a beta, so back up your files first.</p><p><a href="/dual-boot">See the steps</a></p></div>
     <div><h3>Move over</h3><p>When your games and apps check out, make it your main system. <a href="/apps">Check your apps first</a>, and back up your files.</p></div>
   </div>
 </section>
@@ -169,7 +170,7 @@
       <tr><th scope="row">Older PCs</th><td data-on="Windows 11">Needs a <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">TPM 2.0 chip</a> and a processor Microsoft supports.</td><td data-on="Framewraith" class="ours">No TPM needed. A 64-bit Intel or AMD processor and UEFI. Fortnite is the exception: it asks for TPM 2.0.</td></tr>
     </tbody>
   </table>
-  <p class="small">For games, plan on 16 GB of memory with either one. Numbers from a real PC go here once I've tested on one.</p>
+  <p class="small">For games, plan on 16 GB of memory with either one. Numbers from real games go here once I've measured them.</p>
 </section>
 
 <section id="why" class="why">
@@ -205,7 +206,7 @@
     </tbody>
   </table>
   <p class="actions"><a class="button" href="/security">See which vulnerabilities are fixed</a></p>
-  <p class="small">Secure Boot works in my virtual machine. I haven't tried it on a real PC yet, and I haven't tested Framewraith's own disk encryption. Framewraith is made for everyday privacy and gaming, not for staying anonymous. If your safety depends on that, use <a href="https://tails.net">Tails</a>.</p>
+  <p class="small">Secure Boot works in my virtual machine and on my real desktop. I haven't tested Framewraith's own disk encryption. Framewraith is made for everyday privacy and gaming, not for staying anonymous. If your safety depends on that, use <a href="https://tails.net">Tails</a>.</p>
 </section>
 
 <section id="proof" class="proof-band">
