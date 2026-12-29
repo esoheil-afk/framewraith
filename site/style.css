@@ -249,3 +249,4 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 @media(max-width:900px){.use-power .over{-webkit-mask:linear-gradient(#000 60%,transparent 80%);mask:linear-gradient(#000 60%,transparent 80%)}.chip{scale:1.8}.net .dot{stroke-width:12}.net .halo{stroke-width:30}.net .tail{stroke-width:6}}
 @media(prefers-reduced-motion:reduce){.net{display:none}}
 /* end of the map */
+.use-gaming .art{background-image:url(img/for-gaming.webp)}
