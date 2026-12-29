@@ -725,8 +725,12 @@ Website:
 - [ ] **Framewraith Light** (Sam, December 29, after 1.0; on the roadmap as "A light edition for older PCs"). For entry-level and older PCs: the web, email, documents. Full or Light, chosen in the installer or as a second download, with the difference in plain words
   - Fewer parts: drivers for one graphics card maker only (AMD and Intel, or Nvidia), fewer effects, no side panel, no game parts. Each choice is an image of its own that has to be built, tested and updated every week, so start with one
   - Measure first on a real cheap PC with 4 GB of memory. Today we say 8 GB, and Bazzite's limits are UEFI, a 64-bit Intel or AMD processor with 4 cores and 8 GB. Fedora's own smaller base (Kinoite) may be the better start
-  - Chromebooks: only ones with an Intel or AMD chip, and most need Google's lock opened or other firmware first. Never promise "runs on Chromebooks"
-  - Raspberry Pi: another kind of processor (ARM). Bazzite isn't made for it, so this would be a separate project on Fedora's ARM version, without Steam as we have it
+  - No Raspberry Pi (Sam dropped it on December 29)
+- [ ] **Framewraith for Chromebooks** (Sam, December 29, after 1.0): the same name and feel, and it may be built on something other than Bazzite. He has two Chromebooks to test on
+  - First: their exact models, the chip (Intel, AMD or ARM), memory and storage. Then look up if other firmware exists for them, and if sound, touchpad and keyboard work in Linux
+  - Compare a few bases on the same Chromebook, Fedora Kinoite first, because most of our parts are made for Fedora and KDE. Then see which of our parts can move over: the Hub, the layouts, the look, Help
+  - Try a ready Linux on one of them before building anything of our own
+  - Changing it erases the Chromebook, and going back has to be possible: write that down first. Never promise "runs on Chromebooks", only name models that were tested
 - [ ] **Framewraith from a USB stick, and it remembers** (Sam, December 29, like Kali Linux). Our ISO already starts from the stick without installing, but forgets everything. Missing: a part of the stick that keeps files and settings. He's fine with more storage for that once people use Framewraith
 - [ ] **For people who'd buy a Chromebook** (Sam, December 29): a part on the website for those who mostly read email, write documents and browse. What Framewraith does beyond a Chromebook, with sources, and without saying that it runs on one
 - [ ] The monthly ISO by itself (`AUTO_RELEASE`): Sam wants it after 1.0. An email tells him that a build is out, he puts it on his desktop, and says if something is wrong
