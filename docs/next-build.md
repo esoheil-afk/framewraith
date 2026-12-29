@@ -626,6 +626,10 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] **A Help page that explains the icons:** by the clock, on the drives, and the small signs on files and folders (Sam, December 29). With a picture of each, and what to do when it shows up
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
+- [ ] **Something like GlassWire** (Sam, December 29). GlassWire itself isn't made for Linux. Three to look at, always as a choice, never running by default:
+  - Sniffnet: a live picture of the traffic, and which programs cause it. It only shows, it doesn't block. Try this one first. Find out how it installs on our system, and if it may read the network without a terminal
+  - OpenSnitch: a firewall per app for outgoing connections. Already on the roadmap for "Ask before an app goes online". It has to run all the time, so measure a game with it on
+  - Portmaster: the closest in looks, but people reported on Bazzite's forum that system updates broke it, and that its makers call this kind of system out of scope. Not unless that has changed
 - [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
 ## Moved to after 0.8.1: more that GitHub does by itself

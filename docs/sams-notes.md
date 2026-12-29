@@ -41,6 +41,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - All drives should be there after signing in, without a password for each. Windows drives get their own icon
 - A help page that explains what the icons mean
 - A new chat for every version
+- An app like GlassWire, to see what each program does on the network
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
