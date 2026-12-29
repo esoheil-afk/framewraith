@@ -390,7 +390,9 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 ## Moved to a later version: more testers
 
 - [ ] **A gamer who tries it on a strong PC and shows it to people** (Sam, December 28). His own card, a Radeon RX 400/500, isn't made for high frame rates
-- [ ] **The same game on Windows and on Framewraith, on Sam's desktop.** Same PC, same settings, same spot in the game, three runs each. Planned from December 29 on. The numbers go on the website, whichever one wins
+- [ ] **Show that games run, instead of comparing with Windows** (Sam decided this on December 29, it replaces the comparison planned before). The Gaming page gets a clip and the numbers of each game, with his hardware next to them: an older PC, so people know what to expect. Never write that it's as fast as Windows, because that isn't measured. A comparison can come later, maybe with a better graphics card
+- [ ] A second game: DOOM from his library, a Windows game through Proton. Maybe a racing game with a benchmark after that
+- [ ] People can send in a video of their own PC (Sam's idea, December 29). Think about how, without an account and without collecting data
 
 Sam tests alone, December 26. More PCs find more bugs.
 

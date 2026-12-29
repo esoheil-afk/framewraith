@@ -18,6 +18,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Print Screen should let you drag a box around the part you want, like Windows 11
 - The screenshot window should stay on the second monitor when he puts it there
 - Num Lock should always be on. He uses the number pad a lot
+- No comparison with Windows on the website. The point is to show that it runs games, not to make a contest out of it. A comparison can come later
+- Two games in videos, maybe one of them a racing game. People could send in a video from their own PC
 - An older card like his RX 580 may be the best test there is. It shows people with older hardware what to expect, more than a $1,000 card does
 - The PC should switch to the performance power setting when Steam starts, and stay on balanced in normal use
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
