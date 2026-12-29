@@ -1124,6 +1124,15 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class SidePanel(unittest.TestCase):
+    """Conky 1.24 reads the old setting too late, and then the panel hides the wallpaper."""
+    def test_see_through_is_part_of_the_color(self):
+        conf = (SYS / "usr/share/switchkit/panel/panel.conf").read_text()
+        self.assertNotIn("own_window_argb", conf)
+        solid = int(re.search(r"own_window_colour = '#([0-9a-f]{2})[0-9a-f]{6}'", conf)[1], 16)
+        self.assertLess(solid, 0xff)
+
+
 class InstallerClock(unittest.TestCase):
     """The installer must not replace the exact time with the PC's own clock."""
     installer = load("patch_anaconda", ROOT / "installer/live/patch-anaconda.py")

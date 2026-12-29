@@ -770,6 +770,7 @@ The first upgrade on a real PC, from 0.7.4 to 0.8. Switched with one command, be
 | Still signed in to Firefox and Claude | Not checked yet |
 | Steam | **Works.** Signed in, and the store opens. Right after a password change, the first sign-in said "There was an error communicating with the Steam servers". A later try worked. Cause unknown |
 | Dark area next to the panel | Still too wide. Planned for 0.8.1 |
+| Side panel | Solid, and it should be 35% see-through. Fixed for 0.8.1 |
 
 ### The first game: Shadow of the Tomb Raider, December 29
 
