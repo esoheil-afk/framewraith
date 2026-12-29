@@ -731,7 +731,10 @@ Website:
   - Compare a few bases on the same Chromebook, Fedora Kinoite first, because most of our parts are made for Fedora and KDE. Then see which of our parts can move over: the Hub, the layouts, the look, Help
   - Try a ready Linux on one of them before building anything of our own
   - Changing it erases the Chromebook, and going back has to be possible: write that down first. Never promise "runs on Chromebooks", only name models that were tested
-- [ ] **A Family page in the Hub** (proposal from December 29, after Sam asked what replaces Google Family Link; he hasn't decided). A child's account without admin rights, screen time per day, bedtime, and a web filter, all from one page
+- [ ] **A Family page in the Hub** (Sam said yes on December 29, for after 1.0). A child's account without admin rights, screen time per day, bedtime, and a web filter, all from one page
+  - The two things that matter most to him: screen time, and blocking adult sites and other sites that are bad for children. Those two first, the rest later
+  - The filter should also turn on safe search and YouTube's restricted mode, and hold for every browser and for the Hub's own Tor Browser and VPN, which would get around it. A child's account shouldn't be able to install those
+  - Say on the page that no filter catches everything
   - Screen time: Timekpr-nExT, works on KDE. It's a system package with a service, so see how it fits our image, and if it's still looked after. Also look at LiFE Parental Control, made for KDE and in beta in March 2026
   - Websites: Family Link's website rules do work in Chrome on Linux, but only while the child stays signed in to Chrome, and not in other browsers. A filter for the whole PC (a family DNS) closes that gap, and browsers' own encrypted DNS has to be off for it
   - Screen time and app limits from Family Link don't work on Linux
