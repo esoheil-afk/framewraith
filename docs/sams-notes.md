@@ -15,6 +15,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Upgrades on his desktop should be tested through Framewraith Hub
 - The dark area for the side panel is far too wide on his wide monitor
 - The startup menu shows two versions of Framewraith, never more
+- Print Screen should let you drag a box around the part you want, like Windows 11
+- The screenshot window should stay on the second monitor when he puts it there
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28
