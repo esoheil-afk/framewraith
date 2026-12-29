@@ -691,3 +691,7 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] **It starts from its own drive.** Sam signed in, and the welcome page and the side panel came up
 - [x] The first start doesn't show Windows in the startup menu yet. That's how 0.7.4 works: it looks for Windows during that start
 - [x] The panel said 0% for the processor in every picture, but it moves: 1% while opening Firefox, then 3 and 4, and back to 0. It was right. With 24 threads, one busy app is only about 4%
+- [x] **Wi-Fi connects** and websites open, without adding a driver
+- [x] **Sound works,** over the optical port on the back
+- [x] A YouTube video plays in Firefox, with sound
+- [ ] Bluetooth is there and on. No device has been connected yet
