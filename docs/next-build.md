@@ -626,10 +626,6 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] **A Help page that explains the icons:** by the clock, on the drives, and the small signs on files and folders (Sam, December 29). With a picture of each, and what to do when it shows up
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
-- [ ] **Something like GlassWire** (Sam, December 29). GlassWire itself isn't made for Linux. Three to look at, always as a choice, never running by default:
-  - Sniffnet: a live picture of the traffic, and which programs cause it. It only shows, it doesn't block. Try this one first. Find out how it installs on our system, and if it may read the network without a terminal
-  - OpenSnitch: a firewall per app for outgoing connections. Already on the roadmap for "Ask before an app goes online". It has to run all the time, so measure a game with it on
-  - Portmaster: the closest in looks, but people reported on Bazzite's forum that system updates broke it, and that its makers call this kind of system out of scope. Not unless that has changed
 - [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
 ## Moved to after 0.8.1: more that GitHub does by itself
@@ -651,6 +647,10 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 
 ## Moved to 0.9: looks and comfort
 
+- [ ] **Sniffnet on the Apps page, as something like GlassWire** (Sam, December 29, he wants the best pick in 0.9). A live picture of the traffic and which programs cause it. It only shows, it doesn't block. A choice, never installed by itself. First find out how it installs without adding a package to the system, and if it may read the network without a terminal. If that doesn't work, tell him before picking another
+  - OpenSnitch, a firewall per app, stays on the roadmap for "Ask before an app goes online". It runs all the time, so measure a game with it on
+  - Not Portmaster: people reported on Bazzite's forum that updates broke it, and that its makers call this kind of system out of scope
+- [ ] **GIMP and Blender on the Apps page** (Sam, December 29), one click each from Flathub, not preinstalled. Flathub calls its Blender package community-made, not supported by the Blender Foundation, so say who makes it on the card. Check the same for GIMP. Try Blender with an AMD card: does it use the card for rendering, or only the processor
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
