@@ -621,6 +621,17 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
 - [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
+## Moved to after 0.8.1: more that GitHub does by itself
+
+Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared on that day with the GitHub projects of Bazzite, Bluefin, Aurora and the Universal Blue template. Kodachi has no automation there to look at.
+
+- [ ] **One button that publishes a version,** after Sam's yes. It builds the public ISO, swaps the download, makes the VMware folder, and writes the new version, date, size and checksums into the website, README and history. Then it reads the live page to check. Today all of that after the ISO is done by hand. This saves the most
+- [ ] **"What changed" written by itself** for every build: which programs got a new version, from the two system images. Bazzite, Bluefin and Aurora do this (`changelogs.py`, `generate_release.yml`). It can feed `whats-new.txt` and the Updates page
+- [ ] Old system images cleaned up by itself, never the one people have or the one before (all three do it)
+- [ ] A checker for our own workflow files, so a mistake is found before a build runs (Aurora uses zizmor)
+- [ ] Questions that nobody answers get closed after a while, with a friendly note (`actions/stale`). Only once there are many
+- [ ] Not needed: an AI that moderates questions (Bluefin has one), and Renovate, because Dependabot and `upstream.yml` do that here
+
 ## Moved to 0.9: looks and comfort
 
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first

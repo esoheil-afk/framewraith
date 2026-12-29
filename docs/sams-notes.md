@@ -30,6 +30,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - `space` should show free space so that someone from Windows understands it, and then name the Linux command, so people learn by seeing both
 - Older versions of a file, like Time Machine on a Mac
 - A search with a magnifying glass on the website
+- Let GitHub do as much as possible by itself, and look at how other systems do it
+- The update to 0.8.1 goes through the Updates page, with no command. That's the rule for the next version
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
