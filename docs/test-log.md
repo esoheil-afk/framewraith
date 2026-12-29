@@ -706,3 +706,4 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] **The startup menu comes up after Windows,** with Framewraith first and Start Windows in it
 - [ ] The logo in the startup menu looks stretched on his wide monitor
 - [x] **Start Windows from the menu works too.** It started and Sam signed in, with Secure Boot on
+- [x] Windows doesn't list the old V: drive anymore. That's expected: Framewraith is on it, and Windows can't read Linux drives. The other eight are still there. Sam thinks the slow restart came from Windows still looking for V:. Possible, not checked: time the next restart
