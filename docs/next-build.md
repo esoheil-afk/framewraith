@@ -600,6 +600,19 @@ Apps and protection:
 - [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
 - [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
 
+## Moved to 0.8.2 or 0.9: Sam's ideas from the afternoon of December 29
+
+The idea behind all of them, in his words: simplify things for people, because Windows was good at that, and people don't want to learn the command line.
+
+- [ ] **Cloud backup on the Apps page.** Proton first (Proton Drive), then every other good choice there is for Linux. Check each one before it goes in: is there a real Linux app, who makes it, does it back up by itself or only open in the browser
+- [ ] **Snagit and Camtasia** (both from TechSmith): check again if there's a Linux version. If not, say so on the Compatibility page and name what does the job
+- [ ] **Canva:** an app for Linux, or its website as an app with its own window and icon, like the streaming services
+- [ ] Ready links in the browser to sites like these, one click each. Compare with web apps from the Hub first: those work in any browser and don't change someone's bookmarks. No sponsored links
+- [ ] **PowerShell** as a choice for people who know it from Windows, in the same terminal
+- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` could work
+- [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
+- [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
+
 ## Moved to 0.9: looks and comfort
 
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first

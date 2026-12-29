@@ -25,6 +25,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - No comparison with Windows on the website. The point is to show that it runs games, not to make a contest out of it. A comparison can come later
 - Two games in videos, maybe one of them a racing game. People could send in a video from their own PC
 - An older card like his RX 580 may be the best test there is. It shows people with older hardware what to expect, more than a $1,000 card does
+- Ideas for 0.8.2 or 0.9: cloud backup apps like Proton's, Canva, ready links in the browser, PowerShell, easy commands of our own with a list of them, and a cheat sheet that puts Windows and Linux commands side by side. The point of the whole system is to make things simple
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
