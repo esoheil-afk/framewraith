@@ -700,3 +700,9 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [ ] It says 66 GB of memory, and the PC has 64. Fixed for 0.8
 - [ ] The graphics card's name lists seven cards. Fixed for 0.8
 - [x] "Your PC" found Windows on the other drive by itself: "Found, and it's in the startup menu"
+- [x] **Restart into Windows works on a real PC.** One click in Framewraith Hub, and Windows started like always. BitLocker is off on this PC
+- [x] Windows is as it was: the same desktop, programs and drives
+- [ ] Leaving Windows took about 8 minutes on "Restarting". Sam has seen that before on this PC. The cause isn't known
+- [x] **The startup menu comes up after Windows,** with Framewraith first and Start Windows in it
+- [ ] The logo in the startup menu looks stretched on his wide monitor
+- [ ] Start Windows from the menu: not tried yet
