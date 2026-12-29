@@ -37,17 +37,23 @@
   <div class="use-text">
     <h1>Play your <span class="swap"><span class="hide">games</span><b aria-hidden="true">Steam library</b><b aria-hidden="true">Epic games</b><b aria-hidden="true">GOG classics</b><b aria-hidden="true">weekend</b></span></h1>
     <p>Steam is there from the first start, with the drivers for AMD, Intel and newer Nvidia cards. No driver hunt, and no Copilot next to your game.</p>
-    <p class="status">Still a beta. One game is measured so far, on one PC. More are coming.</p>
+    <p class="status">Still a beta. Two games are tested so far, on one PC. More are coming.</p>
     <p class="actions"><a class="button" href="/download">Try the beta</a><a class="quiet" href="https://www.protondb.com">Look up your games</a></p>
   </div>
 </section>
 <section class="duo rise">
   <div class="section-head"><h2>73 frames a second, on a card from 2017</h2><p>Shadow of the Tomb Raider on my own desktop, December 29, 2026. My graphics card, a Radeon RX 580, came out in 2017. My processor, a Ryzen 9 3900X, came out in 2019. The game is from 2018. So this isn't a new gaming PC. It's what an older one gets.</p>
   <p>I set the graphics to High. I saw no stutter, and the card never went under 57 in two runs.</p><p class="actions"><a class="button" href="#measured">All the numbers</a></p></div>
-  <figure><div class="bracket"><img src="/img/game-tomb-raider.webp" width="1400" height="600" alt="Photo of the game on a wide monitor: green mountains, an old temple, and 107 frames a second in the corner"></div><figcaption>A photo of my monitor during the first run. The number in the corner is only that moment, in an easy spot.</figcaption></figure>
+  <figure><div class="bracket"><video controls muted loop playsinline preload="none" width="1280" height="540" poster="/img/clip-tomb-raider.webp" aria-label="Clip of Shadow of the Tomb Raider with the frame rate in the corner"><source src="/video/tomb-raider.mp4" type="video/mp4"></video></div><figcaption>20 seconds, without sound, recorded on Framewraith. The number in the corner is live. Recording cost about 3 frames.</figcaption></figure>
+</section>
+<section class="duo rise">
+  <div class="section-head"><h2>DOOM, a Windows game</h2><p>There's no Linux version of it. I clicked Install in Steam, and then Play. Steam runs it with Proton, and gets that by itself.</p>
+  <p>On High I got between 99 and 176 frames a second, most of the time above 110. That was while playing and recording, on the same PC, with the processor on its performance setting. In the story scenes it stays at 60.</p>
+  <p class="small">DOOM has no built-in test, so those numbers come from the corner of the recording, second by second. In the game's settings I changed OpenGL to Vulkan and turned vertical sync off.</p></div>
+  <figure><div class="bracket"><video controls muted loop playsinline preload="none" width="1280" height="718" poster="/img/clip-doom.webp" aria-label="Clip of DOOM with the frame rate in the corner"><source src="/video/doom.mp4" type="video/mp4"></video></div><figcaption>15 seconds, without sound, recorded on Framewraith.</figcaption></figure>
 </section>
 <section id="measured" class="duo rise">
-  <div class="section-head"><h2>How it was measured</h2><p>With the test that's built into the game, at 1920 x 1080. The game has its own Linux version, and that's the one I ran.</p>
+  <div class="section-head"><h2>The Tomb Raider numbers</h2><p>With the test that's built into the game, at 1920 x 1080. The game has its own Linux version, and that's the one I ran.</p>
   <dl class="spec"><div><dt>Graphics card</dt><dd>Radeon RX 580, 8 GB, from 2017</dd></div><div><dt>Processor</dt><dd>Ryzen 9 3900X, from 2019</dd></div><div><dt>Memory</dt><dd>64 GB</dd></div></dl>
   <dl class="spec"><div><dt>High</dt><dd>73 and 72 average</dd></div><div><dt>High, while recording</dt><dd>69 average</dd></div><div><dt>Highest</dt><dd>62 average</dd></div><div><dt>Highest, before the fix</dt><dd>53 and 55, with stutter</dd></div></dl>
   <p><strong>The fix:</strong> on Highest, the processor kept stalling for short moments. I switched it from balanced to its performance setting, and that was gone. I did it by hand, on the test version of 0.8. From 0.8.1 on, I want it to happen by itself when a game starts.</p>
@@ -57,8 +63,8 @@
 <section class="rise">
   <div class="section-head"><h2>What I've done on a real PC</h2><p>So you know what's tried and what isn't before you spend your evening on it.</p></div>
   <div class="three cards">
-    <div class="on"><h3>Works</h3><p>Signing in to Steam, installing a game, playing it full screen, sound, Alt + Tab out and back, the frame rate on screen, and recording with OBS.</p></div>
-    <div><h3>Next</h3><p>DOOM, a Windows game without a Linux version. Then a longer session, and a controller.</p></div>
+    <div class="on"><h3>Works</h3><p>Signing in to Steam, installing a game, playing it full screen, sound, Alt + Tab out and back, the frame rate on screen, recording with OBS, and a Windows game through Proton.</p></div>
+    <div><h3>Next</h3><p>A longer session, a controller, and maybe a racing game.</p></div>
     <div><h3>Not tried yet</h3><p>An Nvidia or Intel card, Fortnite and other online games.</p></div>
   </div>
 </section>

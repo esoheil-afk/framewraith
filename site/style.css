@@ -250,3 +250,4 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 @media(prefers-reduced-motion:reduce){.net{display:none}}
 /* end of the map */
 .use-gaming .art{background-image:url(img/for-gaming.webp)}
+.bracket video{display:block;width:100%;height:auto;background:#000}

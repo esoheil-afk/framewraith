@@ -24,7 +24,7 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 |---|---|
 | **Try it without changing your PC** | [Run it in a window on Windows](https://framewraith.com/download#easy). VMware Workstation Pro does this, and it's free |
 | **Keep Windows and add Framewraith** | [Windows on one drive, Framewraith on another](https://framewraith.com/dual-boot). Works on [my real desktop](https://framewraith.com/real-pc). That's one PC, so back up first |
-| **See a game running on it** | [Shadow of the Tomb Raider](https://framewraith.com/gaming), on my older card |
+| **See a game running on it** | [Tomb Raider and DOOM](https://framewraith.com/gaming), on my older card |
 | **Bring your files and games** | [What works with Windows drives](docs/windows-drives.md), and what doesn't |
 | **Use it for more than games** | [Work and school](https://framewraith.com/work), or [virtual machines and other tools](https://framewraith.com/power) |
 | **Find out if your apps work** | [Look them up](https://framewraith.com/apps), and [check your games](https://areweanticheatyet.com) |
