@@ -781,6 +781,9 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 | 2, nothing changed | 53 | 48 / 68 | 31 / 86 / 39 | 74% |
 | 3, power setting on performance, game restarted | **62** | 50 / 67 | **53 / 196 / 107** | 99% |
 | 4, performance, preset **High** | **72** | 57 / 73 | 168 / 264 / 180 | 99% |
+| 5, the same as 4, recorded with OBS (1080p, 60, x264) | 69 | 58 / 74 | 155 / 235 / 162 | 99% |
+
+- Alt + Tab gets out of the game and back. OBS records the screen with "Screen Capture (PipeWire)"
 
 - It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. It wasn't the first run: the second has more of the spikes. With the performance power setting (`throughput-performance-bazzite` in tuned, before that `balanced-bazzite`) the spikes were gone. One run so far. What's left comes from the card, which is at its limit on Highest. On High, Sam saw no chop at all, and the picture still looks good to him
 - The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
