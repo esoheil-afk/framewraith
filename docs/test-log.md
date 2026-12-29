@@ -789,3 +789,9 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 - It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. It wasn't the first run: the second has more of the spikes. With the performance power setting (`throughput-performance-bazzite` in tuned, before that `balanced-bazzite`) the spikes were gone. One run so far. What's left comes from the card, which is at its limit on Highest. On High, Sam saw no chop at all, and the picture still looks good to him
 - The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
 - "The Tomb Raider servers are currently unavailable" shows up at the start. The menu says the old Square Enix membership services are switched off
+
+### The second game: DOOM (2016), December 29
+
+A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.
+
+- Installs from Steam and starts. The menu runs at 60 with OpenGL, the graphics method it picked by itself. Vulkan is next
