@@ -630,6 +630,7 @@ The idea behind all of them, in his words: simplify things for people, because W
 
 ## Moved to after 0.8.1: more that GitHub does by itself
 
+- [ ] **"github-actions[bot]" as a name on GitHub** (Sam, December 29: "bot" can make people think that something collects data). Three commits have it, from `security.yml` and `upstream.yml`. Both set the name themselves, so new ones can say "Framewraith daily check". It has to stay clear that a person didn't write them. Old commits stay as they are. Issues such as the Tracker are posted by GitHub under its own name, and that can't be renamed. One line in the README says what it is. Small, can go in with the website search
 Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared on that day with the GitHub projects of Bazzite, Bluefin, Aurora and the Universal Blue template. Kodachi has no automation there to look at.
 
 - [ ] **One button that publishes a version,** after Sam's yes. It builds the public ISO, swaps the download, makes the VMware folder, and writes the new version, date, size and checksums into the website, README and history. Then it reads the live page to check. Today all of that after the ISO is done by hand. This saves the most
@@ -654,6 +655,13 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
   - The person downloads it from Blackmagic's own site, and people report that it asks for a registration. We never pass the file on ourselves
   - Say on the card, before the click: the free version on Linux has trouble with ordinary MP4 files (H.264 only in part, no AAC sound). That's what phones make, and most likely OBS too. Look at converting a file with one click, or an OBS setting that Resolve can open
   - davincibox is made for AMD cards from the RX 6000 on. Older ones may need another driver (rusticl). Sam's RX 580 is an older one, so test there first, and say on the card which cards work
+- [ ] **More useful apps on the Apps page** (Sam, December 29). His goal: someone from Windows opens the Hub, looks at the list and thinks "I didn't know I could do all that on Linux". Useful ones only, not many of the same kind, sorted by what people want to do, each with one plain sentence. Not every app has to be tested by him, so a card must not say that it was
+  - Video: Shotcut as the easier one next to Kdenlive. CapCut has no version for Linux: check if its website works well enough to be a web app, and say on the card that it's the website
+  - Video helpers: HandBrake (makes files smaller or another format) and LosslessCut (cuts a clip without quality loss)
+  - Photos and drawing: GIMP, Krita, Inkscape, digiKam or something simpler for photos
+  - Sound: Audacity
+  - Every day, for people who only do email and documents: an email program, an office suite, PDF signing and filling, scanning, notes. See what's there already
+  - Check for each: exists on Flathub, who makes the package, free or not, still updated, opens on our system. Add each to `tools/upstream.py`
 - [ ] **GIMP and Blender on the Apps page** (Sam, December 29), one click each from Flathub, not preinstalled. Flathub calls its Blender package community-made, not supported by the Blender Foundation, so say who makes it on the card. Check the same for GIMP. Try Blender with an AMD card: does it use the card for rendering, or only the processor
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
@@ -714,6 +722,13 @@ Website:
 
 - [ ] **Screen modes with one click, in the Hub** (Sam, December 29, for 1.0 or after): Normal, Vivid, Movie, Gaming and Eye care, like Armoury Crate on ASUS laptops. Eye care: KDE's Night Light does it, plus less brightness. Vivid and Movie: a color profile per screen, try it on both of his monitors. HDR only where the monitor has it. Always one click back to Normal, and off by itself for photo work
 - [ ] **Theme packs with one click** (asked again on December 29): icons, colors, wallpaper and lights together, like a cyberpunk one. Close to Windows in feel, with our own or free icons, never Microsoft's. Belongs to "make it yours"
+- [ ] **Framewraith Light** (Sam, December 29, after 1.0; on the roadmap as "A light edition for older PCs"). For entry-level and older PCs: the web, email, documents. Full or Light, chosen in the installer or as a second download, with the difference in plain words
+  - Fewer parts: drivers for one graphics card maker only (AMD and Intel, or Nvidia), fewer effects, no side panel, no game parts. Each choice is an image of its own that has to be built, tested and updated every week, so start with one
+  - Measure first on a real cheap PC with 4 GB of memory. Today we say 8 GB, and Bazzite's limits are UEFI, a 64-bit Intel or AMD processor with 4 cores and 8 GB. Fedora's own smaller base (Kinoite) may be the better start
+  - Chromebooks: only ones with an Intel or AMD chip, and most need Google's lock opened or other firmware first. Never promise "runs on Chromebooks"
+  - Raspberry Pi: another kind of processor (ARM). Bazzite isn't made for it, so this would be a separate project on Fedora's ARM version, without Steam as we have it
+- [ ] **Framewraith from a USB stick, and it remembers** (Sam, December 29, like Kali Linux). Our ISO already starts from the stick without installing, but forgets everything. Missing: a part of the stick that keeps files and settings. He's fine with more storage for that once people use Framewraith
+- [ ] **For people who'd buy a Chromebook** (Sam, December 29): a part on the website for those who mostly read email, write documents and browse. What Framewraith does beyond a Chromebook, with sources, and without saying that it runs on one
 - [ ] The monthly ISO by itself (`AUTO_RELEASE`): Sam wants it after 1.0. An email tells him that a build is out, he puts it on his desktop, and says if something is wrong
 
 - [ ] Framewraith on a PS5, only an idea (Sam, December 29). Read that day: `VivaLaVent/ps5-bazzite-deck` on GitHub already starts Bazzite on a PS5 and is a bootc image like ours, so ours might fit on top. Not tested. It needs a hacked console with the right system software, and PS5 discs won't run on Linux. Don't buy a console for it before 1.0

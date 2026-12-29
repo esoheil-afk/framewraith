@@ -45,6 +45,11 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - GIMP and Blender in the Hub, for people who want them. Nothing preinstalled
 - The app like GlassWire goes in 0.9
 - DaVinci Resolve in the Hub too, for 0.9, if it's free and runs on Linux
+- After a whole day on Framewraith on his desktop: the browser and everything else feel much faster to him than in Windows, and day and night compared to the virtual machine. His impression, not measured
+- The Hub should have many useful apps, so that people from Windows see how much they can do. Not random ones
+- A lot of people only do email and documents, or buy a Chromebook. Framewraith can be for them too, and the website should say so
+- After 1.0: Framewraith Light for entry-level PCs, chosen in the installer. Maybe for Chromebooks and the Raspberry Pi. And one that runs from a USB stick, like Kali
+- The name "bot" on GitHub can scare people off. A name that says what it does is better
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
