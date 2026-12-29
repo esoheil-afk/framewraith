@@ -131,6 +131,14 @@ def gputemp():
     return ["Heat     " + (nvidia() or (degrees(heat) if heat is not None else no_sensor()))]
 
 
+def exact_card(slot):
+    """AMD sells many cards under one number. The revision says which one this is."""
+    place = PCI / (slot if slot.count(":") == 2 else "0000:" + slot)
+    device, revision = (read(place / one).upper().removeprefix("0X") for one in ("device", "revision"))
+    found = device and re.search(rf"^{device},\s*{revision},\s*(.+)$", read("/usr/share/libdrm/amdgpu.ids"), re.M | re.I)
+    return re.sub(r" (Series|Graphics)$", "", found[1].strip()) if found else None
+
+
 def gpu():
     out = []
     for line in run("lspci").splitlines():
@@ -140,6 +148,8 @@ def gpu():
                                          ("VMware", "VMware")) if k in text), "")
             product = re.findall(r"\[([^\]]+)\](?!.*\[)", text)
             short = product[-1] if product else re.sub(r"\(rev.*", "", text).replace("Corporation", "").replace("Inc.", "")
+            if "/" in short and maker == "AMD":
+                short = exact_card(line.split()[0]) or short
             out.append(f"{maker} {short}".strip() if maker and maker not in short else short)
     return out or ["No graphics card found"]
 

@@ -994,6 +994,37 @@ class About(unittest.TestCase):
         self.assertEqual(self.about.graphics(text), ["NVIDIA GeForce RTX 3050", "Intel Iris Xe"])
         self.assertEqual(self.about.graphics(""), [])
 
+    def test_one_amd_number_for_many_cards(self):
+        text = '0a:00.0 "VGA compatible controller" "Advanced Micro Devices, Inc. [AMD/ATI]" "Ellesmere [Radeon RX 470/480/570/570X/580/580X/590]" -re7 "ASUS" "Device"\n'
+        with tempfile.TemporaryDirectory() as root:
+            card, names = Path(root) / "sys/bus/pci/devices/0000:0a:00.0", Path(root) / "usr/share/libdrm"
+            card.mkdir(parents=True)
+            names.mkdir(parents=True)
+            (card / "device").write_text("0x67df\n")
+            (card / "revision").write_text("0xe7\n")
+            with unittest.mock.patch.object(self.about, "ROOT", Path(root)):
+                self.assertEqual(self.about.graphics(text), ["AMD Radeon RX 470/480/570/570X/580/580X/590"])
+                (names / "amdgpu.ids").write_text("67DF,\tC7,\tAMD Radeon RX 480 Graphics\n67DF,\tE7,\tAMD Radeon RX 580 Series\n")
+                self.assertEqual(self.about.graphics(text), ["AMD Radeon RX 580"])
+
+    def test_memory_in_the_pc(self):
+        def memory(usable, pieces, each):
+            with tempfile.TemporaryDirectory() as root:
+                place = Path(root) / "sys/devices/system/memory"
+                (Path(root) / "proc").mkdir()
+                (Path(root) / "proc/meminfo").write_text(f"MemTotal: {int(usable * 1024 ** 2)} kB\n")
+                for number in range(pieces):
+                    (place / f"memory{number}").mkdir(parents=True)
+                    (place / f"memory{number}/online").write_text("1")
+                (place / "block_size_bytes").write_text(f"{int(each * 1024 ** 3):x}")
+                with unittest.mock.patch.object(self.about, "ROOT", Path(root)):
+                    return self.about.installed_memory()[0]
+        self.assertEqual(memory(62.7, 33, 2), 64)      # Sam's desktop said 66
+        self.assertEqual(memory(15.3, 128, .125), 16)
+        self.assertEqual(memory(11.7, 96, .125), 12)
+        self.assertEqual(memory(5.7, 48, .125), 6)     # a virtual machine
+        self.assertEqual(memory(27.3, 256, .125), 32)  # the graphics took some
+
     def test_makers(self):
         self.assertEqual(self.about.maker_of("ASUSTeK COMPUTER INC."), ("ASUS", "https://www.asus.com"))
         self.assertEqual(self.about.maker_of("Micro-Star International Co., Ltd.")[0], "MSI")

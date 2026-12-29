@@ -695,3 +695,7 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] **Sound works,** over the optical port on the back
 - [x] A YouTube video plays in Firefox, with sound
 - [ ] Bluetooth is there and on. No device has been connected yet
+- [x] The desktop is "very snappy and responsive" (Sam). The car wallpaper and the Windows 10 style work too
+- [x] About this PC: the right processor, speed, drive and mainboard (ASUS ROG Crosshair VIII Hero)
+- [ ] It says 66 GB of memory, and the PC has 64. Fixed for 0.8
+- [ ] The graphics card's name lists seven cards. Fixed for 0.8
