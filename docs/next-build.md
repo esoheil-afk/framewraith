@@ -504,7 +504,7 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
-- [ ] **1Password from the Hub: copy has to work right away** (Sam, December 29). After installing it, run `flatpak override --user --socket=x11 com.onepassword.OnePassword`, also for PCs that already have it. Take it out again when Flathub fixes issue 20. Only build it after Sam says the command worked
+- [ ] **1Password from the Hub: copying doesn't work** (Sam, December 29). The app from Flathub can't copy on Plasma since Fedora 45 (Flathub issue 20). `flatpak override --user --socket=x11 com.onepassword.OnePassword` may fix it, but don't build that in for everyone yet: if the window itself moves to X11, other X11 programs could read what someone types, also the master password. First find out if the window stays on Wayland. Until then the page should say: add 1Password to your browser, it fills everything in, and copying from the app doesn't work right now
 - [ ] Say on the Passwords page that a passkey from a phone doesn't work in Firefox on Linux, and what does
 
 - [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates

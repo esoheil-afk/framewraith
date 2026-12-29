@@ -745,8 +745,9 @@ Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `l
 | Wi-Fi after waking up | Connected by itself |
 | Date and time | Right |
 | Both monitors | Both came back |
-| Sound after waking up | Not checked yet |
+| Sound after waking up | **Works,** on YouTube in Firefox. Clear |
+| YouTube in Firefox | Signed in. Sam says it's faster than on Windows (his impression, not measured) |
 | 1Password from the Apps page | **Works.** Installed, signed in, his items are there |
 | "Global Shortcuts Requested" | 1Password asks for a keyboard shortcut the first time. Sam didn't know what to do with it. OK or Cancel are both fine, but the window doesn't explain itself |
-| Copy from the 1Password app | **Doesn't work,** for usernames and passwords. A known bug in the app from Flathub: [issue 20](https://github.com/flathub/com.onepassword.OnePassword/issues/20). It may not use X11, and it needs that to copy. Sam is trying the fix |
+| Copy from the 1Password app | **Doesn't work,** for usernames and passwords. A known bug in the app from Flathub: [issue 20](https://github.com/flathub/com.onepassword.OnePassword/issues/20). It may not use X11, and it needs that to copy. The known fix can make typing less private, so the browser extension comes first |
 | Google sign-in with a passkey in Firefox | Doesn't work. Firefox on Linux only takes a physical key, not the one on a phone. "Try another way" and the password is the way around it |
