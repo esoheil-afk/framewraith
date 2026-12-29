@@ -518,6 +518,7 @@ Copy and paste with VMware. The plan is further down:
 - [ ] Wallpapers made for a tall monitor and for 32:9, so the picture isn't cut in the middle (seen on Sam's monitor on the right, December 28)
 - [ ] A taskbar on every monitor, like Windows does? His second one has none. Ask Sam first
 - [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
+- [ ] **Say it before someone puts games on a Windows drive** (Sam, December 28, after reading Bazzite's docs). Bazzite shows a warning about NTFS (`ujust _disable-ntfs-service` turns it off). See if it comes up on Sam's desktop, which has several Windows drives, and if the words are plain. A line on the Games page and an answer in Help, both leading to framewraith.com/windows-drives
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
 - [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
