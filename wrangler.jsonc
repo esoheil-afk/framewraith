@@ -2,6 +2,12 @@
   // Publishes the site/ folder to framewraith.com through Cloudflare Workers.
   "name": "framewraith",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "main": "./site/_video.js", // only for the videos, so iPhones can play them
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"]
+  },
   "routes": [{ "pattern": "framewraith.com", "custom_domain": true }]
 }
