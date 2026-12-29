@@ -714,3 +714,6 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] Moving the desktop icons by hand works: Sam put This PC on top
 - [x] **OpenRGB works on the real PC.** It found four memory sticks, the ASUS ROG Crosshair VIII Hero, a Gladius II mouse and a Strix Flare keyboard. Found through the Hub's search
 - [ ] Installing it opened a terminal, and then Gear Lever with two more clicks to do. On the 0.9 list
+- [x] The PC goes to sleep (19:50)
+- [ ] Waking up: Wi-Fi, sound and both monitors come back
+- [x] Sam's first evening on it: "very snappy and fast", and faster than his Windows on the same PC. That's how it feels, not a measurement

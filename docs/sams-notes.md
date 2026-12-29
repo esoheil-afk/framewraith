@@ -38,6 +38,9 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Build 0.8 now, and update his desktop to it (evening of December 28)
 - This PC goes on top of the desktop icons, and the wallpaper's logo a bit lower, because a big monitor cuts it off
 - The graphics card should be the one in the PC, not a list
+- After his first evening on his own desktop: "everything right now yields success". Small things are left to sort out
+- He wants to see frame rates in real games, and a real gamer to test it
+- When 0.8 is the public beta, the website and GitHub get everything that's new in it
 - Installing an app should never open a console, also not from the search. It can go in 0.9, and so can whatever he finds from here on while 0.8 is being built
 - Dual boot on his real desktop: "This is major. It's working as expected"
 

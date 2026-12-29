@@ -378,6 +378,9 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 
 ## Moved to a later version: more testers
 
+- [ ] **A gamer who tries it on a strong PC and shows it to people** (Sam, December 28). His own card, a Radeon RX 400/500, isn't made for high frame rates
+- [ ] **The same game on Windows and on Framewraith, on Sam's desktop.** Same PC, same settings, same spot in the game, three runs each. Planned from December 29 on. The numbers go on the website, whichever one wins
+
 Sam tests alone, December 26. More PCs find more bugs.
 
 - [ ] **"Test it on your PC" page on the website:** start from the stick without installing, look at five things (Wi-Fi, sound, Bluetooth, screen, sleep), send the result. Ten minutes, nothing gets erased
