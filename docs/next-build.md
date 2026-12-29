@@ -248,6 +248,8 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] **Pages for gaming, work and power users,** and three picture cards on the home page that lead to them (Sam's idea, December 28, after seeing Bazzite's website). The draft is on the branch `three-pages`. The gaming page gets real frame rates from his desktop first
+
 - [ ] A page for installing on a real PC, step by step with pictures: make the USB stick with Rufus, start from it, look around first, the page with the drives, "Use entire disk", Review and install, the first start (Sam's idea during his own install, December 28). Written from what really happened on his desktop, also the parts that were confusing. Only after his PC has started from its own drive
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
 
@@ -484,6 +486,12 @@ The build itself:
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
 - [ ] Find out if reading the ISO or writing small files holds the copy back
+
+## Moved to the tests of 0.8 and later: which PC gets what
+
+- [ ] Sam's desktop **updates** to 0.8, no new install (his decision, December 28). It has to be switched to the test version once, because it follows the public one
+- [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
+- [ ] The next new install on his desktop is the release candidate, 0.9.1
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
