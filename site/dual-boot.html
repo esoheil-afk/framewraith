@@ -34,7 +34,7 @@
 <section>
   <h1>Keep Windows, add Framewraith</h1>
   <p class="lead">You don't have to give up Windows to try this. Framewraith goes on a second drive, and you pick one of the two when your PC starts.</p>
-  <p><strong>This is still being tested.</strong> So far I've done it in a virtual machine, with Windows 11 on one drive and Framewraith on the other. I haven't done it on a real PC yet, so don't use it on one you need every day.</p>
+  <p><strong>This is still being tested.</strong> It works in my virtual machine, and since December 28 on my real desktop too: Windows on one drive, Framewraith on another. That's one real PC, so back up your files before you do it on yours.</p>
   <p>Not ready for a real PC? <a href="#practice">Practice in VMware first</a>, with a folder I set up for you.</p>
   <p>The pictures are from my own test, so the drive names and sizes will be different on yours.</p>
 </section>
@@ -69,7 +69,7 @@
     <li>Click <strong>Start</strong>. If Rufus asks how to write it, pick <strong>DD Image mode</strong>. That makes an exact copy.</li>
     <li>When it's done, close Rufus. If Windows then asks to format the stick, click <strong>Cancel</strong>.</li>
   </ol>
-  <p>I haven't tried the stick myself yet, because my tests used the ISO directly in a virtual machine. If it doesn't start, try <a href="https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/">Fedora Media Writer</a>. That's the one Bazzite recommends, and Framewraith is built on Bazzite.</p>
+  <p>A stick made this way started my desktop. If yours doesn't start, try <a href="https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/">Fedora Media Writer</a>. That's the one Bazzite recommends, and Framewraith is built on Bazzite.</p>
 </section>
 <section>
   <h2>3. Start your PC from the USB stick</h2>
@@ -80,13 +80,14 @@
 <section id="drive">
   <h2>4. Pick the drive without Windows</h2>
   <p>The installer shows your drives and which one has Windows. Click <strong>Choose a drive</strong> and pick <strong>the other one</strong>.</p>
+  <p>Then pick <strong>Use entire disk</strong>. If you leave it on Share disk, a window called Reclaim space opens and asks you to delete things by hand. If that happens, close it and go back.</p>
   <img class="vm" src="/img/dual-drive.webp" width="760" height="627" alt="Installer page: This PC has 2 drives. Choose the one for Framewraith. The first says Windows is on this drive, the second says Empty." loading="lazy">
 </section>
 <section>
   <h2>5. Read this before you click</h2>
   <p>The last page says what stays and what gets erased. <strong>Look for the line that says Windows stays as it is.</strong> If it isn't there, click Back and pick the other drive.</p>
   <img class="vm" src="/img/dual-review.webp" width="760" height="298" alt="Review page: Windows on the 86 GB drive stays as it is, nothing on that drive changes. Everything on the 107 GB drive is erased." loading="lazy">
-  <p>When it's right, click <strong>Erase data and install</strong>. It took 7 minutes in my test.</p>
+  <p>When it's right, click <strong>Erase data and install</strong>. It took 7 minutes in VMware on my laptop, and 3 minutes on my real desktop.</p>
   <img class="vm" src="/img/dual-installing.webp" width="760" height="627" alt="Installing Framewraith: about 7 minutes left, 29 percent, step 2 of 4" loading="lazy">
 </section>
 <section>
@@ -105,8 +106,8 @@
   <h2>7. Going back to Windows</h2>
   <p>Open <strong>Framewraith Hub</strong>, then <strong>Your PC</strong>, and click <strong>Restart into Windows</strong>. The next time your PC starts, it's Framewraith again.</p>
   <img class="vm" src="/img/dual-restart.webp" width="1200" height="767" alt="Your PC page: 4 cores and 12 GB memory, storage, updates, Windows on this PC with a Restart into Windows button, backup, hardware monitor and drive speed test" loading="lazy">
-  <p>You can also pick Windows in the menu that shows for a few seconds when your PC starts. It isn't in there the very first time, because Framewraith looks for Windows during that start. If your Windows drive is locked with BitLocker, the line there only tells you to use the button. Starting Windows from that menu would make it ask for your recovery key.</p>
-  <p><strong>Tested with BitLocker already on, in a virtual machine.</strong> I installed Framewraith next to a locked Windows 11 and went back with the button twice. It never asked for the recovery key, and BitLocker stayed on. If you turn BitLocker on after Framewraith is installed, Windows may ask once. I haven't tested this on a real PC yet, so keep your recovery key at hand.</p>
+  <p>Both ways back worked on my real desktop, with BitLocker off. You can also pick Windows in the menu that shows for a few seconds when your PC starts. It isn't in there the very first time, because Framewraith looks for Windows during that start. If your Windows drive is locked with BitLocker, the line there only tells you to use the button. Starting Windows from that menu would make it ask for your recovery key.</p>
+  <p><strong>Tested with BitLocker already on, in a virtual machine.</strong> I installed Framewraith next to a locked Windows 11 and went back with the button twice. It never asked for the recovery key, and BitLocker stayed on. If you turn BitLocker on after Framewraith is installed, Windows may ask once. I haven't tested BitLocker on a real PC yet, so keep your recovery key at hand.</p>
   <img class="vm" src="/img/startup-074.webp" width="1024" height="768" alt="Startup menu with the Framewraith logo and four lines: Framewraith, the version before, UEFI Firmware Settings, and Windows: start it from the Hub" loading="lazy">
 </section>
 <section>
