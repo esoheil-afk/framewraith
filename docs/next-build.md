@@ -450,6 +450,7 @@ Whatever can't be finished and tested in time moves to after 1.0. The date stays
 
 Updates that can't break a PC:
 
+- [x] The side panel shows the processor speed in MHz, of the fastest core. Its use gets a decimal under 10%: on Sam's 24 threads it said 0% in every picture (December 28). Counted by us now. Tried with the panel program itself, not on his PC
 - [ ] The list of drives says "Currently installed: Windows" on every drive that only has files from Windows (Sam's desktop, December 28). Hidden in the code now, and each drive gets our own line: "Windows is on this drive", "No Windows found, but it has something on it" or "Empty". Needs a look in the real installer, because it comes with the ISO. "Use entire disk" should also be the choice from the start when Windows is on another drive: now it's "Share disk"
 - [x] The side panel says whose heat it is: Heat (CPU) and Heat (GPU). Sam asked on his desktop on December 28 if the number was the processor or the motherboard. In the code, not seen on a screen yet
 - [ ] The live system says "Existing Linux bootloader detected" on a PC that only has Windows (Sam's desktop, December 28). HackBGRT, a program that changes the Windows boot logo, keeps a file called `grubx64.efi` in `EFI/HackBGRT`, and the check in `on_gui_login.sh` takes any `grub*.efi` for a Linux. Skip that folder, and write the warning in plain words: which drive it's about, and that the other drives are fine

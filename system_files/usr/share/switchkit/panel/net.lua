@@ -57,3 +57,45 @@ function conky_top_name(i)
   if name:match('^kworker') or name:match('^ksoftirqd') or name:match('^irq/') then return 'System' end
   return plain[name] or name
 end
+
+-- How busy the whole processor is, counted from the kernel's own numbers. Under 10 it
+-- gets a decimal: on 24 threads, one busy app is only 4%, and a quiet PC looked stuck at 0.
+local was, busy = nil, 0
+local function use()
+  local f = io.open('/proc/stat')
+  if not f then return busy end
+  local all, idle, i = 0, 0, 0
+  for n in f:read('*l'):gmatch('%s(%d+)') do
+    i = i + 1
+    if i <= 8 then all = all + n end
+    if i == 4 or i == 5 then idle = idle + n end
+  end
+  f:close()
+  if not was then was = { all = all, idle = idle } end
+  if all - was.all >= 50 then
+    busy = math.max(0, math.min(100, 100 * (1 - (idle - was.idle) / (all - was.all))))
+    was = { all = all, idle = idle }
+  end
+  return busy
+end
+function conky_cpu_bar() return use() end
+function conky_cpu_use()
+  local now = use()
+  return string.format(now < 9.95 and '%.1f%%' or '%.0f%%', now)
+end
+
+-- The speed of the fastest core right now. A virtual machine only knows /proc/cpuinfo.
+function conky_cpu_speed()
+  local top, i = 0, 0
+  while true do
+    local f = io.open('/sys/devices/system/cpu/cpu' .. i .. '/cpufreq/scaling_cur_freq')
+    if not f then break end
+    top = math.max(top, (tonumber(f:read('*l') or '') or 0) / 1000)
+    f:close()
+    i = i + 1
+  end
+  if top == 0 then
+    for line in io.lines('/proc/cpuinfo') do top = math.max(top, tonumber(line:match('^cpu MHz%s*:%s*([%d.]+)') or '') or 0) end
+  end
+  return top > 0 and string.format('%d MHz', math.floor(top + 0.5)) or 'not known'
+end

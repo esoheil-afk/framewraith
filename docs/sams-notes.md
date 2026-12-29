@@ -33,6 +33,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The installer shouldn't say "Currently installed: Windows" on drives without Windows. It should say that nothing was found there. For 0.8
 - About the page that lists the drives: "This is like bulletproof. You cannot mess this up"
 - The website needs a section for installing on a real PC, with his pictures from the desktop
+- The side panel should show the processor's MHz too. It said 0% on his desktop and didn't move, which doesn't look right
+- After the first start on the desktop: "It's really fast. Too fast, to be honest"
 
 ## December 27, 2026
 

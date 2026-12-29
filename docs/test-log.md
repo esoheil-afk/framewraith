@@ -687,3 +687,7 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [ ] "Share disk" is the choice from the start, and it leads to a "Reclaim space" window that asks you to delete things by hand. "Use entire disk" was the right one
 - [x] Review and install said which drive gets erased and that Windows stays
 - [x] **Installed in 2:54.** Preparing 0:20, copying 1:07 (13.0 GB at 193 MB a second), startup and account 0:35, apps and finishing 0:52. The same PC took 5:41 in VMware
+- [x] Secure Boot: the blue screen came up, and Enroll MOK worked
+- [x] **It starts from its own drive.** Sam signed in, and the welcome page and the side panel came up
+- [x] The first start doesn't show Windows in the startup menu yet. That's how 0.7.4 works: it looks for Windows during that start
+- [ ] The panel says 0% for the processor in every picture. Wrong, or 24 threads with almost nothing to do? Needs a test with something heavy
