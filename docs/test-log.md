@@ -736,3 +736,15 @@ No person has tried this one yet. It ran in a virtual machine with a pretend Win
 ## First automatic weekly build, December 29
 
 Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `latest` by 7:04 AM. It's 0.7.4 built again from the newest Bazzite, and the kernel is still 7.3.9. Nobody started it before it went out: that check comes with 0.8.
+
+## Sam's desktop, 0.7.4, morning of December 29
+
+| What | Result |
+|---|---|
+| Waking up after a night asleep | **Works.** One mouse click |
+| Wi-Fi after waking up | Connected by itself |
+| Date and time | Right |
+| Both monitors | Both came back |
+| Sound after waking up | Not checked yet |
+| 1Password from the Apps page | **Works.** Installed, signed in, his items are there |
+| "Global Shortcuts Requested" | 1Password asks for a keyboard shortcut the first time. Sam didn't know what to do with it. OK or Cancel are both fine, but the window doesn't explain itself |
