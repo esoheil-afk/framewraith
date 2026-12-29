@@ -705,4 +705,4 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [ ] Leaving Windows took about 8 minutes on "Restarting". Sam has seen that before on this PC. The cause isn't known
 - [x] **The startup menu comes up after Windows,** with Framewraith first and Start Windows in it
 - [ ] The logo in the startup menu looks stretched on his wide monitor
-- [ ] Start Windows from the menu: not tried yet
+- [x] **Start Windows from the menu works too.** It started and Sam signed in, with Secure Boot on

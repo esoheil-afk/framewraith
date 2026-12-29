@@ -35,6 +35,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The website needs a section for installing on a real PC, with his pictures from the desktop
 - The side panel should show the processor's MHz too. It said 0% on his desktop and didn't move, which doesn't look right
 - After the first start on the desktop: "It's really fast. Too fast, to be honest"
+- Dual boot on his real desktop: "This is major. It's working as expected"
 
 ## December 27, 2026
 

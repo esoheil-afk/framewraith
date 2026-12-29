@@ -497,7 +497,7 @@ Starting and Secure Boot:
 
 Copy and paste with VMware. The plan is further down:
 
-- [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Probably the picture is for 16:9 and the monitor pulls it wide. Look at which size the menu asks for
+- [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
 - [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
