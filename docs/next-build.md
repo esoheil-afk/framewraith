@@ -395,6 +395,7 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 - [ ] Get listed where people look for distros (Sam asked on December 29): DistroWatch has a form and a waiting list, DistroSea lets people try a distro in the browser. With 1.0, not with the beta. Ask DistroSea first if a system this big works there
 - [x] A second game: DOOM from his library, a Windows game through Proton. Works, December 29
 - [ ] Maybe a racing game with a benchmark after that
+- [ ] **A search on the website** (Sam asked on December 29, only if it's useful. It is: 15 pages, and the answers are spread over them). A magnifying glass in the top bar on every page, results while typing, with the page and the section. A script makes the word list from our own pages, so it can't get old, and a test checks that. It runs in the visitor's browser: nothing is sent anywhere, and `_headers` stays as strict as it is. The app search on Compatibility stays. Not a sitemap page: the menu has every page, and `sitemap.xml` is there for Google
 - [ ] A YouTube channel (Sam, December 29: after the website). First videos: about a minute each of Tomb Raider and DOOM from his recordings, then the 60 to 90 second desktop video. He makes the channel himself
 - [ ] People can send in a video of their own PC (Sam's idea, December 29). Think about how, without an account and without collecting data
 
