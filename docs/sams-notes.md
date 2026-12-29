@@ -50,6 +50,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A lot of people only do email and documents, or buy a Chromebook. Framewraith can be for them too, and the website should say so
 - After 1.0: Framewraith Light for entry-level PCs, chosen in the installer. A version for Chromebooks too, on another base if Bazzite doesn't fit. He has two to test on. No Raspberry Pi. And one that runs from a USB stick, like Kali
 - The name "bot" on GitHub can scare people off. A name that says what it does is better
+- He asked if there's something like Google Family Link for Linux
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

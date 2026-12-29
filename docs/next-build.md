@@ -731,6 +731,10 @@ Website:
   - Compare a few bases on the same Chromebook, Fedora Kinoite first, because most of our parts are made for Fedora and KDE. Then see which of our parts can move over: the Hub, the layouts, the look, Help
   - Try a ready Linux on one of them before building anything of our own
   - Changing it erases the Chromebook, and going back has to be possible: write that down first. Never promise "runs on Chromebooks", only name models that were tested
+- [ ] **A Family page in the Hub** (proposal from December 29, after Sam asked what replaces Google Family Link; he hasn't decided). A child's account without admin rights, screen time per day, bedtime, and a web filter, all from one page
+  - Screen time: Timekpr-nExT, works on KDE. It's a system package with a service, so see how it fits our image, and if it's still looked after. Also look at LiFE Parental Control, made for KDE and in beta in March 2026
+  - Websites: Family Link's website rules do work in Chrome on Linux, but only while the child stays signed in to Chrome, and not in other browsers. A filter for the whole PC (a family DNS) closes that gap, and browsers' own encrypted DNS has to be off for it
+  - Screen time and app limits from Family Link don't work on Linux
 - [ ] **Framewraith from a USB stick, and it remembers** (Sam, December 29, like Kali Linux). Our ISO already starts from the stick without installing, but forgets everything. Missing: a part of the stick that keeps files and settings. He's fine with more storage for that once people use Framewraith
 - [ ] **For people who'd buy a Chromebook** (Sam, December 29): a part on the website for those who mostly read email, write documents and browse. What Framewraith does beyond a Chromebook, with sources, and without saying that it runs on one
 - [ ] The monthly ISO by itself (`AUTO_RELEASE`): Sam wants it after 1.0. An email tells him that a build is out, he puts it on his desktop, and says if something is wrong
