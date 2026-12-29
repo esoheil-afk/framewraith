@@ -32,10 +32,15 @@
 </header>
 
 <main id="main" class="doc" tabindex="-1">
-<section>
+<section class="page-top top-windows-drives">
+  <div class="scene" aria-hidden="true"><svg class="drives" viewBox="0 0 760 430" aria-hidden="true"><g class="d-win"><rect x="40" y="110" width="250" height="210" rx="16"/><circle cx="165" cy="200" r="58"/><circle cx="165" cy="200" r="14"/><path d="M70 290h70M210 290h50"/><text x="165" y="88">Windows, NTFS</text></g><g class="d-fw"><rect x="470" y="110" width="250" height="210" rx="16"/><circle cx="595" cy="200" r="58"/><circle cx="595" cy="200" r="14"/><path d="M500 290h70M640 290h50"/><text x="595" y="88">Framewraith</text></g><path class="wire" d="M290 180H470"/><path class="wire w2" d="M290 250H470"/><path class="files" d="M290 180H470"/><text class="d-lab" x="380" y="164">your files</text><g class="stop"><path d="M368 238l24 24M392 238l-24 24"/></g><text class="d-lab" x="380" y="292">not your games</text></svg></div>
+  <div class="top-text">
   <h1>Your Windows drives</h1>
   <p class="lead"><strong>The short answer:</strong> you can copy your files over from a Windows drive. Don't run your games from one.</p>
-  <p>Framewraith is built on Bazzite, so its rules for drives count here too. This is the part that matters when you come from Windows, in plain words. The links go to Bazzite's own pages.</p>
+  </div>
+</section>
+<section>
+  <p>This is what matters about your drives when you come from Windows, in plain words. Other Linux systems have the same limits, so it isn't special to this one.</p>
 </section>
 <section id="ntfs">
   <h2>What each kind of drive is good for</h2>
@@ -49,7 +54,7 @@
       <tr><th scope="row">Ext4</th><td>Games on an older hard disk</td><td><strong class="ok">Yes</strong> Windows can't read it by itself.</td></tr>
     </tbody>
   </table>
-  <p class="small">From <a href="https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/#storage-filesystems">Bazzite's page about drives</a>. A guide on <a href="https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows">Valve's wiki</a> says the same about Steam and NTFS: not recommended, and not officially supported.</p>
+  <p class="small">A guide on <a href="https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows">Valve's wiki</a> says the same about Steam and NTFS: not recommended, and not officially supported.</p>
 </section>
 <section id="games">
   <h2>What to do with your games</h2>
@@ -58,12 +63,12 @@
     <li><strong>Check your saves first.</strong> Many games keep them in the Steam Cloud, but not all of them. If yours doesn't, copy the save files before you delete anything on Windows.</li>
     <li><strong>Keep Windows' copy</strong> if you still play there. Each system has its own.</li>
   </ol>
-  <p><strong>Want to give a whole drive to Framewraith?</strong> Copy everything off it, then format it as Btrfs for an SSD or Ext4 for a hard disk. <strong>That erases the drive.</strong> <a href="https://docs.bazzite.gg/Advanced/Auto-Mounting_Secondary_Drives/">Bazzite shows how to set it up</a>.</p>
-  <p class="small">There is an unofficial program that lets Windows read Btrfs. Bazzite warns that it still has bugs, so I don't suggest it for files you care about.</p>
+  <p><strong>Want to give a whole drive to Framewraith?</strong> Copy everything off it, then format it as Btrfs for an SSD or Ext4 for a hard disk. <strong>That erases the drive.</strong> Not sure how? <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me first</a>.</p>
+  <p class="small">There is an unofficial program that lets Windows read Btrfs. It still has bugs, so I don't suggest it for files you care about.</p>
 </section>
 <section id="fast">
   <h2>Turn off Fast Startup in Windows</h2>
-  <p>With it on, Shut down doesn't fully shut Windows down. Part of it stays asleep, and holds on to your drives and sometimes your network. Bazzite names it as a likely reason when Wi-Fi works in Windows and not in Linux.</p>
+  <p>With it on, Shut down doesn't fully shut Windows down. Part of it stays asleep, and holds on to your drives and sometimes your network. That's a common reason when Wi-Fi works in Windows and not in Linux.</p>
   <ol>
     <li>In Windows, open <strong>Control Panel</strong>, then <strong>Hardware and Sound</strong>.</li>
     <li>Under <strong>Power Options</strong>, click <strong>Change what the power buttons do</strong>.</li>
@@ -71,12 +76,11 @@
     <li>Untick <strong>Turn on fast startup</strong> and save.</li>
   </ol>
   <p>Don't want to change it? <strong>Restart</strong> does a full stop too, and so does holding Shift while you click Shut down.</p>
-  <p class="small">With pictures, <a href="https://docs.bazzite.gg/General/issues_and_resolutions/#no-network-connection-in-bazzite-when-dual-booting-with-windows">on Bazzite's page</a>.</p>
 </section>
 <section id="both">
   <h2>Two systems, two drives</h2>
   <ul>
-    <li><strong>Give each one its own drive.</strong> Bazzite recommends that too when you have the room. It's the only way I've tested. <a href="/dual-boot">Here are the steps</a>.</li>
+    <li><strong>Give each one its own drive.</strong> It's the safest way, and the only one I've tested. <a href="/dual-boot">Here are the steps</a>.</li>
     <li><strong>Windows doesn't show the Framewraith drive.</strong> That's normal. If it offers to format or initialize that disk, click <strong>Cancel</strong>.</li>
     <li><strong>Installing Windows again later?</strong> Unplug the Framewraith drive first. Windows' installer can put its startup files on the wrong one.</li>
     <li><strong>Framewraith doesn't start anymore after that?</strong> Look for it in your PC's own startup list. If it's gone, start from the Framewraith stick and choose <strong>Repair the startup menu of an installed system</strong>.</li>
@@ -85,22 +89,17 @@
 <section id="trouble">
   <h2>When the installer has trouble</h2>
   <div class="qa">
-    <details><summary>My drive isn't in the list</summary><p>Many Intel laptops have a storage setting called RST or VMD turned on, and Linux can't see the drive behind it. Don't just switch it off when Windows is on that PC: Windows can stop starting. <a href="https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/#storage-is-not-showing-up-in-the-installer">Read this first</a>.</p></details>
+    <details><summary>My drive isn't in the list</summary><p>Many Intel laptops have a storage setting called RST or VMD turned on, and Linux can't see the drive behind it. Don't just switch it off when Windows is on that PC: Windows can stop starting. <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me first</a>.</p></details>
     <details><summary>It doesn't start from the stick</summary><p>Your PC has to use UEFI. The old way of starting, called Legacy or CSM, doesn't work. Very old PCs only have the old way.</p></details>
-    <details><summary>"Error code 1"</summary><p>The most common reason is another Linux that was on the same drive before. A drive that never had one works. <a href="https://docs.bazzite.gg/General/Installation_Guide/troubleshoot_guide/#error-code-1">All the reasons and fixes</a>.</p></details>
+    <details><summary>"Error code 1"</summary><p>The most common reason is another Linux that was on the same drive before. A drive that never had one works.</p></details>
     <details><summary>"No space left on device", but there is plenty</summary><p>Often it means memory, not the drive. Installing needs at least 8 GB.</p></details>
   </div>
 </section>
-<section id="more">
-  <h2>More from Bazzite</h2>
-  <p>They've written a lot, and most of it works the same here. If something doesn't match what you see, <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">ask me</a>, not them: Framewraith isn't theirs to support.</p>
-  <ul>
-    <li><a href="https://docs.bazzite.gg/General/FAQ/">Questions and answers</a></li>
-    <li><a href="https://docs.bazzite.gg/Gaming/Common_gaming_issues/">When a game doesn't start</a></li>
-    <li><a href="https://docs.bazzite.gg/Gaming/Game_Launchers/">Epic, GOG and other game stores</a></li>
-    <li><a href="https://docs.bazzite.gg/General/issues_and_resolutions/">Common problems: controllers, Wi-Fi, sleep</a></li>
-  </ul>
-  <p class="small">I haven't tried every step on this page myself. What I have tested is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">test log</a>.</p>
+<section class="talk">
+  <h2>Still stuck?</h2>
+  <p>Ask before you format anything. I'd rather answer ten questions than have you lose a photo.</p>
+  <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me on GitHub</a></p>
+  <p class="small">I haven't tried every step on this page myself. What I have tested is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">test log</a>. Much of what's here comes from the people behind <a href="https://docs.bazzite.gg">Bazzite</a>, who worked it out and wrote it down. Framewraith is built on their system, and they deserve the credit.</p>
 </section>
 </main>
 <footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/trademarks">Using the name and logo</a></p></footer>

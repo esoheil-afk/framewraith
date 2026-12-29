@@ -1,6 +1,6 @@
 # Windows and Framewraith on one PC
 
-> New in 0.7, and still being tested. Not for a PC you need every day. Try it in a virtual machine first.
+> Still being tested. It works on [one real desktop](https://framewraith.com/real-pc) since December 28, 2026, with BitLocker off. Not for a PC you need every day. Try it in a virtual machine first.
 
 ## Before you start, in Windows
 
@@ -9,6 +9,8 @@
 3. **Shut Windows down all the way:** hold Shift while you click Shut down.
 
 ## Which drive to pick
+
+Pick **Use entire disk** for the second drive. "Share disk" opens a window about reclaiming space, where you'd delete things by hand.
 
 **Two drives are safest.** Windows stays on its own, and Framewraith gets the other one. If you can, unplug the Windows drive during the install. Then nothing can happen to it.
 
@@ -40,3 +42,5 @@ The menu then says "Windows: start it from the Hub", and doesn't start it itself
 - **The clock in Windows is off by a few hours:** Framewraith sets this by itself after its first start with internet. If it's still off, sync the clock once in Windows.
 
 [Tell us how it went](https://github.com/esoheil-afk/framewraith/issues/new/choose), good or bad.
+
+What works with your Windows drives afterwards, and why games need their own: [Your Windows drives](windows-drives.md).
