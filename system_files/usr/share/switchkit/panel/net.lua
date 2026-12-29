@@ -100,3 +100,15 @@ function conky_cpu_speed()
   end
   return top > 0 and string.format('%d MHz', math.floor(top + 0.5)) or 'not known'
 end
+
+-- The power setting in plain words. Only reads the note the system keeps about it.
+local power = os.getenv('SWITCHKIT_POWER_FILE') or '/etc/tuned/active_profile'
+function conky_power()
+  local f = io.open(power)
+  local now = f and f:read('*l') or ''
+  if f then f:close() end
+  if now:find('^throughput%-performance') then return 'Performance' end
+  if now:find('^powersave') then return 'Power saver' end
+  if now:find('^balanced') then return 'Balanced' end
+  return now ~= '' and now or 'Not known'
+end

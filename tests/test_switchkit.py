@@ -1132,6 +1132,13 @@ class SidePanel(unittest.TestCase):
         solid = int(re.search(r"own_window_colour = '#([0-9a-f]{2})[0-9a-f]{6}'", conf)[1], 16)
         self.assertLess(solid, 0xff)
 
+    def test_logo_and_power_line(self):
+        panel = SYS / "usr/share/switchkit/panel"
+        self.assertIn("/logo.png", (panel / "panel.conf").read_text())
+        self.assertTrue((panel / "logo.png").read_bytes().startswith(b"\x89PNG"))
+        self.assertIn("${lua power}", (panel / "panel.conf").read_text())
+        self.assertIn("function conky_power()", (panel / "net.lua").read_text())
+
 
 class InstallerClock(unittest.TestCase):
     """The installer must not replace the exact time with the PC's own clock."""
