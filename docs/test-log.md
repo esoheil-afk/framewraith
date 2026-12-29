@@ -690,4 +690,4 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] Secure Boot: the blue screen came up, and Enroll MOK worked
 - [x] **It starts from its own drive.** Sam signed in, and the welcome page and the side panel came up
 - [x] The first start doesn't show Windows in the startup menu yet. That's how 0.7.4 works: it looks for Windows during that start
-- [ ] The panel says 0% for the processor in every picture. Wrong, or 24 threads with almost nothing to do? Needs a test with something heavy
+- [x] The panel said 0% for the processor in every picture, but it moves: 1% while opening Firefox, then 3 and 4, and back to 0. It was right. With 24 threads, one busy app is only about 4%
