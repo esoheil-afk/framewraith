@@ -504,6 +504,8 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- [ ] **A screenshot goes to the clipboard by itself** (Sam, December 29), so it can be pasted right away, like in Windows. Spectacle has the setting: `clipboardGroup=PostScreenshotCopyImage` in `spectaclerc`, for everyone who hasn't chosen something else. Windows + Shift + S only opens Spectacle: see if it can start with selecting a part of the screen, as in Windows
+
 - [ ] One entry in the start menu for Claude, and one for ChatGPT (Sam, December 29: he got seven and didn't know which one to open). Make the box without its own entry (`distrobox create --no-entry`), so "Terminal entering Claude" and "Remove Claude from system" go away, and export the app without "(on claude)" behind its name (`distrobox-export --export-label none`). Check both options with the distrobox we ship. Say in Help how to remove it
 
 - [ ] The terminal's window should say Terminal (Sam, December 29). It says "~ : bash — Konsole". A profile setting changes the first part (tab title format). The program's name behind it is built in: Konsole's code sets it and Qt adds it to every title, so only a changed copy of the program could remove it, and we don't want one

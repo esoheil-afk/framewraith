@@ -9,6 +9,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Never write "no account". There is one, on your own PC. Say "no online account": nothing on someone else's web server
 - YouTube from the Hub should feel like an app: its own window and icon, no address bar and no tabs, like on Windows
 - The terminal is called Terminal in the start menu, and its window should say only Terminal too
+- A screenshot should land on the clipboard, so he can paste it directly
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28
