@@ -618,6 +618,10 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
 - [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
 - [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
+- [ ] **The warning about a Windows drive says Bazzite** (Sam's photo, December 29). It's their NTFS message: "Unsupported filesystem". It sounds like something is broken, and it isn't. Our name and plain words: "This drive comes from Windows. Your files work. Don't install games on it." Learn more goes to framewraith.com/windows-drives. Closes the open question if it comes up on Framewraith
+- [ ] **Opening an inside drive asks for the password, a USB drive doesn't** (Sam, December 29). When the question is closed, Files shows a red "You are not authorized to perform this operation". Windows doesn't ask. Proposal: no password for the person who set up the PC, and plain words if it still fails. Drives locked by BitLocker still need their key
+- [ ] Icons that tell the drives apart in the list: Windows, Framewraith, USB
+- [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
 - [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
@@ -696,6 +700,10 @@ Website:
 - [ ] **Fans: CoolerControl in the Hub, opt-in** (Sam, December 28). Bazzite has a recipe. Linux knows his board, the ROG Crosshair VIII Hero (Wi-Fi), for heat and fan speed. If it can also change the speed is a test on his desktop. The BIOS can always do it
 
 ## Moved to after 1.0
+
+- [ ] **Screen modes with one click, in the Hub** (Sam, December 29, for 1.0 or after): Normal, Vivid, Movie, Gaming and Eye care, like Armoury Crate on ASUS laptops. Eye care: KDE's Night Light does it, plus less brightness. Vivid and Movie: a color profile per screen, try it on both of his monitors. HDR only where the monitor has it. Always one click back to Normal, and off by itself for photo work
+- [ ] **Theme packs with one click** (asked again on December 29): icons, colors, wallpaper and lights together, like a cyberpunk one. Close to Windows in feel, with our own or free icons, never Microsoft's. Belongs to "make it yours"
+- [ ] The monthly ISO by itself (`AUTO_RELEASE`): Sam wants it after 1.0. An email tells him that a build is out, he puts it on his desktop, and says if something is wrong
 
 - [ ] Framewraith on a PS5, only an idea (Sam, December 29). Read that day: `VivaLaVent/ps5-bazzite-deck` on GitHub already starts Bazzite on a PS5 and is a bootc image like ours, so ours might fit on top. Not tested. It needs a hacked console with the right system software, and PS5 discs won't run on Linux. Don't buy a console for it before 1.0
 

@@ -34,6 +34,10 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The update to 0.8.1 goes through the Updates page, with no command. That's the rule for the next version
 - Everything should run on GitHub by itself, also without Claude one day, and update the website too
 - Updates should say if they're security or features, and what's in them, so people can decide
+- Screen modes with one click: vivid, movie, gaming and easy on the eyes. Other systems don't have that
+- Theme packs, like cyberpunk, icons included
+- After 1.0 the ISO comes out by itself. He gets an email, tests it on his desktop and says if something is wrong
+- Windows drives ask for a password when he opens them, and the warning about them says Bazzite
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
