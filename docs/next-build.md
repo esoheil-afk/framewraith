@@ -510,6 +510,12 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- **Sam's answers, 2:49 PM on December 29.** The split is OK. 0.8.1: wide wallpapers, power during games, screenshots, Num Lock, holidays, one entry each for Claude and ChatGPT, the names. 0.8.2 or 0.9: copying in VMware, Installed apps, antivirus signs, 1Password, the speed round. He writes when his limit is reset: first explain what's in 0.8.1 and in 0.8.2, then build
+  - Screenshots: every other time he gets the box to drag, and the time after that a fixed box he has to move. He wants the mouse to draw it every time, like in Snagit. The window still comes back to the main monitor
+  - "Dolphin" out of the title of the file manager
+  - Files shows the free space of the Framewraith drive, like This PC in Windows. The thin line under its name is there already
+  - **KDE already has the power switch by the clock:** Power & Battery, a slider with Performance at the end. It shows a rocket while it's on. Decide with him if Power Switch in the Hub is still needed, or only the automatic part
+  - Not answered yet: a taskbar on the second monitor
 - [ ] **Holidays in the clock's calendar** (Sam, December 29), the USA by default. The three layout files add the clock, so turn on its holiday calendar there (`enabledCalendarPlugins`) and choose the region `us_en-us`. Someone who picks another country in the installer should get that one. PCs that already have a clock: add it once, and leave a clock alone that someone set up
 - [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted
 - [ ] A screenshot program with more than Spectacle (Sam uses Snagit on Windows, and it doesn't exist for Linux). Offer Flameshot on the Apps page as a choice, Spectacle stays the default. First hear what he misses after a few days. Known so far: no scrolling capture, no library
