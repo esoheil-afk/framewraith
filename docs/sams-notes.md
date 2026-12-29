@@ -13,6 +13,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The clock shows holidays, with the USA as the default
 - He likes Snagit, and wants to see if there's a better screenshot program than the one we have
 - Upgrades on his desktop should be tested through Framewraith Hub
+- The dark area for the side panel is far too wide on his wide monitor
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28

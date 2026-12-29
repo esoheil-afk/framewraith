@@ -535,7 +535,11 @@ The build itself:
 
 Copy and paste with VMware. The plan is further down:
 
-- [ ] Wallpapers made for a tall monitor and for 32:9, so the picture isn't cut in the middle (seen on Sam's monitor on the right, December 28)
+- [ ] **Wallpapers for every screen shape, without the black block on the right** (Sam's 21:9 monitor, December 29: "it does not look so good"). The dark place for the side panel is painted into the picture, the last quarter of it. On a wide monitor it grows with the picture and the panel doesn't, so most of it is empty
+  - Let the city go on to the right edge. The panel has its own dark background
+  - One wallpaper package with a picture for 16:9, 21:9, 32:9 and tall (his monitor on the right, December 28), so Plasma picks the one that fits
+  - The same for Work, the map and the sign-in screen
+  - Show Sam the 21:9 picture before it goes into a build
 - [ ] A taskbar on every monitor, like Windows does? His second one has none. Ask Sam first
 - [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
 - [ ] **Say it before someone puts games on a Windows drive** (Sam, December 28, after reading Bazzite's docs). Bazzite shows a warning about NTFS (`ujust _disable-ntfs-service` turns it off). See if it comes up on Sam's desktop, which has several Windows drives, and if the words are plain. A line on the Games page and an answer in Help, both leading to framewraith.com/windows-drives
