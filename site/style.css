@@ -204,3 +204,4 @@ nav a{white-space:nowrap}
 .steps figure{margin:20px 0}.steps .spec{max-width:620px;margin-bottom:22px}.steps p{margin-top:10px}
 @media(max-width:350px){.top{gap:8px;padding-inline:12px}.brand{font-size:1rem;gap:6px}.brand img{width:28px;height:28px}.menu summary{font-size:1rem}}
 .use-cards.one{max-width:440px;grid-template-columns:minmax(0,1fr)}
+.doc p+table,.doc p+.small,.doc table+.small{margin-top:18px}
