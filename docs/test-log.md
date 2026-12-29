@@ -707,3 +707,8 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [ ] The logo in the startup menu looks stretched on his wide monitor
 - [x] **Start Windows from the menu works too.** It started and Sam signed in, with Secure Boot on
 - [x] Windows doesn't list the old V: drive anymore. That's expected: Framewraith is on it, and Windows can't read Linux drives. The other eight are still there. Sam thinks the slow restart came from Windows still looking for V:. Possible, not checked: time the next restart
+- [x] Steam opens and shows its sign-in window. Lutris opens and sets itself up. No game yet
+- [x] The side panel follows a download: 9.4 MB a second
+- [x] Two monitors side by side, one wide and one tall, each with the wallpaper
+- [ ] The wallpaper's logo is cut off at the top of the wide monitor. Fixed for 0.8
+- [x] Moving the desktop icons by hand works: Sam put This PC on top

@@ -456,8 +456,12 @@ After an update:
 - [x] The side panel shows the processor's speed in MHz, of the fastest core, and its use with a decimal under 10%
 - [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
 
+- [x] The logo on the Gaming and Work wallpapers and on the sign-in screen sits lower, so a wide (21:9) monitor doesn't cut it off (Sam's desktop, December 28). On an even wider one (32:9) it still would
+- [x] "Saving to the disk" in the side panel, where it said btrfs-transaction
+
 Only with a new install, because it comes with the ISO:
 
+- [x] Desktop icons on a new account in Sam's order, from his own desktop: This PC, Documents, Network, Framewraith Hub, Get your Windows apps, Settings, Recycle Bin. An account that exists already keeps its own order
 - [x] Every drive says what's really on it: "Windows is on this drive", "No Windows found, but it has something on it" or "Empty". The installer's own "Currently installed: Windows" is gone, in the list and on the page
 - [x] "Use entire disk" is the choice from the start when Windows is on another drive, and never on a drive that has Windows or a locked part. A choice made by hand stays. Review and install still says what gets erased before anything happens
 - [x] No warning about another Linux because of HackBGRT, and plainer words when there really is one
@@ -497,6 +501,8 @@ The build itself:
 
 Copy and paste with VMware. The plan is further down:
 
+- [ ] Wallpapers made for a tall monitor and for 32:9, so the picture isn't cut in the middle (seen on Sam's monitor on the right, December 28)
+- [ ] A taskbar on every monitor, like Windows does? His second one has none. Ask Sam first
 - [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
@@ -537,7 +543,6 @@ Apps and protection:
 
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
-- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
 - [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on

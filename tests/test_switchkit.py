@@ -749,6 +749,18 @@ screens:
             (desk / "Welcome.desktop").unlink()
             window.desktop_icons(ours, desk)
             self.assertFalse((desk / "Welcome.desktop").exists())
+            # A new account: every icon is there already, and the dates put them in Sam's order.
+            fresh = Path(temp, "fresh")
+            fresh.mkdir()
+            window.CONFIG = Path(temp, "config2")
+            for name in window.ICON_ORDER:
+                (ours / f"{name}.desktop").write_text("ours")
+                (fresh / f"{name}.desktop").write_text("ours")
+            window.desktop_icons(ours, fresh)
+            (fresh / "Mine.txt").write_text("new files come last")
+            self.assertEqual([p.stem for p in sorted(fresh.iterdir(), key=lambda p: p.stat().st_mtime) if p.stem != "Apps"], [*window.ICON_ORDER, "Mine"])
+        for name in window.ICON_ORDER:
+            self.assertTrue((SYS / f"etc/skel/Desktop/{name}.desktop").exists() or f"/etc/skel/Desktop/{name}.desktop" in (ROOT / "build_files/build.sh").read_text(), name)
         # Bazzite's own updater opens with a tip about an app we don't have.
         found = window.tool_pages("Testo", """
 screens:

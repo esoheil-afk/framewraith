@@ -1899,6 +1899,10 @@ def renamed_icon(ours, desktop):
         old.chmod(0o755)
 
 
+# Sam's order, from his own desktop on December 28, 2026.
+ICON_ORDER = ["This PC", "Documents", "Network", "Welcome", "Get your Windows apps", "Settings", "Recycle Bin"]
+
+
 def desktop_icons(ours, desktop):
     """New accounts start with these icons on the desktop. An account from before
     an update doesn't have the newer ones, so each is added once. One that someone
@@ -1916,6 +1920,10 @@ def desktop_icons(ours, desktop):
         if not (desktop / icon.name).exists() and not (desktop / icon.stem).exists():
             shutil.copy2(icon, desktop / icon.name)
             (desktop / icon.name).chmod(0o755)   # or KDE asks before opening it
+        if (desktop / icon.name).is_file():
+            # A new desktop sorts by date, so these dates are their places from the top.
+            place = ICON_ORDER.index(icon.stem) if icon.stem in ICON_ORDER else len(ICON_ORDER)
+            os.utime(desktop / icon.name, (1767225600 + 60 * place,) * 2)
     CONFIG.mkdir(parents=True, exist_ok=True)
     known.write_text("\n".join(had + [icon.name for icon in new]) + "\n", encoding="utf-8")
 

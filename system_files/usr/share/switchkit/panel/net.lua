@@ -50,10 +50,11 @@ local plain = {
   kwin_wayland = 'Windows on screen', plasmashell = 'Desktop and taskbar', conky = 'This panel',
   Xwayland = 'Older apps', pipewire = 'Sound', wireplumber = 'Sound', baloo_file = 'File search',
   packagekitd = 'Updates', uupd = 'Updates', bootc = 'Updates', ['rpm-ostreed'] = 'Updates', systemd = 'System',
-  vmtoolsd = 'VMware tools', ksystemstats = 'Hardware readings', dolphin = 'Files', konsole = 'Terminal',
+  vmtoolsd = 'VMware tools', ksystemstats = 'Hardware readings', dolphin = 'Files', konsole = 'Terminal', steam = 'Steam', steamwebhelper = 'Steam',
 }
 function conky_top_name(i)
   local name = conky_parse('${top name ' .. i .. '}'):gsub('^%s+', ''):gsub('%s+$', '')
+  if name:match('^btrfs%-') then return 'Saving to the disk' end
   if name:match('^kworker') or name:match('^ksoftirqd') or name:match('^irq/') then return 'System' end
   return plain[name] or name
 end

@@ -123,6 +123,9 @@ desktops().forEach(function (d) {
     // Icons go down the left side, like in Windows.
     d.currentConfigGroup = ["General"]
     d.writeConfig("arrangement", 1)
+    // By date, the oldest first. switchkit-welcome gives our icons dates in Sam's order, and
+    // new files come after them. Moving an icon by hand turns the sorting off.
+    d.writeConfig("sortMode", 2)
 })
 JS
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \

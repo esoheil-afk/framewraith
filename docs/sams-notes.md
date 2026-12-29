@@ -36,6 +36,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The side panel should show the processor's MHz too. It said 0% on his desktop and didn't move, which doesn't look right
 - After the first start on the desktop: "It's really fast. Too fast, to be honest"
 - Build 0.8 now, and update his desktop to it (evening of December 28)
+- This PC goes on top of the desktop icons, and the wallpaper's logo a bit lower, because a big monitor cuts it off
+- The graphics card should be the one in the PC, not a list
 - Dual boot on his real desktop: "This is major. It's working as expected"
 
 ## December 27, 2026
