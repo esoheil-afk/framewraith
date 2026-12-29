@@ -683,3 +683,7 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] Wi-Fi works without adding a driver: it lists the networks around it
 - [x] Both monitors show a picture
 - [x] The installer opens
+- [x] The page with the drives: six drives, two of them the same model. It named the one with Windows
+- [ ] "Share disk" is the choice from the start, and it leads to a "Reclaim space" window that asks you to delete things by hand. "Use entire disk" was the right one
+- [x] Review and install said which drive gets erased and that Windows stays
+- [x] **Installed in 2:54.** Preparing 0:20, copying 1:07 (13.0 GB at 193 MB a second), startup and account 0:35, apps and finishing 0:52. The same PC took 5:41 in VMware
