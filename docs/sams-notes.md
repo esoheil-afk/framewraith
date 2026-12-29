@@ -38,6 +38,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Theme packs, like cyberpunk, icons included
 - After 1.0 the ISO comes out by itself. He gets an email, tests it on his desktop and says if something is wrong
 - Windows drives ask for a password when he opens them, and the warning about them says Bazzite
+- All drives should be there after signing in, without a password for each. Windows drives get their own icon
+- A help page that explains what the icons mean
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
