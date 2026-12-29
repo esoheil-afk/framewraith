@@ -20,6 +20,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Num Lock should always be on. He uses the number pad a lot
 - Show on the website what's really tested, so nobody installs it and is disappointed
 - He likes the draft of the wide wallpaper. The side panel should be more see-through, so it blends into it
+- He saw that the panel isn't see-through at all on his PC. From the three previews he picked the first
 - A YouTube channel for Framewraith comes next. For now there's the website
 - No comparison with Windows on the website. The point is to show that it runs games, not to make a contest out of it. A comparison can come later
 - Two games in videos, maybe one of them a racing game. People could send in a video from their own PC
