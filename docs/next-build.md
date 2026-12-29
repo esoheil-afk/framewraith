@@ -504,6 +504,10 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- [ ] **Holidays in the clock's calendar** (Sam, December 29), the USA by default. The three layout files add the clock, so turn on its holiday calendar there (`enabledCalendarPlugins`) and choose the region `us_en-us`. Someone who picks another country in the installer should get that one. PCs that already have a clock: add it once, and leave a clock alone that someone set up
+- [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted
+- [ ] A screenshot program with more than Spectacle (Sam uses Snagit on Windows, and it doesn't exist for Linux). Offer Flameshot on the Apps page as a choice, Spectacle stays the default. First hear what he misses after a few days. Known so far: no scrolling capture, no library
+
 - [ ] **A screenshot goes to the clipboard by itself** (Sam, December 29), so it can be pasted right away, like in Windows. Spectacle has the setting: `clipboardGroup=PostScreenshotCopyImage` in `spectaclerc`, for everyone who hasn't chosen something else. Windows + Shift + S only opens Spectacle: see if it can start with selecting a part of the screen, as in Windows
 
 - [ ] One entry in the start menu for Claude, and one for ChatGPT (Sam, December 29: he got seven and didn't know which one to open). Make the box without its own entry (`distrobox create --no-entry`), so "Terminal entering Claude" and "Remove Claude from system" go away, and export the app without "(on claude)" behind its name (`distrobox-export --export-label none`). Check both options with the distrobox we ship. Say in Help how to remove it

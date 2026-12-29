@@ -10,6 +10,9 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - YouTube from the Hub should feel like an app: its own window and icon, no address bar and no tabs, like on Windows
 - The terminal is called Terminal in the start menu, and its window should say only Terminal too
 - A screenshot should land on the clipboard, so he can paste it directly
+- The clock shows holidays, with the USA as the default
+- He likes Snagit, and wants to see if there's a better screenshot program than the one we have
+- Upgrades on his desktop should be tested through Framewraith Hub
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28
