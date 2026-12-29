@@ -504,6 +504,8 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- [ ] One entry in the start menu for Claude, and one for ChatGPT (Sam, December 29: he got seven and didn't know which one to open). Make the box without its own entry (`distrobox create --no-entry`), so "Terminal entering Claude" and "Remove Claude from system" go away, and export the app without "(on claude)" behind its name (`distrobox-export --export-label none`). Check both options with the distrobox we ship. Say in Help how to remove it
+
 - [ ] The terminal's window should say Terminal (Sam, December 29). It says "~ : bash — Konsole". A profile setting changes the first part (tab title format). The program's name behind it is built in: Konsole's code sets it and Qt adds it to every title, so only a changed copy of the program could remove it, and we don't want one
 - [ ] In the start menu our icon is cut off: "All Framewraith ...". Give it a shorter name
 
