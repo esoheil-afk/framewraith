@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Framewraith for gaming</title>
-<meta name="description" content="Steam and the drivers are ready. Shadow of the Tomb Raider runs at 72 frames a second on an older Radeon RX 580.">
+<meta name="description" content="Steam and the drivers are ready. Shadow of the Tomb Raider runs at 73 frames a second on a graphics card from 2017.">
 <meta property="og:title" content="Framewraith for gaming">
-<meta property="og:description" content="Steam and the drivers are ready. Shadow of the Tomb Raider runs at 72 frames a second on an older Radeon RX 580.">
+<meta property="og:description" content="Steam and the drivers are ready. Shadow of the Tomb Raider runs at 73 frames a second on a graphics card from 2017.">
 <meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,16 +42,17 @@
   </div>
 </section>
 <section class="duo rise">
-  <div class="section-head"><h2>72 frames a second, on an older card</h2><p>Shadow of the Tomb Raider on my own desktop, December 29, 2026. The game is from 2018, and my graphics card is a Radeon RX 580 from 2017. This is what an older PC gets.</p>
-  <p>I set the graphics to High. I saw no stutter, and the card never went under 57.</p><p class="actions"><a class="button" href="#measured">All the numbers</a></p></div>
+  <div class="section-head"><h2>73 frames a second, on a card from 2017</h2><p>Shadow of the Tomb Raider on my own desktop, December 29, 2026. My graphics card, a Radeon RX 580, came out in 2017. My processor, a Ryzen 9 3900X, came out in 2019. The game is from 2018. So this isn't a new gaming PC. It's what an older one gets.</p>
+  <p>I set the graphics to High. I saw no stutter, and the card never went under 57 in two runs.</p><p class="actions"><a class="button" href="#measured">All the numbers</a></p></div>
   <figure><div class="bracket"><img src="/img/game-tomb-raider.webp" width="1400" height="600" alt="Photo of the game on a wide monitor: green mountains, an old temple, and 107 frames a second in the corner"></div><figcaption>A photo of my monitor during the first run. The number in the corner is only that moment, in an easy spot.</figcaption></figure>
 </section>
 <section id="measured" class="duo rise">
-  <div class="section-head"><h2>How it was measured</h2><p>With the test that's built into the game, at 1920 x 1080. AMD Ryzen 9 3900X, Radeon RX 580 with 8 GB, 64 GB of memory. The game has its own Linux version, and that's the one I ran.</p>
-  <dl class="spec"><div><dt>High</dt><dd>72 average</dd></div><div><dt>High, while recording</dt><dd>69 average</dd></div><div><dt>Highest</dt><dd>62 average</dd></div><div><dt>Highest, before the fix</dt><dd>53 and 55, with stutter</dd></div></dl>
+  <div class="section-head"><h2>How it was measured</h2><p>With the test that's built into the game, at 1920 x 1080. The game has its own Linux version, and that's the one I ran.</p>
+  <dl class="spec"><div><dt>Graphics card</dt><dd>Radeon RX 580, 8 GB, from 2017</dd></div><div><dt>Processor</dt><dd>Ryzen 9 3900X, from 2019</dd></div><div><dt>Memory</dt><dd>64 GB</dd></div></dl>
+  <dl class="spec"><div><dt>High</dt><dd>73 and 72 average</dd></div><div><dt>High, while recording</dt><dd>69 average</dd></div><div><dt>Highest</dt><dd>62 average</dd></div><div><dt>Highest, before the fix</dt><dd>53 and 55, with stutter</dd></div></dl>
   <p><strong>The fix:</strong> on Highest, the processor kept stalling for short moments. I switched it from balanced to its performance setting, and that was gone. I did it by hand, on the test version of 0.8. From 0.8.1 on, I want it to happen by itself when a game starts.</p>
-  <p class="small">One PC, one run each, apart from the 53 and 55. I haven't compared it with Windows. Every run is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p></div>
-  <figure><div class="bracket"><img src="/img/game-tomb-raider-result.webp" width="1000" height="914" alt="The game's own results page: average 72 frames a second, Linux 7.3, AMD Ryzen 9 3900X, Radeon RX 580" loading="lazy"></div><figcaption>The game's own results page, on High. A photo of my monitor.</figcaption></figure>
+  <p class="small">One PC. Two runs on High and two before the fix, one run for the others. I haven't compared it with Windows. Every run is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>.</p></div>
+  <figure><div class="bracket"><img src="/img/game-tomb-raider-73.webp" width="926" height="814" alt="The game's own results page: average 73 frames a second, Linux 7.3, AMD Ryzen 9 3900X, Radeon RX 580" loading="lazy"></div><figcaption>The game's own results page, on High. A screenshot from my desktop.</figcaption></figure>
 </section>
 <section class="rise">
   <div class="section-head"><h2>What I've done on a real PC</h2><p>So you know what's tried and what isn't before you spend your evening on it.</p></div>
