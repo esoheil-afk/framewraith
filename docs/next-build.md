@@ -504,6 +504,9 @@ The build itself:
 
 ## Moved to 0.8.1: the rest of the 0.8 list
 
+- [ ] **1Password from the Hub: copy has to work right away** (Sam, December 29). After installing it, run `flatpak override --user --socket=x11 com.onepassword.OnePassword`, also for PCs that already have it. Take it out again when Flathub fixes issue 20. Only build it after Sam says the command worked
+- [ ] Say on the Passwords page that a passkey from a phone doesn't work in Firefox on Linux, and what does
+
 - [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
 - [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
 - [ ] Go through every installed app: keep, hide or change

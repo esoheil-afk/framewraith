@@ -748,3 +748,5 @@ Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `l
 | Sound after waking up | Not checked yet |
 | 1Password from the Apps page | **Works.** Installed, signed in, his items are there |
 | "Global Shortcuts Requested" | 1Password asks for a keyboard shortcut the first time. Sam didn't know what to do with it. OK or Cancel are both fine, but the window doesn't explain itself |
+| Copy from the 1Password app | **Doesn't work,** for usernames and passwords. A known bug in the app from Flathub: [issue 20](https://github.com/flathub/com.onepassword.OnePassword/issues/20). It may not use X11, and it needs that to copy. Sam is trying the fix |
+| Google sign-in with a passkey in Firefox | Doesn't work. Firefox on Linux only takes a physical key, not the one on a phone. "Try another way" and the password is the way around it |
