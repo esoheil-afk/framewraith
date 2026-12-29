@@ -782,6 +782,7 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 | 3, power setting on performance, game restarted | **62** | 50 / 67 | **53 / 196 / 107** | 99% |
 | 4, performance, preset **High** | **72** | 57 / 73 | 168 / 264 / 180 | 99% |
 | 5, the same as 4, recorded with OBS (1080p, 60, x264) | 69 | 58 / 74 | 155 / 235 / 162 | 99% |
+| 6, the same as 4, nothing recorded | **73** | 58 / 74 | 173 / 268 / 180 | 99% |
 
 - Alt + Tab gets out of the game and back. OBS records the screen with "Screen Capture (PipeWire)"
 
