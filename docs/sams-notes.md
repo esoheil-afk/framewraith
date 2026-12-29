@@ -7,6 +7,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 ## December 29, 2026
 
 - Never write "no account". There is one, on your own PC. Say "no online account": nothing on someone else's web server
+- An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28
 

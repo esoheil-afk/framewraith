@@ -616,6 +616,8 @@ Website:
 
 ## Moved to after 1.0
 
+- [ ] Framewraith on a PS5, only an idea (Sam, December 29). Read that day: `VivaLaVent/ps5-bazzite-deck` on GitHub already starts Bazzite on a PS5 and is a bootc image like ours, so ours might fit on top. Not tested. It needs a hacked console with the right system software, and PS5 discs won't run on Linux. Don't buy a console for it before 1.0
+
 - [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
 - [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow
 - The main page of Settings in the style of Windows 11, motherboard tools, deleted files, USB protection, the music and video group, German. Details are in the older list below
