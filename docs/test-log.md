@@ -753,4 +753,5 @@ Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `l
 | 1Password extension in Firefox | Copying from it **works.** Autofill was offered but filled in nothing. Cause unknown, not tried again yet after reloading the page |
 | `ujust install-claude` | **Installs** without an error, the first time on a real PC. About 3 minutes. The search in the start menu then shows seven entries for it, which is confusing. Opening it, signing in through the browser and sending a message with a screenshot all **work** |
 | Google sign-in with a passkey in Firefox | Doesn't work. Firefox on Linux only takes a physical key, not the one on a phone. "Try another way" and the password is the way around it |
-| Switching to 0.8 with one command | Downloaded and ready in about 2 minutes, without an error. The restart comes next |
+| Switching to 0.8 with one command | Downloaded and ready in about 2 minutes, without an error |
+| Startup menu after that | Shows Framewraith 0.8 and 0.7.4, UEFI Firmware Settings and Start Windows, with 0.8 picked. The logo looks stretched on the wide monitor |
