@@ -41,7 +41,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He updates his desktop to 0.8 and doesn't install it again. A second PC with two Xeon processors can be wiped for tests
 - The website should have its own pages for gaming, for work and for power users, with some movement in them, and a clip of a game running on his desktop
 - GitHub gets its icon at the top of the website, not the word
-- The car on the home page goes from color to black and white and back, while a light runs back and forth through its LED strips, like in Knight Rider. He tried a green version first and liked this better
+- The car on the home page goes from color to black and white and back, while a light runs back and forth through its LED strips, like in Knight Rider. He saw a version with a green tint first, and asked for this one instead
 - What Bazzite's docs say about NTFS and dual boot belongs on our website too, for people who come from Windows
 - Compare the install time with Windows. Maybe not on the website
 - After his first evening on his own desktop: "everything right now yields success". Small things are left to sort out
