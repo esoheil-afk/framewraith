@@ -779,7 +779,8 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 |---|---|---|---|---|
 | 1, OBS open but not recording | 55 | 50 / 68 | 24 / 105 / 38 | 85% |
 | 2, nothing changed | 53 | 48 / 68 | 31 / 86 / 39 | 74% |
+| 3, power setting on performance, game restarted | **62** | 50 / 67 | **53 / 196 / 107** | 99% |
 
-- It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. It wasn't the first run: the second has more of the spikes. Cause unknown. Next to try: the performance power setting, then the Windows version of the game through Proton
+- It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. It wasn't the first run: the second has more of the spikes. With the performance power setting (`throughput-performance-bazzite` in tuned, before that `balanced-bazzite`) the spikes were gone. One run so far. What's left comes from the card, which is at its limit on Highest
 - The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
 - "The Tomb Raider servers are currently unavailable" shows up at the start. The menu says the old Square Enix membership services are switched off
