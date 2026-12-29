@@ -21,7 +21,8 @@ MODES = {
 }
 HOME = Path.home() / ".local/share"
 APP = HOME / "power-switch/power-switch.py"
-ENTRY = HOME / "applications/power-switch.desktop"
+ID = "com.framewraith.PowerSwitch"
+ENTRY = HOME / f"applications/{ID}.desktop"  # the same name as the app, or the taskbar shows a W
 
 
 def install():
@@ -30,6 +31,7 @@ def install():
     APP.parent.mkdir(parents=True, exist_ok=True)
     ENTRY.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(__file__, APP)
+    (HOME / "applications/power-switch.desktop").unlink(missing_ok=True)  # the first try
     ENTRY.write_text(f'[Desktop Entry]\nType=Application\nName=Power Switch\n'
                      f'Comment=Balanced or Performance\nExec=python3 "{APP}"\n'
                      'Icon=preferences-system-power\nTerminal=false\nCategories=Settings;\n', encoding="utf-8")
@@ -58,7 +60,8 @@ class Window(Adw.ApplicationWindow):
             check = Gtk.CheckButton(valign=Gtk.Align.CENTER, group=first)
             first = first or check
             row = Adw.ActionRow(title=name, subtitle=about, activatable_widget=check)
-            row.add_prefix(Gtk.Image(icon_name=icon, pixel_size=24))
+            if Gtk.IconTheme.get_for_display(self.get_display()).has_icon(icon):  # KDE has no such icons
+                row.add_prefix(Gtk.Image(icon_name=icon, pixel_size=24))
             row.add_suffix(check)
             check.connect("toggled", self.picked, mode)
             self.checks[mode] = check
@@ -108,6 +111,6 @@ if __name__ == "__main__":
         sys.exit("Power Switch is removed.")
     install()
     Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.PREFER_DARK)
-    app = Adw.Application(application_id="com.framewraith.PowerSwitch")
+    app = Adw.Application(application_id=ID)
     app.connect("activate", start)
     app.run()
