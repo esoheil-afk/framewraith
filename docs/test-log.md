@@ -755,3 +755,17 @@ Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `l
 | Google sign-in with a passkey in Firefox | Doesn't work. Firefox on Linux only takes a physical key, not the one on a phone. "Try another way" and the password is the way around it |
 | Switching to 0.8 with one command | Downloaded and ready in about 2 minutes, without an error |
 | Startup menu after that | Shows Framewraith 0.8 and 0.7.4, UEFI Firmware Settings and Start Windows, with 0.8 picked. The logo looks stretched on the wide monitor |
+
+## Sam's desktop, 0.8, December 29
+
+The first upgrade on a real PC, from 0.7.4 to 0.8. Switched with one command, because 0.8 isn't public yet. In the panel at 10:16 AM Eastern.
+
+| What | Result |
+|---|---|
+| Upgrade and restart | **Works.** Both monitors, Wi-Fi, icons and wallpaper are back |
+| Logo on the wide monitor | **Fixed,** not cut off anymore |
+| Panel | Says AMD Radeon RX 580, Heat (CPU), Heat (GPU) and the processor's speed. Free space in GB |
+| Icons | Still in Sam's order |
+| Memory after signing in | 2.28 of 62.7 GB in the panel, with the welcome window open |
+| Still signed in to Firefox and Claude | Not checked yet |
+| Dark area next to the panel | Still too wide. Planned for 0.8.1 |
