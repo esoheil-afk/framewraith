@@ -712,3 +712,5 @@ AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus i
 - [x] Two monitors side by side, one wide and one tall, each with the wallpaper
 - [ ] The wallpaper's logo is cut off at the top of the wide monitor. Fixed for 0.8
 - [x] Moving the desktop icons by hand works: Sam put This PC on top
+- [x] **OpenRGB works on the real PC.** It found four memory sticks, the ASUS ROG Crosshair VIII Hero, a Gladius II mouse and a Strix Flare keyboard. Found through the Hub's search
+- [ ] Installing it opened a terminal, and then Gear Lever with two more clicks to do. On the 0.9 list

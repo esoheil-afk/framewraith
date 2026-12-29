@@ -574,7 +574,9 @@ Larger pieces. The first ones to wait if time runs out:
   - Needs Chrome or Brave on the PC. If neither is there, say so and offer to install one
   - Try each service signed in before it goes on the page. Disney+ is known to have had trouble with copy protection on Linux
   - VacuumTube stays as a second choice for YouTube, under its own name and icon
-- [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
+- [ ] **No terminal for the rest** (Sam ran into it again on December 28, installing OpenRGB on his desktop, and put it in 0.9): More apps, Streaming, RGB lights, Fortnite check, WinBoat, security lab, Manage, Tweaks, Repair. Installing shows the same progress bar on the card as on the Apps page. The text stays behind "Show details"
+  - OpenRGB first. Its recipe also installs Gear Lever, opens it, and leaves two clicks to the person ("Unlock", then "Move to the app menu"). It should be one click, and in the start menu after it. Check if Flathub's OpenRGB finds the same parts as the one he has: four memory sticks, the ASUS board, his mouse and keyboard
+  - An app from a single file (AppImage) shows as "AppRun.wrapped" in the side panel. Show its own name
 - [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
 
 Website:
