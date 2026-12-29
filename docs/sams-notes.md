@@ -18,6 +18,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Print Screen should let you drag a box around the part you want, like Windows 11
 - The screenshot window should stay on the second monitor when he puts it there
 - Num Lock should always be on. He uses the number pad a lot
+- The PC should switch to the performance power setting when Steam starts, and stay on balanced in normal use
 - An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
 
 ## December 28
