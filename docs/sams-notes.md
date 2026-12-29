@@ -39,7 +39,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - This PC goes on top of the desktop icons, and the wallpaper's logo a bit lower, because a big monitor cuts it off
 - The graphics card should be the one in the PC, not a list
 - He updates his desktop to 0.8 and doesn't install it again. A second PC with two Xeon processors can be wiped for tests
-- The website should have its own pages for gaming, for work and for power users
+- The website should have its own pages for gaming, for work and for power users, with some movement in them, and a clip of a game running on his desktop
+- Compare the install time with Windows. Maybe not on the website
 - After his first evening on his own desktop: "everything right now yields success". Small things are left to sort out
 - He wants to see frame rates in real games, and a real gamer to test it
 - When 0.8 is the public beta, the website and GitHub get everything that's new in it
