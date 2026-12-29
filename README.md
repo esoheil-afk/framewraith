@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="Framewraith logo" width="110">
+<a href="https://framewraith.com"><img src="docs/banner.webp" alt="Leave Windows. Keep your games. A silver car with a green light running through its headlights" width="100%"></a>
 
-# Framewraith
+# <img src="docs/logo.svg" alt="" width="34"> Framewraith
 
 **A free, open source gaming desktop for people leaving Windows.**<br>
 It looks the way you're used to, runs many Windows games through Steam, and needs no online account.
@@ -15,10 +15,6 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 
 </div>
 
-![The Framewraith 0.7.4 desktop, with a silver car under the Framewraith name and the live info panel](site/img/windows-074.webp)
-
-<div align="center"><sub>A real screenshot of version 0.7.4, running in VMware.</sub></div>
-
 > [!IMPORTANT]
 > **Under development.** The final version is planned for **February 1, 2027**. The current version is a **beta, for testing only**. Don't put it on a PC you rely on.
 
@@ -27,11 +23,21 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 | What you want | Where to go |
 |---|---|
 | **Try it without changing your PC** | [Run it in a window on Windows](https://framewraith.com/download#easy). VMware Workstation Pro does this, and it's free |
-| **Keep Windows and add Framewraith** | [Windows on one drive, Framewraith on another](https://framewraith.com/dual-boot). Works on my real desktop. That's one PC so far, so back up first |
+| **Keep Windows and add Framewraith** | [Windows on one drive, Framewraith on another](https://framewraith.com/dual-boot). Works on [my real desktop](https://framewraith.com/real-pc). That's one PC, so back up first |
+| **Bring your files and games** | [What works with Windows drives](docs/windows-drives.md), and what doesn't |
+| **Use it for more than games** | [Work and school](https://framewraith.com/work), or [virtual machines and other tools](https://framewraith.com/power) |
 | **Find out if your apps work** | [Look them up](https://framewraith.com/apps), and [check your games](https://areweanticheatyet.com) |
 | **Know what's wrong with it first** | [Known problems in the beta](https://framewraith.com/download#known) |
 
 **It needs** a 64-bit Intel or AMD PC with UEFI, 8 GB of memory (16 GB for games) and 64 GB of disk space.
+
+## Pick the desktop you already know
+
+| Windows 11 style | Windows 10 style | Mac style |
+|---|---|---|
+| ![Windows 11 style](site/img/windows-074.webp) | ![Windows 10 style](site/img/classic-074.webp) | ![Mac style](site/img/mac-074.webp) |
+
+<div align="center"><sub>Real screenshots of version 0.7.4. Switch any time, your files and apps stay put.</sub></div>
 
 ## Check it yourself
 
@@ -40,14 +46,13 @@ This is a beta from one person, so you shouldn't have to take my word for it.
 | | |
 |---|---|
 | [Test log](docs/test-log.md) | What worked and what didn't, with times |
-| [Every build](docs/builds.md) | Also the ones that failed, and why. [The short version](https://framewraith.com/history) |
+| [Every build](docs/builds.md) | Also the ones that failed, and why |
 | [Security](https://framewraith.com/security) | Serious known vulnerabilities, checked every morning |
 | [How it gets made and checked](docs/quality.md) | Who does what, and what isn't covered yet |
 
 ## What you get
 
 - **AMD, Intel and Nvidia drivers in one download.** Swap your graphics card and the right driver is already there.
-- **The desktop you already know.** Windows 11, Windows 10 or Mac style, and you can switch any time.
 - **Ready for games.** Steam and Proton are built in, with a frame rate and temperature overlay.
 - **Help with Windows programs.** Double-click an `.exe` and it offers the Linux version, or runs the program with Wine.
 - **One window for everything.** Framewraith Hub installs apps, updates and repairs the system, with no commands.
@@ -77,13 +82,11 @@ I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazz
 
 All of it is public, and nothing gets called final until I've run it on real hardware.
 
-How a version gets planned, built and tested, and what isn't covered yet, is in [How Framewraith gets made and checked](docs/quality.md).
-
 The code is free to use under the [Apache License 2.0](LICENSE). The name and logo have [their own page](TRADEMARKS.md).
 
 ## Have an idea, or found a problem?
 
-**[Tell me here](https://github.com/esoheil-afk/framewraith/issues/new/choose).** Ask for a feature, ask to remove one, or report something that broke. I can't test every PC and every game myself, so this is how it gets better. You need a free GitHub account, but you don't need to know Linux or write code.
+**[Tell me here](https://github.com/esoheil-afk/framewraith/issues/new/choose).** Ask for a feature or report something that broke. You don't need to know Linux or write code.
 
 ## Credits
 

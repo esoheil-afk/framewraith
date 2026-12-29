@@ -94,17 +94,14 @@
   <p class="small">These are the official minimums from <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">Microsoft</a>, <a href="https://docs.fedoraproject.org/en-US/fedora/latest/release-notes/hardware_overview/">Fedora</a> and <a href="https://docs.bazzite.gg/Gaming/Hardware_compatibility_for_gaming/">Bazzite</a>. Framewraith is Bazzite underneath, and Bazzite is Fedora set up for games, so it asks for more. Bazzite lists 50 GB of disk. I list 64 to leave room for updates. It also needs UEFI, and an Nvidia card has to be GTX 16-series or newer. Fortnite asks for TPM 2.0 and Secure Boot, so turn both on if you play it. A minimum isn't what a system uses: <a href="#light">that's here</a>.</p></div>
 </section>
 
-<section id="everyday" class="limits">
+<section id="everyday" class="limits uses">
   <div class="section-head"><h2>Not just for gamers</h2><p>You don't have to play anything to use this. If you want to get off Windows, it's for you too.</p></div>
-  <div class="three cards">
-    <div class="on"><h3>Work and everyday</h3><p>Browse, print, join a Zoom or Teams call, and open Word and Excel files. It does the normal things a PC should do.</p></div>
-    <div class="on"><h3>Making videos</h3><p>Record with OBS, edit with Kdenlive and make a thumbnail in Krita. All three are free. Good for a YouTube channel, but it's no home for Adobe Premiere.</p></div>
-    <div class="on"><h3>Only here for Fortnite?</h3><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and Bazzite, the system under Framewraith, is supported. I'm testing it on Framewraith next.</p></div>
+  <div class="use-cards" id="for">
+    <a href="/work"><img src="/img/for-work-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Work and school</h3><p>Office files, email, meetings, and no ads in the way.</p></a>
+    <a href="/power"><img src="/img/for-power-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Power users</h3><p>Virtual machines, a security lab and the whole command line.</p></a>
+    <a href="/apps"><img src="/img/top-kdenlive.webp" width="800" height="450" alt="" loading="lazy"><h3>Making videos</h3><p>Record with OBS, edit with Kdenlive, make a thumbnail in Krita. All three are free.</p></a>
   </div>
-  <figure class="edit">
-    <div class="bracket"><img src="/img/kdenlive.webp" width="1123" height="738" alt="Kdenlive, a video editor, with a list of clips, two preview screens, a timeline and an audio mixer" loading="lazy"></div>
-    <figcaption>Kdenlive running on Framewraith 0.4. It has a timeline, effects, color tools and an audio mixer, and it's free. You install it with one click in Framewraith Hub.</figcaption>
-  </figure>
+  <p class="small under">Only here for Fortnite? Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026. I'm testing it on Framewraith next.</p>
 </section>
 
 <section id="first" class="first">
@@ -127,14 +124,6 @@
     <div id="win" class="bracket" role="tabpanel" aria-labelledby="w-welcome"><img src="/img/hub074-welcome.webp" width="1200" height="754" alt="The welcome page: your games, yours alone, easy to undo, Windows can stay, and a button that opens Framewraith Hub" loading="lazy"></div>
     <figcaption>Framewraith Hub in version 0.7.4. Real screenshots from my own virtual machine, December 27, 2026. Tap one to see it bigger.</figcaption>
   </figure>
-</section>
-
-<section id="for" class="uses">
-  <div class="section-head"><h2>More than a gaming PC</h2><p>It's one download for all of it. Here's what it does for the rest of your day.</p></div>
-  <div class="use-cards two">
-    <a href="/work"><img src="/img/for-work-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Work and school</h3><p>Office files, email, meetings, and no ads in the way.</p></a>
-    <a href="/power"><img src="/img/for-power-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Power users</h3><p>Virtual machines, a security lab and the whole command line.</p></a>
-  </div>
 </section>
 
 <section id="speed" class="speed">
@@ -257,7 +246,7 @@
 </section>
 
 <section id="bazzite" class="versus">
-  <div class="section-head"><h2>Why not just use Bazzite?</h2><p>Maybe you should. Bazzite, Fedora and KDE do the hard parts, and they do them well. Framewraith adds the desktop styles, the help with switching, the privacy choices and the <code>how</code> command on top.</p></div>
+  <div class="section-head"><h2>Why not just use Bazzite?</h2><p>Fair question. Bazzite is a great system for gaming, and it's what Framewraith is built on, the same way Bazzite is built on Fedora. They each start from something good and aim it at someone else. Framewraith is aimed at people leaving Windows: the desktop styles, the help with switching, the privacy choices and the <code>how</code> command.</p></div>
   <div class="pair">
     <div><h3>Pick Bazzite if</h3><ul><li>You have a Steam Deck or another handheld</li><li>You want the PC to start straight into Steam, like a console</li><li>You want something finished today, with a big community behind it</li></ul></div>
     <div class="ours"><h3>Pick Framewraith if</h3><ul><li>You're leaving Windows and want it to feel familiar from the first login</li><li>You want one download, whichever graphics card you have</li><li>You want browsers, privacy tools and your apps offered in one place, not preinstalled</li><li>You'd rather ask <code>how</code> than search forums for commands</li></ul></div>
