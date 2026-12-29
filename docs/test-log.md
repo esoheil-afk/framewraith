@@ -794,4 +794,7 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 
 A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.
 
-- Installs from Steam and starts. The menu runs at 60 with OpenGL, the graphics method it picked by itself. Vulkan is next
+- Installs from Steam and starts. The menu runs at 60 with OpenGL, the graphics method it picked by itself
+- Vulkan, preset High, 1920 x 1080, vertical sync off, TSSAA: **between 99 and 176 frames a second** while playing and recording, most of the time above 110. Read from the recording, one number per second for 2 minutes and two per second for the fight. The story scenes stay at 60
+- Vulkan had to be picked by hand, and the game had to restart
+- Both games were recorded with OBS at 1080p60, with picture and sound. Clips are on the Gaming page
