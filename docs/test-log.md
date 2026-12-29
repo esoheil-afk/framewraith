@@ -770,3 +770,15 @@ The first upgrade on a real PC, from 0.7.4 to 0.8. Switched with one command, be
 | Still signed in to Firefox and Claude | Not checked yet |
 | Steam | **Works.** Signed in, and the store opens. Right after a password change, the first sign-in said "There was an error communicating with the Steam servers". A later try worked. Cause unknown |
 | Dark area next to the panel | Still too wide. Planned for 0.8.1 |
+
+### The first game: Shadow of the Tomb Raider, December 29
+
+The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0.8. Ryzen 9 3900X, Radeon RX 580 with 8 GB. 1920 x 1080, fullscreen, 75 Hz, VSync off, TAA, FidelityFX CAS off, preset Highest. Processor on its normal power setting. Not compared with Windows yet.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | GPU bound |
+|---|---|---|---|---|
+| 1, OBS open but not recording | 55 | 50 / 68 | 24 / 105 / 38 | 85% |
+
+- It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. Cause unknown: the first run, the power setting or the game's old Linux version
+- The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
+- "The Tomb Raider servers are currently unavailable" shows up at the start. The menu says the old Square Enix membership services are switched off
