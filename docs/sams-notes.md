@@ -32,6 +32,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A search with a magnifying glass on the website
 - Let GitHub do as much as possible by itself, and look at how other systems do it
 - The update to 0.8.1 goes through the Updates page, with no command. That's the rule for the next version
+- Everything should run on GitHub by itself, also without Claude one day, and update the website too
+- Updates should say if they're security or features, and what's in them, so people can decide
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

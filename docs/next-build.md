@@ -626,6 +626,12 @@ The idea behind all of them, in his words: simplify things for people, because W
 Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared on that day with the GitHub projects of Bazzite, Bluefin, Aurora and the Universal Blue template. Kodachi has no automation there to look at.
 
 - [ ] **One button that publishes a version,** after Sam's yes. It builds the public ISO, swaps the download, makes the VMware folder, and writes the new version, date, size and checksums into the website, README and history. Then it reads the live page to check. Today all of that after the ISO is done by hand. This saves the most
+- [ ] **It has to run without Claude** (Sam, December 29: he may not keep the subscription forever). Every job is plain code on GitHub, with a page that says in simple steps what to do when one fails. Ready before 1.0
+- [ ] **The Updates page says what kind of update it is** (Sam, December 29), like Windows Update, in a window and in plain words:
+  - "Security update, recommended": which programs were patched, by whom, and the serious ones by name. The list can come from Fedora's security updates, `tools/security.py` reads them already
+  - "New features": what's new, with a link, and "You can wait with this one"
+  - One honest limit: the system is one image, so nobody can skip a feature version for good and still get the security patches that come after it. Waiting is fine, skipping forever isn't. The page has to say so
+- [ ] **How automatic after 1.0?** Proposal for Sam: every week the patches, tested in a virtual machine, with a few days on the test line first. Features only after his yes. A new ISO once a month, because installed PCs get updates without one. A stop switch he can use from his phone
 - [ ] **"What changed" written by itself** for every build: which programs got a new version, from the two system images. Bazzite, Bluefin and Aurora do this (`changelogs.py`, `generate_release.yml`). It can feed `whats-new.txt` and the Updates page
 - [ ] Old system images cleaned up by itself, never the one people have or the one before (all three do it)
 - [ ] A checker for our own workflow files, so a mistake is found before a build runs (Aurora uses zizmor)
