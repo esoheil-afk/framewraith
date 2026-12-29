@@ -32,6 +32,26 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Run `bash tests/run.sh` before every push.
 - **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
 
+## Start here: 0.8.1, from the evening of December 29
+
+Newer than everything below. Sam starts a new chat for each version (his wish), so keep this part true at the end of every chat.
+
+- **Where it stands:** 0.8 runs on Sam's real desktop, on the `test` image. It isn't public, 0.7.4 is. `next` has the work, `main` the live website. Nothing is half done
+- **First thing he wants:** a short explanation of what's in 0.8.1 and what's in 0.8.2. Then wait for his OK, then build. The split is approved, see "Sam's answers" in `docs/next-build.md`
+- **0.8.1:** wide wallpapers (`tools/wide-wallpaper.py`, he likes the draft), performance by itself while a game runs, screenshots like in Windows, Num Lock, US holidays in the clock, one entry each for Claude and ChatGPT, "Dolphin" out of the title, the shorter "All Framewraith" name, and our words in the warning about Windows drives. Done already: the see-through side panel, its logo and the power line
+- **0.8.2, proposed, ask him:** This PC and drive properties with his design as the main part, `space` and the easy commands, older versions of a file, drives open at sign-in. The other ideas go to 0.9
+- **Open questions for him:** a taskbar on the second monitor too? Is Power Switch in the Hub still needed next to KDE's slider by the clock, or only the automatic part? This PC in 0.8.2 or 0.9?
+- **The rule for 0.8.1: he updates through the Updates page in the Hub, without any command.** If that fails, 0.8.1 isn't done. No ISO needed
+- The website search comes while he looks at the plan. All pages have the same top bar and menu, change them together
+- Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers
+- **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS
+- Never "no account", always "no online account". No contest with Windows on the website. Say how old his PC is next to the numbers
+- **His screenshots are private until cropped:** account names, drive names, chats on the second monitor. Nothing of that on the website or in this repo
+- Website clips keep their sound. Test a change to `site/_video.js` or `wrangler.jsonc` with `npx wrangler dev` first
+- Conky 1.24.2 is what the image has. Settings it calls old don't work anymore, and it only says so in its log: `journalctl --user -u switchkit-panel`
+- `powerprofilesctl` isn't in the image, `tuned-adm` is. Look in the image's own files before giving him a command
+- Later: a short message to the YouTuber with the DOOM clip, about a week into January. Sam sends it himself
+
 ## Status, evening of 2026-12-24
 
 - **Work happens on the branch `next`** (images tagged `test`). `main` holds the live website and the published 0.7.4. To change the site, commit to `main`. Never merge `next` into `main` before the owner approves the version.
