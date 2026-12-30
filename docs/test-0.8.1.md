@@ -19,7 +19,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [x] Print Screen again, three times in a row. It has to work every time
 - [x] Annotate on the small message opens the picture for drawing
 - [x] Num Lock is on after a restart, on the sign-in screen too
-- [ ] Click the clock: New Year's Day is marked on January 1
+- [x] Click the clock: New Year's Day is marked on January 1
 - [x] The start menu shows one Claude and one ChatGPT
 - [x] The windows say Files and Terminal, not Dolphin and Konsole
 - [x] Search the start menu for "power". The page has Automatic, Balanced and Performance
@@ -33,7 +33,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## In the virtual machine
 
-- [ ] Update through the Updates page there too
+- [x] Update through the Updates page there too
 
 ## On the laptop
 

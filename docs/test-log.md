@@ -828,6 +828,21 @@ Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the
 | Fingerprint reader (ElanTech, by swiping) | **Unreliable.** 9 of 14 swipes didn't count, and the check after a fresh setup failed. Turned off, and passwords are taken right away |
 | Opening an inside drive | Asks for a password, and waits for the fingerprint reader first. A typed password does nothing until the reader gives up. It opened on the next try |
 
+### 0.8.1 in the virtual machine, December 30
+
+VMware Workstation on Sam's laptop, 4 cores, 12 GB. From 0.7.3 straight to 0.8.1, nothing set by hand before.
+
+| Test | Result |
+|---|---|
+| Update through the Updates page | **Works.** 1.3 GB in 16 minutes 38 seconds, without an error. Earlier ones there took 6 to 8 minutes and were smaller |
+| What the page says meanwhile | **Wrong.** "Looking at what's new" for 16 minutes, then 96% at once. The download had been complete for a while. Changed for 0.8.2: it goes by the network card too |
+| First start | 0.8.1 on top, 0.7.3 and Windows under it. Still the old menu, as expected |
+| Second start | The menu with our logo |
+| Holidays in the clock | **On by themselves.** Nobody had touched them |
+| Hub and side panel | 0.8.1, Power shows Balanced, "Go back" offers 0.7.3 |
+| Num Lock | On in the virtual machine. VMware passes it on to the laptop when the mouse goes in and takes it back when it goes out |
+| The green name on a real PC | Sam's desktop shows it for 5 to 7 seconds, with the TPM measuring on |
+
 ### The second game: DOOM (2016), December 29
 
 A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.
