@@ -273,3 +273,5 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 @media(max-width:700px){.doc .talks th:nth-child(n),.doc .talks td:nth-child(n){width:auto}}
 .t.calm{--p:100% 62%}footer p a{margin-right:.5em}
 @media(prefers-reduced-motion:reduce){.files{animation:none!important}}
+.t.lock{background-image:url(img/top-lock.webp);--p:60% 50%}
+@media(max-width:900px){.t.lock{background-size:auto 145%;background-position:72% 48%}}
