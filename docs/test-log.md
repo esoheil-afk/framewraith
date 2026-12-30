@@ -886,4 +886,6 @@ Updated from 0.8.1 through the Updates page, without a command. From Sam's first
 
 The Power button: the menu opens with Auto, Cruise, Street and Track. On Auto it says "Street, picked by Auto". After a click on Track the gauge goes into the red, the menu says "picked by you", and the side panel says Track. It works.
 
-Print Screen: a box around part of the screen was saved in Pictures, Screenshots, and the message had its Annotate button. Num Lock and Caps Lock say on the screen if they're on or off. "Looks great too", and it goes away quickly, as planned.
+Print Screen: a box around part of the screen was saved in Pictures, Screenshots, and the message had its Annotate button. Num Lock isn't clear yet: a white message showed, and that looks like the laptop's own one. Ours is dark. Test it on the desktop.
+
+Properties of this PC's drive: the ring, the numbers and both buttons are right. Sam looked for it on the desktop icon first and got KDE's window about the file. This PC takes a moment to open there.
