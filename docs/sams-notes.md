@@ -56,6 +56,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - After a screenshot no window should open in front of everything. Drag a box, it's captured, and the editor only opens when he clicks. That's how his Snagit is set up
 - This PC and Properties move up to 0.8.2, with everything that fits together. OpenRGB waits for 0.9
 - The power icon by the clock should always be there. Performance starts with the game, not with Steam, and goes back when the game is closed. After 4 hours without anyone at the PC, low power
+- He wants the code looked at from outside: by tools, and best by people who make other systems, like Bazzite, Fedora, Debian or Ubuntu
+- He doesn't hide behind the code: the idea and the decisions are his, and AI did most of the writing
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

@@ -643,6 +643,9 @@ The idea behind all of them, in his words: simplify things for people, because W
 
 ## Moved to after 0.8.1: more that GitHub does by itself
 
+- [ ] **More eyes on the code, before 1.0** (Sam, December 29). What runs already: our own tests, ShellCheck, CodeQL, the start test of every build
+  - CodeRabbit: free for public projects. It reviews pull requests, so one big one with the code for 1.0. Sam has to sign up and allow it on GitHub. It's AI too, so it adds to a person, it doesn't replace one
+  - A person: ask in the Universal Blue community, where Bazzite comes from, with one small part at a time and a clear question. The parts that run with admin rights first
 - [ ] **"github-actions[bot]" as a name on GitHub** (Sam, December 29: "bot" can make people think that something collects data). Three commits have it, from `security.yml` and `upstream.yml`. Both set the name themselves, so new ones can say "Framewraith daily check". It has to stay clear that a person didn't write them. Old commits stay as they are. Issues such as the Tracker are posted by GitHub under its own name, and that can't be renamed. One line in the README says what it is. Small, can go in with the website search
 Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared on that day with the GitHub projects of Bazzite, Bluefin, Aurora and the Universal Blue template. Kodachi has no automation there to look at.
 
@@ -724,6 +727,7 @@ Website:
 
 ## Moved to after 1.0
 
+- [ ] A small Easter egg on the website about building this with an AI helper, like an inventor and his workshop assistant (Sam, December 29). In our own words and pictures, no movie clips or characters
 - [ ] **Screen modes with one click, in the Hub** (Sam, December 29, for 1.0 or after): Normal, Vivid, Movie, Gaming and Eye care, like Armoury Crate on ASUS laptops. Eye care: KDE's Night Light does it, plus less brightness. Vivid and Movie: a color profile per screen, try it on both of his monitors. HDR only where the monitor has it. Always one click back to Normal, and off by itself for photo work
 - [ ] **Theme packs with one click** (asked again on December 29): icons, colors, wallpaper and lights together, like a cyberpunk one. Close to Windows in feel, with our own or free icons, never Microsoft's. Belongs to "make it yours"
 - [ ] **Framewraith Light** (Sam, December 29, after 1.0; on the roadmap as "A light edition for older PCs"). For entry-level and older PCs: the web, email, documents. Full or Light, chosen in the installer or as a second download, with the difference in plain words
