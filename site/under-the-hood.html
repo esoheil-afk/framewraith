@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under the hood: how Framewraith is built</title>
+<meta name="description" content="Linux, Fedora, Bazzite, KDE Plasma and Framewraith: who makes which part, and how an update reaches your PC.">
+<meta property="og:title" content="Under the hood: how Framewraith is built">
+<meta property="og:description" content="Linux, Fedora, Bazzite, KDE Plasma and Framewraith: who makes which part, and how an update reaches your PC.">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silver car with green headlights, the Framewraith logo and framewraith.com">
+<meta property="og:url" content="https://framewraith.com/under-the-hood">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/under-the-hood">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <button class="seek" type="button" aria-label="Search this website" title="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+  <a class="gh" href="https://github.com/esoheil-afk/framewraith" aria-label="Framewraith on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" fill="currentColor"/></svg></a>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><ul><li><a href="/">Home</a></li><li><a href="/gaming">For gaming</a></li><li><a href="/work">For work and school</a></li><li><a href="/power">For power users</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/windows-drives">Your Windows drives</a></li><li><a href="/real-pc">The first real PC</a></li><li><a href="/download">Try the beta</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/security">Security</a></li><li><a href="/under-the-hood" aria-current="page">Under the hood</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li></ul></div></details>
+</header>
+
+<main id="main" class="doc" tabindex="-1">
+<section class="page-top top-hood">
+  <div class="scene" aria-hidden="true"><i class="t night"></i></div>
+  <div class="top-text">
+  <h1>Under the hood</h1>
+  <p class="lead">I didn't build an operating system from nothing. Nobody does. Here's who makes which part.</p>
+  </div>
+</section>
+<section>
+  <h2 id="five-layers">Five layers</h2>
+  <p>Click one to see what it does. The top one is mine.</p>
+  <div class="stack">
+    <details name="layer" open><summary id="layer-framewraith">Framewraith <span>What you see first</span></summary><p>The three desktop styles, Framewraith Hub, the privacy switches, the side panel, the <code>how</code> command, the installer's words and the help with leaving Windows.</p><p>It's the thinnest layer. Without the four below it, there would be nothing to put it on.</p></details>
+    <details name="layer"><summary id="layer-kde">KDE Plasma <span>The desktop</span></summary><p>The taskbar, the start menu, windows, Settings and the file manager. Fedora packs it, and Bazzite and I set it up. It's made by <a href="https://kde.org">the KDE community</a> and can be changed more than any desktop I know, which is why Framewraith can look like Windows or a Mac.</p></details>
+    <details name="layer"><summary id="layer-bazzite">Bazzite and Universal Blue <span>Made for games</span></summary><p><a href="https://bazzite.gg">Bazzite</a> takes Fedora and gets it ready for games: Steam, a kernel tuned for gaming and for handhelds, the Nvidia driver, controllers, video formats. It comes from Universal Blue, a project that builds complete systems in the open on GitHub. Framewraith starts from their finished system every time it's built.</p></details>
+    <details name="layer"><summary id="layer-fedora">Fedora <span>The foundation</span></summary><p><a href="https://fedoraproject.org">Fedora</a> picks, tests and signs thousands of parts, and fixes them when a security hole turns up. The graphics drivers for AMD and Intel are part of it too. Framewraith uses its kind of system where the core is locked and gets replaced as a whole, so you can go back to the version before.</p></details>
+    <details name="layer"><summary id="layer-linux">The Linux kernel <span>The engine</span></summary><p>It talks to the hardware: processor, memory, drives, Wi-Fi, graphics. It shares them between your programs and keeps those apart from each other. Thousands of people work on it, many of them paid by companies like Intel, AMD and Red Hat. The same engine runs in Android phones and most servers.</p></details>
+  </div>
+</section>
+<section>
+  <h2 id="how-an-update-gets-to-you">How an update gets to you</h2>
+  <ol class="way">
+    <li><strong>Someone fixes something.</strong> The kernel team, Fedora, KDE, or whoever makes the program.</li>
+    <li><strong>Fedora and Bazzite pick it up</strong> and build their system with it.</li>
+    <li><strong>Framewraith gets built on top,</strong> every Tuesday, by GitHub's computers. I don't have to be there.</li>
+    <li><strong>It gets started once.</strong> A virtual PC signs in and checks the desktop, internet, sound and more. If something important fails, nobody gets that version. <span class="wait">This step comes with version 0.8, which isn't public yet.</span></li>
+    <li><strong>Your PC downloads what changed</strong> and keeps it ready. It switches over when you restart, and the old version stays on the disk.</li>
+  </ol>
+  <p>Apps are separate. They come from Flathub, and get their own updates.</p>
+  <p><a href="/security#fixes">How long a security fix takes</a></p>
+</section>
+<section>
+  <h2 id="why-the-core-is-locked">Why the core is locked</h2>
+  <p>On Windows, programs can change files deep in the system. Here, the core is one finished piece that programs can't write to. Every PC with the same version has exactly the same core, so what works on mine has a good chance of working on yours.</p>
+  <p>Your own files, settings and apps are kept apart from it. When you go back to the version before, only the core changes.</p>
+  <p>The price: some Linux guides on the internet don't work here, because they expect to change the core. Type <code>how</code> or look in Help first.</p>
+</section>
+<section>
+  <h2 id="look-for-yourself">Look for yourself</h2>
+  <p>All of my part is public, with every change and every failed try.</p>
+  <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith">See the code</a><a class="quiet" href="/history">How it got here</a></p>
+  <p class="small">Framewraith is independent. Linux, Fedora, Universal Blue, Bazzite and KDE don't endorse it, and problems with it should come to me, not to them.</p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/privacy">Privacy</a> <a href="/trademarks">Using the name and logo</a> <a href="/feed.xml">News feed</a></p></footer>
+<script src="/menu.js" defer></script>
+<script src="/search.js" defer></script>
+</body>
+</html>

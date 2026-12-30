@@ -11,7 +11,7 @@
     ['fps', 'performance', 'speed', 'fast', 'faster', 'slow', 'frames', 'benchmark'],
     ['nvidia', 'geforce', 'rtx', 'gtx'], ['amd', 'radeon', 'ryzen'], ['gpu', 'graphics', 'card', 'cards', 'driver', 'drivers'],
     ['antivirus', 'virus', 'malware', 'defender'], ['security', 'secure', 'safe', 'cve', 'vulnerability'],
-    ['privacy', 'private', 'tracking', 'telemetry', 'ads', 'spying'], ['ai', 'copilot', 'chatgpt', 'claude', 'assistant'],
+    ['privacy', 'private', 'tracking', 'telemetry', 'ads', 'spying', 'spy', 'collect', 'collection', 'data', 'statistics', 'analytics', 'cookies'], ['ai', 'copilot', 'chatgpt', 'claude', 'assistant'],
     ['office', 'word', 'excel', 'powerpoint', '365', 'documents'], ['email', 'mail', 'outlook', 'thunderbird'],
     ['photo', 'photos', 'photoshop', 'adobe', 'gimp', 'krita'], ['video', 'videos', 'premiere', 'kdenlive', 'editing'],
     ['ntfs', 'drive', 'drives', 'disk', 'disks', 'ssd'], ['anticheat', 'cheat', 'fortnite', 'fortnight', 'valorant'],
@@ -19,11 +19,13 @@
     ['error', 'problem', 'problems', 'trouble', 'broken', 'stuck', 'wrong', 'fails'],
     ['help', 'question', 'questions', 'contact', 'ask', 'support', 'faq'], ['bitlocker', 'encryption', 'encrypted', 'recovery'],
     ['checksum', 'sha256', 'hash', 'verify'], ['password', 'passwords', '1password', 'bitwarden'],
-    ['account', 'login', 'signin', 'microsoft'], ['rgb', 'lights', 'openrgb', 'aura'], ['mac', 'macos', 'apple'],
-    ['release', 'final', 'february', 'date', 'roadmap', 'version'], ['school', 'work', 'student', 'homework']
+    ['account', 'accounts', 'login', 'signin', 'microsoft', 'local'], ['rgb', 'lights', 'openrgb', 'aura'], ['mac', 'macos', 'apple'],
+    ['release', 'final', 'february', 'date', 'roadmap', 'version'], ['printer', 'printers', 'print', 'printing', 'scanner', 'scan'], ['nas', 'samba', 'smb', 'synology', 'share', 'shared', 'shares'], ['bluetooth', 'headset', 'controller', 'gamepad'],
+    ['monitor', 'monitors', 'screens', 'display', 'multimonitor'], ['offline', 'internet'], ['backup', 'backups'], ['kernel', 'fedora', 'bazzite', 'kde', 'plasma', 'linux'],
+    ['school', 'work', 'student', 'homework']
   ];
   const skip = new Set('a an the is are do does i my me it to of in on for with can how what will and or be this that you your from at if there have has much many get'.split(' '));
-  const ideas = ['Will my games work?', 'Can I keep Windows?', 'What does my PC need?', 'Fortnite', 'Microsoft Office', 'Undo an update', 'Is it free?', 'Will I lose my files?'];
+  const ideas = ['Will my games work?', 'Can I keep Windows?', 'What does my PC need?', 'Fortnite', 'Microsoft Office', 'Is it private?', 'Undo an update', 'Is it free?', 'Printer', 'Will I lose my files?'];
   const split = text => text.toLowerCase().replace(/['\u2019]/g, '').replace(/\b(dual|wi|anti|e)[- ](boot|booting|fi|cheat|mail)\b/g, (m, a, b) => a + (b === 'booting' ? 'boot' : b)).match(/[a-z0-9]+/g) || [];
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   let list, words, box, field, out, note, asked;
@@ -101,7 +103,7 @@
   const show = () => {
     const text = field.value.trim(); out.replaceChildren();
     if (!text) {
-      note.textContent = 'People often look for:';
+      note.textContent = 'Try one of these. What you type stays in your browser.';
       const row = make('div', 'seek-ideas');
       ideas.forEach(i => { const b = make('button', '', i); b.type = 'button'; b.addEventListener('click', () => { field.value = i; show(); field.focus(); }); row.append(b); });
       out.append(row); return;
