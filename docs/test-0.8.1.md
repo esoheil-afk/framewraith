@@ -14,8 +14,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [x] The second monitor has a taskbar with the start button and the clock
 - [ ] The wallpaper fits the wide monitor, without a black block on the right. The tall one shows the whole car
 - [x] The side panel is see-through, with the logo on top and Power under Speed
-- [ ] The power icon is near the clock
-- [ ] Print Screen: drag a box, let go. No window opens. Paste it somewhere
+- [x] The power icon is near the clock
+- [x] Print Screen: drag a box, let go. No window opens. Paste it somewhere
 - [ ] Print Screen again, three times in a row. It has to work every time
 - [ ] Annotate on the small message opens the picture for drawing
 - [ ] Num Lock is on after a restart, on the sign-in screen too
