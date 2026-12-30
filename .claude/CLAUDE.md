@@ -32,17 +32,17 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Run `bash tests/run.sh` before every push.
 - **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
 
-## Start here: 0.8.1, from the evening of December 29
+## Start here: Sam tests 0.8.1, then 0.8.2, from the night of December 29
 
 Newer than everything below. Sam starts a new chat for each version (his wish), so keep this part true at the end of every chat.
 
-- **Where it stands:** 0.8 runs on Sam's real desktop, on the `test` image. It isn't public, 0.7.4 is. `next` has the work, `main` the live website. Nothing is half done
-- **First thing he wants:** a short explanation of what's in 0.8.1 and what's in 0.8.2. Then wait for his OK, then build. The split is approved, see "Sam's answers" in `docs/next-build.md`
-- **0.8.1:** wide wallpapers (`tools/wide-wallpaper.py`, he likes the draft), performance by itself while a game runs, screenshots like in Windows, Num Lock, US holidays in the clock, one entry each for Claude and ChatGPT, "Dolphin" out of the title, the shorter "All Framewraith" name, and our words in the warning about Windows drives. Done already: the see-through side panel, its logo and the power line
-- **0.8.2 (he said yes on December 29):** This PC and drive properties with his design, the drives in Files, `space` and the easy commands, the cheat sheet, and the Help page for icons. OpenRGB, new apps and the rest go to 0.9
-- **Answered on December 29:** a taskbar on every monitor, in 0.8.1. The power icon by the clock always shows, and performance goes on when a game starts, not when Steam does. No window after a screenshot
+- **Where it stands:** 0.8.1 is built, passed the check before release and is out as `test` since the night of December 29. Sam's real desktop has 0.8 and follows `test`. Public is still 0.7.4. `next` has the work, `main` the live website. Nothing is half done
+- **Next: his tests,** on December 30 and 31, when he's off. Desktop first, then his virtual machine, maybe the laptop. The list is `docs/test-0.8.1.md` and issue #9. One test per message, and the first one is the update through the Updates page
+- **Look closely at two things no machine has checked:** the taskbar on his second monitor, and pasting a screenshot. Both tests in `tests/weekly/guest-system.sh` were wrong in that build and are fixed for the next one
+- **After his tests: 0.8.2 (he said yes on December 29).** This PC and drive properties with his design, the drives in Files, `space` and the easy commands, the cheat sheet, and the Help page for icons. The list is "Moved to 0.8.2" in `docs/next-build.md`. OpenRGB, new apps and the rest go to 0.9
+- The website has its search, the privacy page and Under the hood. He likes the car's headlights as they are now: leave them alone. The AI wording stays as it is too
 - **The rule for 0.8.1: he updates through the Updates page in the Hub, without any command.** If that fails, 0.8.1 isn't done. No ISO needed
-- The website search comes while he looks at the plan. All pages have the same top bar and menu, change them together
+- All pages of the website have the same top bar and menu, change them together
 - Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers
 - **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS
 - Never "no account", always "no online account". No contest with Windows on the website. Say how old his PC is next to the numbers

@@ -70,15 +70,16 @@ switchkit layout windows; sleep 3; show
 cat ~/.config/switchkit/taskbars; tail -n 3 /tmp/two/kwin.log
 END
 # With a time limit for everything it starts. The first try of this waited forever.
-systemd-run --quiet --collect --wait --uid=tester -p RuntimeMaxSec=150 -p StandardOutput=file:/tmp/two/out -p StandardError=file:/tmp/two/out \
+# What it says goes to the journal: writing to a file in /tmp gave nothing at all on December 29.
+systemd-run --quiet --unit=two-monitors --wait --uid=tester -p RuntimeMaxSec=150 \
     -E XDG_RUNTIME_DIR=/tmp/two -E HOME=/tmp/two/home -E WAYLAND_DISPLAY=two -E QT_QPA_PLATFORM=wayland -E XDG_CURRENT_DESKTOP=KDE \
     -E LANG=en_US.UTF-8 -E SWITCHKIT_SCREENS=Virtual-0,Virtual-1,Virtual-2 dbus-run-session bash /tmp/two/go.sh < /dev/null
-grep -v '^qt\|^kf' /tmp/two/out | cut -c1-400 | tail -n 40
+journalctl -u two-monitors --no-pager -o cat | grep -v '^qt\|^kf' | cut -c1-400 | tail -n 40
 # A screenshot, with the real keys and the mouse. The test outside presses them.
 pkill dolphin; pkill konsole; pkill -f switchkit-welcome; sleep 2
 echo "TEST press-print"; sleep 45
 look "A screenshot is in Pictures" bash -c 'ls -l /home/tester/Pictures/Screenshots/*.png'
-look "And on the clipboard" bash -c "runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 wl-paste --list-types | grep image/png"
+look "And on the clipboard" inside bash -c 'wl-paste --list-types | grep image/png'
 echo "TEST press-print-again"; sleep 45
 look "A second one right after" bash -c 'ls /home/tester/Pictures/Screenshots/*.png | wc -l; [[ "$(ls /home/tester/Pictures/Screenshots/*.png | wc -l)" == 2 ]]'
 failed="$(systemctl --failed --no-legend --plain)"
