@@ -811,3 +811,4 @@ The same PC as the day before. From 0.8, through the Updates page in the Hub.
 - Found: the moon on the welcome page is cut off in a window narrower than 1200, "Screenshot of an area" shows up as a button in the taskbar while taking one, and Network in the side panel doesn't read well. The first two are fixed for 0.8.2
 - **Screenshots work:** drag a box, let go, no window, and pasted into a chat. Sam: "it works so much better". The power icon is by the clock
 - The small message says "Spectacle", "Rectangular Region" and the whole path of the folder. Plainer words are for later
+- **The ChatGPT app works,** the first time on a real PC: it opens, stays signed in and takes pictures. It runs in its own box, see `install-chatgpt`
