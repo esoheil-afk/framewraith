@@ -62,6 +62,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The headlights on the home page: the small one never goes fully dark. Done, and he wants to leave it like that
 - He brought a list of ideas for the website that he had worked on with ChatGPT, about privacy first: "remember when you just picked a name for your PC". What makes sense goes in, what leaves the plan stays out
 - The parts about uninstalling and the registry on the website stay
+- KDE's icons should become Framewraith ones, wherever people see them
+- A side panel for each choice on the Appearance page, and a better look for Network in it
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

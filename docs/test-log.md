@@ -799,3 +799,13 @@ A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8
 - Vulkan, preset High, 1920 x 1080, vertical sync off, TSSAA: **between 99 and 176 frames a second** while playing and recording, most of the time above 110. Read from the recording, one number per second for 2 minutes and two per second for the fight. The story scenes stay at 60
 - Vulkan had to be picked by hand, and the game had to restart
 - Both games were recorded with OBS at 1080p60, with picture and sound. Clips are on the Gaming page
+
+## Framewraith 0.8.1 on the desktop, December 30
+
+The same PC as the day before. From 0.8, through the Updates page in the Hub.
+
+- **The update went through the Updates page, without a command.** 317 MB. Ready at 8:52 AM, a few minutes after the click. The message came by itself
+- The restart was fast, in Sam's words "super fast"
+- The side panel says 0.8.1. It's see-through, with the logo on top and Power under Speed
+- **The second monitor has its taskbar**
+- Found: the moon on the welcome page is cut off in a window narrower than 1200, "Screenshot of an area" shows up as a button in the taskbar while taking one, and Network in the side panel doesn't read well. The first two are fixed for 0.8.2

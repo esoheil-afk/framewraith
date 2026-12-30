@@ -6,14 +6,14 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## First
 
-- [ ] **Update from 0.8 to 0.8.1 with the Updates page in Framewraith Hub.** No command. Then restart
+- [x] **Update from 0.8 to 0.8.1 with the Updates page in Framewraith Hub.** No command. Then restart
 - [ ] The Hub says 0.8.1 after the restart, and everything you had is still there
 
 ## On the desktop
 
-- [ ] The second monitor has a taskbar with the start button and the clock
+- [x] The second monitor has a taskbar with the start button and the clock
 - [ ] The wallpaper fits the wide monitor, without a black block on the right. The tall one shows the whole car
-- [ ] The side panel is see-through, with the logo on top and Power under Speed
+- [x] The side panel is see-through, with the logo on top and Power under Speed
 - [ ] The power icon is near the clock
 - [ ] Print Screen: drag a box, let go. No window opens. Paste it somewhere
 - [ ] Print Screen again, three times in a row. It has to work every time
