@@ -3,7 +3,7 @@
 (() => {
   const same = [ // words people use for the same thing
     ['price', 'cost', 'costs', 'free', 'pay', 'paid', 'money', 'license', 'subscription'],
-    ['uninstall', 'remove', 'delete'], ['undo', 'rollback', 'revert', 'restore'],
+    ['uninstall', 'uninstaller', 'remove', 'delete', 'revo', 'cleaner', 'ccleaner', 'leftovers'], ['registry', 'regedit'], ['undo', 'rollback', 'revert', 'restore'],
     ['dualboot', 'alongside', 'grub'],
     ['requirements', 'specs', 'spec', 'minimum', 'needs', 'hardware', 'memory', 'ram'],
     ['download', 'iso', 'get', 'installer'], ['install', 'setup', 'installing', 'installed'],
