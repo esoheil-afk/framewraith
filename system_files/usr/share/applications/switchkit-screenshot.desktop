@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot of an area
+Comment=Drag a box. The picture is copied and saved, without a window
+Exec=/usr/libexec/switchkit/screenshot
+Icon=spectacle
+Categories=Utility;
+Keywords=print screen;snipping tool;snip;snagit;capture;screenshot;
+X-KDE-Shortcuts=Print,Meta+Shift+S
+Terminal=false

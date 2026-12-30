@@ -5,8 +5,9 @@ Updated on December 28, 2026. This is the short version. [The checklist](docs/ne
 | Version | What it's about | Where it is |
 |---|---|---|
 | 0.7.4 | Windows and Framewraith on one PC, and the new look | **Public beta** |
-| 0.8 | Safety, speed and the installer | Next |
-| 0.8.1 | Everyday things: copy and paste, drives, apps, antivirus | After that |
+| 0.8 | Safety, speed and the installer | Test version |
+| 0.8.1 | Every monitor, games at full speed, screenshots | Test version |
+| 0.8.2 | This PC, drives and easy commands | After that |
 | 0.9 | Looks and comfort | Planned |
 | 0.9.1 | Release candidate: only fixes, tested on real PCs with real games | Planned |
 | 1.0 | The first final version | Planned for **February 1, 2027** |
@@ -66,17 +67,25 @@ What comes next, one change at a time:
 3. See what "Putting it together" does, and do some of it while the ISO is built
 4. Only if that isn't enough: write a ready-made disk image in place of files. Likely the fastest, but the ISO gets a lot bigger
 
-## 0.8.1: everyday things
+## 0.8.1: from the first day on a real desktop
 
-- [ ] Copy and paste with VMware, both ways, for text, pictures and files
-- [ ] Drives with the names people know from Windows
-- [ ] An Installed apps page with Uninstall
-- [ ] Antivirus on the side panel and near the clock
-- [ ] No second password manager popping up
+- [ ] A taskbar on every monitor, and wallpapers for wide and tall ones
+- [ ] Full speed while a game runs, and a Power setting in the Hub
+- [ ] Screenshots like in Windows: drag a box, and it's copied and saved
+- [ ] Holidays in the clock, Num Lock on after startup, plainer names
+
+## 0.8.2: This PC, drives and easy commands
+
+- [ ] This PC with all folders and drives on one page, and drive properties like in Windows ([design](docs/design/drives))
+- [ ] Drives with the names people know from Windows, there after signing in
+- [ ] `space` and other easy commands, and a list of what they are in Windows and Linux
 
 ## 0.9: looks and comfort
 
-- [ ] This PC with all folders and drives on one page, and drive properties like in Windows ([design](docs/design/drives))
+- [ ] Copy and paste with VMware, both ways, for text, pictures and files
+- [ ] An Installed apps page with Uninstall
+- [ ] Antivirus on the side panel and near the clock
+- [ ] More useful apps in the Hub, for photos, video and sound
 - [ ] A start menu organized like the one in Windows
 - [ ] A calmer area near the clock
 - [ ] Streaming services as web apps

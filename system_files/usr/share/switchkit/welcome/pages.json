@@ -630,6 +630,33 @@
      "title": "PC tools",
      "cards": [
       {
+       "title": "Power",
+       "text": "How hard your PC works. The icon near the clock changes it too.",
+       "icon": "bolt",
+       "status": "switchkit power status",
+       "choices": [
+        {
+         "value": "auto",
+         "label": "Automatic (recommended)",
+         "text": "Full speed while a game runs, balanced the rest of the time. Low power when nobody has been here for 4 hours.",
+         "run": "switchkit power auto"
+        },
+        {
+         "value": "balanced",
+         "label": "Balanced",
+         "text": "Cooler and quieter, also in games.",
+         "run": "switchkit power balanced"
+        },
+        {
+         "value": "performance",
+         "label": "Performance",
+         "text": "Full speed all the time. Warmer and louder.",
+         "run": "switchkit power performance"
+        }
+       ],
+       "words": "power switch mode profile energy saver performance balanced fps game speed battery fan noise"
+      },
+      {
        "title": "Windows on this PC", "color": "windows",
        "text": "Looking for Windows on your drives.",
        "icon": "windows",
@@ -853,7 +880,7 @@
     },
     {
      "title": "Take a picture of part of the screen",
-     "text": "Press Windows key + Shift + S. Same keys as Windows.",
+     "text": "Press Print Screen, or Windows key + Shift + S, and drag a box. The picture is copied, so you can paste it right away, and saved in Pictures, Screenshots. To draw on it, click Annotate on the small message. Escape stops. For another key: Settings, Shortcuts, then Screenshot of an area.",
      "icon": "eye",
      "button": "",
      "run": ""

@@ -6,7 +6,7 @@ set -euo pipefail
 
 BOX="claude"
 if ! podman container exists "$BOX"; then
-    distrobox create --yes --name "$BOX" --image docker.io/library/ubuntu:24.04
+    distrobox create --yes --no-entry --name "$BOX" --image docker.io/library/ubuntu:24.04
 fi
 
 distrobox enter "$BOX" -- bash -s <<'INNER'
@@ -27,6 +27,6 @@ echo "deb [arch=amd64,arm64 signed-by=$KEY] $REPO stable main" |
     sudo tee /etc/apt/sources.list.d/claude-desktop.list > /dev/null
 sudo apt-get update
 sudo apt-get install -y claude-desktop
-distrobox-export --app claude-desktop
+distrobox-export --app claude-desktop --export-label none
 INNER
-echo "Done. Look for Claude in the app menu. To update it later, run: distrobox upgrade $BOX"
+echo "Done. Look for Claude in the app menu. To update it later, run: distrobox upgrade $BOX. To remove it: distrobox rm $BOX"

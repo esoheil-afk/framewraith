@@ -29,6 +29,43 @@ check "It knows where updates come from" bash -c 'bootc status --format=json | j
 check "Framewraith Hub opens" hub
 check "Sound" person pactl info
 check "Graphics drivers are there" bash -c 'find /usr/lib/modules -name "nvidia.ko*" | grep . && find /usr/lib/modules -name "amdgpu.ko*" | grep .'
+# New things, on the real system. These only say how it went and never stop an update.
+look() { local words="$1"; shift; if "$@" > /tmp/look.log 2>&1; then echo "LOOK ok  $words"; else echo "LOOK NO  $words"; fi; tail -n 4 /tmp/look.log; }
+settings=/home/tester/.config
+panels=$settings/plasma-org.kde.plasma.desktop-appletsrc
+app() { person systemd-run --quiet --user --collect "$@"; }
+look "Power icon near the clock" grep -r 'shownItems=.*battery' "$panels"
+look "Holidays in the clock" grep -r 'enabledCalendarPlugins=holidaysevents' "$panels"
+look "The desk program runs" person systemctl --user is-active switchkit-desk.service
+person journalctl --user -u switchkit-desk --no-pager -o cat | tail -n 12
+app dolphin; app konsole; sleep 12
+titles() { person busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s "$1" | tee /dev/stderr | grep -i "$1"; }
+look "The title says Files" titles Files
+look "The title says Terminal" titles Terminal
+person systemctl --user show-environment | grep -E '^LANG'
+cat /etc/xdg/kcminputrc
+game() { app python3 -c 'import time; time.sleep(45)' SteamLaunch AppId=1; sleep 14; cat /etc/tuned/active_profile; grep throughput-performance-bazzite /etc/tuned/active_profile; }
+look "Full speed while a game runs" game
+sleep 45; look "Balanced after it" grep balanced-bazzite /etc/tuned/active_profile
+look "Power, by hand" person bash -c 'switchkit power performance && sleep 3 && grep throughput /etc/tuned/active_profile && switchkit power auto && sleep 3 && cat /etc/tuned/active_profile && grep balanced /etc/tuned/active_profile'
+for shape in gaming work; do ls -lL "/usr/share/wallpapers/switchkit-$shape/contents/images"; done
+look "The wallpaper in several shapes" person bash -c 'DISPLAY= switchkit use gaming; sleep 5; grep -r switchkit-gaming ~/.config/plasma-org.kde.plasma.desktop-appletsrc'
+# Two monitors: a second desktop inside this one, that nobody sees.
+two() { runuser -u tester -- env XDG_RUNTIME_DIR=/tmp/two HOME=/tmp/two/home WAYLAND_DISPLAY=two QT_QPA_PLATFORM=wayland XDG_CURRENT_DESKTOP=KDE \
+    LANG=en_US.UTF-8 SWITCHKIT_SCREENS=Virtual-0,Virtual-1,Virtual-2 timeout 120 dbus-run-session bash -c '
+    kwin_wayland --virtual --output-count 2 --width 1600 --height 900 --socket two > /tmp/two/kwin.log 2>&1 & sleep 10
+    plasmashell > /tmp/two/plasma.log 2>&1 & sleep 30
+    show() { busctl --user --json=short call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "panels().forEach(function(p){print(p.screen+\" \"+p.location+\" \"+p.height+\" \"+p.widgets().length+\"\\n\")}); print(screenCount)"; echo; }
+    show; switchkit taskbars; switchkit taskbars; show; switchkit layout mac; sleep 3; show; switchkit layout windows; sleep 3; show; cat ~/.config/switchkit/taskbars; tail -n 3 /tmp/two/kwin.log'; }
+install -d -m 700 -o tester -g tester /tmp/two /tmp/two/home
+two 2>&1 | grep -v '^qt\|^kf' | tail -n 40
+# A screenshot, with the real keys and the mouse. The test outside presses them.
+pkill dolphin; pkill konsole; pkill -f switchkit-welcome; sleep 2
+echo "TEST press-print"; sleep 45
+look "A screenshot is in Pictures" bash -c 'ls -l /home/tester/Pictures/Screenshots/*.png'
+look "And on the clipboard" bash -c "runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 wl-paste --list-types | grep image/png"
+echo "TEST press-print-again"; sleep 45
+look "A second one right after" bash -c 'ls /home/tester/Pictures/Screenshots/*.png | wc -l; [[ "$(ls /home/tester/Pictures/Screenshots/*.png | wc -l)" == 2 ]]'
 failed="$(systemctl --failed --no-legend --plain)"
 echo "Services that failed: ${failed:-none}"
 systemd-analyze

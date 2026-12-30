@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# KDE's own setting, for the sign-in screen and everyone who hasn't picked something else.
+# 0 means on. A laptop is left alone, see the service.
+set -euo pipefail
+case "$(hostnamectl chassis 2> /dev/null || true)" in
+    laptop | convertible | tablet | handset | watch) exit 0 ;;
+esac
+printf '[Keyboard]\nNumLock=0\n' > "${1:-/etc/xdg/kcminputrc}"

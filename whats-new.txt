@@ -1,6 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-Every weekly update is started and checked before your PC gets it
-A lighter first start after an install or an update
-About this PC and the side panel show your real memory, graphics card and processor speed
-The newest security fixes from Fedora and Bazzite
+A taskbar on every monitor, and wallpapers that fit wide and tall ones
+Full speed by itself while a game runs, with a new Power setting under Your PC
+Screenshots like in Windows: drag a box, and paste it right away
+Holidays in the clock, Num Lock on after startup, and plainer names

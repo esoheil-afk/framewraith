@@ -824,7 +824,8 @@ screens:
                         self.assertTrue((SYS / one["run"].split()[0].lstrip("/")).exists(), one["run"])
                 elif "choices" in item:
                     for command in [item["status"], *(one["run"] for one in item["choices"])]:
-                        self.assertTrue((SYS / command.split()[0].lstrip("/")).exists(), command)
+                        where = command.split()[0].lstrip("/")
+                        self.assertTrue((SYS / where).exists() or (SYS / "usr/bin" / where).exists(), command)
                     if "switch" in item:
                         for command in [item["switch"]["on"], *(one["run"] for one in item["switch"]["answers"])]:
                             self.assertIn(command.split()[1], ("on", "off", "off-stay"))
@@ -1138,6 +1139,148 @@ class SidePanel(unittest.TestCase):
         self.assertTrue((panel / "logo.png").read_bytes().startswith(b"\x89PNG"))
         self.assertIn("${lua power}", (panel / "panel.conf").read_text())
         self.assertIn("function conky_power()", (panel / "net.lua").read_text())
+
+
+class Desk(unittest.TestCase):
+    """Full speed while a game runs, and nothing that gets stuck."""
+    desk = load("desk", SYS / "usr/libexec/switchkit/desk")
+
+    def test_knows_a_game_by_how_it_was_started(self):
+        def game(line):
+            return self.desk.is_game(line.encode().split(b" "))
+        self.assertTrue(game("/home/sam/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=750920 -- /x/proton waitforexitandrun game.exe"))
+        self.assertTrue(game("python3 /usr/bin/umu-run game.exe"))
+        self.assertTrue(game("lutris-wrapper: Quake"))
+        self.assertTrue(game("/app/bin/legendary launch Fortnite"))
+        for line in ("steam -silent", "/usr/bin/steam -srt-logger-opened", "steamwebhelper --type=renderer", "/app/bin/legendary list",
+                     "python3 heroic", "wineserver", "lutris", "bash", ""):
+            self.assertFalse(game(line), line)
+
+    def machine(self, temp, battery=False):
+        """A made-up PC: its programs, its clock, and a log of what was asked for."""
+        log, clock = [], [0.0]
+        proc = Path(temp, "proc")
+        proc.mkdir()
+        self.desk.PROC, self.desk.MODE = proc, Path(temp, "power")
+        desk = self.desk.Desk(lambda what: log.append(what) or len(log), lambda cookie: log.append(f"let go {cookie}"),
+                              lambda: battery, lambda: clock[0])
+        desk.quiet = lambda: True
+
+        def start(pid="42", line="reaper SteamLaunch AppId=1"):
+            (proc / pid).mkdir()
+            (proc / pid / "cmdline").write_bytes(line.replace(" ", "\0").encode())
+
+        def stop(pid="42"):
+            shutil.rmtree(proc / pid)
+        return desk, log, clock, start, stop
+
+    def test_a_game_starts_and_ends(self):
+        with tempfile.TemporaryDirectory() as temp:
+            desk, log, _clock, start, stop = self.machine(temp)
+            desk.look()
+            self.assertEqual(log, [])
+            start()
+            desk.look()
+            desk.look()
+            self.assertEqual(log, ["performance"])
+            stop()
+            desk.look()
+            self.assertEqual(log, ["performance", "let go 1"])
+
+    def test_someones_own_choice_wins_until_the_next_game(self):
+        with tempfile.TemporaryDirectory() as temp:
+            desk, log, _clock, start, stop = self.machine(temp)
+            start()
+            desk.look()
+            desk.released(1)
+            desk.look()
+            self.assertEqual(log, ["performance"])
+            stop()
+            desk.look()
+            start()
+            desk.look()
+            self.assertEqual(log, ["performance", "performance"])
+            (Path(temp) / "power").write_text("balanced\n")
+            desk.look()
+            self.assertEqual(log[-1], "let go 2")
+
+    def test_not_on_battery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            desk, log, _clock, start, _stop = self.machine(temp, battery=True)
+            start()
+            desk.look()
+            self.assertEqual(log, [])
+
+    def test_low_power_after_four_hours_and_back(self):
+        with tempfile.TemporaryDirectory() as temp:
+            desk, log, clock, start, _stop = self.machine(temp)
+            desk.locked(True)
+            clock[0] = 4 * 3600 - 1
+            desk.look()
+            self.assertEqual(log, [])
+            clock[0] += 61
+            desk.look()
+            self.assertEqual(log, ["power-saver"])
+            desk.quiet = lambda: False   # a download started
+            clock[0] += 61
+            desk.look()
+            self.assertEqual(log[-1], "let go 1")
+            desk.quiet = lambda: True
+            clock[0] += 61
+            desk.look()
+            start()                      # a game wins over nobody being here
+            desk.look()
+            self.assertEqual(log[-1], "performance")
+            desk.locked(False)
+
+
+class EveryMonitor(unittest.TestCase):
+    def test_each_monitor_gets_a_taskbar_once(self):
+        with tempfile.TemporaryDirectory() as temp:
+            state, asked = Path(temp, "switchkit"), []
+
+            def plasma(script):
+                asked.append(json.loads(re.search(r"SCREENS = (\[.*?\])", script)[1]))
+                return "".join(f"has {name} new\n" for name in asked[-1] if name != "HDMI-A-1")
+            with unittest.mock.patch.multiple(switchkit, STATE=state, LAYOUT_DIR=SYS / "usr/share/switchkit/layouts", ask_plasma=plasma), \
+                    unittest.mock.patch.dict(os.environ, SWITCHKIT_SCREENS="DP-1,DP-2,HDMI-A-1"):
+                switchkit.taskbars()
+                switchkit.taskbars()     # only the one that wasn't ready
+                switchkit.taskbars(again=True)
+            self.assertEqual(asked, [["DP-1", "DP-2", "HDMI-A-1"], ["HDMI-A-1"], ["DP-1", "DP-2", "HDMI-A-1"]])
+
+    def test_the_scripts_are_valid(self):
+        for name in ("second", "settle", "windows", "classic", "mac"):
+            subprocess.run(["node", "--check", SYS / f"usr/share/switchkit/layouts/{name}.js"], check=True)
+
+    def test_one_entry_for_each_box(self):
+        with tempfile.TemporaryDirectory() as temp:
+            apps = Path(temp)
+            (apps / "claude.desktop").write_text("[Desktop Entry]\nName=Claude\nExec=distrobox enter claude\n")
+            (apps / "claude-claude-desktop.desktop").write_text("[Desktop Entry]\nName=Claude (on claude)\nExec=x\n")
+            (apps / "chatgpt.desktop").write_text("[Desktop Entry]\nName=My own website app\nExec=firefox\n")
+            switchkit.one_entry_each(apps)
+            self.assertFalse((apps / "claude.desktop").exists())
+            self.assertIn("Name=Claude\n", (apps / "claude-claude-desktop.desktop").read_text())
+            self.assertTrue((apps / "chatgpt.desktop").exists())
+
+    def test_wallpapers_for_every_shape(self):
+        for name in ("gaming", "work"):
+            for shape in ("wide", "tall"):
+                self.assertTrue((SYS / f"usr/share/switchkit/art/wallpaper-{name}-{shape}.jpg").exists())
+
+
+class TitleBars(unittest.TestCase):
+    def test_the_names_can_be_read_by_gettext(self):
+        import gettext
+        names = load("names", ROOT / "build_files/names.py")
+        with tempfile.TemporaryDirectory() as temp:
+            for name, words in names.NAMES.items():
+                Path(temp, name).write_bytes(names.catalog(words))
+            with open(Path(temp, "dolphin"), "rb") as file:
+                self.assertEqual(gettext.GNUTranslations(file).gettext("Dolphin"), "Files")
+            with open(Path(temp, "konsole"), "rb") as file:
+                self.assertEqual(gettext.GNUTranslations(file).pgettext("@title", "Konsole"), "Terminal")
 
 
 class InstallerClock(unittest.TestCase):

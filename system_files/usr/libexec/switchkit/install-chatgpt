@@ -6,7 +6,7 @@ set -euo pipefail
 
 BOX="chatgpt"
 if ! podman container exists "$BOX"; then
-    distrobox create --yes --name "$BOX" --image registry.fedoraproject.org/fedora-toolbox:44
+    distrobox create --yes --no-entry --name "$BOX" --image registry.fedoraproject.org/fedora-toolbox:44
 fi
 
 distrobox enter "$BOX" -- bash -s <<'INNER'
@@ -14,6 +14,6 @@ set -euo pipefail
 RPM="$(mktemp -d)/chatgpt.x86_64.rpm"
 curl -fLo "$RPM" https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm
 sudo dnf install -y "$RPM"
-distrobox-export --app chatgpt
+distrobox-export --app chatgpt --export-label none
 INNER
-echo "Done. Look for ChatGPT in the app menu. To update it later, run: distrobox upgrade $BOX"
+echo "Done. Look for ChatGPT in the app menu. To update it later, run: distrobox upgrade $BOX. To remove it: distrobox rm $BOX"

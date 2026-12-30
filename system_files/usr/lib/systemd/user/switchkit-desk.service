@@ -1,0 +1,15 @@
+[Unit]
+Description=Full speed for games, and a taskbar on every monitor
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionUser=!@system
+
+[Service]
+ExecStart=/usr/libexec/switchkit/desk
+Restart=on-failure
+RestartSec=10
+Nice=10
+MemoryMax=150M
+
+[Install]
+WantedBy=graphical-session.target

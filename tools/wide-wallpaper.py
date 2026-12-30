@@ -65,4 +65,4 @@ gx=np.clip((np.arange(W)-2840)/330,0,1); gx=gx*gx*(3-2*gx); m[HZ:]=gx
 full=np.zeros_like(out); full[:,E:]=new; full[HZ:,2700:E]=new[HZ:,:230][:,::-1]
 out=out*(1-m[...,None])+full*m[...,None]
 rng=np.random.default_rng(5); out[:,E:]+=rng.normal(0,.9,(H,W-E,1))
-im=Image.fromarray(np.clip(out+.5,0,255).astype(np.uint8)); im.save(sys.argv[2],quality=93,subsampling=0)
+im=Image.fromarray(np.clip(out+.5,0,255).astype(np.uint8)); im.save(sys.argv[2],quality=90,subsampling=0)

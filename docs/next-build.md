@@ -509,7 +509,27 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, 0.9.1
 
-## Moved to 0.8.1: the rest of the 0.8 list
+## In 0.8.1
+
+Written on the evening of December 29. A line gets its check when Sam has seen it work, see the [test list](test-0.8.1.md).
+
+- [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted, and without it 0.8.1 isn't done
+- [ ] **A taskbar on every monitor,** also one that's plugged in later. Start, the pinned and open apps, and the clock. The icons near the clock stay on the main one, like in Windows. Each monitor gets one once, so one that someone removes stays away
+- [ ] **Wallpapers in three shapes:** 16:9, 21:9 and tall, for Gaming and Work. A 32:9 monitor gets the 21:9 one. The aurora and the map have no black block, so they stay
+- [ ] **Full speed while a game runs,** by itself. Steam, and what I know of Epic and GOG through Heroic, and Lutris. It asks the system to hold the setting, so it goes back when the game ends, and a setting picked by hand wins. Not on battery
+- [ ] **Low power after 4 hours** on the lock screen with nothing going on. It counts from when the screen locks, so it needs the automatic lock. Back to normal after signing in
+- [ ] **Power** in the Hub, on Your PC: Automatic, Balanced, Performance. "Power mode" in the start menu opens it
+- [ ] The power icon near the clock is always there
+- [ ] **Screenshots without a window:** Print Screen or Windows + Shift + S, drag a box, let go. Copied, and saved in Pictures, Screenshots. The small message has Annotate. Spectacle itself is still in the start menu
+- [ ] Num Lock on after startup, on every PC that isn't a laptop
+- [ ] US holidays in the clock. Other countries get their own, from the language
+- [ ] One entry each for Claude and ChatGPT, also for someone who has them already
+- [ ] "Files" and "Terminal" in the title bars. Only when the system is in US English. The terminal still shows the folder in front: "~ : bash - Terminal"
+- [ ] "All Tools" in place of "All Framewraith Tools", which was cut off
+- [ ] The message about a Windows drive has our name and plain words, and leads to framewraith.com/windows-drives
+- [ ] The see-through side panel with the logo and the power line (Sam saw the look on December 29 with a test copy)
+
+## Moved to 0.9: the rest of the 0.8 list
 
 - **Sam's answers, 2:49 PM on December 29.** The split is OK. 0.8.1: wide wallpapers, power during games, screenshots, Num Lock, holidays, one entry each for Claude and ChatGPT, the names. 0.8.2 or 0.9: copying in VMware, Installed apps, antivirus signs, 1Password, the speed round. He writes when his limit is reset: first explain what's in 0.8.1 and in 0.8.2, then build
   - Screenshots: every other time he gets the box to drag, and the time after that a fixed box he has to move. He wants the mouse to draw it every time, like in Snagit. The window still comes back to the main monitor
@@ -517,31 +537,9 @@ The build itself:
   - Files shows the free space of the Framewraith drive, like This PC in Windows. The thin line under its name is there already
   - **KDE already has the power switch by the clock:** Power & Battery, a slider with Performance at the end. It shows a rocket while it's on. Decide with him if Power Switch in the Hub is still needed, or only the automatic part
   - A taskbar on the second monitor: yes, in 0.8.1 (8:51 PM)
-- [ ] **Holidays in the clock's calendar** (Sam, December 29), the USA by default. The three layout files add the clock, so turn on its holiday calendar there (`enabledCalendarPlugins`) and choose the region `us_en-us`. Someone who picks another country in the installer should get that one. PCs that already have a clock: add it once, and leave a clock alone that someone set up
-- [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted
 - [ ] A screenshot program with more than Spectacle (Sam uses Snagit on Windows, and it doesn't exist for Linux). Offer Flameshot on the Apps page as a choice, Spectacle stays the default. First hear what he misses after a few days. Known so far: no scrolling capture, no library
 
-- [ ] **A screenshot goes to the clipboard by itself** (Sam, December 29), so it can be pasted right away, like in Windows. Spectacle has the setting: `clipboardGroup=PostScreenshotCopyImage` in `spectaclerc`, for everyone who hasn't chosen something else. Windows + Shift + S only opens Spectacle: see if it can start with selecting a part of the screen, as in Windows
-- [ ] **Print Screen lets you drag a box, like in Windows 11** (Sam, December 29: he gets no selector on 0.8). By its source code, Spectacle 6.8 should start with the box for Print and Windows + Shift + S. Find out why his PC doesn't. `useReleaseToCapture=true` takes the picture when the mouse is let go, as in Windows, and it's off by default
-- [ ] **No old box on the next screenshot** (Sam, December 29: from the second one on, a box is already there and not the mouse cursor). `rememberSelectionRect=Never` in `spectaclerc`. The default keeps the last box until Spectacle is closed
-- [ ] **Num Lock is always on after startup** (Sam, December 29), at the sign-in screen too. `NumLock=0` under `[Keyboard]` in `kcminputrc` means on, for everyone who hasn't chosen something else. The sign-in screen has its own copy: check it there. Not on laptops without a number pad, where some type numbers on the letter keys with it
-- [x] **The side panel was solid, and it should be see-through** (Sam found it on December 29). Conky 1.24 reads `own_window_argb_value` only after it has made the window, so it stayed solid everywhere. Repeated here with the same version: 11, 16, 19 before, 7, 10, 12 on black after. The see-through part is in the color now. Sam picked this look from a preview, and saw it work on his PC with a test copy. It stays at a5
 - [ ] Darken the lit windows behind the panel a little in the wide wallpaper, if words are hard to read
-- [ ] A switch for the power setting with a window and no commands (Sam asked on December 29). He has it as a small app now, `tools/power-switch.py`. It opens, switches both ways and shows the right setting on his PC, and he likes it. **In 0.8.1 for everyone:** in Framewraith Hub, with three choices: Automatic (performance during games, the default), Balanced and Performance. The Hub's search and the start menu find it with "power" and "performance". No icon on the desktop. The two small pictures in it are missing on KDE (red signs): bring our own
-- [x] The side panel shows the Framewraith logo next to the name, and the power setting under Speed: Balanced, Performance or Power saver (Sam wanted both, December 29). Tested here with the same version of Conky, not on a PC yet
-- [ ] The wide car wallpaper (`tools/wide-wallpaper.py`): **Sam likes the draft** (December 29). Next: into the image for 21:9, then 32:9, tall, and the other wallpapers
-- [ ] **The power icon by the clock is always there,** from the first sign-in (Sam, December 29). KDE hides Power & Battery on some PCs while nothing is special. It showed up on his after the setting was changed. With a slider to change it by hand
-- [ ] **Low power when nobody uses the PC for 4 hours** (Sam, December 29): the power saver setting, and back at the first key or mouse move. Never while a game, a video, a download or an update runs. Measure at the wall or by the processor's own numbers if it saves anything: balanced already slows the processor down when it's idle
-- [ ] **The performance power setting while a game runs, balanced after** (Sam's idea, December 29). It took Shadow of the Tomb Raider on his desktop from 53 and 55 to 62 frames a second and removed the stutter on the processor's side ([test log](test-log.md)). While a game runs and not whenever Steam is open, because Steam often stays open all day. Not on a laptop's battery. If someone picked a setting by hand, put that one back. The setting is `throughput-performance-bazzite` and `balanced-bazzite` in tuned (`tuned-adm profile`); `powerprofilesctl` isn't in the image
-- [ ] **No window after a screenshot** (Sam, December 29, 8:53 PM; replaces his wish that it stays on the second monitor). Print Screen or Windows + Shift + S: the mouse becomes a cross, drag a box, let go, done. The picture is on the clipboard and in Pictures/Screenshots, and only a small message shows up. Its button opens the editor. Like his Snagit, where he turned off the editor popping up
-  - Spectacle 6.8 can't start minimized by a setting (read in its code), but it has a quiet mode: `spectacle -b -r`. With `-c` alone it only copies, and without it only saves, so use `-b -r -c -o FILE` from a small command of ours that makes the file name. The message has "Annotate", which opens the picture for editing. Test all of it, also Escape
-  - Give Print and Windows + Shift + S to our command, also on PCs that are set up already, unless someone changed those keys. Spectacle itself stays in the start menu for the rest
-  - His Snagit key was Ctrl + Shift + Z. Not as the default: many programs use it for Redo. Say in Help how to choose your own key
-
-- [ ] One entry in the start menu for Claude, and one for ChatGPT (Sam, December 29: he got seven and didn't know which one to open). Make the box without its own entry (`distrobox create --no-entry`), so "Terminal entering Claude" and "Remove Claude from system" go away, and export the app without "(on claude)" behind its name (`distrobox-export --export-label none`). Check both options with the distrobox we ship. Say in Help how to remove it
-
-- [ ] The terminal's window should say Terminal (Sam, December 29). It says "~ : bash — Konsole". A profile setting changes the first part (tab title format). The program's name behind it is built in: Konsole's code sets it and Qt adds it to every title, so only a changed copy of the program could remove it, and we don't want one
-- [ ] In the start menu our icon is cut off: "All Framewraith ...". Give it a shorter name
 
 - [ ] **1Password from the Hub: copying doesn't work** (Sam, December 29). The app from Flathub can't copy on Plasma since Fedora 45 (Flathub issue 20). `flatpak override --user --socket=x11 com.onepassword.OnePassword` may fix it, but don't build that in for everyone yet: if the window itself moves to X11, other X11 programs could read what someone types, also the master password. First find out if the window stays on Wayland. Until then the page should say: add 1Password to your browser, it fills everything in, and copying from the app doesn't work right now
 - [ ] Say on the Passwords page that a passkey from a phone doesn't work in Firefox on Linux, and what does
@@ -559,18 +557,11 @@ The build itself:
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 
-## Moved to 0.8.1: every day
+## Moved to 0.9: every day
 
 Copy and paste with VMware. The plan is further down:
 
-- [ ] **Wallpapers for every screen shape, without the black block on the right** (Sam's 21:9 monitor, December 29: "it does not look so good"). The dark place for the side panel is painted into the picture, the last quarter of it. On a wide monitor it grows with the picture and the panel doesn't, so most of it is empty
-  - Let the city go on to the right edge. The panel has its own dark background
-  - One wallpaper package with a picture for 16:9, 21:9, 32:9 and tall (his monitor on the right, December 28), so Plasma picks the one that fits
-  - The same for Work, the map and the sign-in screen
-  - Show Sam the 21:9 picture before it goes into a build
-- [ ] **A taskbar on every monitor, like in Windows** (Sam said yes on December 29, for 0.8.1). Also on PCs that are already set up, like his, and when a monitor is plugged in later. Leave a taskbar alone that someone added. See what belongs on the second one: in Windows it has the start button, the open windows and the clock
 - [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
-- [ ] **Say it before someone puts games on a Windows drive** (Sam, December 28, after reading Bazzite's docs). Bazzite shows a warning about NTFS (`ujust _disable-ntfs-service` turns it off). See if it comes up on Sam's desktop, which has several Windows drives, and if the words are plain. A line on the Games page and an answer in Help, both leading to framewraith.com/windows-drives
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
 - [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
@@ -618,7 +609,6 @@ Drives, the way Windows people expect them:
 - [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
 - [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
 - [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
-- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
 
 From Sam's two-drive test on December 28:
 
@@ -648,7 +638,6 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] **PowerShell** as a choice for people who know it from Windows, in the same terminal
 - [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
 - [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
-- [ ] **The warning about a Windows drive says Bazzite** (Sam's photo, December 29). It's their NTFS message: "Unsupported filesystem". It sounds like something is broken, and it isn't. Our name and plain words: "This drive comes from Windows. Your files work. Don't install games on it." Learn more goes to framewraith.com/windows-drives. Closes the open question if it comes up on Framewraith
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
 

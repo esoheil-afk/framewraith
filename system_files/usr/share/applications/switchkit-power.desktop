@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Power mode
+Comment=Automatic, Balanced or Performance
+Exec=switchkit-welcome --page "Your PC"
+Icon=preferences-system-power
+Categories=System;
+Keywords=power;performance;balanced;energy;battery;fps;fan;
+Terminal=false

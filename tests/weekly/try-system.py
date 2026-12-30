@@ -11,12 +11,35 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("vm", HERE.parent / "vm/try.py")
 vm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vm)
+
+
+def screenshot(machine):
+    """Print Screen, then a box with the mouse, like a person does it."""
+    def move(across, down):
+        machine.command("input-send-event", events=[{"type": "abs", "data": {"axis": "x", "value": across}},
+                                                    {"type": "abs", "data": {"axis": "y", "value": down}}])
+        time.sleep(0.1)
+
+    def button(down):
+        machine.command("input-send-event", events=[{"type": "btn", "data": {"button": "left", "down": down}}])
+        time.sleep(0.2)
+    machine.press("print")
+    time.sleep(4)
+    machine.picture("screenshot-box")
+    move(8000, 8000)
+    button(True)
+    for at in range(9000, 20000, 1000):
+        move(at, at)
+    button(False)
+    time.sleep(2)
+    machine.picture("screenshot-after")
 
 
 def main(disk, results):
@@ -27,7 +50,9 @@ def main(disk, results):
     shutil.copy("/usr/share/OVMF/OVMF_VARS_4M.fd", tools / "vars.fd")
     subprocess.run(["genisoimage", "-quiet", "-V", "SKTEST", "-R", "-J", "-o", tools / "system.iso", HERE / "guest-system.sh"], check=True)
     machine = vm.Machine("system", "guest-system.sh", None, disk, results, tools, None)
-    machine.watch(20 * 60, on={"TEST login": lambda: machine.type("tester1\n")})
+    machine.watch(26 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
+                              "TEST press-print": lambda: screenshot(machine),
+                              "TEST press-print-again": lambda: screenshot(machine)})
     vm.show_pictures(results, "system")
     log = machine.log()
     print(log[-30000:])

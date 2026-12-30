@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Small things the desktop does by itself, in one program that mostly sleeps.
+
+- Full speed while a game runs, and back to what it was when the game is closed.
+- Low power when nobody has been at the PC for 4 hours, until someone signs back in.
+- A taskbar on every monitor, also one that's plugged in later.
+
+The power part asks the system to HOLD a setting. If this program ends, the system lets go
+by itself, and if someone picks another setting by hand, that one wins.
+Every 5 seconds it looks at the names of this person's own programs. Nothing is written down.
+"""
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+PROC = Path(os.environ.get("SWITCHKIT_PROC", "/proc"))
+MODE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "switchkit/power"
+AWAY = int(os.environ.get("SWITCHKIT_AWAY", 4 * 3600))
+NAME = "org.freedesktop.UPower.PowerProfiles"
+PLACE = "/org/freedesktop/UPower/PowerProfiles"
+
+
+def is_game(words):
+    """By how it was started. Steam starts every game through "reaper SteamLaunch AppId=...",
+    and Proton games from Heroic and Lutris go through umu or proton."""
+    words = [w for w in words if w]
+    if not words:
+        return False
+    names = [w.rsplit(b"/", 1)[-1] for w in words[:3]]
+    if b"SteamLaunch" in words and any(w.startswith(b"AppId=") for w in words):
+        return True
+    if b"umu-run" in names or words[0].startswith(b"lutris-wrapper"):
+        return True
+    if b"waitforexitandrun" in words:
+        return True
+    return names[0] in (b"legendary", b"gogdl", b"nile") and b"launch" in words
+
+
+def mine():
+    me = os.getuid()
+    for one in PROC.iterdir():
+        try:
+            if one.name.isdigit() and one.stat().st_uid == me:
+                yield one, (one / "cmdline").read_bytes().split(b"\0")
+        except OSError:   # it ended while we looked
+            pass
+
+
+def running_game():
+    return next((one for one, words in mine() if is_game(words)), None)
+
+
+def mode():
+    try:
+        return MODE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return "auto"
+
+
+def bytes_moved():
+    """Everything that came in or went out over the network, except inside this PC."""
+    total = 0
+    for card in Path("/sys/class/net").glob("*"):
+        if (card / "device").exists():
+            for way in ("rx_bytes", "tx_bytes"):
+                try:
+                    total += int((card / "statistics" / way).read_text())
+                except (OSError, ValueError):
+                    pass
+    return total
+
+
+def ports():
+    out = []
+    for port in sorted(Path("/sys/class/drm").glob("card*-*/status")):
+        try:
+            out.append((port.parent.name, port.read_text().strip()))
+        except OSError:
+            pass
+    return out
+
+
+def switchkit(*what):
+    done = subprocess.run(["switchkit", *what], check=False, capture_output=True, text=True, timeout=90)
+    print(" ".join(what), done.returncode, (done.stdout + done.stderr).strip(), flush=True)
+    return done.returncode == 0
+
+
+class Desk:
+    def __init__(self, hold, release, on_battery=lambda: False, now=time.monotonic):
+        self.hold, self.release, self.on_battery, self.now = hold, release, on_battery, now
+        self.cookie = self.held = None    # what we asked for, "performance" or "power-saver"
+        self.game = None
+        self.locked_at = None
+        self.gave_way = False             # someone picked another setting during this game
+        self.moved = (now(), bytes_moved())
+
+    def want(self, what):
+        if what == self.held:
+            return
+        if self.cookie is not None:
+            self.release(self.cookie)
+        self.cookie = self.held = None
+        if what:
+            self.cookie = self.hold(what)
+            self.held = what if self.cookie is not None else None
+        print("power:", self.held or "as it was", flush=True)
+
+    def released(self, cookie):
+        if cookie == self.cookie:
+            self.cookie = self.held = None
+            self.gave_way = True
+
+    def locked(self, yes):
+        self.locked_at = self.now() if yes else None
+
+    def quiet(self):
+        """Nothing works in the background: no download, no update, no long job."""
+        then, before = self.moved
+        self.moved = now, after = self.now(), bytes_moved()
+        rate = (after - before) / max(now - then, 1)
+        return os.getloadavg()[1] < 1 and rate < 200_000
+
+    def look(self):
+        if self.game is None or not self.game.exists():
+            fresh = running_game()
+            if fresh is None or self.game is None:
+                self.gave_way = False
+            self.game = fresh
+        if mode() != "auto":
+            return self.want(None)
+        if self.game is not None:
+            return self.want(None if self.gave_way or self.on_battery() else "performance")
+        if self.locked_at is not None and self.now() - self.locked_at >= AWAY:
+            if self.now() - self.moved[0] >= 60:
+                return self.want("power-saver" if self.quiet() else None)
+            return None
+        return self.want(None)
+
+
+def main():
+    from gi.repository import Gio, GLib
+    system = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+    session = Gio.bus_get_sync(Gio.BusType.SESSION)
+
+    def call(name, place, interface, method, *args, bus=system):
+        try:
+            return bus.call_sync(name, place, interface, method, GLib.Variant(*args) if args else None,
+                                 None, Gio.DBusCallFlags.NONE, 10_000, None).unpack()
+        except GLib.Error as problem:
+            print(f"{method}: {problem.message}", file=sys.stderr, flush=True)
+            return None
+
+    def hold(what):
+        why = "A game is running" if what == "performance" else "Nobody is at the PC"
+        got = call(NAME, PLACE, NAME, "HoldProfile", "(sss)", (what, why, "io.github.switchkit.Welcome"))
+        return got[0] if got else None
+
+    def on_battery():
+        got = call("org.freedesktop.UPower", "/org/freedesktop/UPower", "org.freedesktop.DBus.Properties", "Get",
+                   "(ss)", ("org.freedesktop.UPower", "OnBattery"))
+        return bool(got and got[0])
+
+    desk = Desk(hold, lambda cookie: call(NAME, PLACE, NAME, "ReleaseProfile", "(u)", (cookie,)), on_battery)
+    system.signal_subscribe(NAME, NAME, "ProfileReleased", PLACE, None, Gio.DBusSignalFlags.NONE,
+                            lambda *a: desk.released(a[5].unpack()[0]))
+    session.signal_subscribe(None, "org.freedesktop.ScreenSaver", "ActiveChanged", None, None, Gio.DBusSignalFlags.NONE,
+                             lambda *a: desk.locked(a[5].unpack()[0]))
+    seen = {"ports": None, "in": 1}
+
+    def tick():
+        desk.look()
+        # The taskbars: at sign-in, and a few seconds after a monitor is plugged in.
+        now = ports()
+        if now != seen["ports"]:
+            seen.update(ports=now, **{"in": 2})
+        elif seen["in"]:
+            seen["in"] -= 1
+            if not seen["in"]:
+                # The desktop may still be starting. Then try again on the next rounds.
+                if not (switchkit("settle") and switchkit("taskbars")) and seen.setdefault("tries", 0) < 12:
+                    seen["tries"] += 1
+                    seen["in"] = 1
+        return True
+    tick()
+    GLib.timeout_add_seconds(5, tick)
+    GLib.MainLoop().run()
+
+
+if __name__ == "__main__":
+    main()

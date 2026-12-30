@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Print Screen and Windows + Shift + S. Drag a box, let go, done: the picture is on the
+# clipboard and in Pictures/Screenshots, and no window opens. The small message has a
+# button to draw on it. Escape stops.
+set -euo pipefail
+folder="$(xdg-user-dir PICTURES)/Screenshots"
+mkdir -p "$folder"
+file="$folder/Screenshot $(date '+%Y-%m-%d %H.%M.%S').png"
+# Pressed twice: the first box is still open, so there's nothing to do. The program stays
+# for its message after a picture, and then the next one can start.
+last="${XDG_RUNTIME_DIR:-/tmp}/switchkit-screenshot"
+if [[ -f "$last" ]]; then
+    { read -r pid && read -r before; } < "$last" || true
+    if [[ ! -e "${before:-/}" && "$(cat "/proc/${pid:-0}/comm" 2> /dev/null)" == spectacle ]]; then exit 0; fi
+fi
+printf '%s\n' "$$" "$file" > "$last"
+exec spectacle --new-instance --background --region --release-capture --copy-image --output "$file"

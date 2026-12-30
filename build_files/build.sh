@@ -58,12 +58,23 @@ sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/applications/{switchkit-welcome,io
 chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # Lets people find our wallpapers in the wallpaper settings too.
-for w in gaming light work map arcade; do
+# The two with the car come in three shapes, so nothing is cut off on a wide or tall monitor.
+for w in gaming work; do
+    package="/usr/share/wallpapers/switchkit-$w"
+    mkdir -p "$package/contents/images"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w.jpg" "$package/contents/images/3840x2160.jpg"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w-wide.jpg" "$package/contents/images/5120x2160.jpg"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w-tall.jpg" "$package/contents/images/2160x3840.jpg"
+    jq -n --arg id "switchkit-$w" --arg name "$DISTRO_NAME ${w^}" \
+        '{KPlugin: {Id: $id, Name: $name, Authors: [{Name: "Sam"}]}}' > "$package/metadata.json"
+done
+for w in light map arcade; do
     ln -s "/usr/share/switchkit/art/wallpaper-$w.jpg" "/usr/share/wallpapers/$DISTRO_NAME-$w.jpg"
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path switchkit-desk.service
+systemctl enable switchkit-numlock.service
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
@@ -148,7 +159,7 @@ python3 /ctx/build_files/patch-portal.py \
 rm -f /etc/xdg/autostart/bazzite-announcement.desktop /etc/skel/.config/autostart/bazzite-portal.desktop
 python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'
 { grep -rlZ "Bazzite Portal" /usr/share/applications || true; } |
-    xargs -0r sed -i -e "s/Bazzite Portal/All $DISTRO_NAME Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+    xargs -0r sed -i -e "s/Bazzite Portal/All Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 
 # Once the welcome window is closed, people look for it on the desktop. These sit
 # on the desktop itself: inside a folder, KDE asks whether to launch an icon or
@@ -172,17 +183,50 @@ sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /u
 # One Help: ours. KDE's own book is about KDE, and most of it isn't installed.
 { grep -rlZ '^Exec=khelpcenter' /usr/share/applications || true; } |
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
-# "Files" says what it does. The program's own window keeps saying Dolphin.
+# "Files" says what it does. The name in its title bar comes from names.py below.
 files=/usr/share/applications/org.kde.dolphin.desktop
 grep -q '^Name=Dolphin$' "$files"
 sed -i -e '/^Name\[/d' -e 's/^Name=Dolphin$/Name=Files/' "$files"
-# "Terminal", like in Windows. Searching for Konsole still finds it. The program's own
-# title bar keeps saying Konsole. Only the first part of the file: the rest are its actions.
+# "Terminal", like in Windows. Searching for Konsole still finds it. Only the first
+# part of the file: the rest are its actions.
 konsole=/usr/share/applications/org.kde.konsole.desktop
 grep -q '^Name=Konsole$' "$konsole"
 sed -i -e '1,/^\[Desktop Action/{/^Name\[/d;/^GenericName/d;/^Keywords/d;s/^Name=Konsole$/Name=Terminal\nGenericName=Command line\nKeywords=konsole;terminal;shell;prompt;command;cmd;powershell;/}' "$konsole"
 [[ "$(grep -c '^Name=Terminal$' "$konsole")" == 1 && "$(grep -c '^Keywords=' "$konsole")" == 1 ]]
 desktop-file-validate "$konsole" || true
+# The name in their title bars: "Home - Files" and "Terminal". KDE looks the name up in its
+# translations, so two tiny ones from English to English do it, without changing a program.
+# The session asks for them, see switchkit-names.sh.
+python3 /ctx/build_files/names.py /usr/share/locale/en_US@switchkit/LC_MESSAGES
+# Screenshots: Print and Windows + Shift + S capture an area without opening a window.
+# Spectacle itself stays in the start menu, with its other keys.
+shot=/usr/share/applications/org.kde.spectacle.desktop
+grep -qx 'X-KDE-Shortcuts=Print,Meta+Shift+S' "$shot" || { echo "Spectacle's keys changed upstream." >&2; exit 1; }
+sed -i '/^X-KDE-Shortcuts=Print,Meta+Shift+S$/d' "$shot"
+ln -s ../applications/switchkit-screenshot.desktop /usr/share/kglobalaccel/switchkit-screenshot.desktop
+for option in new-instance background region release-capture copy-image output; do
+    QT_QPA_PLATFORM=offscreen spectacle --help 2> /dev/null | grep -e "--$option" > /dev/null || { echo "Spectacle has no --$option anymore." >&2; exit 1; }
+done
+# When someone opens Spectacle itself: copied right away, and no old box on the next one.
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key clipboardGroup PostScreenshotCopyImage
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key useReleaseToCapture true
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key rememberSelectionRect Never
+# The holidays in the clock, and the program that keeps the power settings.
+find /usr/lib64/qt6/plugins/plasmacalendarplugins -name 'holidaysevents*' | grep .
+systemctl cat tuned-ppd.service > /dev/null
+# Bazzite's message about Windows drives says "Unsupported filesystem", as if something
+# were broken. The files on them work, only games don't belong there.
+nag=/usr/libexec/ntfs-exfat-monitor-script
+for old in 'sender="Bazzite"' 'header=("Unsupported filesystem")' 'documentation="https://docs.bazzite.gg' 'warning=("You have mounted'; do
+    grep -qF "$old" "$nag" || { echo "The message about Windows drives changed upstream: $old" >&2; exit 1; }
+done
+sed -i -e "s/sender=\"Bazzite\"/sender=\"$DISTRO_NAME\"/" \
+    -e 's|^documentation=.*|documentation="https://framewraith.com/windows-drives"|' \
+    -e 's/header=("Unsupported filesystem")/header=("This drive uses the Windows format")/' \
+    -e "s/warning=(\"You have mounted.*/warning=(\"Your files on it work. Just don't install or play games from it: some won't start, and it can damage files over time.\")/" \
+    -e 's/firstbutton=("I understand")/firstbutton=("OK")/' -e 's/notify-send -u critical/notify-send -u normal/' "$nag"
+bash -n "$nag"
+grep -A12 '^  \*)' "$nag"
 # The app store gets our own picture. The icon theme comes before the one the app brings.
 store=0
 for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
@@ -293,7 +337,7 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl; do
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl spectacle tuned-adm; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then
