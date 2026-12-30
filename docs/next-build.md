@@ -516,7 +516,7 @@ The build itself:
   - "Dolphin" out of the title of the file manager
   - Files shows the free space of the Framewraith drive, like This PC in Windows. The thin line under its name is there already
   - **KDE already has the power switch by the clock:** Power & Battery, a slider with Performance at the end. It shows a rocket while it's on. Decide with him if Power Switch in the Hub is still needed, or only the automatic part
-  - Not answered yet: a taskbar on the second monitor
+  - A taskbar on the second monitor: yes, in 0.8.1 (8:51 PM)
 - [ ] **Holidays in the clock's calendar** (Sam, December 29), the USA by default. The three layout files add the clock, so turn on its holiday calendar there (`enabledCalendarPlugins`) and choose the region `us_en-us`. Someone who picks another country in the installer should get that one. PCs that already have a clock: add it once, and leave a clock alone that someone set up
 - [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted
 - [ ] A screenshot program with more than Spectacle (Sam uses Snagit on Windows, and it doesn't exist for Linux). Offer Flameshot on the Apps page as a choice, Spectacle stays the default. First hear what he misses after a few days. Known so far: no scrolling capture, no library
@@ -563,7 +563,7 @@ Copy and paste with VMware. The plan is further down:
   - One wallpaper package with a picture for 16:9, 21:9, 32:9 and tall (his monitor on the right, December 28), so Plasma picks the one that fits
   - The same for Work, the map and the sign-in screen
   - Show Sam the 21:9 picture before it goes into a build
-- [ ] A taskbar on every monitor, like Windows does? His second one has none. Ask Sam first
+- [ ] **A taskbar on every monitor, like in Windows** (Sam said yes on December 29, for 0.8.1). Also on PCs that are already set up, like his, and when a monitor is plugged in later. Leave a taskbar alone that someone added. See what belongs on the second one: in Windows it has the start button, the open windows and the clock
 - [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
 - [ ] **Say it before someone puts games on a Windows drive** (Sam, December 28, after reading Bazzite's docs). Bazzite shows a warning about NTFS (`ujust _disable-ntfs-service` turns it off). See if it comes up on Sam's desktop, which has several Windows drives, and if the words are plain. A line on the Games page and an answer in Help, both leading to framewraith.com/windows-drives
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)

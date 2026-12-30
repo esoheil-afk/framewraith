@@ -52,6 +52,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The name "bot" on GitHub can scare people off. A name that says what it does is better
 - A Family page in the Hub, in place of Google Family Link: mainly screen time, and blocking adult and other bad sites for kids
 - A separate project for later: a small Linux box that filters bad sites for the whole home, free and on GitHub
+- A taskbar on the second monitor too, just like Windows
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
