@@ -23,7 +23,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [x] The start menu shows one Claude and one ChatGPT
 - [x] The windows say Files and Terminal, not Dolphin and Konsole
 - [x] Search the start menu for "power". The page has Automatic, Balanced and Performance
-- [ ] Open a Windows drive: the message says Framewraith and sounds friendly
+- [x] Open a Windows drive: the message says Framewraith and sounds friendly
 
 ## A game
 

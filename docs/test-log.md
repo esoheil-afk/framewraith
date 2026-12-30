@@ -824,6 +824,8 @@ Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the
 | Power page | Opens from the start menu, Automatic is picked |
 | Wallpaper on the monitor that stands upright | **No.** It got the wide picture. Fixed for 0.8.2, not seen yet |
 | PCMark 10, a Windows benchmark, with Proton | Opens and starts, then stands still at Video Conferencing. Power went up and back down by itself |
+| The message about drives with the Windows format | Right words, but it only showed after the message center was cleared. The script waits for an answer to the first one, and says nothing about the next drive until then. From 0.8.2 on it shows once, and the drive's picture says it instead |
+| Fingerprint reader (ElanTech, by swiping) | **Unreliable.** 9 of 14 swipes didn't count, and the check after a fresh setup failed. Turned off, and passwords are taken right away |
 | Opening an inside drive | Asks for a password, and waits for the fingerprint reader first. A typed password does nothing until the reader gives up. It opened on the next try |
 
 ### The second game: DOOM (2016), December 29
