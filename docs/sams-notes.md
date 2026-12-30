@@ -54,6 +54,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A separate project for later: a small Linux box that filters bad sites for the whole home, free and on GitHub
 - A taskbar on the second monitor too, just like Windows
 - After a screenshot no window should open in front of everything. Drag a box, it's captured, and the editor only opens when he clicks. That's how his Snagit is set up
+- This PC and Properties move up to 0.8.2, with everything that fits together. OpenRGB waits for 0.9
+- The power icon by the clock should always be there. Performance starts with the game, not with Steam, and goes back when the game is closed. After 4 hours without anyone at the PC, low power
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there

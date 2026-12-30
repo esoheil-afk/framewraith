@@ -39,8 +39,8 @@ Newer than everything below. Sam starts a new chat for each version (his wish), 
 - **Where it stands:** 0.8 runs on Sam's real desktop, on the `test` image. It isn't public, 0.7.4 is. `next` has the work, `main` the live website. Nothing is half done
 - **First thing he wants:** a short explanation of what's in 0.8.1 and what's in 0.8.2. Then wait for his OK, then build. The split is approved, see "Sam's answers" in `docs/next-build.md`
 - **0.8.1:** wide wallpapers (`tools/wide-wallpaper.py`, he likes the draft), performance by itself while a game runs, screenshots like in Windows, Num Lock, US holidays in the clock, one entry each for Claude and ChatGPT, "Dolphin" out of the title, the shorter "All Framewraith" name, and our words in the warning about Windows drives. Done already: the see-through side panel, its logo and the power line
-- **0.8.2, proposed, ask him:** This PC and drive properties with his design as the main part, `space` and the easy commands, older versions of a file, drives open at sign-in. The other ideas go to 0.9
-- **Open questions for him:** (the taskbar on every monitor is a yes, in 0.8.1.) Is Power Switch in the Hub still needed next to KDE's slider by the clock, or only the automatic part? This PC in 0.8.2 or 0.9?
+- **0.8.2 (he said yes on December 29):** This PC and drive properties with his design, the drives in Files, `space` and the easy commands, the cheat sheet, and the Help page for icons. OpenRGB, new apps and the rest go to 0.9
+- **Answered on December 29:** a taskbar on every monitor, in 0.8.1. The power icon by the clock always shows, and performance goes on when a game starts, not when Steam does. No window after a screenshot
 - **The rule for 0.8.1: he updates through the Updates page in the Hub, without any command.** If that fails, 0.8.1 isn't done. No ISO needed
 - The website search comes while he looks at the plan. All pages have the same top bar and menu, change them together
 - Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers

@@ -530,6 +530,8 @@ The build itself:
 - [ ] A switch for the power setting with a window and no commands (Sam asked on December 29). He has it as a small app now, `tools/power-switch.py`. It opens, switches both ways and shows the right setting on his PC, and he likes it. **In 0.8.1 for everyone:** in Framewraith Hub, with three choices: Automatic (performance during games, the default), Balanced and Performance. The Hub's search and the start menu find it with "power" and "performance". No icon on the desktop. The two small pictures in it are missing on KDE (red signs): bring our own
 - [x] The side panel shows the Framewraith logo next to the name, and the power setting under Speed: Balanced, Performance or Power saver (Sam wanted both, December 29). Tested here with the same version of Conky, not on a PC yet
 - [ ] The wide car wallpaper (`tools/wide-wallpaper.py`): **Sam likes the draft** (December 29). Next: into the image for 21:9, then 32:9, tall, and the other wallpapers
+- [ ] **The power icon by the clock is always there,** from the first sign-in (Sam, December 29). KDE hides Power & Battery on some PCs while nothing is special. It showed up on his after the setting was changed. With a slider to change it by hand
+- [ ] **Low power when nobody uses the PC for 4 hours** (Sam, December 29): the power saver setting, and back at the first key or mouse move. Never while a game, a video, a download or an update runs. Measure at the wall or by the processor's own numbers if it saves anything: balanced already slows the processor down when it's idle
 - [ ] **The performance power setting while a game runs, balanced after** (Sam's idea, December 29). It took Shadow of the Tomb Raider on his desktop from 53 and 55 to 62 frames a second and removed the stutter on the processor's side ([test log](test-log.md)). While a game runs and not whenever Steam is open, because Steam often stays open all day. Not on a laptop's battery. If someone picked a setting by hand, put that one back. The setting is `throughput-performance-bazzite` and `balanced-bazzite` in tuned (`tuned-adm profile`); `powerprofilesctl` isn't in the image
 - [ ] **No window after a screenshot** (Sam, December 29, 8:53 PM; replaces his wish that it stays on the second monitor). Print Screen or Windows + Shift + S: the mouse becomes a cross, drag a box, let go, done. The picture is on the clipboard and in Pictures/Screenshots, and only a small message shows up. Its button opens the editor. Like his Snagit, where he turned off the editor popping up
   - Spectacle 6.8 can't start minimized by a setting (read in its code), but it has a quiet mode: `spectacle -b -r`. With `-c` alone it only copies, and without it only saves, so use `-b -r -c -o FILE` from a small command of ours that makes the file name. The message has "Annotate", which opens the picture for editing. Test all of it, also Escape
@@ -580,6 +582,37 @@ Copy and paste with VMware. The plan is further down:
 - [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
 - [ ] A real PC, or a virtual machine without VMware: the service isn't running
 
+Apps and protection:
+
+- [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
+- [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
+- [ ] **Installing an app feels long** (Sam, December 25: VLC took more than 2 minutes). Find out how much of it is the download, the shared parts that come with the first app, and saving it to the disk. Show it on the card, like "Downloading, 120 of 300 MB"
+- [ ] **Antivirus on the side panel, under Protection** (Sam, December 28): "Not installed", "Ready", or a warning when its virus list is too old. Our scanner (ClamTk) only works when someone starts it, so "running" wouldn't be true. Show the date of the last scan too, if ClamTk keeps one. First check: where its Flatpak keeps the virus list, how it updates, and after how many days it counts as old
+- [ ] **A second shield by the clock for antivirus** (Sam, December 28), like Windows Security: only when it's installed, green when the virus list is fresh, yellow with a message when it's old. It has to look different from privacy mode's shield. A click opens the scanner's card
+- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
+- [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
+- [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
+
+## Moved to 0.8.2: This PC, drives and easy commands
+
+Sam said yes on December 29, 8:58 PM: This PC and Properties go in 0.8.2, together with everything that fits and can be done in one go. OpenRGB, the lights and the new apps are for 0.9. He's off on December 30 and 31 and wants to test then.
+
+**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
+
+- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
+- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
+- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
+- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
+- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
+- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
+
+The drives in Files, the same code:
+
+- [ ] **Opening an inside drive asks for the password, a USB drive doesn't** (Sam, December 29). When the question is closed, Files shows a red "You are not authorized to perform this operation". Windows doesn't ask. Proposal: no password for the person who set up the PC, and plain words if it still fails. Drives locked by BitLocker still need their key
+- [ ] **Inside drives are there after signing in, with their free space and without a question** (Sam, December 29: after the password each one shows its bar). KDE can open drives at sign-in (Device Auto-Mount). Proposal: the drives with files open by themselves, the one with Windows on it opens with a click, so nobody deletes something in there by accident. Check: a Windows that was only paused (Fast Startup), a missing drive, and that starting doesn't get slower. Before Restart into Windows they have to be closed properly
+- [ ] Icons that tell the drives apart in the list: Windows (NTFS), Framewraith, USB. Our own drawing of a window for the Windows ones, not Microsoft's logo
+- [ ] The main Windows drive says "929.8 GiB Internal Drive (nvme0n1p2)" in the title and the list. It should say Windows. Small system parts like "Windows RE tools" don't belong in the list at all
+
 Drives, the way Windows people expect them:
 
 - [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
@@ -593,18 +626,18 @@ From Sam's two-drive test on December 28:
 - [ ] No Unmount on our own drive
 - [ ] No "Open with Kate" on the desktop's own icons
 
-Apps and protection:
+Easy commands and Help, they share one list of commands and one page:
 
-- [ ] An "Installed apps" page like the one in Windows: every app with its icon and size, a search box, and Uninstall. A Help answer for "uninstall" and "remove"
-- [ ] Uninstall from the start menu's right-click menu. Today it opens Bazaar, after up to 30 seconds of "Refreshing"
-- [ ] **Installing an app feels long** (Sam, December 25: VLC took more than 2 minutes). Find out how much of it is the download, the shared parts that come with the first app, and saving it to the disk. Show it on the card, like "Downloading, 120 of 300 MB"
-- [ ] **Antivirus on the side panel, under Protection** (Sam, December 28): "Not installed", "Ready", or a warning when its virus list is too old. Our scanner (ClamTk) only works when someone starts it, so "running" wouldn't be true. Show the date of the last scan too, if ClamTk keeps one. First check: where its Flatpak keeps the virus list, how it updates, and after how many days it counts as old
-- [ ] **A second shield by the clock for antivirus** (Sam, December 28), like Windows Security: only when it's installed, green when the virus list is fresh, yellow with a message when it's old. It has to look different from privacy mode's shield. A click opens the scanner's card
-- [ ] **No second password manager popping up.** The first time 1Password opened, another window came with it that looked like a password manager, most likely KDE's own password store (KWallet). Set it up quietly with the sign-in password, so nobody has to answer that. Check that Wi-Fi passwords and browsers still work
-- [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
-- [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
+- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` it is (Sam, December 29)
+  - `space` prints something people from Windows understand at a glance: each drive by its name, a bar, how much is free and of how much. No `/`, `/var` or `tmpfs`. A Windows drive may say C:, our own doesn't (decided before, because there would be two)
+  - The same for memory, in the way PowerShell shows things: `memory` or a better word
+  - Under the answer one line: "The Linux command for this is `df -h`". That's how people learn it, by seeing both
+  - These commands only show things. Nothing in them can delete or overwrite a file
+- [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
+- [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
+- [ ] **A Help page that explains the icons:** by the clock, on the drives, and the small signs on files and folders (Sam, December 29). With a picture of each, and what to do when it shows up
 
-## Moved to 0.8.2 or 0.9: Sam's ideas from the afternoon of December 29
+## Moved to 0.9: Sam's ideas from the afternoon of December 29
 
 The idea behind all of them, in his words: simplify things for people, because Windows was good at that, and people don't want to learn the command line.
 
@@ -613,23 +646,11 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] **Canva:** an app for Linux, or its website as an app with its own window and icon, like the streaming services
 - [ ] Ready links in the browser to sites like these, one click each. Compare with web apps from the Hub first: those work in any browser and don't change someone's bookmarks. No sponsored links
 - [ ] **PowerShell** as a choice for people who know it from Windows, in the same terminal
-- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` it is (Sam, December 29)
-  - `space` prints something people from Windows understand at a glance: each drive by its name, a bar, how much is free and of how much. No `/`, `/var` or `tmpfs`. A Windows drive may say C:, our own doesn't (decided before, because there would be two)
-  - The same for memory, in the way PowerShell shows things: `memory` or a better word
-  - Under the answer one line: "The Linux command for this is `df -h`". That's how people learn it, by seeing both
-  - These commands only show things. Nothing in them can delete or overwrite a file
-- [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
 - [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
 - [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
 - [ ] **The warning about a Windows drive says Bazzite** (Sam's photo, December 29). It's their NTFS message: "Unsupported filesystem". It sounds like something is broken, and it isn't. Our name and plain words: "This drive comes from Windows. Your files work. Don't install games on it." Learn more goes to framewraith.com/windows-drives. Closes the open question if it comes up on Framewraith
-- [ ] **Opening an inside drive asks for the password, a USB drive doesn't** (Sam, December 29). When the question is closed, Files shows a red "You are not authorized to perform this operation". Windows doesn't ask. Proposal: no password for the person who set up the PC, and plain words if it still fails. Drives locked by BitLocker still need their key
-- [ ] **Inside drives are there after signing in, with their free space and without a question** (Sam, December 29: after the password each one shows its bar). KDE can open drives at sign-in (Device Auto-Mount). Proposal: the drives with files open by themselves, the one with Windows on it opens with a click, so nobody deletes something in there by accident. Check: a Windows that was only paused (Fast Startup), a missing drive, and that starting doesn't get slower. Before Restart into Windows they have to be closed properly
-- [ ] Icons that tell the drives apart in the list: Windows (NTFS), Framewraith, USB. Our own drawing of a window for the Windows ones, not Microsoft's logo
-- [ ] The main Windows drive says "929.8 GiB Internal Drive (nvme0n1p2)" in the title and the list. It should say Windows. Small system parts like "Windows RE tools" don't belong in the list at all
-- [ ] **A Help page that explains the icons:** by the clock, on the drives, and the small signs on files and folders (Sam, December 29). With a picture of each, and what to do when it shows up
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
-- [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
 
 ## Moved to after 0.8.1: more that GitHub does by itself
 
@@ -679,15 +700,6 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 
 
 - [ ] **A copy app like TeraCopy on the Apps page** (Sam, December 28): a queue, pause, and a check that the copy is right. He asked for Ultracopier. Its own site says pause and the check are only in the paid version, so compare it with others first, FreeFileSync too. It needs a way to install without a terminal, and has to work with KDE. Not preinstalled
-
-**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
-
-- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
-- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
-- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
-- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
-- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
-- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
 
 Larger pieces. The first ones to wait if time runs out:
 
