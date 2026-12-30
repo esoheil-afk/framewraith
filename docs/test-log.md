@@ -811,6 +811,21 @@ Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the
 - Power went to Performance by itself when the game started, and back to Balanced after it was closed
 - The second monitor was found right away when it was plugged back in. The message about it comes from "KDED", and its wallpaper showed the wide picture instead of the tall one
 
+### The rest of 0.8.1 on the desktop, December 30
+
+| Test | Result |
+|---|---|
+| Print Screen three times in a row, also across both monitors | **Works** |
+| Annotate on the small message | **Works** |
+| Num Lock at the sign-in screen | **On** |
+| Holidays in the clock | There, but Sam had turned them on himself in 0.8. The virtual machine has to show it |
+| Claude and ChatGPT in the start menu | One each. Claude's small text still said "(on claude)", fixed for 0.8.2 |
+| Title bars | "Files" and "Terminal" |
+| Power page | Opens from the start menu, Automatic is picked |
+| Wallpaper on the monitor that stands upright | **No.** It got the wide picture. Fixed for 0.8.2, not seen yet |
+| PCMark 10, a Windows benchmark, with Proton | Opens and starts, then stands still at Video Conferencing. Power went up and back down by itself |
+| Opening an inside drive | Asks for a password, and waits for the fingerprint reader first. A typed password does nothing until the reader gives up. It opened on the next try |
+
 ### The second game: DOOM (2016), December 29
 
 A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.

@@ -7,7 +7,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 ## First
 
 - [x] **Update from 0.8 to 0.8.1 with the Updates page in Framewraith Hub.** No command. Then restart
-- [ ] The Hub says 0.8.1 after the restart, and everything you had is still there
+- [x] The Hub says 0.8.1 after the restart, and everything you had is still there
 
 ## On the desktop
 
@@ -16,13 +16,13 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [x] The side panel is see-through, with the logo on top and Power under Speed
 - [x] The power icon is near the clock
 - [x] Print Screen: drag a box, let go. No window opens. Paste it somewhere
-- [ ] Print Screen again, three times in a row. It has to work every time
-- [ ] Annotate on the small message opens the picture for drawing
-- [ ] Num Lock is on after a restart, on the sign-in screen too
+- [x] Print Screen again, three times in a row. It has to work every time
+- [x] Annotate on the small message opens the picture for drawing
+- [x] Num Lock is on after a restart, on the sign-in screen too
 - [ ] Click the clock: New Year's Day is marked on January 1
-- [ ] The start menu shows one Claude and one ChatGPT
-- [ ] The windows say Files and Terminal, not Dolphin and Konsole
-- [ ] Search the start menu for "power". The page has Automatic, Balanced and Performance
+- [x] The start menu shows one Claude and one ChatGPT
+- [x] The windows say Files and Terminal, not Dolphin and Konsole
+- [x] Search the start menu for "power". The page has Automatic, Balanced and Performance
 - [ ] Open a Windows drive: the message says Framewraith and sounds friendly
 
 ## A game
