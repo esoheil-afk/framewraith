@@ -7,3 +7,4 @@ Icon=switchkit-about
 Categories=System;
 Keywords=system;specs;specifications;hardware;cpu;gpu;ram;version;properties;my computer;winver;dxdiag;
 Terminal=false
+X-KDE-Shortcuts=Meta+Pause

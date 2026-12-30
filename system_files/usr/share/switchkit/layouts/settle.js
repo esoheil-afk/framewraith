@@ -18,12 +18,3 @@ panels().forEach(function (p) {
         }
     })
 })
-// The car wallpapers come in several shapes now. The desktop picks the one that fits.
-desktops().forEach(function (d) {
-    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]
-    var ours = /(?:switchkit\/art\/wallpaper-|\/wallpapers\/[^\/]+-)(gaming|work)\.jpg$/.exec(String(d.readConfig("Image", "")))
-    if (ours) {
-        d.writeConfig("Image", "file:///usr/share/wallpapers/switchkit-" + ours[1])
-        print("wallpaper " + ours[1] + "\n")
-    }
-})

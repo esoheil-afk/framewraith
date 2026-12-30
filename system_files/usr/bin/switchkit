@@ -15,8 +15,9 @@
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
-  switchkit power auto       full speed while a game runs, balanced the rest of the time
-  switchkit power balanced|performance|status
+  switchkit power auto       Track while a game runs, Street the rest of the time
+  switchkit power cruise|street|track|status   quiet, for every day, or full speed
+  switchkit drives on|off|status   open the other inside drives when you sign in
 """
 import json
 import os
@@ -30,7 +31,6 @@ LAYOUT_DIR = Path(os.environ.get("SWITCHKIT_LAYOUTS", "/usr/share/switchkit/layo
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
 STATE = CONFIG / "switchkit"
 ART = Path("/usr/share/switchkit/art")
-WALLPAPERS = Path("/usr/share/wallpapers")
 PANEL_CONF = "/usr/share/switchkit/panel/panel.conf"
 PANELS = CONFIG / "plasma-org.kde.plasma.desktop-appletsrc"
 
@@ -47,7 +47,18 @@ USES = ("gaming", "light", "work")
 PINS = ["preferred://filemanager", "preferred://browser", "applications:steam.desktop",
         "applications:io.github.kolunmi.Bazaar.desktop"]
 
-REMOVE_PANELS = "panels().forEach(function (p) { p.remove(); });\n"
+# The hours are the owner's choice, AM and PM or 24, so a new layout gets the ones from before.
+REMOVE_PANELS = """var HOURS = -1
+panels().forEach(function (p) {
+    var main = p.widgets().some(function (w) { return w.type == "org.kde.plasma.systemtray" })
+    if (main) p.widgets().forEach(function (w) {
+        if (w.type != "org.kde.plasma.digitalclock") return
+        w.currentConfigGroup = ["Appearance"]
+        HOURS = Number(w.readConfig("use24hFormat", 1))
+    })
+})
+panels().forEach(function (p) { p.remove(); });
+"""
 
 
 def script_for(name: str) -> str:
@@ -132,13 +143,30 @@ def one_entry_each(apps: Path) -> None:
             own.unlink()
         for entry in apps.glob(f"{box}-*.desktop"):
             text = entry.read_text(encoding="utf-8")
-            plain = re.sub(rf"^(Name(?:\[[^\]]*\])?=.*?) \(on {box}\)$", r"\1", text, flags=re.M)
+            plain = re.sub(rf"^((?:Generic)?Name(?:\[[^\]]*\])?=.*?) \(on {box}\)$", r"\1", text, flags=re.M)
             if plain != text:
                 entry.write_text(plain, encoding="utf-8")
 
 
+def power_button() -> None:
+    """The Power button in the taskbar. Once per account, and again after a new layout."""
+    laptop = any(Path("/sys/class/power_supply").glob("BAT*"))
+    print(ask_plasma(f"var LAPTOP = {json.dumps(laptop)};\n" + (LAYOUT_DIR / "power.js").read_text(encoding="utf-8")), end="")
+
+
+def shapes() -> None:
+    """The car wallpaper that fits each monitor: wide, tall or normal."""
+    print(ask_plasma((LAYOUT_DIR / "wallpaper.js").read_text(encoding="utf-8")), end="")
+
+
 def settle() -> None:
     """Once per account: what a newer version adds to the desktop someone already has."""
+    if not (STATE / "settled-0.8.2").exists():
+        power_button()
+        print(ask_plasma((LAYOUT_DIR / "clocks.js").read_text(encoding="utf-8")), end="")
+        one_entry_each(Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "applications")
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "settled-0.8.2").touch()
     done = STATE / "settled-0.8.1"
     if done.exists():
         return
@@ -154,10 +182,14 @@ def settle() -> None:
 
 
 def power_mode() -> str:
-    return read_state("power", ("auto", "balanced", "performance"), "auto")
+    return read_state("power", ("auto", "eco", "balanced", "performance"), "auto")
 
 
-def power(choice: str) -> None:
+# Sam's wish: names a gamer and a car person get right away. The files keep the plain words.
+GEARS = {"cruise": "eco", "street": "balanced", "track": "performance"}
+
+
+def power(choice: str, quietly: bool = False) -> None:
     """switchkit-desk does the automatic part. It looks at this file."""
     if choice == "status":
         print(power_mode())
@@ -166,15 +198,34 @@ def power(choice: str) -> None:
     (STATE / "power").write_text(choice + "\n", encoding="utf-8")
     done = subprocess.run(["busctl", "call", "org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles",
                     "org.freedesktop.DBus.Properties", "Set", "ssv", "org.freedesktop.UPower.PowerProfiles",
-                    "ActiveProfile", "s", "performance" if choice == "performance" else "balanced"],
+                    "ActiveProfile", "s", {"performance": "performance", "eco": "power-saver"}.get(choice, "balanced")],
                    check=False, capture_output=True, text=True)
     if done.returncode:
         say("The power setting didn't change", (done.stderr.strip().splitlines() or ["No reason given"])[-1])
         sys.exit(done.stderr.strip() or 1)
-    say({"auto": "Power: Automatic", "balanced": "Power: Balanced", "performance": "Power: Performance"}[choice],
-        {"auto": "Full speed while a game runs. Balanced the rest of the time.",
-         "balanced": "Cooler and quieter, also in games.",
+    if quietly:   # the Power button shows it already
+        return
+    say({"auto": "Power: Auto", "eco": "Power: Cruise", "balanced": "Power: Street", "performance": "Power: Track"}[choice],
+        {"auto": "Track while a game runs. Street the rest of the time.",
+         "eco": "Quiet and cool. Uses the least power.",
+         "balanced": "For every day, also in games.",
          "performance": "Full speed all the time. Warmer and louder."}[choice])
+
+
+def drives(choice: str) -> None:
+    """The other drives inside this PC, at sign-in. See libexec/switchkit/drives."""
+    closed = STATE / "drives-closed"
+    if choice == "status":
+        print("off" if closed.exists() else "on")
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    if choice == "off":
+        closed.touch()
+        say("Your drives open with a click", "From the next time you sign in.")
+        return
+    closed.unlink(missing_ok=True)
+    subprocess.run(["/usr/libexec/switchkit/drives", "open-all"], check=False)
+    say("Your drives open when you sign in", "The one with Windows on it still opens with a click.")
 
 
 def apply(name: str) -> None:
@@ -190,6 +241,7 @@ def apply(name: str) -> None:
     set_buttons(name)
     remember(name)
     try:
+        power_button()
         taskbars(again=True)
     except (subprocess.SubprocessError, OSError, ValueError) as problem:   # the main one is there
         print(f"The other monitors: {problem}", file=sys.stderr)
@@ -324,10 +376,11 @@ def steam(choice: str) -> None:
 
 def desktop(choice: str) -> None:
     picture = {"command": f"wallpaper-{used_for()}.jpg", "map": "wallpaper-map.jpg"}.get(choice, "wallpaper-plain.jpg")
-    # The car ones come in several shapes, and the desktop picks the one for each monitor.
-    shapes = WALLPAPERS / f"switchkit-{used_for()}"
-    use = shapes if choice == "command" and shapes.is_dir() else ART / picture
-    subprocess.run(["plasma-apply-wallpaperimage", str(use)], check=True)
+    subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
+    try:
+        shapes()
+    except (subprocess.SubprocessError, OSError, ValueError) as problem:   # the normal one is there
+        print(f"The shape of the wallpaper: {problem}", file=sys.stderr)
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "desktop").write_text(choice + "\n", encoding="utf-8")
     panel("off" if choice == "clean" else "on")
@@ -340,11 +393,18 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])
         return 0
-    if len(argv) == 2 and argv[0] == "power" and argv[1] in ("auto", "balanced", "performance", "status"):
-        power(argv[1])
+    if len(argv) in (2, 3) and argv[0] == "power" and argv[2:] in ([], ["quietly"]) and argv[1] in ("auto", "eco", "balanced", "performance", "status", *GEARS):
+        power(GEARS.get(argv[1], argv[1]), argv[2:] == ["quietly"])
+        return 0
+    if len(argv) == 2 and argv[0] == "drives" and argv[1] in ("on", "off", "status"):
+        drives(argv[1])
         return 0
     if argv in (["taskbars"], ["settle"]):   # switchkit-desk calls these
-        (taskbars if argv == ["taskbars"] else settle)()
+        if argv == ["settle"]:
+            settle()
+        else:
+            taskbars()
+            shapes()
         return 0
     if len(argv) == 2 and argv[0] in ("addresses", "public-address") and argv[1] in ("on", "off"):
         addresses(argv[0], argv[1])

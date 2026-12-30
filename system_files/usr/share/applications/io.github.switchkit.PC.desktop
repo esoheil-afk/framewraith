@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=This PC
+Comment=Your folders and drives, with their free space
+Exec=switchkit-pc
+Icon=computer
+Categories=System;FileTools;
+Keywords=my computer;drives;disk;space;storage;explorer;usb;cleanup;c drive;
+Terminal=false
+StartupNotify=true

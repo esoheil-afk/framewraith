@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""The drives of this PC, for "This PC", for `space`, and at sign-in.
+
+  drives             all of them as JSON, with their free space
+  drives open-all    at sign-in: opens the inside drives with files on them, without a
+                     question. Not the one with Windows on it, and none that's locked.
+                     Nothing opens by itself when Windows was only paused
+
+Needs no administrator. What only the administrator can see is in /run/switchkit/drives.json,
+written at every start by the program "windows" next to this one.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "switchkit"
+FAKE = os.environ.get("SWITCHKIT_DRIVES")   # a file with an answer, for tests and pictures
+OPENS = ("ntfs", "exfat", "vfat", "ext4", "btrfs", "xfs", "f2fs")
+# How many letters the name of a drive can have. Linux and Windows both stop there.
+LONGEST = {"vfat": 11, "exfat": 11, "ext4": 16, "ext3": 16, "ext2": 16, "xfs": 12, "f2fs": 32, "ntfs": 32, "btrfs": 64}
+FORMATS = {"ntfs": "NTFS", "exfat": "exFAT", "vfat": "FAT32", "btrfs": "Btrfs", "ext4": "ext4", "xfs": "XFS", "BitLocker": "BitLocker",
+           "crypto_LUKS": "LUKS"}
+
+
+def neighbor(name):
+    loader = SourceFileLoader(f"switchkit_{name}", str(HERE / name))
+    module = module_from_spec(spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
+
+FOUND = Path("/run/switchkit/drives.json")
+
+
+def found():
+    """Until the search for Windows is done, nobody knows which drive it's on. So "unknown"."""
+    try:
+        return json.loads(FOUND.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"windows": [], "paused": False, "unknown": True}
+
+
+def drives():
+    """In the order people look for them: this one, Windows, the other inside ones, USB."""
+    if FAKE:
+        return json.loads(Path(FAKE).read_text(encoding="utf-8"))
+    windows, knows = neighbor("windows"), found()
+    out = [one for one in windows.described(windows.lsblk(), knows["windows"], knows["paused"]) if not one["hide"]]
+    for one in out:
+        one["mount"] = str(Path.home()) if one["kind"] == "own" else next(iter(one["mounts"]), None)
+        one["free"] = one["used"] = None
+        if one["mount"]:
+            try:
+                space = shutil.disk_usage(one["mount"])
+                one.update(size=space.total, free=space.free, used=space.total - space.free)
+            except OSError:   # pulled out a moment ago
+                one["mount"] = None
+        if one["kind"] == "own":
+            one["name"] = own_name(one["name"])
+    order = {"own": 0, "windows": 1, "locked": 1, "data": 2, "usb": 3}
+    return sorted(out, key=lambda one: (order[one["kind"]] if not one["usb"] else 3, one["name"].lower()))
+
+
+def own_name(usual):
+    try:
+        mine = (CONFIG / "drive-name").read_text(encoding="utf-8").strip()
+    except OSError:
+        mine = ""
+    return f"This PC ({mine})" if mine else usual
+
+
+def amount(n):
+    """Like the box a drive comes in: 1000 at a time, and 3 digits at most."""
+    for unit, name in ((1e12, "TB"), (1e9, "GB"), (1e6, "MB")):
+        if n >= unit * .9995:
+            much = n / unit
+            return f"{much:.0f} {name}" if much >= 99.95 or name == "MB" else f"{round(much, 1):g} {name}"
+    return f"{n / 1e3:.0f} KB"
+
+
+def dbus_place(path):
+    """How udisks calls a drive: nvme0n1p1, and dm-0 is dm_2d0."""
+    return "/org/freedesktop/UDisks2/block_devices/" + re.sub(r"[^A-Za-z0-9]", lambda m: f"_{ord(m[0]):02x}", path.rsplit("/", 1)[-1])
+
+
+def plain(problem):
+    """udisks' long answers in words that help."""
+    said = problem.lower()
+    if "not authorized" in said or "dismissed" in said or "authentication" in said:
+        return "It stays closed, because the password wasn't entered."
+    if "busy" in said:
+        return "Something on this drive is still open. Close it, then try again."
+    if "already mounted" in said:
+        return ""
+    if "wrong fs type" in said or "bad superblock" in said or "dirty" in said:
+        return "Its files need a check first. If Windows uses this drive, start Windows, let it check the drive, then choose Restart there, not Shut down."
+    if "nosuchinterface" in said or "object does not exist" in said or "error looking up" in said:
+        return "The drive isn't there anymore."
+    return problem.strip().splitlines()[-1][:200] if problem.strip() else "It didn't say why."
+
+
+def udisks(*command, timeout=60):
+    """Runs udisksctl. Hands back nothing when it worked, or what went wrong."""
+    try:
+        done = subprocess.run(["udisksctl", *command], capture_output=True, text=True, timeout=timeout, check=False,
+                              env={**os.environ, "LC_ALL": "C.UTF-8"})
+    except (OSError, subprocess.TimeoutExpired) as problem:
+        return str(problem)
+    return "" if done.returncode == 0 else plain(done.stderr) if plain(done.stderr) else ""
+
+
+def rename(one, name):
+    """The name of a drive is written on the drive itself, so Windows shows it too. It has to be
+    closed for a moment."""
+    was_open = bool(one["mount"])
+    if was_open and (problem := udisks("unmount", "-b", one["path"])):
+        return problem
+    done = subprocess.run(["busctl", "call", "--timeout=120", "org.freedesktop.UDisks2", dbus_place(one["path"]), "org.freedesktop.UDisks2.Filesystem",
+                           "SetLabel", "sa{sv}", name, "0"], capture_output=True, text=True, check=False)
+    problem = plain(done.stderr) if done.returncode else ""
+    if was_open:
+        problem = problem or udisks("mount", "-b", one["path"])
+    return problem
+
+
+def bad_name(one, name):
+    most = 24 if one["kind"] == "own" else LONGEST.get(one["format"], 11)
+    if not name:
+        return "The name can't be empty."
+    if len(name.encode()) > most:
+        return f"This drive's format takes {most} letters at most."
+    if re.search(r'[\\/:*?"<>|\x00-\x1f]', name) or name.startswith("-"):
+        return 'A name can\'t have \\ / : * ? " < > | in it, or start with a dash.'
+    return ""
+
+
+def opens_by_itself(one, knows):
+    if one["kind"] != "data" or one["mount"] or one["format"] not in OPENS:
+        return False
+    # Only paused, or locked so that nobody can tell: a click opens it, but nothing does by itself.
+    return one["format"] not in ("ntfs", "exfat", "vfat") or not (knows["paused"] or knows["unknown"])
+
+
+def open_all():
+    if (CONFIG / "drives-closed").exists():
+        return 0
+    # Bazzite's message about Windows drives is for someone who opens one, not for every sign-in.
+    for _ in range(60):   # someone can sign in before the search for Windows is done
+        if FOUND.exists():
+            break
+        time.sleep(1)
+    quiet = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "switchkit-opening"
+    try:
+        quiet.touch()
+        for one in drives():
+            if opens_by_itself(one, found()):
+                problem = udisks("mount", "-b", one["path"], "--no-user-interaction", timeout=30)
+                print(one["path"], problem or "is open", flush=True)
+    finally:
+        subprocess.Popen(["bash", "-c", f"sleep 10; rm -f '{quiet}'"], start_new_session=True)
+    return 0
+
+
+def main(words):
+    if words == ["open-all"]:
+        return open_all()
+    if words:
+        print(__doc__)
+        return 2
+    print(json.dumps(drives(), indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

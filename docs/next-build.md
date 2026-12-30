@@ -145,6 +145,15 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
   - First game: Shadow of the Tomb Raider. It has its own benchmark, runs on both systems and cost $3.99 in the Steam sale that ends on January 4 (read on December 28)
 
+## Moved to after 1.0: a speed test in the Hub
+
+Sam said yes to this for the list on December 30. Linux has tests, but no simple window that anyone understands.
+
+- [ ] One page, one button, about 5 minutes
+- [ ] Plain results for the processor, graphics, memory and drive
+- [ ] Results are saved, to compare after an update. It would have shown the clock on the second monitor slowing games down
+- [ ] No tests of our own: a good face on free ones that exist. Check their licenses first. Nothing gets uploaded
+
 ## Moved to a build of its own, after 1.0: make it yours
 
 Sam's plan (December 28): people should be able to change everything about how it looks. What comes out of the box stays as it is. Nothing here is built, so the website only says it once it works. It needs his yes before it starts, because it's a big addition after 1.0.
@@ -586,6 +595,8 @@ Apps and protection:
 
 ## Moved to 0.8.2: This PC, drives and easy commands
 
+**Written on December 30, before Sam's tests of 0.8.1, and not built yet.** What to look at is in the [test list](test-0.8.2.md).
+
 Sam said yes on December 29, 8:58 PM: This PC and Properties go in 0.8.2, together with everything that fits and can be done in one go. OpenRGB, the lights and the new apps are for 0.9. He's off on December 30 and 31 and wants to test then.
 
 **This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
@@ -610,6 +621,22 @@ Drives, the way Windows people expect them:
 - [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
 - [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
 
+Added on December 30, from his tests of 0.8.1:
+
+- [ ] **PowerShell** as a choice on the Apps page, in the terminal people have already. Its statistics to Microsoft are off (Sam asked for it to move from 0.9)
+- [ ] The Power button in the taskbar, with Cruise, Street and Track
+- [ ] Our own icons for the desktop, the taskbar and the folders, and for updates
+- [ ] "More apps" on the Apps page
+- [ ] Windows + Pause opens About this PC, like in Windows (Sam asked for a quick way, December 30)
+- [ ] About this PC shows the version in plain sight, under Device specifications, with the build, if it's the newest one and when that was checked last (Sam, December 30)
+- [ ] Times on the Updates page look like the clock in the taskbar, 24-hour or AM and PM. They always said PM (Sam, December 30)
+- [ ] A message on the screen for a moment when Num Lock or Caps Lock changes, like Asus laptops do (Sam, December 30)
+- [ ] The Updates page shows what's really going on. In Sam's virtual machine (0.7.3 to 0.8.1, December 30) it said "Looking at what's new" long after all 1.3 GB had come in. Now it goes by the network card too, and says when it's putting the system together
+- [ ] AM and PM in the clock for new installs in the US (Sam said yes on December 30). Other countries get what's normal there. A PC that has Framewraith already keeps its hours, also after a new layout
+- [ ] The message about a new monitor says Framewraith, not "KDED"
+- [ ] A game runs as smoothly with a second monitor as with one. On 0.8.1 it was 70 and 71 with two, 73 and 73 with one. The clock on the second taskbar redrew that monitor every second. Without its seconds it's 73 and 72 with two monitors. Hiding the whole taskbar during a game (Sam's idea) isn't needed for this
+- [ ] The tall monitor gets the tall wallpaper. It got the wide one on 0.8.1, with the front of the car cut off. Cause in KDE unknown, so Framewraith picks the picture for each monitor itself now
+
 From Sam's two-drive test on December 28:
 
 - [ ] Our own drive is called "framewraith" in Files on a new install, not "This PC (Framewraith)". Find out if the name only comes with the second start
@@ -631,11 +658,17 @@ Easy commands and Help, they share one list of commands and one page:
 
 The idea behind all of them, in his words: simplify things for people, because Windows was good at that, and people don't want to learn the command line.
 
+- [ ] The side panel says Firefox once, not "firefox-bin" and "Isolated Web Co"
+- [ ] Password windows with a fingerprint reader: finger and password at the same time. On Sam's PC (December 30) the window waits for the finger first, takes the password but doesn't look at it, and Files gives up with a red error before the reader does. Look at how the sign-in asks for both
+- [ ] A line on the Help page: fingerprint readers from ElanTech that work by swiping are unreliable on Linux. On Sam's PC 9 of 14 swipes didn't count, and the check after a fresh setup still failed. In Windows it's better. How to turn it off: `fprintd-delete $USER`, or Users in Settings
+- [ ] A screenshot program that comes closer to Snagit (Sam, December 30). First he tries what's there: Annotate has arrows, boxes, text, numbers for steps, and blur. Only look for another one if something is missing
+- [ ] The word "beta" on the website: what to call 0.9 and the versions after it, up to February 1 (Sam's idea, December 30: something like pre-release or release candidate). A release candidate has everything in it and only gets fixes
+- [ ] Scanners and all-in-one printers: Sam can't test them, so say so, and ask the first people who have one
+- [ ] Geekbench on the Hub's apps, for measuring a PC (Sam, December 30). Version 7 is on Flathub as `com.geekbench.Geekbench7`. First he tries it from Bazaar. Check what the free version uploads before it gets a card
 - [ ] **Cloud backup on the Apps page.** Proton first (Proton Drive), then every other good choice there is for Linux. Check each one before it goes in: is there a real Linux app, who makes it, does it back up by itself or only open in the browser
 - [ ] **Snagit and Camtasia** (both from TechSmith): check again if there's a Linux version. If not, say so on the Compatibility page and name what does the job
 - [ ] **Canva:** an app for Linux, or its website as an app with its own window and icon, like the streaming services
 - [ ] Ready links in the browser to sites like these, one click each. Compare with web apps from the Hub first: those work in any browser and don't change someone's bookmarks. No sponsored links
-- [ ] **PowerShell** as a choice for people who know it from Windows, in the same terminal
 - [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
 - [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
@@ -689,7 +722,7 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 - [ ] **GIMP and Blender on the Apps page** (Sam, December 29), one click each from Flathub, not preinstalled. Flathub calls its Blender package community-made, not supported by the Blender Foundation, so say who makes it on the card. Check the same for GIMP. Try Blender with an AMD card: does it use the card for rendering, or only the processor
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
-- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
+- [ ] The login screen: it has AM and PM in the US, and so does the desktop from 0.8.2 on. See if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
 - [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
@@ -732,6 +765,25 @@ Website:
   - ASUS's lights from a few words use AI. Ours wouldn't, or only if someone turns it on
   - Someone wrote that two OpenRGB windows at once can break ASUS lights. Not confirmed: check it, and only let one open
 - [ ] **Fans: CoolerControl in the Hub, opt-in** (Sam, December 28). Bazzite has a recipe. Linux knows his board, the ROG Crosshair VIII Hero (Wi-Fi), for heat and fan speed. If it can also change the speed is a test on his desktop. The BIOS can always do it
+
+Sam, December 30, while testing 0.8.1:
+
+- [ ] The second group of our own icons: text editor, zip tool, Hardware monitor, lock screen, app installer, Help, file types, and the signs for warning, error and information. The first group is in 0.8.2. App logos stay as their makers drew them, and so do the small signs by the clock
+- [ ] A second set of icons for the Mac layout: familiar to people who come from a Mac, and clearly our own. Nothing that copies Apple's. They switch together with the layout. The design is there and Sam likes it (December 30): our objects on a dark, rounded tile. Folders inside Files come without the tile, because at 22 pixels it makes them too small
+- [ ] A better looking terminal. The design is final and Sam likes it (December 30):
+  - Background `#0B1013`, 95% solid. Letters: DejaVu Sans Mono. The arrow `#2FE39B`
+  - Normal: `#202C32 #FF808A #2FE39B #F2B84B #85B7FF #C6A3F9 #71D6E5 #D5DFE5`
+  - Bright: `#9FB0BA #FFA8AF #87F8C8 #FFDA8A #B2D3FF #E0C5FF #A8EFF7 #F4F7F9`
+  - The greeting: the name with its version, and one line about `commands`
+  - The line to type on: the folder and a green arrow, no user name and no PC name. **Connected to another PC over SSH, its name shows,** so nobody types in the wrong one
+  - A mistyped command says so in plain words, with the command that comes closest
+  - The title says Terminal only
+- [ ] A new side panel, one for each choice on the Appearance page. Network doesn't read well, and something is missing. A new design comes first. It has to stay light: conky, at most 10% of one core
+  - The design is final and Sam likes it (December 30). Gaming: two gauges (graphics and processor) with heat in C and F, graphics memory, speed, memory, power, disk, network, using the most. Light: three bars, power, network, using the most, free space. Work: storage, network, protection, memory, using the most
+  - Every bar shows what's used. The gauge turns amber when it's warm and red when it's hot, with a word under it. No app twice in the list
+  - Gaming is about 945 pixels tall. On a smaller screen it leaves out parts from the bottom
+  - Measure it with Shadow of the Tomb Raider before it goes in, also on the second monitor. A clock with seconds there cost 2 to 3 frames
+- [ ] A free check of the code with Aikido before 1.0, next to CodeRabbit. Sam signs up himself, for this repo only
 
 ## Moved to after 1.0
 

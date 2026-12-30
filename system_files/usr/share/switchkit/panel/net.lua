@@ -107,8 +107,8 @@ function conky_power()
   local f = io.open(power)
   local now = f and f:read('*l') or ''
   if f then f:close() end
-  if now:find('^throughput%-performance') then return 'Performance' end
-  if now:find('^powersave') then return 'Power saver' end
-  if now:find('^balanced') then return 'Balanced' end
+  if now:find('^throughput%-performance') then return 'Track' end
+  if now:find('^powersave') then return 'Cruise' end
+  if now:find('^balanced') then return 'Street' end
   return now ~= '' and now or 'Not known'
 end

@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Easy commands that show something about this PC in a way people understand at a glance.
+They only show things. Nothing in here can change or delete anything.
+
+  space      how much room is left on each drive
+  memory     how much memory is in use, and by what
+  specs      what this PC is made of
+  commands   all of our easy commands, and Windows commands next to the Linux ones
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+LIB = Path(os.environ.get("SWITCHKIT_LIB", Path(__file__).resolve().parent.parent / "libexec/switchkit"))
+SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+PROC = Path(os.environ.get("SWITCHKIT_PROC", "/proc"))
+COLOR = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+WIDE = 30
+
+
+def paint(text, code):
+    return f"\033[{code}m{text}\033[0m" if COLOR else text
+
+
+def bar(part):
+    """Green, and orange when it's nearly full."""
+    full = min(max(round(part * WIDE), 1 if part > 0 else 0), WIDE)
+    return paint("\u2588" * full, "38;5;208" if part > .9 else "32") + paint("\u2591" * (WIDE - full), "90")
+
+
+def linux(command):
+    print(paint("  The Linux command for this is ", "90") + paint(command, "1") + "\n")
+
+
+def drives():
+    loader = SourceFileLoader("switchkit_drives", str(LIB / "drives"))
+    module = module_from_spec(spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
+
+def space():
+    tool = drives()
+    print()
+    for one in tool.drives():
+        total = tool.amount(one["size"])
+        print("  " + paint(one["name"], "1") + ("  USB" if one["usb"] and "USB" not in one["name"] else ""))
+        if one["mount"]:
+            print(f"  {bar(one['used'] / max(one['size'], 1))}  {tool.amount(one['free'])} free of {total}\n")
+        elif one["kind"] == "locked":
+            print(f"  Locked, so nobody can see how full it is. {total} in all\n")
+        else:
+            print(f"  Closed. {total} in all. Open it in This PC to see how full it is\n")
+    linux("df -h")
+
+
+def processes():
+    """Memory by program, its helpers counted together. Shared memory counts once."""
+    out = {}
+    for one in PROC.iterdir():
+        if not one.name.isdigit():
+            continue
+        try:
+            status = (one / "status").read_text(encoding="utf-8", errors="replace")
+            name = (one / "comm").read_text(encoding="utf-8", errors="replace").strip()
+        except OSError:
+            continue
+        own = re.search(r"^RssAnon:\s+(\d+)", status, re.M)
+        if own:
+            out[name] = out.get(name, 0) + int(own[1]) * 1024
+    return sorted(out.items(), key=lambda one: -one[1])
+
+
+def memory():
+    text = (PROC / "meminfo").read_text(encoding="utf-8")
+    total, left = (int(re.search(rf"^{what}:\s+(\d+)", text, re.M)[1]) * 1024 for what in ("MemTotal", "MemAvailable"))
+    used = total - left
+    print(f"\n  {paint('Memory', '1')}\n  {bar(used / total)}  {left / 1024 ** 3:.1f} GB free of {total / 1024 ** 3:.1f} GB\n")
+    print("  Programs that use the most")
+    for name, much in processes()[:5]:
+        print(f"  {much / 1024 ** 3:6.1f} GB  {name}" if much >= 1024 ** 3 else f"  {much / 1024 ** 2:6.0f} MB  {name}")
+    print()
+    linux("free -h")
+
+
+def specs():
+    pc = json.loads(subprocess.run([str(LIB / "about")], capture_output=True, text=True, check=True).stdout)
+    base, top = pc["speed"]
+    clock = f", {base or top:.2f} GHz" if base or top else ""
+    print()
+    for what, said in (("Processor", f"{pc['processor']}, {pc['cores']} cores{clock}"), ("Graphics", ", ".join(pc["graphics"]) or "Not known"),
+                       ("Memory", f"{pc['memory']} GB"), ("Storage", f"{pc['disk'] / 1e9:.0f} GB, {(pc['disk'] - pc['used']) / 1e9:.0f} GB free"),
+                       ("PC", pc["model"]), ("Version", f"{pc['version']} (build {pc['build']})"), ("Kernel", pc["kernel"])):
+        print(f"  {paint(f'{what:<11}', '1')}{said}")
+    print()
+    linux("inxi -Fz")
+
+
+def commands():
+    sheet = json.loads((SHARE / "cheatsheet.json").read_text(encoding="utf-8"))
+    print("\n" + paint("  Easy commands", "1"))
+    for one in sheet["easy"]:
+        print(f"  {paint(f'{one["cmd"]:<12}', '32')}{one['what']}")
+    print("\n" + paint(f"  {'In Windows':<20}{'Here':<34}What it does", "1"))
+    for one in sheet["windows"]:
+        print(f"  {one['windows']:<32}{paint(f'{one["here"]:<34}', '32')}{one['what']}")
+    print("\n  Words in CAPITALS are for you to fill in. The same list is in the Hub, under Help.\n")
+
+
+def main(words):
+    todo = {"space": space, "memory": memory, "specs": specs, "commands": commands}.get(Path(words[0]).name)
+    if todo is None or len(words) > 1:
+        print(__doc__)
+        return 0 if words[1:] in (["-h"], ["--help"]) else 2
+    try:
+        todo()
+    except BrokenPipeError:   # someone piped it into head
+        sys.stderr.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

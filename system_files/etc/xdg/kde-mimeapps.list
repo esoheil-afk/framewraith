@@ -3,3 +3,7 @@ application/x-ms-dos-executable=switchkit-open-exe.desktop
 application/x-msdownload=switchkit-open-exe.desktop
 application/vnd.microsoft.portable-executable=switchkit-open-exe.desktop
 application/x-msi=switchkit-open-exe.desktop
+
+# "Open with Kate" on the icons of the desktop itself makes no sense. Other text files keep it.
+[Removed Associations]
+application/x-desktop=org.kde.kate.desktop;org.kde.kwrite.desktop;

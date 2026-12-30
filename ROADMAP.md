@@ -105,6 +105,7 @@ Ideas and larger projects. They have no date and no order yet.
 
 ## Smaller things that are still open
 
+- [ ] **A speed test in the Hub:** one button, about 5 minutes, plain results for the processor, graphics, memory and drive, saved to compare after an update. Built on free tests that exist
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
 - [ ] **Email that feels like Outlook:** Thunderbird is on the Apps page (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps

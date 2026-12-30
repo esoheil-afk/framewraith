@@ -3,6 +3,6 @@ Type=Application
 Name=Updates
 Comment=Get the newest version, or go back to the last one
 Exec=switchkit-welcome --page Updates
-Icon=system-software-update
+Icon=switchkit-update
 Categories=System;
 Keywords=update;upgrade;rollback;windows update;

@@ -52,10 +52,14 @@ done
 sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 
 # --- Our files -------------------------------------------------------------
+# Our easy commands may never cover up a real one.
+for easy in space memory specs commands; do
+    if command -v "$easy"; then echo "There's a real command called $easy now. Ours needs another name." >&2; exit 1; fi
+done
 cp -a /ctx/system_files/. /
 # Our window is called after the distro.
 sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/applications/{switchkit-welcome,io.github.switchkit.Welcome}.desktop /etc/xdg/autostart/switchkit-welcome.desktop
-chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
+chmod 0755 /usr/bin/how /usr/bin/space /usr/bin/switchkit /usr/bin/switchkit-pc /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # Lets people find our wallpapers in the wallpaper settings too.
 # The two with the car come in three shapes, so nothing is cut off on a wide or tall monitor.
@@ -171,7 +175,7 @@ install -m 0755 /usr/share/applications/switchkit-apps.desktop "/etc/skel/Deskto
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 # The window behind it says "Updates" too, with an icon that looks like one.
 updater=/usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
-sed -i -e 's/^Name=.*/Name=Updates/' -e 's/^Icon=.*/Icon=system-software-update/' "$updater"
+sed -i -e 's/^Name=.*/Name=Updates/' -e 's/^Icon=.*/Icon=switchkit-update/' "$updater"
 for key in systemUpdateCommand systemRollbackCommand enabled; do
     grep -q "^$key=" /usr/share/bazzite-updater/config.ini || { echo "The updater's settings changed: $key" >&2; exit 1; }
 done
@@ -183,6 +187,12 @@ sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /u
 # One Help: ours. KDE's own book is about KDE, and most of it isn't installed.
 { grep -rlZ '^Exec=khelpcenter' /usr/share/applications || true; } |
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+# The Power button also says when Num Lock or Caps Lock changes. That needs this part of KDE.
+test -e /usr/lib64/qt6/qml/org/kde/plasma/private/keyboardindicator/qmldir
+# Messages like "Display Detected" came from "KDED", KDE's helper in the background.
+kded=/usr/share/applications/org.kde.kded6.desktop
+[[ "$(grep -cx -e 'Name=KDED' -e 'Icon=.*' "$kded")" == 2 ]] || { echo "KDE's helper changed its name upstream." >&2; exit 1; }
+sed -i -e '/^Name\[/d' -e "s/^Name=KDED$/Name=$DISTRO_NAME/" -e 's/^Icon=.*/Icon=\/usr\/share\/switchkit\/art\/logo-f.svg/' "$kded"
 # "Files" says what it does. The name in its title bar comes from names.py below.
 files=/usr/share/applications/org.kde.dolphin.desktop
 grep -q '^Name=Dolphin$' "$files"
@@ -213,6 +223,8 @@ kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key useReleaseToCapt
 kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key rememberSelectionRect Never
 # The holidays in the clock, and the program that keeps the power settings.
 find /usr/lib64/qt6/plugins/plasmacalendarplugins -name 'holidaysevents*' | grep .
+# What the Power button in the taskbar is made of.
+test -d /usr/lib64/qt6/qml/org/kde/plasma/plasma5support
 systemctl cat tuned-ppd.service > /dev/null
 # Bazzite's message about Windows drives says "Unsupported filesystem", as if something
 # were broken. The files on them work, only games don't belong there.
@@ -225,6 +237,13 @@ sed -i -e "s/sender=\"Bazzite\"/sender=\"$DISTRO_NAME\"/" \
     -e 's/header=("Unsupported filesystem")/header=("This drive uses the Windows format")/' \
     -e "s/warning=(\"You have mounted.*/warning=(\"Your files on it work. Just don't install or play games from it: some won't start, and it can damage files over time.\")/" \
     -e 's/firstbutton=("I understand")/firstbutton=("OK")/' -e 's/notify-send -u critical/notify-send -u normal/' "$nag"
+# Once per person is enough, and never for the drives that open by themselves at sign-in.
+[[ "$(grep -c '^        # send notification$' "$nag")" == 1 ]] || { echo "The message about Windows drives changed upstream." >&2; exit 1; }
+# shellcheck disable=SC2016
+sed -i '/^        # send notification$/i\
+        told="${XDG_CONFIG_HOME:-$HOME/.config}/switchkit/told-windows-format"\
+        if [ -e "$told" ] || [ -e "$XDG_RUNTIME_DIR/switchkit-opening" ]; then exfat=$new_exfat; ntfs=$new_ntfs; continue; fi\
+        mkdir -p "${told%/*}" \&\& touch "$told"' "$nag"
 bash -n "$nag"
 grep -A12 '^  \*)' "$nag"
 # The app store gets our own picture. The icon theme comes before the one the app brings.
@@ -237,6 +256,19 @@ for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
     fi
 done
 (( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
+# Our own pictures for what people see every day: the desktop, the taskbar and the folders.
+# Only the larger ones. KDE's small ones are plain lines, and fit the lists they're in.
+# Everything we didn't draw stays KDE's, so nothing is ever blank.
+for ours in /usr/share/switchkit/art/icons/*.svg; do
+    places=0
+    for old in /usr/share/icons/breeze{,-dark}/{apps,places,devices}/{32,48,64,96}/"${ours##*/}"; do
+        if [[ -e "$old" || -L "$old" ]]; then rm -f "$old"; install -m 0644 "$ours" "$old"; places=$((places + 1)); fi
+    done
+    (( places > 0 )) || { echo "KDE has no icon called ${ours##*/} anymore." >&2; exit 1; }
+done
+sed -i 's/^Icon=.*/Icon=system-file-manager/' /usr/share/applications/org.kde.dolphin.desktop
+sed -i 's/^Icon=.*/Icon=utilities-terminal/' /usr/share/applications/org.kde.konsole.desktop
+sed -i 's/^Icon=.*/Icon=spectacle/' /usr/share/applications/org.kde.spectacle.desktop
 for theme in /usr/share/icons/breeze{,-dark}; do
     if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
 done
@@ -249,6 +281,13 @@ done
 # KDE reads a program's shortcut from the program's own file. The other ones from
 # Windows are KDE's own already: Windows + Shift + S and Windows + I.
 ln -s ../applications/switchkit-lockdown.desktop /usr/share/kglobalaccel/switchkit-lockdown.desktop
+# Windows + Pause opens About this PC, like in Windows. Nothing of KDE's may have that key too.
+for f in /usr/share/{applications,kglobalaccel}/*.desktop; do
+    if [[ "$f" != */switchkit-about.desktop && -f "$f" ]] && grep -q '^X-KDE-Shortcuts=.*Meta+Pause' "$f"; then
+        sed -i '/^X-KDE-Shortcuts=/{s/,Meta+Pause//;s/Meta+Pause,*//}' "$f"
+    fi
+done
+ln -s ../applications/switchkit-about.desktop /usr/share/kglobalaccel/switchkit-about.desktop
 for f in /usr/share/{applications,kglobalaccel}/org.kde.plasma-systemmonitor.desktop; do
     if [[ -f "$f" && ! -L "$f" ]]; then sed -i 's/^X-KDE-Shortcuts=Meta+Esc$/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "$f"; fi
     grep -qx 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' "$f"
@@ -337,7 +376,11 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl spectacle tuned-adm; do
+# Every picture on the Hub's page about icons has to exist, or it shows an empty spot.
+for icon in $(jq -r '.pages[] | select(.name == "Icons") | .groups[].cards[].app' /usr/share/switchkit/welcome/pages.json); do
+    find /usr/share/icons/breeze{,-dark} /usr/share/icons/hicolor -name "$icon.svg" | grep . > /dev/null || { echo "No icon called $icon" >&2; exit 1; }
+done
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl spectacle tuned-adm udisksctl lsblk ktrash6 kinfocenter ntfslabel exfatlabel fatlabel; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then

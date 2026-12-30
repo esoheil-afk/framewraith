@@ -49,8 +49,14 @@ def main(disk, results):
     shutil.copy("/usr/share/OVMF/OVMF_CODE_4M.fd", tools / "code.fd")
     shutil.copy("/usr/share/OVMF/OVMF_VARS_4M.fd", tools / "vars.fd")
     subprocess.run(["genisoimage", "-quiet", "-V", "SKTEST", "-R", "-J", "-o", tools / "system.iso", HERE / "guest-system.sh"], check=True)
-    machine = vm.Machine("system", "guest-system.sh", None, disk, results, tools, None)
+    # A second drive inside the PC, still empty. The script puts files on it, in Windows' format.
+    second = tools / "second.img"
+    with open(second, "wb") as file:
+        file.truncate(4 * 1024 ** 3)
+    machine = vm.Machine("system", "guest-system.sh", None, disk, results, tools, second)
     machine.watch(26 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
+                              "TEST show-this-pc": lambda: machine.picture("this-pc"),
+                              "TEST show-properties": lambda: machine.picture("properties"),
                               "TEST press-print": lambda: screenshot(machine),
                               "TEST press-print-again": lambda: screenshot(machine)})
     vm.show_pictures(results, "system")

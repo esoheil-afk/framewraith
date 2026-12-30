@@ -840,6 +840,7 @@ VMware Workstation on Sam's laptop, 4 cores, 12 GB. From 0.7.3 straight to 0.8.1
 | Second start | The menu with our logo |
 | Holidays in the clock | **On by themselves.** Nobody had touched them |
 | Hub and side panel | 0.8.1, Power shows Balanced, "Go back" offers 0.7.3 |
+| Restart into Windows, and back | **Works** in the virtual machine (its Windows drive isn't encrypted). After Windows' normal Shut down, powering it on starts Framewraith by itself. On the desktop, going to Windows works too. Windows' own restart takes long there. Sam's guess: it's still looking for V:, the drive that Framewraith is on now |
 | Num Lock | On in the virtual machine. VMware passes it on to the laptop when the mouse goes in and takes it back when it goes out |
 | The green name on a real PC | Sam's desktop shows it for 5 to 7 seconds, with the TPM measuring on |
 

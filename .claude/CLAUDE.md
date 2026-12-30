@@ -32,16 +32,17 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Run `bash tests/run.sh` before every push.
 - **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
 
-## Start here: Sam tests 0.8.1, then 0.8.2, from the night of December 29
+## Start here: Sam tests 0.8.2, from the evening of December 30
 
 Newer than everything below. Sam starts a new chat for each version (his wish), so keep this part true at the end of every chat.
 
-- **Where it stands:** 0.8.1 is built, passed the check before release and is out as `test` since the night of December 29. Sam's real desktop has 0.8 and follows `test`. Public is still 0.7.4. `next` has the work, `main` the live website. Nothing is half done
-- **Next: his tests,** on December 30 and 31, when he's off. Desktop first, then his virtual machine, maybe the laptop. The list is `docs/test-0.8.1.md` and issue #9. One test per message, and the first one is the update through the Updates page
-- **Look closely at two things no machine has checked:** the taskbar on his second monitor, and pasting a screenshot. Both tests in `tests/weekly/guest-system.sh` were wrong in that build and are fixed for the next one
-- **After his tests: 0.8.2 (he said yes on December 29).** This PC and drive properties with his design, the drives in Files, `space` and the easy commands, the cheat sheet, and the Help page for icons. The list is "Moved to 0.8.2" in `docs/next-build.md`. OpenRGB, new apps and the rest go to 0.9
+- **Where it stands:** 0.8.1 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #9). 0.8.2 was pushed to `next` on December 30 with his yes, without an ISO. `docs/builds.md` says if it passed the check before release. His desktop and his virtual machine follow `test`. Public is still 0.7.4
+- **Next: his tests of 0.8.2.** The list is `docs/test-0.8.2.md`. One test per message, the update through the Updates page first. Most of it has never run on a real desktop: the Power button, the names in Files, drives that open by themselves, the icons, the message for Num Lock
+- **His virtual machine 0.7.3 has a Windows drive that was shut down normally** (Fast Startup), so its drive should open to look at only. The one with BitLocker is the virtual machine 0.7.1
+- **After that 0.9.** New ideas go there, not into 0.8.2. The designs are final and noted in `docs/next-build.md`: Mac icons, three side panels, the terminal. He wants 0.9 to be the next public version, with another word than beta
+- **A game with both monitors on:** 72 or 73 in Shadow of the Tomb Raider on High is what it should be. Anything that moves on a monitor all the time has to be measured with it
 - The website has its search, the privacy page and Under the hood. He likes the car's headlights as they are now: leave them alone. The AI wording stays as it is too
-- **The rule for 0.8.1: he updates through the Updates page in the Hub, without any command.** If that fails, 0.8.1 isn't done. No ISO needed
+- **Updates go through the Updates page in the Hub, without any command.** If that fails, the version isn't done
 - All pages of the website have the same top bar and menu, change them together
 - Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers
 - **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS

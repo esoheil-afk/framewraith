@@ -105,6 +105,14 @@ def graphics(text):
     return [name for _built_in, name in sorted(out, key=lambda one: one[0])]
 
 
+def graphics_memory():
+    """The memory of an AMD card, in GB. Only its driver writes it down, and the small part
+    that graphics inside a processor borrow would only confuse people."""
+    found = [int(read(one.relative_to(ROOT))) for one in ROOT.glob("sys/class/drm/card*/device/mem_info_vram_total") if read(one.relative_to(ROOT)).isdigit()]
+    most = round(max(found, default=0) / 1024 ** 3)
+    return most if most >= 2 else None
+
+
 def installed_memory():
     """All the memory in the PC, in GB. What programs can use is a little less."""
     usable = int(re.search(r"MemTotal:\s+(\d+)", read("proc/meminfo"))[1]) / 1024 ** 2
@@ -181,7 +189,7 @@ def main():
     print(json.dumps({
         "name": read("proc/sys/kernel/hostname") or "This PC", "model": model, "maker": maker, "site": site,
         "laptop": chassis in ("8", "9", "10", "14", "30", "31", "32"),
-        "processor": processor(cpu), "cores": cores(cpu), "speed": speed(cpu), "graphics": graphics(run("lspci", "-mm")),
+        "processor": processor(cpu), "cores": cores(cpu), "speed": speed(cpu), "graphics": graphics(run("lspci", "-mm")), "graphics_memory": graphics_memory(),
         "memory": whole, "usable": round(usable, 1), "disk": space.total, "used": space.total - space.free,
         "type": "64-bit" if os.uname().machine in ("x86_64", "aarch64") else os.uname().machine, "touch": touch(),
         "version": version[1] if version else "Not known", "build": version[3] + version[2] if version and version[2] else "Not known",

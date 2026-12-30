@@ -1,6 +1,15 @@
 // The taskbar on every other monitor. switchkit puts STYLE and SCREENS in front of this.
 // Like in Windows: start, the open windows and the clock. The icons near the clock and
 // "show desktop" stay on the main one. A monitor that has a panel already is left alone.
+var hours = /^C$|_US/.test(locale) ? 0 : 1   // like the main clock, the one next to the icons
+panels().forEach(function (p) {
+    if (!p.widgets().some(function (w) { return w.type == "org.kde.plasma.systemtray" })) return
+    p.widgets().forEach(function (w) {
+        if (w.type != "org.kde.plasma.digitalclock") return
+        w.currentConfigGroup = ["Appearance"]
+        hours = Number(w.readConfig("use24hFormat", 1))
+    })
+})
 SCREENS.forEach(function (name) {
     var at = screenForConnector(name)
     if (at === undefined || at < 0) return
@@ -34,8 +43,10 @@ SCREENS.forEach(function (name) {
     if (STYLE != "classic") bar.addWidget("org.kde.plasma.panelspacer")
     var clock = bar.addWidget("org.kde.plasma.digitalclock")
     clock.currentConfigGroup = ["Appearance"]
-    clock.writeConfig("showSeconds", 2)
-    clock.writeConfig("use24hFormat", 2)
+    // No seconds here: they redraw this monitor every second, also while a game runs on the
+    // main one. On a 2019 PC that cost 2 to 3 frames, and it stuttered.
+    clock.writeConfig("showSeconds", 0)
+    clock.writeConfig("use24hFormat", hours)
     clock.writeConfig("enabledCalendarPlugins", ["holidaysevents"])
     if (/^C$|_US/.test(locale)) {
         clock.writeConfig("dateFormat", "custom")

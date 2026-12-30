@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# PowerShell from Microsoft, for people who know it from Windows. It goes in your own
+# folder and changes nothing in the system. Run it again to get a newer version.
+#   install-powershell           install or update
+#   install-powershell remove    take it out again. Your scripts and settings stay
+set -euo pipefail
+
+home="$HOME/.local/share/switchkit/powershell"
+start="$HOME/.local/bin/pwsh"
+entry="$HOME/.local/share/applications/switchkit-powershell.desktop"
+if [[ "${1:-}" == remove ]]; then
+    rm -rf "$home"
+    rm -f "$start" "$entry"
+    echo "PowerShell is gone. Your own scripts and settings are still there."
+    exit 0
+fi
+
+found="$(curl -fsSL "${SWITCHKIT_RELEASES:-https://api.github.com/repos/PowerShell/PowerShell/releases/latest}")"
+version="$(jq -r .tag_name <<< "$found")"
+read -r url sum < <(jq -r '[.assets[] | select(.name | test("^powershell-[0-9.]+-linux-x64\\.tar\\.gz$"))][0] | "\(.browser_download_url // "") \(.digest // "")"' <<< "$found") || true
+[[ -n "$url" && "$sum" == sha256:* ]] || { echo "Couldn't find a PowerShell download with a checksum. Try again later." >&2; exit 1; }
+if [[ -x "$home/$version/pwsh" ]]; then
+    echo "You have the newest one already: PowerShell ${version#v}"
+    exit 0
+fi
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+echo "Getting PowerShell ${version#v}"
+curl -fL --progress-bar -o "$work/powershell.tar.gz" "$url"
+echo "${sum#sha256:}  $work/powershell.tar.gz" | sha256sum --check --quiet || { echo "The download is damaged, so nothing was installed. Try again." >&2; exit 1; }
+mkdir -p "$work/new" "$home" "${start%/*}" "${entry%/*}"
+tar -xzf "$work/powershell.tar.gz" -C "$work/new"
+chmod +x "$work/new/pwsh"
+rm -rf "${home:?}/$version"
+mv "$work/new" "$home/$version"
+
+# PowerShell sends statistics to Microsoft at every start, unless this is set. Nothing
+# leaves this PC by itself. It also doesn't look for a new version: we do that.
+cat > "$start.new" <<RUN
+#!/usr/bin/env bash
+export POWERSHELL_TELEMETRY_OPTOUT=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 POWERSHELL_UPDATECHECK=Off
+exec "$home/$version/pwsh" "\$@"
+RUN
+chmod +x "$start.new"
+mv "$start.new" "$start"
+cat > "$entry" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=PowerShell
+Comment=Microsoft's command line, on this PC
+Exec=konsole -p tabtitle=PowerShell -e "$start" -NoLogo
+Icon=utilities-terminal
+Categories=System;
+Keywords=pwsh;terminal;command;shell;
+DESKTOP
+for old in "$home"/*; do [[ "$old" == "$home/$version" ]] || rm -rf "$old"; done
+echo "Done. Open PowerShell from the start menu, or type pwsh in the terminal."

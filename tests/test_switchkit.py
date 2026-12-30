@@ -67,7 +67,7 @@ class How(unittest.TestCase):
     def test_plain_questions(self):
         for question, expected in {
             "how do I copy files to another computer": "scp ", "what is my ip address": "ip ",
-            "flush dns": "resolvectl", "undo an update": "brh", "how much memory is free": "free",
+            "flush dns": "resolvectl", "undo an update": "brh", "how much memory is free": "memory", "how full is my disk": "space",
             "which graphics card do I have": "lspci", "extract a zip": "unzip",
         }.items():
             with self.subTest(question):
@@ -472,6 +472,261 @@ class Drives(unittest.TestCase):
                 self.assertEqual(places.read_text(), "mine")
 
 
+class DriveNames(unittest.TestCase):
+    """What "This PC", `space` and Files show for a PC with two inside drives and a stick."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load("windows_drives", SYS / "usr/libexec/switchkit/windows")
+        cls.drives = load("drives_tool", SYS / "usr/libexec/switchkit/drives")
+        cls.tool.our_name = lambda: "Testo"
+
+    @staticmethod
+    def part(name, size, kind, label=None, use="ebd0a0a2-b9e5-4433-87c0-68b6b72699c7", mounts=(), children=None):
+        return {"name": name, "path": f"/dev/{name}", "size": int(size), "type": "part", "fstype": kind, "label": label, "uuid": f"id-{name}",
+                "parttype": use, "partuuid": f"pu-{name}", "mountpoints": list(mounts) or [None], **({"children": children} if children else {})}
+
+    def tree(self, windows="ntfs"):
+        def disk(name, size, model, parts, **more):
+            return {"name": name, "path": f"/dev/{name}", "size": int(size), "type": "disk", "fstype": None, "model": model, "rm": False, "tran": "nvme", "children": parts, **more}
+        return [
+            disk("nvme0n1", 1e12, "WINDOWS DISK 1TB", [
+                self.part("nvme0n1p1", 1e8, "vfat", "SYSTEM", self.tool.ESP), self.part("nvme0n1p2", 16e6, None, use="e3c9e316-0b5c-4db8-817d-f92df00215ae"),
+                self.part("nvme0n1p3", 998e9, windows), self.part("nvme0n1p4", 9e8, "ntfs", "Windows RE tools", "de94bba4-06d1-4d40-a16a-bfd50179d6ac")]),
+            disk("nvme1n1", 5e11, "OURS", [
+                self.part("nvme1n1p1", 6e8, "vfat", None, self.tool.ESP, ["/boot/efi"]), self.part("nvme1n1p2", 2e9, "ext4", "bazzite_xboot", mounts=["/boot"]),
+                self.part("nvme1n1p3", 497e9, "btrfs", "framewraith", mounts=["/etc", "/sysroot", "/var/home"])]),
+            disk("sda", 2e12, "BIG", [self.part("sda1", 1e12, "ntfs", "Games"), self.part("sda2", 1e12, "ext4")], tran="sata"),
+            disk("sdb", 64e9, "Stick", [self.part("sdb1", 64e9, "exfat", "PHOTOS")], rm=True, tran="usb")]
+
+    def has(self, part, file):
+        return file == self.tool.BOOT_FILE and part["name"] == "nvme0n1p1" or "ntoskrnl" in file and part["name"] == "nvme0n1p3" and part["fstype"] == "ntfs"
+
+    def shown(self, **how):
+        tree = self.tree(**how)
+        parts = self.tool.windows_parts(tree, self.has)
+        return tree, parts, [one for one in self.tool.described(tree, parts) if not one["hide"]]
+
+    def test_only_what_people_call_a_drive_with_names_that_help(self):
+        for windows in ("ntfs", "BitLocker"):
+            _tree, parts, found = self.shown(windows=windows)
+            self.assertEqual(parts, ["pu-nvme0n1p3"])
+            self.assertEqual([(one["name"], one["kind"]) for one in found],
+                             [("Windows (C:)", "windows" if windows == "ntfs" else "locked"), ("This PC (Testo)", "own"), ("Games", "data"), ("1 TB drive", "data"), ("PHOTOS", "usb")])
+
+    def test_a_locked_drive_without_windows_is_not_called_windows(self):
+        tree = self.tree()
+        tree[2]["children"][0].update(fstype="BitLocker", label=None)
+        found = {one["part"]: one for one in self.tool.described(tree, ["pu-nvme0n1p3"])}
+        self.assertEqual((found["/dev/sda1"]["name"], found["/dev/sda1"]["windows"]), ("Locked drive", False))
+
+    def test_our_own_drive_inside_encryption(self):
+        tree = self.tree()
+        inside = {**self.part("luks-1", 496e9, "btrfs", "framewraith", mounts=["/sysroot"]), "path": "/dev/mapper/luks-1", "type": "crypt", "partuuid": None}
+        tree[1]["children"][2] = self.part("nvme1n1p3", 497e9, "crypto_LUKS", children=[inside])
+        own = next(one for one in self.tool.described(tree) if one["kind"] == "own")
+        self.assertEqual((own["path"], own["part"]), ("/dev/mapper/luks-1", "/dev/nvme1n1p3"))
+        text = self.tool.rules([own])
+        self.assertIn('ENV{ID_FS_UUID}=="id-luks-1"', text)
+        self.assertIn('ENV{ID_PART_ENTRY_UUID}=="pu-nvme1n1p3", ENV{UDISKS_IGNORE}="1"', text)
+
+    def test_what_files_gets_to_know(self):
+        tree, parts, _found = self.shown()
+        lines = {re.search(r"id-\w+|pu-\w+", line)[0]: line for line in self.tool.rules(self.tool.described(tree, parts, True)).splitlines()}
+        self.assertIn('ENV{UDISKS_NAME}="Windows (C:)"', lines["pu-nvme0n1p3"])
+        self.assertIn('ENV{UDISKS_ICON_NAME}="switchkit-drive-windows"', lines["pu-nvme0n1p3"])
+        self.assertIn('ENV{UDISKS_MOUNT_OPTIONS_DEFAULTS}="ro"', lines["pu-sda1"])     # Windows is only paused
+        self.assertNotIn("MOUNT_OPTIONS", lines["pu-sda2"])                              # not a Windows format
+        for hidden in ("pu-nvme0n1p1", "pu-nvme0n1p2", "pu-nvme0n1p4", "pu-nvme1n1p1", "pu-nvme1n1p2", "id-nvme1n1p3"):
+            self.assertIn('ENV{UDISKS_IGNORE}="1"', lines[hidden])
+        self.assertNotIn("pu-sdb1", lines)   # a stick keeps what KDE says
+        for line in lines.values():
+            self.assertRegex(line, r'^SUBSYSTEM=="block"(, ENV\{\w+\}==?"[^"$%\\]*")+$')
+
+    def test_a_label_cannot_write_a_rule(self):
+        tree = self.tree()
+        tree[2]["children"][0]["label"] = 'x", RUN+="/bin/sh $kernel'
+        name = next(one["name"] for one in self.tool.described(tree) if one["part"] == "/dev/sda1")
+        self.assertNotRegex(name, r'["$%\\=]')
+
+    def test_a_paused_windows_is_noticed(self):
+        tree, parts, _found = self.shown()
+        with tempfile.TemporaryDirectory() as temp:
+            tree[0]["children"][2]["mountpoints"] = [temp]
+            file = Path(temp, "hiberfil.sys")
+            for start, paused in ((None, False), (b"HIBR", True), (b"hibr", True), (b"wake", False), (b"\0\0\0\0", False)):
+                if start is not None:
+                    file.write_bytes(start + b"rest")
+                self.assertEqual(self.tool.asleep(tree, parts), paused, start)
+
+    def test_what_opens_by_itself(self):
+        _tree, parts, found = self.shown()
+        by = {one["name"]: {**one, "mount": None} for one in found}
+        calm = {"windows": parts, "paused": False, "unknown": False}
+
+        def opens(knows):
+            return [name for name, one in by.items() if self.drives.opens_by_itself(one, knows)]
+        self.assertEqual(opens(calm), ["Games", "1 TB drive"])
+        self.assertEqual(opens({**calm, "paused": True}), ["1 TB drive"])
+        self.assertEqual(opens({**calm, "unknown": True}), ["1 TB drive"])
+        self.assertFalse(self.drives.opens_by_itself({**by["Games"], "mount": "/x"}, calm))
+        with unittest.mock.patch.object(self.drives, "FOUND", Path("/nowhere")):   # too early: Windows itself looks like any drive
+            self.assertEqual(opens(self.drives.found()), ["1 TB drive"])
+
+    def test_words_and_numbers(self):
+        self.assertEqual([self.drives.amount(n) for n in (105e9, 1e12, 1.88e12, 9.44e9, 999.7e9, 5e5, 2e12)], ["105 GB", "1 TB", "1.9 TB", "9.4 GB", "1 TB", "500 KB", "2 TB"])
+        self.assertEqual(self.drives.dbus_place("/dev/nvme0n1p1"), "/org/freedesktop/UDisks2/block_devices/nvme0n1p1")
+        self.assertEqual(self.drives.dbus_place("/dev/dm-0"), "/org/freedesktop/UDisks2/block_devices/dm_2d0")
+        self.assertIn("password", self.drives.plain("GDBus.Error:org.freedesktop.UDisks2.Error.NotAuthorizedDismissed: Not authorized to perform operation"))
+        self.assertIn("still open", self.drives.plain("Error unmounting /dev/sda1: target is busy"))
+        one = {"kind": "usb", "format": "exfat"}
+        for wrong in ("twelve chars", "a/b", "", "-x"):
+            self.assertTrue(self.drives.bad_name(one, wrong), wrong)
+        self.assertEqual(self.drives.bad_name(one, "PHOTOS 26"), "")
+
+
+class Gears(unittest.TestCase):
+    """Cruise, Street and Track are what people see. The files keep the plain words."""
+    def test_names_and_what_they_do(self):
+        for said, kept, profile in (("cruise", "eco", "power-saver"), ("street", "balanced", "balanced"), ("track", "performance", "performance"), ("performance", "performance", "performance"), ("auto", "auto", "balanced")):
+            with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)), \
+                    unittest.mock.patch.object(switchkit.subprocess, "run") as run, unittest.mock.patch.object(switchkit, "say") as say:
+                run.return_value = types.SimpleNamespace(returncode=0, stderr="")
+                self.assertEqual(switchkit.main(["power", said, "quietly"]), 0)
+                self.assertEqual(Path(temp, "power").read_text(), kept + "\n")
+                self.assertEqual(run.call_args[0][0][-1], profile)
+                say.assert_not_called()
+
+    def test_every_place_uses_the_same_names(self):
+        widget = (SYS / "usr/share/plasma/plasmoids/io.github.switchkit.power/contents/ui/main.qml").read_text()
+        panel = (SYS / "usr/share/switchkit/panel/net.lua").read_text()
+        hub = (SYS / "usr/share/switchkit/welcome/pages.json").read_text()
+        for name in ("Cruise", "Street", "Track"):
+            self.assertIn(f'title: "{name}"', widget)
+            self.assertIn(f"return '{name}'", panel)
+            self.assertIn(f'"label": "{name}"', hub)
+            self.assertTrue((SYS / f"usr/share/icons/hicolor/scalable/status/switchkit-power-{name.lower()}.svg").is_file())
+        json.loads((SYS / "usr/share/plasma/plasmoids/io.github.switchkit.power/metadata.json").read_text())
+
+
+class PowerShell(unittest.TestCase):
+    def test_installs_updates_and_refuses_a_damaged_download(self):
+        import hashlib
+        import tarfile
+        tool = SYS / "usr/libexec/switchkit/install-powershell"
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            (temp / "pwsh").write_text("#!/bin/sh\necho $POWERSHELL_TELEMETRY_OPTOUT $1\n")
+            with tarfile.open(temp / "p.tar.gz", "w:gz") as pack:
+                pack.add(temp / "pwsh", "./pwsh")
+            home = temp / "home"
+            home.mkdir()
+
+            def go(version, sum_, *words):
+                (temp / "latest.json").write_text(json.dumps({"tag_name": version, "assets": [
+                    {"name": f"powershell-{version[1:]}-linux-arm64.tar.gz", "browser_download_url": "file:///wrong", "digest": "sha256:0"},
+                    {"name": f"powershell-{version[1:]}-linux-x64.tar.gz", "browser_download_url": (temp / "p.tar.gz").as_uri(), "digest": sum_}]}))
+                return subprocess.run(["bash", str(tool), *words], capture_output=True, text=True, env={**os.environ, "HOME": str(home), "SWITCHKIT_RELEASES": (temp / "latest.json").as_uri()})
+            good = "sha256:" + hashlib.sha256((temp / "p.tar.gz").read_bytes()).hexdigest()
+            self.assertNotEqual(go("v7.6.0", "sha256:" + "0" * 64).returncode, 0)
+            self.assertNotEqual(go("v7.6.0", None).returncode, 0)
+            self.assertFalse((home / ".local/bin/pwsh").exists())
+            for version in ("v7.6.0", "v7.6.1"):
+                done = go(version, good)
+                self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual([one.name for one in (home / ".local/share/switchkit/powershell").iterdir()], ["v7.6.1"])
+            self.assertEqual(subprocess.run([home / ".local/bin/pwsh", "hello"], capture_output=True, text=True).stdout, "1 hello\n")
+            self.assertIn("newest one already", go("v7.6.1", good).stdout)
+            go("v7.6.1", good, "remove")
+            self.assertFalse((home / ".local/bin/pwsh").exists())
+
+
+class CleanUp(unittest.TestCase):
+    def test_only_what_was_picked_goes_and_links_are_not_followed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            for place in ("Documents/letter.txt", ".cache/thumbnails/large/a.png", ".var/app/org.test.App/cache/b", ".var/app/com.valvesoftware.Steam/cache/c",
+                          ".var/app/org.open.App/cache/d", ".local/share/Trash/files/old.iso"):
+                (home / place).parent.mkdir(parents=True, exist_ok=True)
+                (home / place).write_bytes(b"x" * 2_000_000)
+            for link in (".cache/thumbnails/link", ".var/app/org.test.App/cache/link"):
+                (home / link).symlink_to(home / "Documents")
+            with unittest.mock.patch.dict(os.environ, {"HOME": temp}):
+                for gone in ("XDG_CACHE_HOME", "XDG_DATA_HOME"):
+                    os.environ.pop(gone, None)
+                tool = load("cleanup", SYS / "usr/libexec/switchkit/cleanup")
+                tool.running = lambda: {"org.open.App"}
+                self.assertEqual([one["id"] for one in tool.listed()], ["trash", "pictures", "apps"])
+                self.assertEqual(tool.main(["do", "pictures", "apps"]), 0)
+                self.assertEqual(tool.main(["do", "everything"]), 2)
+                tool.running = lambda: None
+                self.assertEqual(tool.app_folders(), [])
+            left = {str(one.relative_to(home)) for one in home.rglob("*") if one.is_file()}
+            self.assertEqual(left, {"Documents/letter.txt", ".var/app/com.valvesoftware.Steam/cache/c", ".var/app/org.open.App/cache/d", ".local/share/Trash/files/old.iso"})
+
+
+class EasyCommands(unittest.TestCase):
+    def run_it(self, name, *words, **more):
+        return subprocess.run([sys.executable, "-B", str(SYS / "usr/bin" / name), *words], capture_output=True, text=True,
+                              env={**os.environ, "SWITCHKIT_LIB": str(SYS / "usr/libexec/switchkit"), **more})
+
+    def test_space_says_it_in_plain_words(self):
+        gb = 10 ** 9
+        base = {"usb": False, "mount": "/x", "kind": "data"}
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as file:
+            json.dump([{**base, "name": "This PC (Testo)", "size": 105 * gb, "free": 92 * gb, "used": 13 * gb},
+                       {**base, "name": "Windows (C:)", "kind": "locked", "mount": None, "size": 512 * gb, "free": None, "used": None}], file)
+            file.flush()
+            out = self.run_it("space", SWITCHKIT_DRIVES=file.name)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("92 GB free of 105 GB", out.stdout)
+        self.assertIn("Locked, so nobody can see how full it is. 512 GB in all", out.stdout)
+        self.assertIn("df -h", out.stdout)
+        self.assertNotIn("\033", out.stdout)   # no colors in a file
+
+    def test_the_others_answer_too(self):
+        self.assertIn("free -h", self.run_it("memory").stdout)
+        listed = self.run_it("commands").stdout
+        for one in json.loads((SYS / "usr/share/switchkit/cheatsheet.json").read_text())["easy"]:
+            self.assertIn(one["cmd"], listed)
+            self.assertTrue((SYS / "usr/bin" / one["cmd"]).exists())
+        self.assertEqual(self.run_it("space", "--delete").returncode, 2)
+
+    def test_they_cannot_change_anything(self):
+        text = (SYS / "usr/bin/space").read_text()
+        for word in ("unlink(", "rmtree", "os.remove", "write_text", "pkexec", "os.replace"):
+            self.assertNotIn(word, text)
+
+
+class OwnPlace(unittest.TestCase):
+    @staticmethod
+    def window(name):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            return load(name, SYS / "usr/bin/switchkit-welcome")
+
+    def test_added_once_and_stays_gone(self):
+        window = self.window("window_place")
+        with tempfile.TemporaryDirectory() as temp:
+            window.CONFIG, places = Path(temp, "config"), Path(temp, "user-places.xbel")
+            places.write_text((SYS / "etc/skel/.local/share/user-places.xbel").read_text())
+            window.own_place(places, Path("/var/home/anna b"), "Testo")
+            xml.dom.minidom.parseString(places.read_text())
+            self.assertIn('href="file:///var/home/anna%20b"', places.read_text())
+            self.assertEqual(places.read_text().count("This PC (Testo)"), 1)
+            places.write_text("mine")
+            window.own_place(places, Path("/var/home/anna"), "Testo")
+            self.assertEqual(places.read_text(), "mine")
+
+    def test_the_old_desktop_icon_gets_the_new_page(self):
+        window = self.window("window_icon")
+        old = "[Desktop Entry]\nType=Application\nName=This PC\nExec=dolphin\nIcon=computer\nActions=about;\n\n[Desktop Action about]\nExec=x\n"
+        for text, changes in ((old, True), (old.replace("Exec=dolphin", "Exec=dolphin /x"), False)):
+            with tempfile.TemporaryDirectory() as temp:
+                Path(temp, "This PC.desktop").write_text(text)
+                window.renamed_icon(SYS / "etc/skel/Desktop", Path(temp))
+                self.assertEqual("Exec=switchkit-pc" in Path(temp, "This PC.desktop").read_text(), changes)
+
+
 class Addresses(unittest.TestCase):
     info = load("info2", SYS / "usr/bin/switchkit-info")
 
@@ -637,6 +892,37 @@ class Updates(unittest.TestCase):
         self.assertAlmostEqual(self.tool.progress(middle, 1_000_000_000)[0], 0.475, places=2)
         self.assertLessEqual(self.tool.progress(middle, 99_000_000_000)[0], 0.95)
         self.assertEqual(self.tool.progress(middle + " done\nStaging deployment...")[1], "Getting it ready")
+
+    def test_about_shows_the_version_and_if_there_is_a_newer_one(self):
+        def said(last, job=None):
+            return self.window.version_words("Testo", "0.8.2", "12302026", last, job or {})
+        checked = {"checked": 1798650480, "version": "0.8.2"}
+        self.assertEqual(said({})[0], "Testo 0.8.2")
+        self.assertIn("Build 12302026", said({})[1])
+        self.assertIn("Not checked", said({})[1])
+        self.assertIn("This is the newest version. Last checked", said({**checked, "state": "none"})[1])
+        self.assertIn("0.9 is available", said({**checked, "state": "new", "new": {"version": "0.9"}})[1])
+        self.assertIn("next restart", said(checked, {"state": "ready", "version": "0.9"})[1])
+        # Right after an update, the last look was from the version before.
+        self.assertIn("Not checked", said({"checked": 1, "state": "none", "version": "0.8.1"})[1])
+
+    def test_times_look_like_the_clock_in_the_taskbar(self):
+        noon = 1798650480
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.dict(os.environ, XDG_CONFIG_HOME=temp, LC_ALL="", LC_TIME=""):
+            place = Path(temp, "plasma-org.kde.plasma.desktop-appletsrc")
+            for picked, region, half in ((None, "en_US.UTF-8", True), (None, "de_DE.UTF-8", False), ("2", "en_US.UTF-8", False),
+                                         ("0", "de_DE.UTF-8", True), ("1", "en_US.UTF-8", True)):
+                place.write_text("[General]\n" + (f"use24hFormat={picked}\n" if picked else ""))
+                os.environ["LANG"] = region
+                self.assertEqual(self.tool.am_pm(), half, (picked, region))
+                self.assertEqual("M" in self.tool.clock(noon), half)
+
+    def test_progress_when_the_system_says_nothing(self):
+        whole = 1_300_000_000
+        self.assertEqual(self.tool.progress("", 5_000_000, whole)[1], "Looking at what's new")
+        self.assertEqual(self.tool.progress("", 650_000_000, whole), (0.45, "Downloading"))
+        self.assertIn("Putting it together", self.tool.progress("", 1_345_000_000, whole)[1])
+        self.assertEqual(self.tool.progress("", 650_000_000), (0.0, "Downloading"))   # the size isn't known
 
     def test_get_writes_down_how_it_ended(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1039,6 +1325,16 @@ class About(unittest.TestCase):
         self.assertEqual(self.about.graphics(text), ["NVIDIA GeForce RTX 3050", "Intel Iris Xe"])
         self.assertEqual(self.about.graphics(""), [])
 
+    def test_memory_of_the_graphics_card(self):
+        for size, said in ((8573157376, 8), (536870912, None), (None, None)):
+            with tempfile.TemporaryDirectory() as root:
+                if size:
+                    place = Path(root, "sys/class/drm/card1/device/mem_info_vram_total")
+                    place.parent.mkdir(parents=True)
+                    place.write_text(f"{size}\n")
+                with unittest.mock.patch.object(self.about, "ROOT", Path(root)):
+                    self.assertEqual(self.about.graphics_memory(), said)
+
     def test_one_amd_number_for_many_cards(self):
         text = '0a:00.0 "VGA compatible controller" "Advanced Micro Devices, Inc. [AMD/ATI]" "Ellesmere [Radeon RX 470/480/570/570X/580/580X/590]" -re7 "ASUS" "Device"\n'
         with tempfile.TemporaryDirectory() as root:
@@ -1250,19 +1546,72 @@ class EveryMonitor(unittest.TestCase):
             self.assertEqual(asked, [["DP-1", "DP-2", "HDMI-A-1"], ["HDMI-A-1"], ["DP-1", "DP-2", "HDMI-A-1"]])
 
     def test_the_scripts_are_valid(self):
-        for name in ("second", "settle", "windows", "classic", "mac"):
+        for name in ("second", "settle", "clocks", "wallpaper", "windows", "classic", "mac"):
             subprocess.run(["node", "--check", SYS / f"usr/share/switchkit/layouts/{name}.js"], check=True)
 
     def test_one_entry_for_each_box(self):
         with tempfile.TemporaryDirectory() as temp:
             apps = Path(temp)
             (apps / "claude.desktop").write_text("[Desktop Entry]\nName=Claude\nExec=distrobox enter claude\n")
-            (apps / "claude-claude-desktop.desktop").write_text("[Desktop Entry]\nName=Claude (on claude)\nExec=x\n")
+            (apps / "claude-claude-desktop.desktop").write_text("[Desktop Entry]\nName=Claude (on claude)\nGenericName=AI Assistant (on claude)\nExec=x\n")
             (apps / "chatgpt.desktop").write_text("[Desktop Entry]\nName=My own website app\nExec=firefox\n")
             switchkit.one_entry_each(apps)
             self.assertFalse((apps / "claude.desktop").exists())
-            self.assertIn("Name=Claude\n", (apps / "claude-claude-desktop.desktop").read_text())
+            self.assertIn("Name=Claude\nGenericName=AI Assistant\n", (apps / "claude-claude-desktop.desktop").read_text())
             self.assertTrue((apps / "chatgpt.desktop").exists())
+
+    def in_plasma(self, name, before, first=""):
+        """Runs one of the scripts with a made-up desktop, and gives back its settings."""
+        script = (SYS / f"usr/share/switchkit/layouts/{name}.js").read_text()
+        done = subprocess.run(["node", "-e", before + """
+            function thing(o) { o.readConfig = (k, d) => k in o.set ? o.set[k] : d
+                o.writeConfig = (k, v) => { o.set[k] = v; o.wrote = (o.wrote || 0) + 1 }; return o }
+            var print = () => {}
+            """ + first + script + "\nconsole.log(JSON.stringify(result()))"], check=True, capture_output=True, text=True)
+        return json.loads(done.stdout)
+
+    def test_each_monitor_gets_the_wallpaper_that_fits(self):
+        art, package = "file:///usr/share/switchkit/art/wallpaper-", "file:///usr/share/wallpapers/switchkit-"
+        cases = [([2560, 1080], package + "gaming", art + "gaming-wide.jpg"),
+                 ([1080, 1920], package + "gaming", art + "gaming-tall.jpg"),
+                 ([1080, 1920], art + "gaming-wide.jpg", art + "gaming-tall.jpg"),
+                 ([1920, 1080], "/usr/share/switchkit/art/wallpaper-work.jpg", art + "work.jpg"),
+                 ([1080, 1920], art + "light.jpg", art + "light.jpg"),
+                 ([1080, 1920], "file:///home/me/car.jpg", "file:///home/me/car.jpg")]
+        after = self.in_plasma("wallpaper", f"""
+            var cases = {json.dumps(cases)}
+            var all = cases.map((c, i) => thing({{screen: i, set: {{Image: c[1]}}}}))
+            var desktops = () => all, screenGeometry = i => ({{width: cases[i][0][0], height: cases[i][0][1]}})
+            var result = () => all.map(d => d.set.Image)
+            """)
+        self.assertEqual(after, [c[2] for c in cases])
+
+    def test_the_clock_has_am_and_pm_in_the_us_only(self):
+        fake = """
+            var locale = LOCALE, gridUnit = 18, before = OLD, made = []
+            function widget(type) { return thing({type: type, set: {}}) }
+            function Panel() { this.addWidget = t => { var w = widget(t); made.push(w); return w } }
+            var old = {type: "org.kde.plasma.digitalclock", set: {use24hFormat: before}}
+            var panels = () => before === null ? [] : [{widgets: () => [thing(old), {type: "org.kde.plasma.systemtray"}], remove: () => {}}]
+            var result = () => made.filter(w => w.type == "org.kde.plasma.digitalclock").map(w => w.set.use24hFormat)
+            """
+        for name in ("windows", "classic", "mac"):
+            for place, had, hours in (("en_US", None, 0), ("C", None, 0), ("en_GB", None, 1), ("de_DE", None, 1),
+                                      ("en_US", 2, 2), ("en_US", 0, 0), ("de_DE", 2, 2)):
+                start = fake.replace("LOCALE", json.dumps(place)).replace("OLD", json.dumps(had))
+                self.assertEqual(self.in_plasma(name, start, switchkit.REMOVE_PANELS), [hours], (name, place, had))
+                if had is None:   # a new account, without anything in front of the script
+                    self.assertEqual(self.in_plasma(name, start), [hours], (name, place))
+
+    def test_only_the_main_clock_keeps_its_seconds(self):
+        after = self.in_plasma("clocks", """
+            var clock = n => thing({type: "org.kde.plasma.digitalclock", set: {showSeconds: n}})
+            var one = clock(2), two = clock(2), three = clock(1)
+            var panels = () => [[one, {type: "org.kde.plasma.systemtray"}], [two], [three]].map(w => ({widgets: () => w}))
+            var result = () => [one, two, three].map(c => c.set.showSeconds)
+            """)
+        self.assertEqual(after, [2, 0, 1])
+        self.assertIn('writeConfig("showSeconds", 0)', (SYS / "usr/share/switchkit/layouts/second.js").read_text())
 
     def test_wallpapers_for_every_shape(self):
         for name in ("gaming", "work"):

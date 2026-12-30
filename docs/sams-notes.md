@@ -64,6 +64,20 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The parts about uninstalling and the registry on the website stay
 - KDE's icons should become Framewraith ones, wherever people see them
 - A side panel for each choice on the Appearance page, and a better look for Network in it
+- "More apps" belongs under Apps in the Hub
+- The terminal window should look better, and PowerShell should come with 0.8.2
+- The power setting belongs in the taskbar, with names that gamers and car people get, in place of High performance, Balanced and Eco
+- Icons that people who come from a Mac can relate to, but not copies of Apple's
+- His plan for December 30: test 0.8.1 all day, with the code of 0.8.2 written and waiting. Nothing of it is built or published before his tests are done
+- The orange arrow in the message about a finished update should look like Framewraith
+- While a game runs, the taskbar on the second monitor could go away by itself
+- The message about a new monitor should look like Framewraith, not "KDED"
+- Geekbench among the apps, to measure a PC
+- Linux needs a benchmark that's new and simple. A speed test in the Hub, after 1.0
+- People should see whether Num Lock is on
+- AM and PM for new installs in the US, after 24-hour for everyone since December 24
+- 0.8.2, then everything new goes to 0.9, and 0.9 becomes the public version. Another word than beta for it
+- Wants to do on Framewraith what he does on Windows: print to his Brother over Wi-Fi, Office files, screenshots like in Snagit
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
