@@ -6,6 +6,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 - [ ] Update from 0.8.1 with the Updates page in Framewraith Hub. No command. Then restart
 - [ ] The Hub says 0.8.2, and everything you had is still there
+- [ ] Print Screen works at the first press after the restart. In the automatic test only the second press saved a picture
 
 - [ ] The message "is ready" has the Framewraith arrow, not the orange one. It shows with the update after 0.8.2
 
