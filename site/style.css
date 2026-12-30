@@ -260,3 +260,16 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 .seek-ideas{display:flex;flex-wrap:wrap;gap:8px;padding:6px 10px 10px}.seek-ideas button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--bone);font:inherit;font-size:.98rem;cursor:pointer}.seek-ideas button:hover{border-color:var(--beam);color:var(--beam)}.seek-ask{display:inline-block;margin:6px 10px 10px}
 .seen{animation:seen 2.4s ease-out}@keyframes seen{0%,35%{background:rgba(47,227,155,.2)}100%{background:transparent}}@media(max-width:600px){.seek-box{margin-top:12px;max-height:calc(100dvh - 24px)}}@media(prefers-reduced-motion:reduce){.seen{animation:none}}
 @media(max-width:380px){.gh{display:none}.seek{margin-left:auto}}
+
+.calm{background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.calm:hover{color:var(--bone)}
+.still .rising .rise,.still.rising .rise{opacity:1;transform:none;transition:none}
+.qa-groups{display:grid;gap:clamp(28px,3.4vw,44px);max-width:860px}.qa-groups h3{color:var(--beam);font:600 1.15rem Chakra,sans-serif;margin-bottom:10px}
+.t.calm{background-image:url(img/top-aurora.webp);--p:60% 40%}
+.stack{margin-top:22px;border:1px solid var(--line);background:var(--slate)}.stack details+details{border-top:1px solid var(--line)}
+.stack summary{padding:18px 20px;font:600 1.12rem Chakra,sans-serif;color:var(--bone);cursor:pointer}.stack summary span{color:var(--fog);font:400 1rem Plex,sans-serif;margin-left:10px}
+.stack details[open]{border-left:3px solid var(--beam)}.stack p{padding:0 20px 18px}.stack summary:hover{color:var(--beam)}
+@media(max-width:600px){.stack summary span{display:block;margin:4px 0 0}}
+.doc .talks th:nth-child(1),.doc .talks td:nth-child(1){width:20%}.doc .talks th:nth-child(2),.doc .talks td:nth-child(2){width:50%}.doc .talks th:nth-child(3),.doc .talks td:nth-child(3){width:30%}
+@media(max-width:700px){.doc .talks th:nth-child(n),.doc .talks td:nth-child(n){width:auto}}
+.t.calm{--p:100% 62%}footer p a{margin-right:.5em}
+@media(prefers-reduced-motion:reduce){.files{animation:none!important}}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Framewraith news</title>
+<link>https://framewraith.com/</link>
+<atom:link href="https://framewraith.com/feed.xml" rel="self" type="application/rss+xml"/>
+<description>New versions and big steps of Framewraith.</description>
+<language>en-us</language>
+<item><title>The website got a privacy page, and a look under the hood</title><link>https://framewraith.com/privacy</link><guid isPermaLink="false">The website got a privacy page, and a look under the hood</guid><pubDate>Tue, 29 Dec 2026 23:00:00 -0500</pubDate><description>What Framewraith collects (nothing), what your PC still talks to, and who makes which part of the system.</description></item>
+<item><title>The first two games on a real PC</title><link>https://framewraith.com/gaming</link><guid isPermaLink="false">The first two games on a real PC</guid><pubDate>Tue, 29 Dec 2026 14:00:00 -0500</pubDate><description>Shadow of the Tomb Raider got 73 frames a second on High, on a graphics card from 2017. DOOM ran through Proton.</description></item>
+<item><title>Framewraith runs on its first real PC</title><link>https://framewraith.com/real-pc</link><guid isPermaLink="false">Framewraith runs on its first real PC</guid><pubDate>Mon, 28 Dec 2026 20:00:00 -0500</pubDate><description>Installed on a second drive in 2 minutes and 54 seconds, with Windows left alone.</description></item>
+<item><title>0.7.4 is the public beta</title><link>https://framewraith.com/history#n-0-7-4-built-12-27-2026</link><guid isPermaLink="false">0.7.4 is the public beta</guid><pubDate>Sun, 27 Dec 2026 20:00:00 -0500</pubDate><description>An About this PC page, pause and history for updates, and a startup menu with the logo.</description></item>
+</channel>
+</rss>

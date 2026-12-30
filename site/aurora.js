@@ -70,7 +70,7 @@ void main(){
             let seen = true, last = 0, going = 0;
             const draw = now => {
                 going = seen ? requestAnimationFrame(draw) : 0;
-                if (now - last < 30) return;     // about 30 pictures a second is plenty
+                if (now - last < 30 || document.documentElement.classList.contains("still")) return;     // about 30 pictures a second is plenty
                 last = now;
                 gl.uniform1f(time, 20 + now / 1000 % 3600);
                 gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy: what Framewraith collects, and what it doesn't</title>
+<meta name="description" content="Framewraith collects nothing about you. Here is what your PC still talks to, why, and how to turn it off.">
+<meta property="og:title" content="Privacy: what Framewraith collects, and what it doesn't">
+<meta property="og:description" content="Framewraith collects nothing about you. Here is what your PC still talks to, why, and how to turn it off.">
+<meta property="og:image" content="https://framewraith.com/img/share-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silver car with green headlights, the Framewraith logo and framewraith.com">
+<meta property="og:url" content="https://framewraith.com/privacy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://framewraith.com/privacy">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <button class="seek" type="button" aria-label="Search this website" title="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+  <a class="gh" href="https://github.com/esoheil-afk/framewraith" aria-label="Framewraith on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" fill="currentColor"/></svg></a>
+  <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+  <div class="panel" role="navigation" aria-label="All pages"><ul><li><a href="/">Home</a></li><li><a href="/gaming">For gaming</a></li><li><a href="/work">For work and school</a></li><li><a href="/power">For power users</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/windows-drives">Your Windows drives</a></li><li><a href="/real-pc">The first real PC</a></li><li><a href="/download">Try the beta</a></li><li><a href="/privacy" aria-current="page">Privacy</a></li><li><a href="/security">Security</a></li><li><a href="/under-the-hood">Under the hood</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li></ul></div></details>
+</header>
+
+<main id="main" class="doc" tabindex="-1">
+<section class="page-top top-privacy">
+  <div class="scene" aria-hidden="true"><i class="t calm"></i></div>
+  <div class="top-text">
+  <h1>Your PC is yours</h1>
+  <p class="lead">Remember when you picked a name for your PC, picked a password, and that was it? That's how this works.</p>
+  </div>
+</section>
+<section>
+  <h2 id="what-i-collect">What I collect about you</h2>
+  <p><strong>Nothing.</strong> Not even anonymous numbers.</p>
+  <ul>
+    <li><strong>No online account.</strong> You make up a name and a password in the installer. Both stay on your PC.</li>
+    <li><strong>No email address, no phone number, no street address.</strong> I never ask, so there's nothing to lose or sell.</li>
+    <li><strong>No usage statistics.</strong> My part of the system has no code that reports anything.</li>
+    <li><strong>No list of PCs.</strong> I don't run a server that yours signs in to. I don't know who uses Framewraith, or how many people do.</li>
+    <li><strong>Not even your city.</strong> The installer guesses your time zone from the clock in your PC. It doesn't look up where you are.</li>
+    <li><strong>No ads, no sponsored apps, no newsletter.</strong></li>
+  </ul>
+  <p>The code is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so you don't have to believe me.</p>
+</section>
+<section>
+  <h2 id="what-your-pc-still-talks-to">What your PC still talks to</h2>
+  <p>A PC that never goes online would be private, but not much use. These are the ones I know of. Each one sees your internet address, like every website does.</p>
+  <div class="bracket"><table class="apps talks">
+    <thead><tr><th>Who</th><th>Why</th><th>What you can do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GitHub</th><td>System updates come from there. GitHub counts the downloads. I can see that number, and nothing about who.</td><td>Pause or turn off updates in Framewraith Hub</td></tr>
+      <tr><th scope="row">Flathub</th><td>Most apps and their updates</td><td>Only for apps you have</td></tr>
+      <tr><th scope="row">Fedora</th><td>Every few minutes, your PC <a href="https://packages.fedoraproject.org/pkgs/NetworkManager/NetworkManager-config-connectivity-fedora/">opens a tiny file at fedoraproject.org</a>. That's how it notices that a hotel Wi-Fi wants you to sign in first.</td><td><span class="wait">No switch in Framewraith yet</span></td></tr>
+      <tr><th scope="row">Time servers</th><td>To set the clock</td><td>Turn off automatic time in Settings</td></tr>
+      <tr><th scope="row">Firmware service</th><td>Your PC can look for updates for its main board and drives at <a href="https://lvfs.readthedocs.io/en/latest/privacy.html">fwupd.org</a>, a shared service of the Linux world</td><td>Nothing gets installed until you say so</td></tr>
+      <tr><th scope="row">Steam</th><td>It needs its own account and has its own rules, on any system</td><td>It only starts when you open it</td></tr>
+      <tr><th scope="row">Your apps</th><td>Browsers, Discord, Spotify and the rest follow their own privacy rules, not mine</td><td>You choose which ones to install</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2 id="reports-that-are-off">Reports that are off</h2>
+  <p>Framewraith is built on other projects, and a few of them can send statistics. This is what I found, and what happens here:</p>
+  <ul>
+    <li><strong>Fedora's weekly count:</strong> off. Fedora and Bazzite use it to count how many PCs they have, without names. I turned it off anyway, because nothing should mean nothing.</li>
+    <li><strong>KDE, the desktop:</strong> off. <a href="https://community.kde.org/Policies/Telemetry_Policy">KDE's rule</a> is that you have to turn it on yourself. It's under User Feedback in Settings.</li>
+    <li><strong>Firefox:</strong> its reports and studies are turned off by a setting I add. So are the sponsored links on its start page.</li>
+    <li><strong>Homebrew:</strong> <span class="wait">not off yet.</span> It's a tool for installing command line programs, and it comes with Bazzite. It has <a href="https://docs.brew.sh/Analytics">anonymous statistics of its own</a>, and it tells you before it starts them. To turn them off, open Terminal and type <code>brew analytics off</code>. I want to do that for everyone in a coming version.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="this-website">This website</h2>
+  <ul>
+    <li>No cookies, no ads, no hidden pixels, and no visitor statistics from me or Google.</li>
+    <li>If you pause the animations, your browser remembers that by itself. It isn't sent anywhere.</li>
+    <li>The fonts, pictures and videos come from here, not from Google or anyone else. Your browser is told to block everything from outside.</li>
+    <li>What you type into the search stays in your browser. It never gets sent.</li>
+    <li>The website is hosted by Cloudflare. To send you a page, it has to see your internet address, and it filters out attacks. It shows me totals, like how many pages were opened.</li>
+    <li>If you ask a question, that's on GitHub. You need an account there, and everyone can read it.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="what-i-havent-checked">What I haven't checked yet</h2>
+  <p>This page comes from reading the code and the settings. I haven't recorded everything a fresh install sends over a few days. That test is planned, and the result goes here, whatever it shows.</p>
+  <p>Privacy also isn't the same as being anonymous. Your internet provider and the websites you open still see you. <a href="/#how-secure-can-it-get">What each privacy tool can and can't do is here</a>.</p>
+  <p class="actions"><a class="button" href="/security">Security</a><a class="quiet" href="/under-the-hood">How it's built</a></p>
+</section>
+</main>
+<footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/privacy">Privacy</a> <a href="/trademarks">Using the name and logo</a> <a href="/feed.xml">News feed</a></p></footer>
+<script src="/menu.js" defer></script>
+<script src="/search.js" defer></script>
+</body>
+</html>

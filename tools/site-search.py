@@ -13,9 +13,12 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 NAMES = {"index": "Home", "gaming": "For gaming", "work": "For work and school", "power": "For power users",
          "apps": "Compatibility", "switch": "Switching", "dual-boot": "Next to Windows",
          "windows-drives": "Your Windows drives", "real-pc": "The first real PC", "download": "Try the beta",
-         "security": "Security", "history": "History", "rescue": "Rescue USB", "trademarks": "Trademarks"}
+         "privacy": "Privacy", "security": "Security", "under-the-hood": "Under the hood", "history": "History", "rescue": "Rescue USB", "trademarks": "Trademarks"}
 # More words for a place that people use and the page doesn't
-MORE = {"/dual-boot": "dual boot two systems side by side", "/#can-i-keep-windows": "dual boot two systems", "/#keep-both": "dual boot",
+MORE = {"/privacy#what-i-collect": "telemetry tracking data collection spying personal information", "/privacy#what-your-pc-still-talks-to": "phone home connections servers network traffic",
+        "/#can-i-open-shared-folders-and-a-nas": "synology samba smb nas server", "/#how-do-updates-work-and-can-i": "rollback undo recovery revert",
+        "/#do-i-need-an-online-account": "local account email sign in", "/under-the-hood#five-layers": "kernel fedora universal blue bazzite kde plasma based on",
+        "/dual-boot": "dual boot two systems side by side", "/#can-i-keep-windows": "dual boot two systems", "/#keep-both": "dual boot",
         "/#what-your-pc-needs": "ram memory requirements specs minimum hardware laptop old pc", "/download": "download iso beta get it installer",
         "/switch#n-5-changed-your-mind": "uninstall remove go back to windows", "/switch#n-4-install-it": "how to install setup",
         "/#never-used-linux-just-ask": "contact help support", "/security": "vulnerabilities cve patches", "/rescue": "repair broken pc wont start boot",

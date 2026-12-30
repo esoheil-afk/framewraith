@@ -18,3 +18,26 @@ document.querySelectorAll('.bracket img, img.vm').forEach(img => {
   img.addEventListener('click', open);
   img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
+
+// "Pause animations" at the bottom of a page. It uses the same rules as "reduce motion" in your system's
+// settings, and your browser remembers it. Nothing is sent anywhere.
+const foot = document.querySelector('footer p');
+if (foot && document.querySelector('.scene, .hero, .rise, canvas.north')) {
+  const rules = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.media && r.media.mediaText.includes('prefers-reduced-motion'));
+  const own = rules.map(r => r.media.mediaText);
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'calm';
+  const set = still => {
+    rules.forEach((r, i) => { r.media.mediaText = still ? (own[i].includes('no-preference') ? 'not all' : 'all') : own[i]; });
+    document.documentElement.classList.toggle('still', still);
+    button.textContent = still ? 'Play animations' : 'Pause animations';
+  };
+  let still = false;
+  try { still = localStorage.getItem('still') === 'yes'; } catch {}
+  set(still);
+  button.addEventListener('click', () => {
+    still = !still; set(still);
+    try { still ? localStorage.setItem('still', 'yes') : localStorage.removeItem('still'); } catch {}
+  });
+  foot.append(' ', button);
+}
