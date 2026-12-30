@@ -53,6 +53,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A Family page in the Hub, in place of Google Family Link: mainly screen time, and blocking adult and other bad sites for kids
 - A separate project for later: a small Linux box that filters bad sites for the whole home, free and on GitHub
 - A taskbar on the second monitor too, just like Windows
+- After a screenshot no window should open in front of everything. Drag a box, it's captured, and the editor only opens when he clicks. That's how his Snagit is set up
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
