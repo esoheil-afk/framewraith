@@ -883,3 +883,5 @@ Updated from 0.8.1 through the Updates page, without a command. From Sam's first
 | Your PC says "0.8.2 is available", on 0.8.2 | It remembered the look from before the update | 0.9 |
 | Files calls the Windows drive "Basic data partition" | KDE doesn't use the name it gets | 0.9 |
 | Public and Templates have KDE's flat pictures, Desktop has no sign | Two weren't drawn, and an older step ran after ours | 0.9 |
+
+The Power button: the menu opens with Auto, Cruise, Street and Track. On Auto it says "Street, picked by Auto". After a click on Track the gauge goes into the red, the menu says "picked by you", and the side panel says Track. It works.
