@@ -78,6 +78,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - AM and PM for new installs in the US, after 24-hour for everyone since December 24
 - 0.8.2, then everything new goes to 0.9, and 0.9 becomes the public version. Another word than beta for it
 - Wants to do on Framewraith what he does on Windows: print to his Brother over Wi-Fi, Office files, screenshots like in Snagit
+- Saw that the privacy page had no picture on his phone, only black sky. He brought three and picked the locked car door with the northern lights in the window
 - He found the power slider in the corner by the clock
 - Screenshots: the mouse should draw the box every time, like in Snagit
 - Take the word Dolphin out of the file manager, and show the free space of the drive there
