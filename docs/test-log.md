@@ -803,8 +803,11 @@ Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the
 | 4, nothing changed | 71 | 56 / 73 | 85 / 241 / 139 | Last scene choppy |
 | 5, second monitor unplugged | **73** | 58 / 74 | 173 / 268 / 181 | Smooth, uneven in some places |
 | 6, nothing changed | **73** | 58 / 74 | 167 / 268 / 185 | The same |
+| 7, second monitor back in, its clock without seconds | **73** | 58 / 74 | 171 / 266 / 179 | Not said |
+| 8, nothing changed | **72** | 57 / 74 | 170 / 265 / 179 | Not said |
 
-- The second monitor is involved. The new taskbar on it is the main suspect, not proven yet. Next: the same monitor plugged in, its clock without seconds
+- **The clock on the second taskbar was the cause.** It shows seconds, so that monitor was redrawn every second while the game ran. Without them, two monitors are as fast as one. Fixed for 0.8.2
+- In runs 1 and 2 other apps were open too, and that cost more than the clock
 - Power went to Performance by itself when the game started, and back to Balanced after it was closed
 - The second monitor was found right away when it was plugged back in. The message about it comes from "KDED", and its wallpaper showed the wide picture instead of the tall one
 
