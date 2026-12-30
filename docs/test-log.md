@@ -899,3 +899,4 @@ Updated from 0.8.1 through the Updates page and restarted.
 - The message that the update is ready still had KDE's yellow picture. It came from 0.8.1. The green one shows with the update after 0.8.2
 - Found: a 2 TB USB drive gets the picture of a small stick
 - The upright monitor still had the wide picture, because both monitors use a picture Sam downloaded himself, an early draft of ours. The new step leaves other people's pictures alone, so that's right. After Command Center on the Appearance page, the upright one got the tall picture with the whole car. It works
+- Num Lock on the desktop: a dark "Num Lock is on" in the middle of the screen, ours. It works. Print Screen caught it
