@@ -23,7 +23,7 @@ desktops().forEach(function (d) {
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]
     var ours = /(?:switchkit\/art\/wallpaper-|\/wallpapers\/[^\/]+-)(gaming|work)\.jpg$/.exec(String(d.readConfig("Image", "")))
     if (ours) {
-        d.writeConfig("Image", "file:///usr/share/wallpapers/switchkit-" + ours[1] + "/")
+        d.writeConfig("Image", "file:///usr/share/wallpapers/switchkit-" + ours[1])
         print("wallpaper " + ours[1] + "\n")
     }
 })

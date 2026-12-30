@@ -164,10 +164,13 @@ def power(choice: str) -> None:
         return
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "power").write_text(choice + "\n", encoding="utf-8")
-    subprocess.run(["busctl", "call", "org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles",
+    done = subprocess.run(["busctl", "call", "org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles",
                     "org.freedesktop.DBus.Properties", "Set", "ssv", "org.freedesktop.UPower.PowerProfiles",
                     "ActiveProfile", "s", "performance" if choice == "performance" else "balanced"],
-                   check=True, stdout=subprocess.DEVNULL)
+                   check=False, capture_output=True, text=True)
+    if done.returncode:
+        say("The power setting didn't change", (done.stderr.strip().splitlines() or ["No reason given"])[-1])
+        sys.exit(done.stderr.strip() or 1)
     say({"auto": "Power: Automatic", "balanced": "Power: Balanced", "performance": "Power: Performance"}[choice],
         {"auto": "Full speed while a game runs. Balanced the rest of the time.",
          "balanced": "Cooler and quieter, also in games.",
