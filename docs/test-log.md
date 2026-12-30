@@ -889,3 +889,12 @@ The Power button: the menu opens with Auto, Cruise, Street and Track. On Auto it
 Print Screen: a box around part of the screen was saved in Pictures, Screenshots, and the message had its Annotate button. Num Lock isn't clear yet: a white message showed, and that looks like the laptop's own one. Ours is dark. Test it on the desktop.
 
 Properties of this PC's drive: the ring, the numbers and both buttons are right. Sam looked for it on the desktop icon first and got KDE's window about the file. This PC takes a moment to open there. "Drive properties" in the right-click menu opens ours, he only hadn't seen it.
+
+## Framewraith 0.8.2 on the desktop, evening of December 30
+
+Updated from 0.8.1 through the Updates page and restarted.
+
+- This PC shows all six drives under their own names. The three inside drives with files opened by themselves, each with its bar. None asked for a password, also not the one that did on 0.8.1
+- The Windows drive and the USB drive wait for a click, as planned
+- The message that the update is ready still had KDE's yellow picture. It came from 0.8.1. The green one shows with the update after 0.8.2
+- Found: a 2 TB USB drive gets the picture of a small stick
