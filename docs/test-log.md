@@ -888,4 +888,4 @@ The Power button: the menu opens with Auto, Cruise, Street and Track. On Auto it
 
 Print Screen: a box around part of the screen was saved in Pictures, Screenshots, and the message had its Annotate button. Num Lock isn't clear yet: a white message showed, and that looks like the laptop's own one. Ours is dark. Test it on the desktop.
 
-Properties of this PC's drive: the ring, the numbers and both buttons are right. Sam looked for it on the desktop icon first and got KDE's window about the file. This PC takes a moment to open there.
+Properties of this PC's drive: the ring, the numbers and both buttons are right. Sam looked for it on the desktop icon first and got KDE's window about the file. This PC takes a moment to open there. "Drive properties" in the right-click menu opens ours, he only hadn't seen it.
