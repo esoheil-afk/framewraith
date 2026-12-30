@@ -72,8 +72,8 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Framewraith daily check"
+          git config user.email "daily-check@framewraith.com"
           git add site/security.html docs/security-build.json
           git diff --cached --quiet && exit 0
           git commit -qm "Security page: today's check"

@@ -26,6 +26,7 @@
 <header class="top">
   <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
   <nav aria-label="Main"><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <button class="seek" type="button" aria-label="Search this website" title="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
   <a class="gh" href="https://github.com/esoheil-afk/framewraith" aria-label="Framewraith on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" fill="currentColor"/></svg></a>
   <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
   <div class="panel" role="navigation" aria-label="All pages"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/gaming">For gaming</a></li><li><a href="/work">For work and school</a></li><li><a href="/power">For power users</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/windows-drives">Your Windows drives</a></li><li><a href="/real-pc">The first real PC</a></li><li><a href="/download">Try the beta</a></li><li><a href="/security">Security</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li></ul></div></details>
@@ -44,7 +45,7 @@
 </section>
 
 <section id="look" class="stage">
-  <div class="section-head"><h2>Pick the desktop you already know</h2><p>Switch any time. Your files, apps and wallpaper stay put.</p></div>
+  <div class="section-head"><h2 id="pick-the-desktop-you-already-know">Pick the desktop you already know</h2><p>Switch any time. Your files, apps and wallpaper stay put.</p></div>
   <div id="shot" class="bracket" role="tabpanel" aria-labelledby="t-windows"><img id="shot-img" src="/img/windows-074.webp" width="1498" height="918" alt="Framewraith 0.7.4 with the start button and apps in the middle of the taskbar, a silver car under the Framewraith sign, and the live PC panel on the right"></div>
   <div class="tabs pills" role="tablist" aria-label="Screens of Framewraith">
     <button role="tab" id="t-windows" aria-controls="shot" aria-selected="true" data-shot="windows-074.webp" data-alt="Framewraith 0.7.4 with the start button and apps in the middle of the taskbar, a silver car under the Framewraith sign, and the live PC panel on the right">Windows 11 style</button>
@@ -65,20 +66,20 @@
 </section>
 
 <section class="facts cards" aria-label="At a glance">
-  <div><h2>One download for AMD, Intel and Nvidia</h2><p>The drivers are all inside. Swap cards and the right one is already there. Nvidia cards need to be GTX 16-series or newer.</p></div>
-  <div><h2>Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in. <a href="/gaming">See two games running</a></p></div>
-  <div><h2>Undo a bad update</h2><p>The last version stays on your disk. Restart into it if something breaks.</p></div>
+  <div><h2 id="one-download-for-amd-intel-and-nvidia">One download for AMD, Intel and Nvidia</h2><p>The drivers are all inside. Swap cards and the right one is already there. Nvidia cards need to be GTX 16-series or newer.</p></div>
+  <div><h2 id="steam-is-ready">Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in. <a href="/gaming">See two games running</a></p></div>
+  <div><h2 id="undo-a-bad-update">Undo a bad update</h2><p>The last version stays on your disk. Restart into it if something breaks.</p></div>
 </section>
 
 <section id="limits" class="limits">
-  <div class="section-head"><h2>Check this before you switch</h2><p>Many of your apps and games will work. Some won't, and it's better to know now.</p></div>
+  <div class="section-head"><h2 id="check-this-before-you-switch">Check this before you switch</h2><p>Many of your apps and games will work. Some won't, and it's better to know now.</p></div>
   <div class="three cards" id="apps">
-    <div class="on"><h3>Same app, Linux version</h3><p>Steam, Chrome, Firefox, Discord, Spotify, Zoom, Slack, OBS, VLC and Visual Studio Code.</p></div>
-    <div><h3>A different app does the job</h3><p>ONLYOFFICE for Word and Excel files, Krita for painting, Thunderbird for email.</p></div>
-    <div class="no"><h3>No good answer</h3><p>Adobe apps, the full Microsoft Office, and games that block Linux: Valorant, Call of Duty and Battlefield 6. Some RGB and fan software needs Windows drivers too.</p></div>
+    <div class="on"><h3 id="same-app-linux-version">Same app, Linux version</h3><p>Steam, Chrome, Firefox, Discord, Spotify, Zoom, Slack, OBS, VLC and Visual Studio Code.</p></div>
+    <div><h3 id="a-different-app-does-the-job">A different app does the job</h3><p>ONLYOFFICE for Word and Excel files, Krita for painting, Thunderbird for email.</p></div>
+    <div class="no"><h3 id="no-good-answer">No good answer</h3><p>Adobe apps, the full Microsoft Office, and games that block Linux: Valorant, Call of Duty and Battlefield 6. Some RGB and fan software needs Windows drivers too.</p></div>
   </div>
   <p class="actions"><a class="button" href="/apps">Check your apps</a><a class="quiet" href="/download#known">Known problems in the beta</a></p>
-  <div class="needs why" id="needs"><h3>What your PC needs</h3>
+  <div class="needs why" id="needs"><h3 id="what-your-pc-needs">What your PC needs</h3>
   <div class="bracket"><table>
     <thead><tr><th><span class="hide">Part</span></th><th>Windows 11</th><th>Fedora</th><th>Framewraith</th></tr></thead>
     <tbody>
@@ -95,18 +96,18 @@
 </section>
 
 <section id="everyday" class="limits uses">
-  <div class="section-head"><h2>Not just for gamers</h2><p>You don't have to play anything to use this. If you want to get off Windows, it's for you too.</p></div>
+  <div class="section-head"><h2 id="not-just-for-gamers">Not just for gamers</h2><p>You don't have to play anything to use this. If you want to get off Windows, it's for you too.</p></div>
   <div class="use-cards" id="for">
-    <a href="/work"><img src="/img/for-work-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Work and school</h3><p>Office files, email, meetings, and no ads in the way.</p></a>
-    <a href="/power"><img src="/img/for-power-small.webp" width="800" height="450" alt="" loading="lazy"><h3>Power users</h3><p>Virtual machines, a security lab and the whole command line.</p></a>
-    <a href="/apps"><img src="/img/top-kdenlive.webp" width="800" height="450" alt="" loading="lazy"><h3>Making videos</h3><p>Record with OBS, edit with Kdenlive, make a thumbnail in Krita. All three are free.</p></a>
+    <a href="/work"><img src="/img/for-work-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="work-and-school">Work and school</h3><p>Office files, email, meetings, and no ads in the way.</p></a>
+    <a href="/power"><img src="/img/for-power-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="power-users">Power users</h3><p>Virtual machines, a security lab and the whole command line.</p></a>
+    <a href="/apps"><img src="/img/top-kdenlive.webp" width="800" height="450" alt="" loading="lazy"><h3 id="making-videos">Making videos</h3><p>Record with OBS, edit with Kdenlive, make a thumbnail in Krita. All three are free.</p></a>
   </div>
   <p class="small under">Only here for Fortnite? Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026. I'm testing it on Framewraith next.</p>
 </section>
 
 <section id="first" class="first">
   <div class="first-text">
-    <h2>One window sets it all up</h2>
+    <h2 id="one-window-sets-it-all-up">One window sets it all up</h2>
     <p>Framewraith Hub asks how you'll use this PC: gaming, a bit of both, or work. Click what you want and it installs. Updates, repairs and settings are in there too. No commands and no hunting for downloads.</p>
     <div class="tabs side-tabs" role="tablist" aria-label="Pages of Framewraith Hub" aria-orientation="vertical">
       <button role="tab" id="w-welcome" aria-controls="win" aria-selected="true" data-shot="hub074-welcome.webp" data-alt="The welcome page: your games, no ads and no online account, easy to undo, Windows can stay, and a button that opens Framewraith Hub">Welcome<span>It comes up when you sign in</span></button>
@@ -127,7 +128,7 @@
 </section>
 
 <section id="speed" class="speed">
-  <div class="section-head"><h2>From an hour and a half to 3 minutes</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
+  <div class="section-head"><h2 id="from-an-hour-and-a-half-to">From an hour and a half to 3 minutes</h2><p>The first beta took far too long to install. Newer versions copy themselves to your disk in a new way, and today's beta has it.</p></div>
   <div class="race">
     <div class="lane"><span>0.2, laptop, VMware</span><b></b><strong>About 90 minutes</strong></div>
     <div class="lane new"><span>0.7.3, laptop, VMware</span><b></b><strong>7 minutes</strong></div>
@@ -142,25 +143,25 @@
 </section>
 
 <section id="switch" class="paths">
-  <div class="section-head"><h2>Switch at your own pace</h2><p>You don't have to give up Windows to find out if you like this.</p></div>
+  <div class="section-head"><h2 id="switch-at-your-own-pace">Switch at your own pace</h2><p>You don't have to give up Windows to find out if you like this.</p></div>
   <div class="three cards">
-    <div class="on"><h3>Look around</h3><p>Run it in a window on Windows, with VMware. It's free, with no license key. Nothing on your PC changes, and you delete it when you're done.</p><p><a href="/download#try">See the steps</a></p></div>
-    <div><h3>Keep both</h3><p>Put Framewraith on a second drive and pick one when the PC starts. It works on my real desktop, next to Windows. It's still a beta, so back up your files first.</p><p><a href="/dual-boot">See the steps</a></p></div>
-    <div><h3>Move over</h3><p>When your games and apps check out, make it your main system. <a href="/apps">Check your apps first</a>, and back up your files.</p></div>
+    <div class="on"><h3 id="look-around">Look around</h3><p>Run it in a window on Windows, with VMware. It's free, with no license key. Nothing on your PC changes, and you delete it when you're done.</p><p><a href="/download#try">See the steps</a></p></div>
+    <div><h3 id="keep-both">Keep both</h3><p>Put Framewraith on a second drive and pick one when the PC starts. It works on my real desktop, next to Windows. It's still a beta, so back up your files first.</p><p><a href="/dual-boot">See the steps</a></p></div>
+    <div><h3 id="move-over">Move over</h3><p>When your games and apps check out, make it your main system. <a href="/apps">Check your apps first</a>, and back up your files.</p></div>
   </div>
 </section>
 
 <section id="linux" class="limits">
-  <div class="section-head"><h2>Linux already runs the big stuff</h2><p>It's new on your desk, but it isn't new. When a system has to stay up, this is what people pick.</p></div>
+  <div class="section-head"><h2 id="linux-already-runs-the-big-stuff">Linux already runs the big stuff</h2><p>It's new on your desk, but it isn't new. When a system has to stay up, this is what people pick.</p></div>
   <div class="three cards">
-    <div class="on"><h3>The cloud</h3><p>Even in Microsoft's own cloud, <a href="https://azure.microsoft.com/en-us/blog/microsofts-open-source-journey-from-20000-lines-of-linux-code-to-ai-at-global-scale/">about two out of three</a> customer processor cores run Linux.</p></div>
-    <div class="on"><h3>AI</h3><p>Nvidia's AI servers come with <a href="https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/index.html">Nvidia's own version of Linux</a>. On your PC, AI stays off unless you add it.</p></div>
-    <div class="on"><h3>Years without a restart</h3><p>I've worked in IT since 2003, and I've seen Linux servers run for more than 1,000 days without one. Your PC still needs a restart to finish an update, but you pick when.</p></div>
+    <div class="on"><h3 id="the-cloud">The cloud</h3><p>Even in Microsoft's own cloud, <a href="https://azure.microsoft.com/en-us/blog/microsofts-open-source-journey-from-20000-lines-of-linux-code-to-ai-at-global-scale/">about two out of three</a> customer processor cores run Linux.</p></div>
+    <div class="on"><h3 id="ai">AI</h3><p>Nvidia's AI servers come with <a href="https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/index.html">Nvidia's own version of Linux</a>. On your PC, AI stays off unless you add it.</p></div>
+    <div class="on"><h3 id="years-without-a-restart">Years without a restart</h3><p>I've worked in IT since 2003, and I've seen Linux servers run for more than 1,000 days without one. Your PC still needs a restart to finish an update, but you pick when.</p></div>
   </div>
 </section>
 
 <section id="light" class="why">
-  <div class="section-head"><h2>Lighter on your PC</h2><p>For browsing, email and office work, the system should leave most of the PC to you.</p></div>
+  <div class="section-head"><h2 id="lighter-on-your-pc">Lighter on your PC</h2><p>For browsing, email and office work, the system should leave most of the PC to you.</p></div>
   <table>
     <thead><tr><th><span class="hide">Topic</span></th><th>Windows 11</th><th>Framewraith</th></tr></thead>
     <tbody>
@@ -173,7 +174,7 @@
 </section>
 
 <section id="why" class="why">
-  <div class="section-head"><h2>Clean, the way a PC should be</h2><p>If you've spent an evening turning things off in Windows, this is for you.</p></div>
+  <div class="section-head"><h2 id="clean-the-way-a-pc-should-be">Clean, the way a PC should be</h2><p>If you've spent an evening turning things off in Windows, this is for you.</p></div>
   <table>
     <thead><tr><th><span class="hide">Topic</span></th><th>Windows 11</th><th>Framewraith</th></tr></thead>
     <tbody>
@@ -191,7 +192,7 @@
 </section>
 
 <section id="secure" class="why secure">
-  <div class="section-head"><h2>How secure can it get?</h2><p>A solid base from the first start. Then you add what you need, and each step says plainly what it can't do.</p></div>
+  <div class="section-head"><h2 id="how-secure-can-it-get">How secure can it get?</h2><p>A solid base from the first start. Then you add what you need, and each step says plainly what it can't do.</p></div>
   <table>
     <thead><tr><th><span class="hide">Step</span></th><th>What it does for you</th><th>What it doesn't do</th></tr></thead>
     <tbody>
@@ -209,17 +210,17 @@
 </section>
 
 <section id="proof" class="proof-band">
-  <div class="section-head"><h2>Check it yourself</h2><p>This is a beta from one person, so you shouldn't have to take my word for it. Everything is out in the open.</p></div>
+  <div class="section-head"><h2 id="check-it-yourself">Check it yourself</h2><p>This is a beta from one person, so you shouldn't have to take my word for it. Everything is out in the open.</p></div>
   <div class="cards four">
-    <a href="https://github.com/esoheil-afk/framewraith/blob/main/docs/test-log.md"><h3>Test log</h3><p>What worked and what didn't, with times. The failures are in there too.</p><span>Read the results</span></a>
-    <a href="/history"><h3>Every version</h3><p>What got better in each build, and which ones never went out.</p><span>See the history</span></a>
-    <a href="/security"><h3>Security</h3><p>Serious known vulnerabilities, checked every morning against public lists.</p><span>See today's check</span></a>
-    <a href="https://github.com/esoheil-afk/framewraith"><h3>All of the code</h3><p>Every change, who made it, and how it gets built.</p><span>Open GitHub</span></a>
+    <a href="https://github.com/esoheil-afk/framewraith/blob/main/docs/test-log.md"><h3 id="test-log">Test log</h3><p>What worked and what didn't, with times. The failures are in there too.</p><span>Read the results</span></a>
+    <a href="/history"><h3 id="every-version">Every version</h3><p>What got better in each build, and which ones never went out.</p><span>See the history</span></a>
+    <a href="/security"><h3 id="security">Security</h3><p>Serious known vulnerabilities, checked every morning against public lists.</p><span>See today's check</span></a>
+    <a href="https://github.com/esoheil-afk/framewraith"><h3 id="all-of-the-code">All of the code</h3><p>Every change, who made it, and how it gets built.</p><span>Open GitHub</span></a>
   </div>
 </section>
 
 <section class="ask">
-  <div class="section-head"><h2>Never used Linux? Just ask.</h2><p>Type <code>how</code> and say what you want to do. It gives you the command and explains it. It works offline and never runs anything by itself.</p><p>Don't like commands? Open Help in the start menu and type a word, like clock or printer.</p></div>
+  <div class="section-head"><h2 id="never-used-linux-just-ask">Never used Linux? Just ask.</h2><p>Type <code>how</code> and say what you want to do. It gives you the command and explains it. It works offline and never runs anything by itself.</p><p>Don't like commands? Open Help in the start menu and type a word, like clock or printer.</p></div>
   <div class="term">
     <div class="chips" aria-label="Try a question">
       <button data-q="0" aria-pressed="true">copy a file to another computer</button><button data-q="1" aria-pressed="false">undo an update</button><button data-q="2" aria-pressed="false">find out which graphics card I have</button><button data-q="3" aria-pressed="false">see how much memory is free</button>
@@ -232,7 +233,7 @@
 </section>
 
 <section id="inside" class="inside">
-  <div class="section-head"><h2>What's inside</h2><p>Framewraith Hub installs only what you choose, so the system stays small.</p></div>
+  <div class="section-head"><h2 id="whats-inside">What's inside</h2><p>Framewraith Hub installs only what you choose, so the system stays small.</p></div>
   <dl>
     <div><dt>Windows programs</dt><dd>Double-click an <code>.exe</code>. It offers the Linux version, or tries to run the program with Wine. Many work, but not all.</dd></div>
     <div><dt>Privacy</dt><dd>Encrypted DNS, Proton VPN's free plan, Tor Browser, Brave, LibreWolf and Mullvad Browser.</dd></div>
@@ -246,61 +247,61 @@
 </section>
 
 <section id="bazzite" class="versus">
-  <div class="section-head"><h2>Why not just use Bazzite?</h2><p>Fair question. Bazzite is a great system for gaming, and it's what Framewraith is built on, the same way Bazzite is built on Fedora. They each start from something good and aim it at someone else. Framewraith is aimed at people leaving Windows: the desktop styles, the help with switching, the privacy choices and the <code>how</code> command.</p></div>
+  <div class="section-head"><h2 id="why-not-just-use-bazzite">Why not just use Bazzite?</h2><p>Fair question. Bazzite is a great system for gaming, and it's what Framewraith is built on, the same way Bazzite is built on Fedora. They each start from something good and aim it at someone else. Framewraith is aimed at people leaving Windows: the desktop styles, the help with switching, the privacy choices and the <code>how</code> command.</p></div>
   <div class="pair">
-    <div><h3>Pick Bazzite if</h3><ul><li>You have a Steam Deck or another handheld</li><li>You want the PC to start straight into Steam, like a console</li><li>You want something finished today, with a big community behind it</li></ul></div>
-    <div class="ours"><h3>Pick Framewraith if</h3><ul><li>You're leaving Windows and want it to feel familiar from the first login</li><li>You want one download for AMD, Intel and Nvidia cards</li><li>You want browsers, privacy tools and your apps offered in one place, not preinstalled</li><li>You'd rather ask <code>how</code> than search forums for commands</li></ul></div>
+    <div><h3 id="pick-bazzite-if">Pick Bazzite if</h3><ul><li>You have a Steam Deck or another handheld</li><li>You want the PC to start straight into Steam, like a console</li><li>You want something finished today, with a big community behind it</li></ul></div>
+    <div class="ours"><h3 id="pick-framewraith-if">Pick Framewraith if</h3><ul><li>You're leaving Windows and want it to feel familiar from the first login</li><li>You want one download for AMD, Intel and Nvidia cards</li><li>You want browsers, privacy tools and your apps offered in one place, not preinstalled</li><li>You'd rather ask <code>how</code> than search forums for commands</li></ul></div>
   </div>
 </section>
 
 <section id="plan" class="plan">
-  <div class="section-head"><h2>Where it's going</h2></div>
+  <div class="section-head"><h2 id="where-its-going">Where it's going</h2></div>
   <ol>
-    <li class="now"><h3>Now: 0.7.4</h3><p>Keep Windows on its own drive and switch with one click. Framewraith Hub in its new look, updates that show what's new and wait for you, and a startup menu with our logo. It's the beta you can download.</p></li>
-    <li><h3>Next: 0.8</h3><p>Every weekly build gets started and checked before PCs get it. A faster start and install, measured before and after. Then the everyday things: apps, drives, and copying in VMware.</p></li>
-    <li><h3>Then: 0.9</h3><p>Looks and comfort, like the start menu and streaming services as web apps. It ends with a release candidate that only gets fixes, tested on real PCs with real games.</p></li>
-    <li><h3>February 1, 2027: 1.0</h3><p>The planned first final version, then a new download every month. Themes, a privacy dashboard and help moving files from Windows come later.</p></li>
+    <li class="now"><h3 id="now-0-7-4">Now: 0.7.4</h3><p>Keep Windows on its own drive and switch with one click. Framewraith Hub in its new look, updates that show what's new and wait for you, and a startup menu with our logo. It's the beta you can download.</p></li>
+    <li><h3 id="next-0-8">Next: 0.8</h3><p>Every weekly build gets started and checked before PCs get it. A faster start and install, measured before and after. Then the everyday things: apps, drives, and copying in VMware.</p></li>
+    <li><h3 id="then-0-9">Then: 0.9</h3><p>Looks and comfort, like the start menu and streaming services as web apps. It ends with a release candidate that only gets fixes, tested on real PCs with real games.</p></li>
+    <li><h3 id="february-1-2027-1-0">February 1, 2027: 1.0</h3><p>The planned first final version, then a new download every month. Themes, a privacy dashboard and help moving files from Windows come later.</p></li>
   </ol>
   <p class="small"><a href="/history">See how it got here</a> or <a href="https://github.com/esoheil-afk/framewraith/blob/next/ROADMAP.md">read the full roadmap</a></p>
 </section>
 
 <section id="faq" class="faq">
-  <div class="section-head"><h2>Common questions</h2></div>
+  <div class="section-head"><h2 id="common-questions">Common questions</h2></div>
   <div class="qa">
-    <details><summary>What is this, in plain words?</summary><p>An operating system is what your PC runs before anything else: the desktop, the start menu, the files, the drivers. Windows is one. The one on a Mac is another. Framewraith is one too, built on Linux, which is free and made by people all over the world. You install it on a PC and use it like you use Windows today.</p></details>
-    <details><summary>Do I need to know Linux?</summary><p>No. You use it with a mouse, like Windows. If you ever need a command, type <code>how</code> and ask in plain English.</p></details>
-    <details><summary>Is it only for gamers?</summary><p>No. It's a full desktop for work, school, browsing and light video editing. The gaming parts stay out of your way if you don't use them, and Steam doesn't start by itself.</p></details>
-    <details><summary>What does Linux do better than Windows?</summary><p>You're in charge of it. It won't restart on you, show you ads or ask you to sign in to an online account.</p><p>It also looks after your disk. The file system, called <a href="https://fedoramagazine.org/btrfs-coming-to-fedora-33">Btrfs</a>, checks your files every time it reads them, so it can tell when one went bad. It also compresses files to save space. It can't bring back a damaged file by itself, so keep a backup.</p><p>What Windows still does better is app support. More companies make their programs for it.</p></details>
-    <details><summary>Are games faster than on Windows?</summary><p>Sometimes. In <a href="https://www.makeuseof.com/i-benchmarked-gpu-performance-on-windows-vs-linux-driver-tax-unbelievable/">one test</a> Bazzite was ahead in most games. In <a href="https://www.tech2geek.net/windows-11-vs-bazzite-43-performance-test-rtx-3060-ryzen-5-5600x-which-os-wins-for-gaming-in-2026/">another</a>, Windows was about 7% faster. It depends on the game and your graphics card. I haven't compared the two myself. <a href="/gaming#measured">What my own PC gets on Framewraith is here</a>.</p></details>
-    <details><summary>Can I keep Windows?</summary><p>Yes. Today, run Framewraith in a window on Windows. Or put it on a second drive and keep both, like I do on <a href="/real-pc">my own desktop</a>. It's still a beta, so back up your files first. <a href="/dual-boot">Here are the steps</a>.</p></details>
-    <details><summary>Will I lose my files?</summary><p>Not by trying it in a window on Windows: that doesn't touch them. Installing it on a drive erases that drive, so copy your files somewhere else first. <a href="/switch">Here's how to switch, step by step</a>, including how to go back.</p></details>
-    <details><summary>Can I use my games from the Windows drive?</summary><p>No. Copy your files from it, but install your games again on the Framewraith drive. Windows drives use a format that Steam on Linux doesn't work well with, and it can damage your files. <a href="/windows-drives">More about your Windows drives</a>.</p></details>
-    <details><summary>Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
-    <details><summary>What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
-    <details><summary>Can I run Windows programs?</summary><p>Many, but not all. Double-click an <code>.exe</code> and Framewraith offers the Linux version or runs it with Wine. If it has to be the real thing, you can run Windows in a virtual machine.</p></details>
-    <details><summary>How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk. To go back, click <strong>Go back</strong> on the Updates page. If the desktop won't start, pick the older version from the startup menu. Your files stay as they are, and the PC then waits for a newer version instead of installing the same one again.</p></details>
-    <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no subscription, and no key to buy. Linux is free, and I'm not going to charge for something built on it. The code is public.</p></details>
-    <details><summary>What if you stop working on it?</summary><p>Fair question, because this is one person's project. Your PC and your files would keep working, and your apps would keep updating, because they come from Flathub and not from me.</p><p>What you'd miss is new features. System updates from Fedora and Bazzite reach you through Framewraith's own weekly build. It runs by itself and keeps itself switched on, so it wouldn't stop the day I do. I can't promise it lasts forever, because a big change in Bazzite could break the build one day.</p><p>If that happened, your PC would stay on its last working version, and you'd move to Bazzite, the system underneath, to keep getting security updates. I plan to write and test those steps before the final version.</p></details>
-    <details><summary>Who checks that it's secure?</summary><p>Nobody outside the project has checked Framewraith itself. Most of the system comes from Fedora and Bazzite, which many more people work on and look at. My part is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so anyone can read it.</p></details>
-    <details><summary>What's different from Bazzite?</summary><p>Framewraith is Bazzite with help for people leaving Windows. <a href="#bazzite">Here's when to pick which</a>.</p></details>
+    <details><summary id="what-is-this-in-plain-words">What is this, in plain words?</summary><p>An operating system is what your PC runs before anything else: the desktop, the start menu, the files, the drivers. Windows is one. The one on a Mac is another. Framewraith is one too, built on Linux, which is free and made by people all over the world. You install it on a PC and use it like you use Windows today.</p></details>
+    <details><summary id="do-i-need-to-know-linux">Do I need to know Linux?</summary><p>No. You use it with a mouse, like Windows. If you ever need a command, type <code>how</code> and ask in plain English.</p></details>
+    <details><summary id="is-it-only-for-gamers">Is it only for gamers?</summary><p>No. It's a full desktop for work, school, browsing and light video editing. The gaming parts stay out of your way if you don't use them, and Steam doesn't start by itself.</p></details>
+    <details><summary id="what-does-linux-do-better-than-windows">What does Linux do better than Windows?</summary><p>You're in charge of it. It won't restart on you, show you ads or ask you to sign in to an online account.</p><p>It also looks after your disk. The file system, called <a href="https://fedoramagazine.org/btrfs-coming-to-fedora-33">Btrfs</a>, checks your files every time it reads them, so it can tell when one went bad. It also compresses files to save space. It can't bring back a damaged file by itself, so keep a backup.</p><p>What Windows still does better is app support. More companies make their programs for it.</p></details>
+    <details><summary id="are-games-faster-than-on-windows">Are games faster than on Windows?</summary><p>Sometimes. In <a href="https://www.makeuseof.com/i-benchmarked-gpu-performance-on-windows-vs-linux-driver-tax-unbelievable/">one test</a> Bazzite was ahead in most games. In <a href="https://www.tech2geek.net/windows-11-vs-bazzite-43-performance-test-rtx-3060-ryzen-5-5600x-which-os-wins-for-gaming-in-2026/">another</a>, Windows was about 7% faster. It depends on the game and your graphics card. I haven't compared the two myself. <a href="/gaming#measured">What my own PC gets on Framewraith is here</a>.</p></details>
+    <details><summary id="can-i-keep-windows">Can I keep Windows?</summary><p>Yes. Today, run Framewraith in a window on Windows. Or put it on a second drive and keep both, like I do on <a href="/real-pc">my own desktop</a>. It's still a beta, so back up your files first. <a href="/dual-boot">Here are the steps</a>.</p></details>
+    <details><summary id="will-i-lose-my-files">Will I lose my files?</summary><p>Not by trying it in a window on Windows: that doesn't touch them. Installing it on a drive erases that drive, so copy your files somewhere else first. <a href="/switch">Here's how to switch, step by step</a>, including how to go back.</p></details>
+    <details><summary id="can-i-use-my-games-from-the">Can I use my games from the Windows drive?</summary><p>No. Copy your files from it, but install your games again on the Framewraith drive. Windows drives use a format that Steam on Linux doesn't work well with, and it can damage your files. <a href="/windows-drives">More about your Windows drives</a>.</p></details>
+    <details><summary id="will-my-games-work">Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
+    <details><summary id="what-about-fortnite">What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
+    <details><summary id="can-i-run-windows-programs">Can I run Windows programs?</summary><p>Many, but not all. Double-click an <code>.exe</code> and Framewraith offers the Linux version or runs it with Wine. If it has to be the real thing, you can run Windows in a virtual machine.</p></details>
+    <details><summary id="how-do-updates-work-and-can-i">How do updates work, and can I undo one?</summary><p>They download in the background and switch on at your next restart. The version before it stays on your disk. To go back, click <strong>Go back</strong> on the Updates page. If the desktop won't start, pick the older version from the startup menu. Your files stay as they are, and the PC then waits for a newer version instead of installing the same one again.</p></details>
+    <details><summary id="is-it-really-free">Is it really free?</summary><p>Yes. No paid version, no ads, no subscription, and no key to buy. Linux is free, and I'm not going to charge for something built on it. The code is public.</p></details>
+    <details><summary id="what-if-you-stop-working-on-it">What if you stop working on it?</summary><p>Fair question, because this is one person's project. Your PC and your files would keep working, and your apps would keep updating, because they come from Flathub and not from me.</p><p>What you'd miss is new features. System updates from Fedora and Bazzite reach you through Framewraith's own weekly build. It runs by itself and keeps itself switched on, so it wouldn't stop the day I do. I can't promise it lasts forever, because a big change in Bazzite could break the build one day.</p><p>If that happened, your PC would stay on its last working version, and you'd move to Bazzite, the system underneath, to keep getting security updates. I plan to write and test those steps before the final version.</p></details>
+    <details><summary id="who-checks-that-its-secure">Who checks that it's secure?</summary><p>Nobody outside the project has checked Framewraith itself. Most of the system comes from Fedora and Bazzite, which many more people work on and look at. My part is <a href="https://github.com/esoheil-afk/framewraith">public</a>, so anyone can read it.</p></details>
+    <details><summary id="whats-different-from-bazzite">What's different from Bazzite?</summary><p>Framewraith is Bazzite with help for people leaving Windows. <a href="#bazzite">Here's when to pick which</a>.</p></details>
   </div>
 </section>
 
 <section id="rescue" class="duo">
-  <div class="section-head"><h2>PC won't start? There's a stick for that.</h2><p>Rescue USB is my other free project. Start a broken PC from it to scan for viruses, get your files back or fix Windows. It works on its own, with or without Framewraith.</p>
+  <div class="section-head"><h2 id="pc-wont-start-theres-a-stick-for">PC won't start? There's a stick for that.</h2><p>Rescue USB is my other free project. Start a broken PC from it to scan for viruses, get your files back or fix Windows. It works on its own, with or without Framewraith.</p>
   <p class="actions"><a class="button" href="/rescue">See Rescue USB</a></p></div>
   <div class="bracket"><img src="/img/rescue.jpg" width="1280" height="800" alt="Rescue USB desktop with repair tools and an info panel" loading="lazy"></div>
 </section>
 
 <section class="people">
 <div id="who">
-  <div class="section-head"><h2>Who makes this</h2>
+  <div class="section-head"><h2 id="who-makes-this">Who makes this</h2>
   <p>I'm Sam. I've worked in IT infrastructure since 2003, and I want people to have a real way off Windows. I decide what goes in, how it looks and what gets released. That's my car on the wallpaper.</p>
   <p>The kernel, drivers and desktop come from Bazzite, Fedora and KDE, built by people over many years. Framewraith is the layer on top. All of it is public, and nothing gets called final until I've run it on real hardware. <a href="https://github.com/esoheil-afk/framewraith#who-makes-this">How it's made</a>.</p></div>
 </div>
 
 <div class="talk" id="talk">
-  <h2>Have a question or an idea?</h2>
+  <h2 id="have-a-question-or-an-idea">Have a question or an idea?</h2>
   <p>Ask me anything, report a problem, or tell me you'd like to help. You don't have to know Linux: trying it and saying what confused you is real help.</p>
   <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Talk to me on GitHub</a><a class="quiet" href="https://github.com/esoheil-afk/framewraith/blob/main/CONTRIBUTING.md">Ways to help</a></p>
   <p class="small">You need a free GitHub account. Everyone can read what you post, so leave out anything private.</p>
@@ -309,7 +310,7 @@
 
 <section class="end">
   <img src="/img/logo.svg" alt="" width="88" height="88">
-  <h2>Fast, and hard to track.</h2>
+  <h2 id="fast-and-hard-to-track">Fast, and hard to track.</h2>
   <p>Free. No ads, no bloatware, no Microsoft account. Coming February 1, 2027.</p>
   <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/blob/main/ROADMAP.md">See the roadmap</a><a class="quiet" href="/download">Beta files</a></p>
 </section>
@@ -318,5 +319,6 @@
 <footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/trademarks">Using the name and logo</a></p></footer>
 <script src="/site.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/search.js" defer></script>
 </body>
 </html>

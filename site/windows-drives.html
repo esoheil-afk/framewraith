@@ -26,6 +26,7 @@
 <header class="top">
   <a class="brand" href="/" title="Home"><img src="/img/logo.svg" alt="" width="34" height="34">Framewraith</a>
   <nav aria-label="Main"><a href="/">Home</a><a href="/#look">Desktop</a><a href="/switch">Switching</a><a href="/security">Security</a><a href="/#inside">What's inside</a><a href="/apps">Compatibility</a><a href="/rescue">Rescue USB</a><a href="/download">Try the beta</a><a class="ask-link" href="https://github.com/esoheil-afk/framewraith/issues/new/choose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.500 9h9M7.500 12.500h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask a question</a></nav>
+  <button class="seek" type="button" aria-label="Search this website" title="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
   <a class="gh" href="https://github.com/esoheil-afk/framewraith" aria-label="Framewraith on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" fill="currentColor"/></svg></a>
   <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="m-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="m-shut" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
   <div class="panel" role="navigation" aria-label="All pages"><ul><li><a href="/">Home</a></li><li><a href="/gaming">For gaming</a></li><li><a href="/work">For work and school</a></li><li><a href="/power">For power users</a></li><li><a href="/apps">Compatibility</a></li><li><a href="/switch">Switching</a></li><li><a href="/dual-boot">Next to Windows</a></li><li><a href="/windows-drives" aria-current="page">Your Windows drives</a></li><li><a href="/real-pc">The first real PC</a></li><li><a href="/download">Try the beta</a></li><li><a href="/security">Security</a></li><li><a href="/history">History</a></li><li><a href="/rescue">Rescue USB</a></li><li><a href="https://github.com/esoheil-afk/framewraith">GitHub</a></li><li><a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask a question</a></li><li><a href="/#faq">Questions (FAQ)</a></li><li><a href="/#needs">What your PC needs</a></li><li><a href="/#limits">What it can't do yet</a></li></ul></div></details>
@@ -43,7 +44,7 @@
   <p>This is what matters about your drives when you come from Windows, in plain words. Other Linux systems have the same limits, so it isn't special to this one.</p>
 </section>
 <section id="ntfs">
-  <h2>What each kind of drive is good for</h2>
+  <h2 id="what-each-kind-of-drive-is-good">What each kind of drive is good for</h2>
   <p>Windows drives almost always use a format called NTFS. You don't see it, but Linux and Windows handle it differently.</p>
   <table class="apps">
     <thead><tr><th scope="col">Format</th><th scope="col">Good for</th><th scope="col">Games on Framewraith</th></tr></thead>
@@ -57,7 +58,7 @@
   <p class="small">A guide on <a href="https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows">Valve's wiki</a> says the same about Steam and NTFS: not recommended, and not officially supported.</p>
 </section>
 <section id="games">
-  <h2>What to do with your games</h2>
+  <h2 id="what-to-do-with-your-games">What to do with your games</h2>
   <ol>
     <li><strong>Install them again on the Framewraith drive.</strong> Don't point Steam at your Windows library. It can look fine at first and cause trouble later.</li>
     <li><strong>Check your saves first.</strong> Many games keep them in the Steam Cloud, but not all of them. If yours doesn't, copy the save files before you delete anything on Windows.</li>
@@ -67,7 +68,7 @@
   <p class="small">There is an unofficial program that lets Windows read Btrfs. It still has bugs, so I don't suggest it for files you care about.</p>
 </section>
 <section id="fast">
-  <h2>Turn off Fast Startup in Windows</h2>
+  <h2 id="turn-off-fast-startup-in-windows">Turn off Fast Startup in Windows</h2>
   <p>With it on, Shut down doesn't fully shut Windows down. Part of it stays asleep, and holds on to your drives and sometimes your network. That's a common reason when Wi-Fi works in Windows and not in Linux.</p>
   <ol>
     <li>In Windows, open <strong>Control Panel</strong>, then <strong>Hardware and Sound</strong>.</li>
@@ -78,7 +79,7 @@
   <p>Don't want to change it? <strong>Restart</strong> does a full stop too, and so does holding Shift while you click Shut down.</p>
 </section>
 <section id="both">
-  <h2>Two systems, two drives</h2>
+  <h2 id="two-systems-two-drives">Two systems, two drives</h2>
   <ul>
     <li><strong>Give each one its own drive.</strong> It's the safest way, and the only one I've tested. <a href="/dual-boot">Here are the steps</a>.</li>
     <li><strong>Windows doesn't show the Framewraith drive.</strong> That's normal. If it offers to format or initialize that disk, click <strong>Cancel</strong>.</li>
@@ -87,16 +88,16 @@
   </ul>
 </section>
 <section id="trouble">
-  <h2>When the installer has trouble</h2>
+  <h2 id="when-the-installer-has-trouble">When the installer has trouble</h2>
   <div class="qa">
-    <details><summary>My drive isn't in the list</summary><p>Many Intel laptops have a storage setting called RST or VMD turned on, and Linux can't see the drive behind it. Don't just switch it off when Windows is on that PC: Windows can stop starting. <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me first</a>.</p></details>
-    <details><summary>It doesn't start from the stick</summary><p>Your PC has to use UEFI. The old way of starting, called Legacy or CSM, doesn't work. Very old PCs only have the old way.</p></details>
-    <details><summary>"Error code 1"</summary><p>The most common reason is another Linux that was on the same drive before. A drive that never had one works.</p></details>
-    <details><summary>"No space left on device", but there is plenty</summary><p>Often it means memory, not the drive. Installing needs at least 8 GB.</p></details>
+    <details><summary id="my-drive-isnt-in-the-list">My drive isn't in the list</summary><p>Many Intel laptops have a storage setting called RST or VMD turned on, and Linux can't see the drive behind it. Don't just switch it off when Windows is on that PC: Windows can stop starting. <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me first</a>.</p></details>
+    <details><summary id="it-doesnt-start-from-the-stick">It doesn't start from the stick</summary><p>Your PC has to use UEFI. The old way of starting, called Legacy or CSM, doesn't work. Very old PCs only have the old way.</p></details>
+    <details><summary id="error-code-1">"Error code 1"</summary><p>The most common reason is another Linux that was on the same drive before. A drive that never had one works.</p></details>
+    <details><summary id="no-space-left-on-device-but-there">"No space left on device", but there is plenty</summary><p>Often it means memory, not the drive. Installing needs at least 8 GB.</p></details>
   </div>
 </section>
 <section class="talk">
-  <h2>Still stuck?</h2>
+  <h2 id="still-stuck">Still stuck?</h2>
   <p>Ask before you format anything. I'd rather answer ten questions than have you lose a photo.</p>
   <p class="actions"><a class="button" href="https://github.com/esoheil-afk/framewraith/issues/new/choose">Ask me on GitHub</a></p>
   <p class="small">I haven't tried every step on this page myself. What I have tested is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">test log</a>. Much of what's here comes from the people behind <a href="https://docs.bazzite.gg">Bazzite</a>, who worked it out and wrote it down. Framewraith is built on their system, and they deserve the credit.</p>
@@ -104,5 +105,6 @@
 </main>
 <footer><p>Built on <a href="https://bazzite.gg">Bazzite</a>, Fedora and KDE Plasma. Framewraith is independent and isn't connected to them, or to Microsoft, Apple, AMD or Nvidia. This site has no cookies or trackers of its own. <a href="/trademarks">Using the name and logo</a></p></footer>
 <script src="/menu.js" defer></script>
+<script src="/search.js" defer></script>
 </body>
 </html>

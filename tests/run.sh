@@ -7,5 +7,7 @@ shellcheck build_files/*.sh tools/*.sh installer/*.sh tests/run.sh "${ours[@]}" 
     installer/live/*.sh installer/live/libexec/{boot-message,copy-apps,deploy,phase,set-zone} tests/vm/*.sh tests/weekly/*.sh
 python3 -m py_compile system_files/usr/libexec/switchkit/{about,ask-window,tray-icon,update-wanted,updates,windows} system_files/usr/bin/switchkit-welcome tests/vm/try.py tests/weekly/try-system.py installer/live/patch-anaconda.py installer/live/libexec/{guess-zone,restarting,watch-installer,welcome}
 node --check installer/live/webui/switchkit.js
+node --check site/search.js
+python3 tools/site-search.py --check
 python3 -m unittest discover -s tests -v
 gcc -O2 -Wall -Wextra -Werror -pthread installer/live/fastcopy.c -o "${TMPDIR:-/tmp}/fastcopy-test"
