@@ -47,6 +47,7 @@ Newer than everything below. Sam starts a new chat for each version (his wish), 
 - **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS
 - Never "no account", always "no online account". No contest with Windows on the website. Say how old his PC is next to the numbers
 - **His screenshots are private until cropped:** account names, drive names, chats on the second monitor. Nothing of that on the website or in this repo
+- The website has `privacy.html` and `under-the-hood.html` since December 29. A new thing in the system that contacts a server goes on the privacy page too. `site/feed.xml` is written by hand: add an entry with each public version. New pages go in `NAMES` in `tools/site-search.py` and in `sitemap.xml`
 - Website clips keep their sound. Test a change to `site/_video.js` or `wrangler.jsonc` with `npx wrangler dev` first
 - Conky 1.24.2 is what the image has. Settings it calls old don't work anymore, and it only says so in its log: `journalctl --user -u switchkit-panel`
 - `powerprofilesctl` isn't in the image, `tuned-adm` is. Look in the image's own files before giving him a command

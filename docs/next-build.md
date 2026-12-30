@@ -641,6 +641,14 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
 - [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
 
+From the website's new privacy page, December 29:
+
+- [ ] Homebrew's own statistics off for everyone (`HOMEBREW_NO_ANALYTICS=1`). Then change that line on the privacy page
+- [ ] A switch for the check at fedoraproject.org every few minutes. Say what stops working without it: the sign-in page of a hotel Wi-Fi
+- [ ] Record what a fresh install sends over a few days, and put the result on the privacy page, whatever it shows
+- [ ] Try a network cable, a Bluetooth device, a printer, a scanner and a NAS on a real PC. The website says they aren't tried yet
+- [ ] A list of tested PCs people can search, once there's more than one real PC
+
 ## Moved to after 0.8.1: more that GitHub does by itself
 
 - [ ] **More eyes on the code, before 1.0** (Sam, December 29). What runs already: our own tests, ShellCheck, CodeQL, the start test of every build
