@@ -874,3 +874,12 @@ Updated from 0.8.1 through the Updates page, without a command. From Sam's first
 - Our own icons are on the desktop and in the taskbar. "Look at those nice icons"
 - The Power button is by the clock
 - The clock kept 24 hours, which he had before. Only new installs in the US start with AM and PM
+- This PC opens as its own window, with six folders and both drives under the right names. "Wow, look at that"
+- The Windows drive waited for a click, opened without a password, and the message about the Windows format came
+- Not tested: a paused Windows. This one had been shut down for real, there's no `hiberfil.sys` on its drive
+
+| Found | Cause | Fixed for |
+|---|---|---|
+| Your PC says "0.8.2 is available", on 0.8.2 | It remembered the look from before the update | 0.9 |
+| Files calls the Windows drive "Basic data partition" | KDE doesn't use the name it gets | 0.9 |
+| Public and Templates have KDE's flat pictures, Desktop has no sign | Two weren't drawn, and an older step ran after ours | 0.9 |
