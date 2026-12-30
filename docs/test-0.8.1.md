@@ -27,8 +27,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## A game
 
-- [ ] Start a game from Steam. Power in the side panel changes to Performance within a few seconds
-- [ ] Quit the game, and leave Steam open. It goes back to Balanced
+- [x] Start a game from Steam. Power in the side panel changes to Performance within a few seconds
+- [x] Quit the game, and leave Steam open. It goes back to Balanced
 - [ ] Shadow of the Tomb Raider again: 73 on High, without setting anything by hand
 
 ## In the virtual machine

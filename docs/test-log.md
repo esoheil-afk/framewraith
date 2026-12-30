@@ -791,6 +791,23 @@ The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0
 - The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
 - "The Tomb Raider servers are currently unavailable" shows up at the start. The menu says the old Square Enix membership services are switched off
 
+### Shadow of the Tomb Raider again, on 0.8.1, December 30
+
+Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the same kernel underneath, so a difference comes from our own parts or from what's open.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | How it looked |
+|---|---|---|---|---|
+| 1, two monitors, other apps open | 67 | 57 / 74 | 41 / 194 / 112 | Choppy, most of all the first scene |
+| 2, nothing changed | 68 | 58 / 74 | 15 / 213 / 103 | Choppy |
+| 3, after a restart, only Steam open | 70 | 57 / 73 | 110 / 234 / 155 | First scene a little choppy, last scene choppy |
+| 4, nothing changed | 71 | 56 / 73 | 85 / 241 / 139 | Last scene choppy |
+| 5, second monitor unplugged | **73** | 58 / 74 | 173 / 268 / 181 | Smooth, uneven in some places |
+| 6, nothing changed | **73** | 58 / 74 | 167 / 268 / 185 | The same |
+
+- The second monitor is involved. The new taskbar on it is the main suspect, not proven yet. Next: the same monitor plugged in, its clock without seconds
+- Power went to Performance by itself when the game started, and back to Balanced after it was closed
+- The second monitor was found right away when it was plugged back in. The message about it comes from "KDED", and its wallpaper showed the wide picture instead of the tall one
+
 ### The second game: DOOM (2016), December 29
 
 A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.
