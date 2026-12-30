@@ -274,4 +274,4 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 .t.calm{--p:100% 62%}footer p a{margin-right:.5em}
 @media(prefers-reduced-motion:reduce){.files{animation:none!important}}
 .t.lock{background-image:url(img/top-lock.webp);--p:60% 50%}
-@media(max-width:900px){.t.lock{background-size:auto 145%;background-position:72% 48%}}
+@media(max-width:900px){.t.lock{background-size:100% auto;background-position:50% 0}.top-privacy .scene{-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}}
