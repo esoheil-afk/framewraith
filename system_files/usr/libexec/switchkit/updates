@@ -295,7 +295,7 @@ def tell():
     except (OSError, ValueError):
         return 0
     if now["state"] == "ready":
-        title, text = f"{now.get('version') or 'The update'} is ready since {clock(now['finished'])}", "Restart when it suits you. It starts with the next restart."
+        title, text = f"{now.get('version') or 'The update'} is ready", f"Finished at {clock(now['finished'])}. Restart when it suits you, and it starts with that."
     elif now["state"] == "failed":
         title, text = "The update didn't work", "Nothing was changed. Open Updates to see why."
     else:
