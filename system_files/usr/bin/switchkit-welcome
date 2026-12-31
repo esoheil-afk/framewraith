@@ -440,9 +440,21 @@ def install(name, title, changed, after=None):
     changed()
 
 
+def own_bar(window, title):
+    """Our title bar for the small windows. Without it KDE draws its own, with a strange icon."""
+    bar = Gtk.HeaderBar()
+    bar.set_decoration_layout("close:" if chosen("layout") == "mac" else ":close")
+    bar.pack_start(label(title, "name", wrap=False))
+    bar.set_title_widget(Gtk.Box())
+    window.set_titlebar(bar)
+    window.set_application(Gio.Application.get_default())
+    window.set_destroy_with_parent(True)
+
+
 def see_why(title, text):
     window = Gtk.Window(title=title, default_width=640, default_height=380, modal=True,
                         transient_for=Gio.Application.get_default().props.active_window)
+    own_bar(window, title)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     box.add_css_class("page")
     box.append(label("Check that you're online, then try again. This is what the installer said:", "card-text"))
@@ -475,6 +487,7 @@ def ask(command, answer):
 def small_window(title, width=560):
     window = Gtk.Window(title=title, default_width=width, modal=True, resizable=False,
                         transient_for=Gio.Application.get_default().props.active_window)
+    own_bar(window, title)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=14)
     box.add_css_class("page")
     window.set_child(box)

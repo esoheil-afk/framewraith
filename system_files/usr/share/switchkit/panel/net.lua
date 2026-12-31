@@ -62,7 +62,7 @@ function script_name(pid)
   local first = true
   for word in line:gmatch('%Z+') do
     if not first then
-      if word:sub(1, 1) == '/' then return ({ ['switchkit-welcome'] = 'The Hub' })[word:match('[^/]+$')] or word:match('[^/]+$') end
+      if word:sub(1, 1) == '/' then return ({ ['switchkit-welcome'] = 'The Hub', ['switchkit-pc'] = 'This PC' })[word:match('[^/]+$')] or word:match('[^/]+$') end
       if word == '-c' or word == '-m' then break end
     end
     first = false
