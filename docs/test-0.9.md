@@ -51,6 +51,10 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 - [x] ONLYOFFICE from the Apps page opens, with a new empty document, in the dark look (0.9.1, desktop, December 31)
 - [ ] ONLYOFFICE with a real Word and a real Excel file: open, change something, save, open it again
+- [ ] **Window buttons like people know them from Windows** (Sam): a line, a square and an X instead of two arrows and an X. For 0.9.3 at the earliest, after his yes to the picture
+  - KDE's own look (Breeze) can't change its signs. Its theme engine Aurorae is in the image already: a window frame of our own with our own drawings. Only the default changes, whoever picked another frame keeps it. The Mac layout keeps its own
+  - Apps that draw their own title bar (our Hub, probably ONLYOFFICE) take the signs from the icon theme: replace them there while building, like our folders
+  - Look at: shadow, round corners, resizing at the edges, maximized windows, sharpness at 125 and 150%, a game in fullscreen
 - [ ] ONLYOFFICE has a tab "AI Tools", seen in Sam's picture. Its makers put it in since version 10, switched on. It does nothing until someone adds an AI service with their own key. Our rule is no AI by default, so: say it on the card, and see if the app can come with the tab off when it's installed from our Apps page. By hand: Plugins, Background plugins, AI Tools
 - [x] `memory` in the terminal (0.9.1, desktop: "works too, and looks great"). For 0.9.2 it says 64 GB instead of 62.7, uses the plain names of the side panel, and adds up programs of the same app
 - [ ] `ipconfig` in a clear layout, for 0.9.2 (Sam: "see if the networking can look even better"). It says if the internet works, then the connection in use with its name, address, subnet mask, router and DNS server. Cards that aren't connected get one line each. `ipconfig /all` shows more. Also as `network`. Tested with made-up cards, not on a real PC yet
