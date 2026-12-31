@@ -985,3 +985,11 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - Going back from 0.9.3 to 0.9.2 works: Files and the terminal keep their bar and the new buttons (the copy in the personal folder), the PDF shows its first page again, the Hub has its old arrows
 - Coming forward again works too: on 0.9.2 the Updates page offered 0.9.3, it was ready in under a minute because it was still on the PC, and after the restart everything is as before
 - Shadow of the Tomb Raider on High, both monitors on, 0.9.3: 72 average, 11380 frames, GPU 55 / 73 / 63, GPU bound 99%. Same as on 0.9.1 this morning (72, GPU 56 / 73 / 63). It fills the whole screen, without a window bar. The new window frame costs nothing here
+
+## Fresh install of 0.9.3 in VMware on the laptop, December 31
+
+A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and an empty drive.
+
+- The startup menu of the ISO and the live desktop work. The welcome window can't be moved, and covers the side panel when VMware's window is small
+- The page with the drives: "Windows is on this drive" under the 86 GB one, "Empty" under the 107 GB one
+- Install started at 2:14:55 PM
