@@ -6,6 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 30, 2026
 
+- He asked why the second build of 0.9 isn't called 0.9.1. He thought every change gets its own number
 - Under the hood on the website needs a new picture. It still has the old one of the home page, without any movement. It should come from the engine bay of his Arteon, but show a computer, because not everyone connects with a car
 - A page on the website with shortcuts, tips and tricks. Its picture is his idea: tiles like the one-tap apps in a car app, but in our own look
 - History and the other pages on the website should say where we are now, with 0.9
