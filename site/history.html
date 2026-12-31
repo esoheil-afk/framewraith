@@ -47,7 +47,7 @@
   <h2 id="how-its-tested">How it's tested</h2>
   <dl class="spec">
     <div><dt>First version built</dt><dd>December 22, 2026</dd></div>
-    <div><dt>Versions so far</dt><dd>13</dd></div>
+    <div><dt>Versions so far</dt><dd>17</dd></div>
     <div><dt>Good enough to go public</dt><dd>3 (0.2, 0.5 and 0.7.4)</dd></div>
     <div><dt>Results and notes in the test log</dt><dd>More than 400</dd></div>
   </dl>
@@ -59,15 +59,48 @@
   <p><strong>What's still missing:</strong> it has run on one real PC so far, my AMD desktop, and in virtual machines on that desktop and my Intel laptop. <a href="/gaming">Two real games</a> so far, no Nvidia card, and hardly any testers besides me. Those are next, before the final version.</p>
 </section>
 <section>
+  <h2 id="n-0-9-built-12-30-2026-test">0.9, built 12/30/2026, test only</h2>
+  <p>The one I'm testing right now. You can't download it yet.</p>
+  <ul>
+    <li><strong>What got better:</strong> a new side panel with gauges, a terminal that's easier to read, rounded icons for the Mac layout, and Homebrew's statistics are off.</li>
+    <li><strong>What worked:</strong> my desktop got it from the Updates page. Files calls the Windows drive "Windows (C:)" now, and typing <code>space</code> shows how full every drive is.</li>
+    <li><strong>What didn't:</strong> the side panel flickered on my desktop. My processor gives its heat in fractions, and the panel only understood whole numbers. The automatic test couldn't see that, because a virtual machine has no heat sensor. The fix is in the next build of 0.9.</li>
+    <li><strong>Not tested yet:</strong> a game with the new side panel, and a fresh install.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="n-0-8-2-built-12-30-2026">0.8.2, built 12/30/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> a This PC window with your folders and drives, drives inside the PC that open when you sign in, a Power button by the clock, our own icons, and easy commands in the terminal.</li>
+    <li><strong>What worked:</strong> all six drives in my desktop showed up under their own names. Three of them opened by themselves, without a password. My printer showed up by itself over the network and printed on both sides. Shadow of the Tomb Raider ran as fast as on 0.8.1.</li>
+    <li><strong>What didn't:</strong> it offered me the version I already had, and Files called the Windows drive "Basic data partition". Both are fixed in 0.9.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="n-0-8-1-built-12-29-2026">0.8.1, built 12/29/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> full speed by itself while a game runs, a taskbar on every monitor, wallpapers that fit wide and upright monitors, holidays in the clock, and Print Screen that lets you drag a box.</li>
+    <li><strong>What worked:</strong> the first version my desktop got from the Updates page, without a command. The screenshots, and the taskbar on my second monitor.</li>
+    <li><strong>What didn't:</strong> the first try was held back by the new check before release. The system was fine, but one of the tests waited forever. No PC got that one.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="n-0-8-built-12-28-2026-test">0.8, built 12/28/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> what the first real PC showed me. The graphics card gets its right name, the installer explains the drives in plainer words, and Windows is in the startup menu from the first start. Builds also get started and checked before a PC gets them.</li>
+    <li><strong>What worked:</strong> it installed and passed the automatic test on the first try. My <a href="/gaming">first two games</a> ran on it.</li>
+  </ul>
+</section>
+<section>
   <h2 id="n-0-7-4-built-12-27-2026">0.7.4, built 12/27/2026, the current beta</h2>
   <p><a href="/download">The one you get today</a>. It lets you <a href="/dual-boot">keep Windows on its own drive</a>, and it looks a lot more like something you know.</p>
   <ul>
     <li><strong>What got better:</strong> an About this PC page like the one in Windows, pause and history on the Updates page, a startup menu with the logo, and a Restarting screen after the install.</li>
     <li><strong>What worked:</strong> I updated to it from 0.7.3 on the new Updates page, twice. The welcome page, About this PC, the new desktop icons and the Hub all came up in my virtual machine. On my AMD desktop, in a virtual machine, it installed in under 6 minutes. It also works next to a Windows 11 that already had BitLocker on.</li>
     <li><strong>First real PC, December 28:</strong> installed on a second drive of my desktop in 2 minutes and 54 seconds. Windows stayed as it was, and I can switch both ways. Secure Boot, Wi-Fi, sound, the AMD card, two monitors and OpenRGB work, and it goes to sleep. To me it feels faster than Windows on the same PC. I haven't measured that yet.</li>
-    <li><strong>What the real PC showed me:</strong> the logo on the wallpaper gets cut off on a wide monitor, the graphics card is listed with six cards it isn't, and a few apps still open a black text window when they install. The first two are fixed in the next version.</li>
+    <li><strong>What the real PC showed me:</strong> the logo on the wallpaper gets cut off on a wide monitor, the graphics card is listed with six cards it isn't, and a few apps still open a black text window when they install. The first two were fixed in 0.8.</li>
     <li><strong>What didn't, and got fixed the same evening:</strong> the Hub sat behind the taskbar on a small screen and couldn't get narrower, and our old ghost logo was still on one page.</li>
-    <li><strong>Not tested yet:</strong> an Nvidia card, and BitLocker on a real PC. The first two games ran on the next version, on December 29. <a href="/gaming">Here's how it went</a>.</li>
+    <li><strong>Not tested yet:</strong> an Nvidia card, and BitLocker on a real PC. The first two games ran on 0.8, on December 29. <a href="/gaming">Here's how it went</a>.</li>
   </ul>
 </section>
 <section>
