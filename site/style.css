@@ -275,3 +275,7 @@ main.doc .page-top:first-child{position:relative;overflow:hidden;max-width:none;
 @media(prefers-reduced-motion:reduce){.files{animation:none!important}}
 .t.lock{background-image:url(img/top-lock.webp);--p:60% 50%}
 @media(max-width:900px){.t.lock{background-size:100% auto;background-position:50% 0}.top-privacy .scene{-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}}
+kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bottom-width:3px;border-radius:6px;background:#1a2130;color:#fff;font:600 .88em/1.45 inherit;font-family:inherit;white-space:nowrap}.combo{white-space:nowrap}.keys .or{margin:0 .25em;color:#9aa6b8}.doc .keys th:first-child,.doc .keys td:first-child{width:40%}.doc .keys td{vertical-align:middle}.doc .keys th:nth-child(2),.doc .keys td:nth-child(2){width:60%}.doc li:has(kbd),.doc .keys td:first-child{line-height:2.1}@media(max-width:700px){.doc .keys th:nth-child(n),.doc .keys td:nth-child(n){width:auto}}
+.t.dash{background-image:url(img/top-keys.webp);--p:100% 45%}.top-shortcuts .scene{left:24%}
+@media(max-width:900px){.top-shortcuts .scene{left:0}.t.dash{background-size:100% auto;background-position:50% 0}.top-shortcuts .scene{-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}}
+@media(min-width:901px){.top-shortcuts .top-text{width:min(520px,40vw)}.doc .top-shortcuts .lead{max-width:460px}}
