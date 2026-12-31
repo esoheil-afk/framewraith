@@ -554,6 +554,7 @@ Written and tested here, nothing of it is built. It waits until 0.8.2 has passed
   - Files had no "This PC" at the left in the automatic test of 0.9. On 0.8.2 it was there, and that code didn't change. A guess: another program saved the same list at the first sign-in and wiped the line. Look at Sam's Files, he already had the line
   - In the automatic test, the Updates page on 0.9 offered 0.8.2, the older one. It only happens before a version is released to PCs. It should say nothing about an older version
   - The right-click menu of This PC gets "Open", which was missing, and "Drive properties" is now "Properties of this PC's drive", because Sam looked for it and didn't see it. Sam wants to keep both (December 30). He would also like it lower, next to the normal Properties, but KDE decides the place
+  - Seen in Sam's picture of that menu on 0.9: "Open with Kate" is at the top, above Open. On This PC it makes no sense, so see if KDE lets us leave it out
   - Public and Templates in Files had KDE's flat pictures, and Desktop had no sign on it. The step that made Desktop green ran after ours
   - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign
 - [ ] **With two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
@@ -740,7 +741,7 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 
 ## Moved to 0.9: looks and comfort
 
-- [ ] **Okular becomes PDF Reader** (Sam, December 30). In the second round of 0.9: it's a Flatpak, so the way Files and Terminal got their names doesn't reach it. The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. Searching for Okular should still find it
+- [ ] **Okular becomes PDF Reader** (Sam, December 30). In the second round of 0.9: it's a Flatpak, so the way Files and Terminal got their names doesn't reach it. The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. Searching for Okular should still find it. Sam saw the old name again on 0.9 (December 30): not in the first or second round, so it goes in the third
 - [ ] **Sniffnet on the Apps page, as something like GlassWire** (Sam, December 29, he wants the best pick in 0.9). A live picture of the traffic and which programs cause it. It only shows, it doesn't block. A choice, never installed by itself. First find out how it installs without adding a package to the system, and if it may read the network without a terminal. If that doesn't work, tell him before picking another
   - OpenSnitch, a firewall per app, stays on the roadmap for "Ask before an app goes online". It runs all the time, so measure a game with it on
   - Not Portmaster: people reported on Bazzite's forum that updates broke it, and that its makers call this kind of system out of scope

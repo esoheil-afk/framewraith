@@ -941,3 +941,5 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - **The 2 TB USB drive has the picture of a drive with the USB sign.** On 0.8.2 it was a small stick
 - About this PC says 0.9, build 12302026, and "Not checked for a newer version yet". It doesn't offer 0.9 on 0.9 anymore. The tile on Your PC wasn't in the picture
 - This PC shows all six drives, and the Properties window has the ring and the right numbers. Which way Sam opened it isn't known yet. Sam: "That looks good"
+- The right-click menu of This PC has Open and "Properties of this PC's drive". The first line is still "Open with Kate", which would open the icon's file in a text editor
+- The PDF app's window still says "Okular". Expected: PDF Reader isn't in a build yet
