@@ -28,6 +28,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 - [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
+- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
 - [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
 - [ ] An Installed apps page with Uninstall
 - [ ] Show how far an app's download is
