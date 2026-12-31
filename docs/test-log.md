@@ -982,3 +982,4 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - Updated from 0.9.2 through the Updates page, around 1:15 PM. After the restart it says "You're up to date", and 0.9.2 is there to go back to
 - The new window buttons are in Files, the Hub, This PC and the Claude app. The PDF icon stands next to the office files. Clean up has our own bar. About this PC shows only the PC's own name
 - The update to 0.9.3 said the right thing the whole way, without repeating itself. Windows can still be resized by their edges, and the X turns red. Firefox took over the new buttons by itself
+- Going back from 0.9.3 to 0.9.2 works: Files and the terminal keep their bar and the new buttons (the copy in the personal folder), the PDF shows its first page again, the Hub has its old arrows
