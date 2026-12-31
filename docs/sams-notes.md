@@ -6,6 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 30, 2026
 
+- A page on the website with shortcuts, tips and tricks
 - A short, fun video for Facebook, after the side panel is fixed. He doesn't want to rush it
 - He tried `ipconfig` in the terminal and it "did not work": he got a tip, not his addresses
 - He asked why This PC has "Open With" in its right-click menu

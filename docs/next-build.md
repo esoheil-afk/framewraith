@@ -258,6 +258,8 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] A page with shortcuts and tips, `site/shortcuts.html` (Sam, December 30). Written and tested in the chat of that evening, waiting for his yes. When 0.9 is public, "Coming in the next version" on it moves up into the rest
+
 - [x] The pages for work and for power users, their two cards on the home page, and GitHub's icon at the top of every page (Sam's idea, December 28). Live since that evening
 - [ ] **Pages for gaming, work and power users,** and three picture cards on the home page that lead to them (Sam's idea, December 28, after seeing Bazzite's website). The draft is on the branch `three-pages`. The gaming page gets real frame rates from his desktop first. He found the first draft too still next to Bazzite's, so the second one moves (neon, rain, a headline that changes)
 - [ ] A short clip of a real game on his desktop, with the frame rate on screen, for the gaming page. The website needs `media-src 'self'` in `_headers` for it, and one file can't be over 25 MB on Cloudflare
