@@ -975,3 +975,4 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - The wallpaper on the second monitor is right after the restart
 - `ipconfig` in the new layout on the desktop: Wi-Fi with its name, address, router and DNS, the two cable plugs as not connected, and "The internet works". Seen in a picture from Sam
 - Sam asked for the MAC address in `ipconfig /all`. It was in already, as "Hardware (MAC)". From 0.9.3 on the line is called "MAC address"
+- Clean up: 561 MB of temporary files, picked by hand, and gone after. The second look said the drive is tidy
