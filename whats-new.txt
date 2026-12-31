@@ -1,6 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-The new side panel stays steady, and it's on the main monitor
-ipconfig, systeminfo, tasklist and cls work in the terminal
-Properties on This PC opens the drive every time
-The side panel can go on a second monitor, see Appearance
+Updates says when your PC is already updating by itself, and when to restart
+The side panel shows how fast your drives read and write
+The processor comes first in the side panel, and 64 GB says 64
+ipconfig has a clear layout, and memory uses plain names
