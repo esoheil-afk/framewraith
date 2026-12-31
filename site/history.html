@@ -47,7 +47,7 @@
   <h2 id="how-its-tested">How it's tested</h2>
   <dl class="spec">
     <div><dt>First version built</dt><dd>December 22, 2026</dd></div>
-    <div><dt>Versions so far</dt><dd>17</dd></div>
+    <div><dt>Versions so far</dt><dd>18</dd></div>
     <div><dt>Good enough to go public</dt><dd>3 (0.2, 0.5 and 0.7.4)</dd></div>
     <div><dt>Results and notes in the test log</dt><dd>More than 400</dd></div>
   </dl>
@@ -59,12 +59,20 @@
   <p><strong>What's still missing:</strong> it has run on one real PC so far, my AMD desktop, and in virtual machines on that desktop and my Intel laptop. <a href="/gaming">Two real games</a> so far, no Nvidia card, and hardly any testers besides me. Those are next, before the final version.</p>
 </section>
 <section>
+  <h2 id="n-0-9-1-built-12-30-2026">0.9.1, built 12/30/2026, test only</h2>
+  <p>The one I'm testing next. You can't download it yet.</p>
+  <ul>
+    <li><strong>What got better:</strong> the side panel understands every heat, and one bad reading can't take the rest of it along. <code>ipconfig</code>, <code>systeminfo</code>, <code>tasklist</code> and <code>cls</code> work in the terminal.</li>
+    <li><strong>What worked:</strong> it passed the automatic test.</li>
+    <li><strong>Not tested yet:</strong> the side panel on my real desktop.</li>
+  </ul>
+</section>
+<section>
   <h2 id="n-0-9-built-12-30-2026-test">0.9, built 12/30/2026, test only</h2>
-  <p>The one I'm testing right now. You can't download it yet.</p>
   <ul>
     <li><strong>What got better:</strong> a new side panel with gauges, a terminal that's easier to read, rounded icons for the Mac layout, and Homebrew's statistics are off.</li>
     <li><strong>What worked:</strong> my desktop got it from the Updates page. Files calls the Windows drive "Windows (C:)" now, and typing <code>space</code> shows how full every drive is.</li>
-    <li><strong>What didn't:</strong> the side panel flickered on my desktop. My processor gives its heat in fractions, and the panel only understood whole numbers. The automatic test couldn't see that, because a virtual machine has no heat sensor. The fix is in the next build of 0.9.</li>
+    <li><strong>What didn't:</strong> the side panel flickered on my desktop. My processor gives its heat in fractions, and the panel only understood whole numbers. The automatic test couldn't see that, because a virtual machine has no heat sensor. Fixed in 0.9.1.</li>
     <li><strong>Not tested yet:</strong> a game with the new side panel, and a fresh install.</li>
   </ul>
 </section>
