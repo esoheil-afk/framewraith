@@ -862,8 +862,10 @@ Sam, December 30, while testing 0.8.1:
   - Screen time: Timekpr-nExT, works on KDE. It's a system package with a service, so see how it fits our image, and if it's still looked after. Also look at LiFE Parental Control, made for KDE and in beta in March 2026
   - Websites: Family Link's website rules do work in Chrome on Linux, but only while the child stays signed in to Chrome, and not in other browsers. A filter for the whole PC (a family DNS) closes that gap, and browsers' own encrypted DNS has to be off for it
   - Screen time and app limits from Family Link don't work on Linux
-- [ ] **Our own website blocker in the Hub** (Sam's idea, December 30. When is his decision; suggested: after 1.0, first piece of the Family page). The idea came from an ad for a Pi-hole project
+- [ ] **Our own website blocker in the Hub** (Sam's idea, December 30. He decided: after 1.0, in a repository of its own, and we start building now). The idea came from an ad for a Pi-hole project
   - A page with: a switch for ads and trackers, a switch for adult sites, a box to type a site to block, a list of sites to always allow, "pause for 10 minutes", and what was blocked
+  - **No AI in it, a regular program like GlassWire** (Sam)
+  - Version 0.1 is written, with the working name Site Blocker. It blocks in the tests, with the real engine and lists. It never ran on a real PC. Its repository doesn't exist yet: a session can't create one, so Sam makes an empty one
   - We build the page, not the engine. First choice to try: dnscrypt-proxy on the PC itself, which blocks by name and has a weekly schedule. Compare with AdGuard Home. Not tested yet: how it fits next to systemd-resolved, and which block lists may be used (their licenses)
   - It has to work together with the switch for encrypted DNS (`libexec/switchkit/privacy`), which uses the same setting
   - Off until someone turns it on, and an update never changes it
