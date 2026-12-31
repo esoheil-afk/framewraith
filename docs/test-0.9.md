@@ -56,7 +56,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] PowerShell from the Apps page
 - [ ] Help in the Hub: "What does this icon mean?" and "Windows commands and the ones here"
 - [ ] Clean up shows sizes, and removes only what you picked
-- [ ] Unplug the second monitor and plug it back in: the message says Framewraith, and the taskbar and the wallpaper are right
+- [x] Unplug the second monitor: the wallpaper was cut off at first and then fixed itself, with the full image (0.9.1, desktop, December 31). Sam: "I call that a fix"
+- [ ] The same test, what he didn't mention: the taskbar, the side panel, and whether the message says Framewraith
 - [ ] Annotate on a screenshot: an arrow, a box, numbers for steps, and something blurred
 
 ## Found in the virtual machine, December 31
