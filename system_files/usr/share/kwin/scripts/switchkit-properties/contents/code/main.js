@@ -5,7 +5,9 @@ var asked = 0;
 
 function came(window) {
     var title = String(window.caption);
-    if (/This PC\.desktop\W*$/.test(title) && !/switchkit/.test(String(window.resourceClass))) {
+    // KDE puts the program's name behind the title, like "Properties for This PC.desktop — KIO Client".
+    // Only the programs that show this window count, so the file can still be opened in an editor.
+    if (/This PC\.desktop(\W*| \u2014 [^\u2014]*)$/.test(title) && /plasmashell|dolphin|kioclient/.test(String(window.resourceClass))) {
         window.opacity = 0;   // so it doesn't flash
         window.closeWindow();
         asked = Date.now();

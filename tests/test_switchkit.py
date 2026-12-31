@@ -1435,12 +1435,12 @@ class PropertiesOfThisPC(unittest.TestCase):
         open("This PC.desktop \u2014 Kate", "org.kde.kate");
         const early = open("This PC (Framewraith) Properties", "io.github.switchkit.PC");
         const first = workspace.activeWindow;
-        open("Properties for This PC.desktop", "org.kde.plasmashell");
+        open("Properties for This PC.desktop \u2014 Plasma", "org.kde.plasmashell");
         const ours = open("This PC (Framewraith) Properties", "io.github.switchkit.PC");
         console.log(JSON.stringify({closed, calls, first, front: workspace.activeWindow === ours}));
         """.replace("SCRIPT", script)
         said = json.loads(subprocess.run(["node", "-e", play], capture_output=True, text=True, check=True).stdout)
-        self.assertEqual(said["closed"], ["Properties for This PC.desktop"])
+        self.assertEqual(said["closed"], ["Properties for This PC.desktop \u2014 Plasma"])
         self.assertEqual(said["calls"][0][3:], ["StartUnit", "switchkit-properties.service", "replace"])
         self.assertEqual(len(said["calls"]), 1)
         self.assertIsNone(said["first"])

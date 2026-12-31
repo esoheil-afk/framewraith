@@ -38,6 +38,9 @@ look() { local words="$1"; shift; if "$@" > /tmp/look.log 2>&1; then echo "LOOK 
 settings=/home/tester/.config
 panels=$settings/plasma-org.kde.plasma.desktop-appletsrc
 app() { person systemd-run --quiet --user --collect "$@"; }
+# KDE locks the screen after 5 minutes, and this takes longer. On 0.9 Print Screen was pressed on a locked screen.
+person kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock --type bool false
+person busctl --user call org.kde.screensaver /ScreenSaver org.kde.screensaver configure || true
 look "Power icon near the clock" grep -r 'shownItems=.*battery' "$panels"
 look "The Power button in the taskbar" grep -r "plugin=io.github.switchkit.power" "$panels"
 person journalctl --user -b --no-pager -o cat | grep -i "switchkit.power" | head -8
@@ -73,6 +76,7 @@ app switchkit-pc; sleep 9; look "This PC opens" pgrep -u tester -f switchkit-pc
 echo "TEST show-this-pc"; sleep 6; pkill -f switchkit-pc; sleep 1
 app switchkit-pc --properties; sleep 7; echo "TEST show-properties"; sleep 6; pkill -f switchkit-pc
 # KDE's window about the icon gets swapped for ours, see kwin/scripts/switchkit-properties.
+look "KDE runs our script for it" bash -c 'runuser -u tester -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting isScriptLoaded s switchkit-properties | grep true'
 app kioclient openProperties "file:///home/tester/Desktop/This%20PC.desktop"; sleep 10
 look "Properties on the icon opens ours" pgrep -af "switchkit-pc --properties"
 echo "TEST show-swapped"; sleep 6; pkill -f switchkit-pc; pkill -f "kioclient openProp"
@@ -99,6 +103,7 @@ systemd-run --quiet --unit=two-monitors --wait --uid=tester -p RuntimeMaxSec=150
 journalctl -u two-monitors --no-pager -o cat | grep -v '^qt\|^kf' | cut -c1-400 | tail -n 40
 # A screenshot, with the real keys and the mouse. The test outside presses them.
 pkill dolphin; pkill konsole; pkill -f switchkit-welcome; sleep 2
+loginctl unlock-sessions; sleep 2
 echo "TEST press-print"; sleep 45
 look "A screenshot is in Pictures" bash -c 'ls -l /home/tester/Pictures/Screenshots/*.png'
 look "And on the clipboard" inside bash -c 'wl-paste --list-types | grep image/png'
