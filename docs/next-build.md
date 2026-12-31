@@ -543,6 +543,7 @@ Written on the evening of December 29. A line gets its check when Sam has seen i
 Written and tested here, nothing of it is built. It waits until 0.8.2 has passed on his PCs.
 
 - [ ] **The terminal** from the new design: colors, letters, the two-line greeting, the folder and an arrow to type on, and a tip after a typo. It knows words from Windows too, like `ipconfig`
+  - In the first round `ipconfig` only got a tip. Sam: "ipconfig did not work" (December 30). In the second round the ones that only show something run: `ipconfig`, `systeminfo`, `tasklist`, `cls`. The rest keeps its tip, so nothing gets deleted or closed by surprise
   - The title of a new window is still "~ : bash — Terminal" on 0.9. Sam wanted only "Terminal" (December 29)
 - [ ] **The three side panels** from the new design. They take about a sixteenth of the processor time of the ones before, because they read the sensors themselves and start no helper program. The plain one stays for a conky that can't draw. It comes back by itself if it ever stops
 - [ ] **The rounded icons** for the Mac layout. They come and go with it

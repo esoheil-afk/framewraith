@@ -20,6 +20,6 @@ if [ -n "${BASH_VERSION:-}" ] && [[ $- == *i* ]]; then
 
     # A mistyped word gets a plain answer, and the word that comes closest.
     if [ -x /usr/libexec/switchkit/not-found ]; then
-        command_not_found_handle() { /usr/libexec/switchkit/not-found "$@"; return 127; }
+        command_not_found_handle() { /usr/libexec/switchkit/not-found "$@"; }
     fi
 fi

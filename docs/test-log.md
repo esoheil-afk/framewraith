@@ -949,3 +949,6 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - **The new terminal opens with its two lines, then Home and an arrow.** No user name, no PC name. The window's title is "~ : bash — Terminal". Sam wanted it to say only Terminal (December 29)
 - **`space` works on the desktop:** all six drives with their names, green bars and free space. The two closed ones say how to see how full they are. Sam: "wow look at that"
 - In the same picture, Tab on an empty line lists names like "localhost". That comes from bash itself
+- **A mistyped word gets an error in plain words and a tip.** It was tried with a typo of `ipconfig` that was too far off to guess, so it pointed to `commands`
+- **`ipconfig` only said what it's called here.** That was the plan, but not what someone from Windows expects. Sam: "ipconfig did not work". Changed for the second round
+- `switchkit panel main` ran without an error

@@ -3,13 +3,17 @@
 
   not-found WORD ...
 
-Knows the words from Windows too, and the commands that come closest. Never runs anything."""
+Knows the words from Windows too, and the commands that come closest. The few in SHOWS
+only show something, so those just work, like on Windows (Sam, December 30). Everything else gets
+a tip and never runs: a word like "del" must not do anything by surprise."""
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+SHOWS = {"ipconfig": ["ip", "-brief", "address"], "systeminfo": ["specs"], "tasklist": ["ps", "aux"], "cls": ["clear"]}
 COLOR = sys.stderr.isatty() and "NO_COLOR" not in os.environ
 
 
@@ -63,6 +67,15 @@ def main(words):
     if not words:
         return 127
     word = words[0]
+    name = word.lower().removesuffix(".exe")
+    if name in SHOWS and (len(words) == 1 or words[1:] in (["/all"], ["/ALL"])):
+        try:
+            done = subprocess.run(SHOWS[name], check=False).returncode
+            if name in ("ipconfig", "tasklist"):
+                print(f"\n{paint('The Linux command for this is', 90)} {paint(' '.join(SHOWS[name]), 1)}", file=sys.stderr)
+            return done
+        except OSError:
+            pass   # then it's a word like any other
     try:
         sheet = json.loads((SHARE / "cheatsheet.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):

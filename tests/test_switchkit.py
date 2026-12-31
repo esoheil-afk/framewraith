@@ -1,6 +1,7 @@
 import configparser
 import gzip
 import importlib.util
+import io
 import json
 import os
 import re
@@ -1617,6 +1618,15 @@ class Terminal(unittest.TestCase):
         self.assertIsNone(tool.tip("xqzvvq", sheet, {"git"}))
         self.assertIsNone(tool.tip("x", sheet, {"git"}))
         self.assertEqual((tool.far("spcae", "space"), tool.far("dir", "dir"), tool.far("", "abc")), (1, 0, 3))
+
+    def test_words_from_windows_that_only_show_something_just_work(self):
+        tool = load("not_found2", SYS / "usr/libexec/switchkit/not-found")
+        for words, ran in ((["ipconfig"], ["ip", "-brief", "address"]), (["IPCONFIG.EXE", "/all"], ["ip", "-brief", "address"]), (["cls"], ["clear"]),
+                           (["ipconfig", "/flushdns"], None), (["del"], None), (["shutdown"], None), (["taskkill"], None), (["spcae"], None)):
+            with unittest.mock.patch.object(tool.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run, \
+                    unittest.mock.patch.object(tool, "SHARE", SYS / "usr/share/switchkit"), unittest.mock.patch.object(tool.sys, "stderr", io.StringIO()):
+                self.assertEqual(tool.main(words), 0 if ran else 127, words)
+            self.assertEqual(run.call_args and run.call_args[0][0], ran, words)
 
     def test_every_color_can_be_read(self):
         text = (SYS / "usr/share/konsole/switchkit.colorscheme").read_text()
