@@ -993,3 +993,4 @@ A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and a
 - The startup menu of the ISO and the live desktop work. The welcome window can't be moved, and covers the side panel when VMware's window is small
 - The page with the drives: "Windows is on this drive" under the 86 GB one, "Empty" under the 107 GB one
 - Install started at 2:14:55 PM
+- The install finished in 12 minutes: 0:24 to prepare the disk, 7:06 to copy 13.0 GB (31 MB a second on average), 1:40 for the startup and the account. The last screen says version 0.9.3 (build 12312026) and explains the blue screen for Secure Boot. The restart comes next
