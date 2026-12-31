@@ -578,6 +578,12 @@ What's missing:
 - [ ] **Prices next to each other on the Backup and recovery page** (Sam): what OneDrive gives for free and in its first paid steps, and what the others give. With the date they were read, from each maker's own page, because they change. Read on December 31 on other sites, so check again: OneDrive 5 GB free, 100 GB for $19.99 a year, 1 TB for $99.99 a year together with Office. MEGA 20 GB free, paid plans in euros, and the sites don't agree on them. Dropbox 2 GB free, 2 TB for about $120 a year. Proton Drive 5 GB free, 200 GB for about $48 a year. A USB drive is paid once
 - [ ] **What free means, on the home page or on Switching** (Sam): no license, no activation key, no subscription. And what someone could save: Microsoft 365 Personal is $99.99 a year, and ONLYOFFICE is free and opens the same files. A new Windows 11 Home license is $139 in Microsoft's store, but most PCs come with one, so that only counts for people who build a PC. Say that too
 
+## Moved to January: the website for someone who doesn't know computers
+
+- [ ] The first person without any computer knowledge looked at the website on December 31. They clicked around and didn't understand what it is. Nothing at the top says it in everyday words: a computer needs a system to run, most have Windows, this is another one, and it's free
+- [ ] One short part near the top of the home page, "New to this? Start here": what it is, who it's for, what you can do with it (mail, web, photos, documents), and what it costs. No words like Linux, distro, ISO or kernel before that
+- [ ] Then show it to the same person again. If they can say in one sentence what Framewraith is, it works
+
 ## Moved to January: finding people, and Fortnite
 
 - [ ] **Someone with an Nvidia card and a spare drive** (Sam, December 31). He asks in his posts from January 1. If nobody is found by the middle of January, he puts a card in his own PC
