@@ -181,6 +181,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 ## Later: the gamer's control center
 
 - [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
+- [ ] A switch for a sharper picture in games, like FidelityFX CAS in Shadow of the Tomb Raider (Sam, December 30: "There's more details right now than it was before"). vkBasalt can do it for games without that setting, and it's already in the system. Off at first and picked per game: twice sharpened looks bad, and some anti-cheat may not like it. Measure what it costs
 - [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet
 - [ ] Game mode: pauses updates and background work while you play
 - [ ] Benchmark before and after a change, with the results saved side by side
