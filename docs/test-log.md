@@ -965,3 +965,4 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 
 - One run only. The numbers are a little lower, inside what runs differed by on December 30 (71 to 73 without other programs). The graphics card sets the limit, not the processor that draws the panel
 - The Updates page repeated an old answer while the automatic update ran. See `docs/test-0.9.md`
+- Office files: opening, changing and saving a Word file works in ONLYOFFICE. A double-click opened ChatGPT first, set right by hand, and 0.9.3 does it for everyone
