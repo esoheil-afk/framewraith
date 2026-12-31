@@ -984,3 +984,4 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - The update to 0.9.3 said the right thing the whole way, without repeating itself. Windows can still be resized by their edges, and the X turns red. Firefox took over the new buttons by itself
 - Going back from 0.9.3 to 0.9.2 works: Files and the terminal keep their bar and the new buttons (the copy in the personal folder), the PDF shows its first page again, the Hub has its old arrows
 - Coming forward again works too: on 0.9.2 the Updates page offered 0.9.3, it was ready in under a minute because it was still on the PC, and after the restart everything is as before
+- Shadow of the Tomb Raider on High, both monitors on, 0.9.3: 72 average, 11380 frames, GPU 55 / 73 / 63, GPU bound 99%. Same as on 0.9.1 this morning (72, GPU 56 / 73 / 63). It fills the whole screen, without a window bar. The new window frame costs nothing here
