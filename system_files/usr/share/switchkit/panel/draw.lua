@@ -213,6 +213,7 @@ end
 
 local function heat(c)
   if type(c) ~= 'number' then return nil end
+  c = math.floor(c + .5)   -- AMD processors say 51.875, and %d stops at anything that isn't whole
   return string.format('%d °C / %d °F', c, math.floor(c * 9 / 5 + 32.5))
 end
 local function mood(c, warm, hot)   -- color, and a word for people who don't see it well
@@ -385,10 +386,12 @@ function conky_room()
 end
 
 local logo
-function conky_draw()
-  if not conky_window or conky_window.width == 0 or #now == 0 then return end
-  local face = cairo_xlib_surface_create(conky_window.display, conky_window.drawable, conky_window.visual, conky_window.width, conky_window.height)
-  cr = cairo_create(face)
+local told = {}
+local function careful(what, ...)   -- one bad reading never takes the rest of the panel along
+  local fine, why = pcall(...)
+  if not fine and not told[what] then told[what] = true; io.stderr:write('side panel, ', what, ': ', tostring(why), '\n') end
+end
+local function draw_all()
   local shift = tonumber(os.getenv('SWITCHKIT_SHIFT') or '')
   if shift then cairo_translate(cr, shift, 0) end   -- only for pictures of all three
   box(.5, .5, WIDTH - 1, tall - 1, 20); cairo_set_source_rgba(cr, .043, .063, .075, .62); cairo_fill_preserve(cr)
@@ -401,11 +404,17 @@ function conky_draw()
   say(every(86400, 'title', function() return lines_of(info .. ' title')[1] or 'Linux' end), 64, 43, 20, WHITE, true)
   say(every(86400, 'version', function() return (lines_of(info .. ' version')[1] or ''):match('^%S*') end), WIDTH - 20, 42, 13, GREEN, true, 1)
   local y = 68
-  for _, one in ipairs(now) do
+  for i, one in ipairs(now) do
     box(EDGE + .5, y + .5, WIDTH - 2 * EDGE - 1, one[1] - 1, 12); cairo_set_source_rgba(cr, .043, .063, .075, .55); cairo_fill_preserve(cr)
     cairo_set_source_rgba(cr, .6, .68, .72, .22); cairo_set_line_width(cr, 1); cairo_stroke(cr)
-    one[2](y)
+    cairo_save(cr); careful('card ' .. i, one[2], y); cairo_restore(cr); cairo_new_path(cr)
     y = y + one[1] + 11
   end
-  cairo_destroy(cr); cairo_surface_destroy(face); cr = nil
+end
+function conky_draw()
+  if not conky_window or conky_window.width == 0 or #now == 0 then return end
+  local face = cairo_xlib_surface_create(conky_window.display, conky_window.drawable, conky_window.visual, conky_window.width, conky_window.height)
+  cr = cairo_create(face)
+  careful('frame', draw_all)
+  cairo_destroy(cr); cairo_surface_destroy(face); cr = nil   -- always, or the memory fills up
 end

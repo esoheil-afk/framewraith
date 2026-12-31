@@ -1640,6 +1640,32 @@ class SidePanel(unittest.TestCase):
                 subprocess.run(["luac", "-p", self.PANEL / f"{name}.lua"], check=True)
         self.assertIn("own_window_colour = '#00000000'", (self.PANEL / "drawn.conf").read_text())
 
+    @unittest.skipUnless(shutil.which("lua5.4"), "needs lua5.4")
+    def test_heat_with_a_fraction_and_a_broken_card(self):
+        """Sam's processor says 51.875. The panel stopped there and flickered (December 30)."""
+        for use in ("gaming", "light", "work"):
+            for heat, broken in ((51875, ""), (31000, ""), (51875, "yes")):
+                with tempfile.TemporaryDirectory() as temp:
+                    Path(temp, "cpu").write_text(f"{heat}\n")
+                    Path(temp, "gpu").write_text("55000\n")
+                    Path(temp, "load").write_text("3\n")
+                    info = Path(temp, "info")
+                    info.write_text(f"""#!/bin/sh
+case "$1" in places) echo "cpuheat {temp}/cpu"; echo "gpuheat {temp}/gpu"; echo "gpu {temp}/load";; title) echo Testo;; version) echo 0.9;; esac
+""")
+                    info.chmod(0o755)
+                    done = subprocess.run(["lua5.4", Path(__file__).parent / "panel.lua", self.PANEL, broken], check=True, capture_output=True, text=True,
+                                          env={**os.environ, "SWITCHKIT_USE": use, "SWITCHKIT_INFO": str(info), "SWITCHKIT_PANEL": str(self.PANEL)})
+                    said = done.stdout.split("\n")
+                    self.assertIn("made 3 gone 3", said, done.stderr)
+                    self.assertIn("Using the most" if use != "light" else "Firewall", said, done.stderr)
+                    if broken:
+                        self.assertEqual(done.stderr.count("side panel, card 1"), 1)   # said once, not every 2 seconds
+                    else:
+                        self.assertEqual(done.stderr, "")
+                        if use != "work":
+                            self.assertIn("52 \u00b0C / 126 \u00b0F" if heat == 51875 else "31 \u00b0C / 88 \u00b0F", said)
+
     def test_the_plain_one_is_there_when_conky_cannot_draw(self):
         for said, wanted in (("Lua bindings:\n  * Cairo\n", "drawn.conf"), ("Lua bindings:\n", "panel.conf")):
             with unittest.mock.patch.object(switchkit.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, said, "")), \
@@ -1659,7 +1685,8 @@ class SidePanel(unittest.TestCase):
                                  ([(0, 0, 1920, 1080), (0, 0, 1920, 1080)], (0, 970))):
                 with unittest.mock.patch.object(switchkit, "x_monitors", lambda found=found: found):
                     self.assertEqual(switchkit.panel_place(), place)
-            Path(temp, "panel-monitor").write_text("main\n")
+            with unittest.mock.patch.object(switchkit, "panel_follows"):
+                switchkit.main(["panel-main", "on"])
             with unittest.mock.patch.object(switchkit, "x_monitors", lambda: [(0, 0, 3440, 1440), (3440, 0, 1080, 1920)]):
                 self.assertEqual(switchkit.panel_place(), (0, 1330))
 

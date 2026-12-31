@@ -930,3 +930,11 @@ From 0.8.2, through the Updates page. Sam started with the virtual machine, not 
 - **The page says Downloading while it downloads,** with 50% and a bar that fits it, at 8:55 PM. On 0.8.1 it said "Looking at what's new" for 16 minutes and then 96% at once. Sam: "that looks better than this morning update"
 - **"Putting it together. This can take a few minutes" came at the right time,** at 90%, 33 seconds after the 50%. The network was at 0 by then, so the download was really done
 - The message at the end and the restart aren't in yet
+
+## Framewraith 0.9 on the desktop, evening of December 30
+
+Updated from 0.8.2 and restarted. The side panel says 0.9.
+
+- **The new side panel goes to the second monitor, the upright one, and fits there.** When it's complete, everything is right: two gauges, heat in C and F, all five cards. Sam: "it looks really good"
+- **It flickers: most of the time only the gauges show, then the whole panel comes and goes.** Sam's first guess was the second monitor. The cause is ours: his processor says its heat in fractions, like 51.875, and one line in the drawing only takes whole numbers. It stopped there, every time the number wasn't whole. His two pictures fit: 31 C drew everything. The virtual machine on GitHub has no heat sensor, so its test couldn't see it
+- Fixed for the second round. A broken reading now only leaves out its own card, and a new test draws the panel with a heat of 51.875

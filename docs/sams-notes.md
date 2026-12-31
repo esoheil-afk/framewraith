@@ -6,6 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 30, 2026
 
+- He found that the new side panel flickers on his desktop. When it's complete, "it looks really good". He thought about putting it back on the main screen
 - The print window shouldn't say "Okular". It needs a name people understand. He said yes to "PDF Reader"
 - He looked for double-sided printing in the printer's Properties window and found no setting for it there. It's in the print window itself, under Options, and he found it
 

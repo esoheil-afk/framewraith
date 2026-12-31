@@ -558,7 +558,8 @@ Written and tested here, nothing of it is built. It waits until 0.8.2 has passed
   - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign
 - [ ] **With two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
   - It has to be measured with a game: the seconds on that monitor's clock cost 2 or 3 frames, and this panel changes every 2 seconds. If it costs anything, let it change less often while a game runs
-  - A choice for it on the Appearance page, for people who want it on the main monitor
+  - A choice for it on the Appearance page, for people who want it on the main monitor. **Done for the second round,** a switch under Side panel. Sam asked for the main screen when it flickered (December 30), then liked how it looks on the second one. Ask him again when it's steady
+  - It flickered on his desktop: a heat with a fraction stopped the drawing. Fixed for the second round, see `docs/test-log.md`
   - How it looks on an upright monitor
 - [ ] Homebrew's own statistics are off. When 0.9 is public, change that line on the privacy page, and its title back to "Reports that are off"
 

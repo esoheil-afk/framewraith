@@ -12,6 +12,7 @@
   switchkit desktop clean    plain dark wallpaper, nothing else
   switchkit desktop map      world map wallpaper with the live info panel
   switchkit panel on|off     show or hide the info panel
+  switchkit panel-main on|off   with two monitors, keep it on the main one
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
@@ -411,7 +412,7 @@ def panel_place() -> tuple[int, int]:
     """Which monitor the panel goes on, and how tall it may be there. With two, it's the second
     one: a game covers the first (Sam's idea, December 30)."""
     found = x_monitors()
-    head = 1 if len(found) > 1 and found[1][:2] != found[0][:2] and read_state("panel-monitor", ("main", "second"), "second") == "second" else 0
+    head = 1 if len(found) > 1 and found[1][:2] != found[0][:2] and not (STATE / "panel-main").exists() else 0
     return head, max(400, found[head][3] - 110) if found else room_for_panel()
 
 
@@ -486,9 +487,12 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "panel" and argv[1] in ("on", "off", "start"):
         panel(argv[1])
         return 0
-    if len(argv) == 2 and argv[0] == "panel" and argv[1] in ("main", "second"):
+    if argv in (["panel", "main"], ["panel", "second"], ["panel-main", "on"], ["panel-main", "off"]):   # the switch in the Hub says on or off
         STATE.mkdir(parents=True, exist_ok=True)
-        (STATE / "panel-monitor").write_text(argv[1] + "\n", encoding="utf-8")
+        if argv[1] in ("main", "on"):
+            (STATE / "panel-main").touch()
+        else:
+            (STATE / "panel-main").unlink(missing_ok=True)
         panel_follows()
         return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
