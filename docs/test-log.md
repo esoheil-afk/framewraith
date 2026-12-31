@@ -952,3 +952,16 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - **A mistyped word gets an error in plain words and a tip.** It was tried with a typo of `ipconfig` that was too far off to guess, so it pointed to `commands`
 - **`ipconfig` only said what it's called here.** That was the plan, but not what someone from Windows expects. Sam: "ipconfig did not work". Changed for the second round
 - `switchkit panel main` ran without an error
+
+## Framewraith 0.9.1 on the desktop, morning of December 31
+
+- The side panel is steady and complete on the main monitor. The flicker of 0.9 is gone
+- **Shadow of the Tomb Raider, first run after the restart: 72.** High, 1080p, two monitors, Resolution Modifier one step lower, CAS on, so it compares with run 6 of the evening before (73)
+
+| | Average | Graphics card, lowest / average / 95% | CPU Render, lowest / average / 95% | Waiting for the graphics card |
+|---|---|---|---|---|
+| 0.8.2, run 6 | 73 | 59 / 74 / not noted | 172 / 267 / 184 | not noted |
+| 0.9.1 | 72 | 56 / 73 / 63 | 157 / 263 / 176 | 99% |
+
+- One run only. The numbers are a little lower, inside what runs differed by on December 30 (71 to 73 without other programs). The graphics card sets the limit, not the processor that draws the panel
+- The Updates page repeated an old answer while the automatic update ran. See `docs/test-0.9.md`

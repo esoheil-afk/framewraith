@@ -4,8 +4,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## First
 
-- [ ] Update from 0.8.2 with the Updates page. The page says Downloading and Putting it together at the right time
-- [ ] Shadow of the Tomb Raider with both monitors on: 72 or 73 on High, with the new side panel
+- [x] Update from 0.8.2 with the Updates page. The page says Downloading and Putting it together at the right time
+- [x] Shadow of the Tomb Raider with both monitors on: 72 or 73 on High, with the new side panel. 72 on 0.9.1
 
 ## The side panel
 
@@ -17,7 +17,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] In the virtual machine: no sensors, and it says so instead of showing 0
 
 - [ ] It's on the main monitor, also after a restart. "Show it on the second monitor" on the Appearance page moves it there, and back
-- [ ] It stays complete and doesn't flicker
+- [x] It stays complete and doesn't flicker (0.9.1, desktop)
 - [ ] It looks right on an upright monitor
 
 ## Found on 0.8.2
