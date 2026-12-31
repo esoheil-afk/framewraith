@@ -998,3 +998,5 @@ A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and a
 - The blue screen for Secure Boot came up once, and Enroll MOK worked
 - The startup menu shows "Framewraith 0.9.3", "UEFI Firmware Settings" and "Start Windows", on the very first start after the install
 - Signing in works. The first desktop is complete: the welcome page, the icons, the taskbar, and the side panel with 0.9.3 on it
+- "Start Windows" in the menu starts Windows, and its drive is as before. After a normal restart from Windows, the Framewraith menu comes back by itself. From the second start on, the first line says only "Framewraith"
+- **The fresh install of 0.9.3 passed.** Next: the update from an older version straight to 0.9.3, in the 0.7.1 machine with BitLocker on
