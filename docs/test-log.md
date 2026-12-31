@@ -922,3 +922,10 @@ Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
 ### Restart into Windows, with the drives opened by 0.8.2
 
 From the desktop, evening of December 30. Windows started, and the drives that Framewraith had opened by itself open there too. Sam didn't mention any check or repair of a drive.
+
+## Framewraith 0.9 in the virtual machine, evening of December 30
+
+From 0.8.2, through the Updates page. Sam started with the virtual machine, not the desktop.
+
+- **The page says Downloading while it downloads,** with 50% and a bar that fits it, at 8:55 PM. On 0.8.1 it said "Looking at what's new" for 16 minutes and then 96% at once. Sam: "that looks better than this morning update"
+- The rest of the update isn't in yet
