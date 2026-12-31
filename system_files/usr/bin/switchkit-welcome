@@ -1000,7 +1000,7 @@ def read_json(path):
         return {}
 
 
-def update_words(found, job, name, paused=0):
+def update_words(found, job, name, paused=0, busy=False):
     """What the top of the Updates page says: picture, title, text, main button, second button.
     "found" is what the last look brought, "job" is how far an update is. Nothing here
     changes anything, so every state can be checked without a PC to update."""
@@ -1016,6 +1016,9 @@ def update_words(found, job, name, paused=0):
         version = job.get("version") or new.get("version")
         when = f"Ready since {clock(job['finished'])}. " if job.get("finished") else ""
         return "restart-on", f"Restart to start using {version or 'the new version'}", when + "Save your work before you restart.", "Restart now", "Later"
+    if found.get("state") == "new" and busy:
+        what = f"{name} {new['version']}" if new.get("version") else "the newest version"
+        return "download-on", "Your PC is already updating by itself", f"It's getting {what} and your app updates. You can keep using your PC, and close this window.", None, None
     if found.get("state") == "new":
         bits = [f"You have {found.get('version')}.", day(new.get("build")), f"{person_size(new['size'])} to download" if new.get("size") else ""]
         if new.get("left"):
@@ -1068,7 +1071,8 @@ def version_words(name, version, build, last, job):
 def updates_page(box):
     """Looks first, says what it found, and changes nothing until someone clicks."""
     name, _version = names()
-    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0}
+    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0,
+           "busy": False, "ticks": 0, "over": read_json(RUNNING).get("finished")}
     top = Gtk.Box(spacing=18)
     top.add_css_class("card")
     picture = Gtk.Image(pixel_size=32, valign=Gtk.Align.START, margin_top=4)
@@ -1179,7 +1183,13 @@ def updates_page(box):
             auto.set_sensitive(True)
             now["paused"] = got["paused"]
             pause.set_sensitive(not got["paused"])
+            was, now["busy"] = now["busy"], got.get("busy", False)
+            if was and not now["busy"]:
+                look()   # the automatic update is over, so what we knew is old
+                return
             show()
+            if was != now["busy"]:
+                show_apps()
         ask([UPDATES, "options"], show_them)
 
     details = label("", "small")
@@ -1210,6 +1220,11 @@ def updates_page(box):
         if found is None:
             count.set_text("")
             say("Checking your apps\u2026", spin=True)
+            return
+        if now["busy"] and found["apps"]:
+            everything.set_visible(False)
+            count.set_text("")
+            say("Your apps are being updated too\u2026", spin=True)
             return
         if found["state"] == "error":
             count.set_text("")
@@ -1263,7 +1278,7 @@ def updates_page(box):
     def show():
         job = read_json(RUNNING)
         found = now["found"]
-        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"])
+        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"], now["busy"])
         picture.set_from_file(str(SHARE / f"welcome/icons/{image}.svg"))
         title.set_label(big)
         text.set_label(small)
@@ -1273,13 +1288,14 @@ def updates_page(box):
         if now["later"] and go:
             text.set_label("Not now. " + ("It starts with the next restart." if go == "Restart now" else "It's here when you want it."))
         running = job.get("state") == "running"
-        how.set_visible(running or not found or now["looking"])
+        waiting = now["busy"] and found.get("state") == "new"
+        how.set_visible(running or not found or now["looking"] or waiting)
         line.set_visible(running)
         if running:
             step.set_label(job.get("step", ""))
             percent.set_label(f"{job['done']:.0%}" if job.get("done") else "")
             bar.set_fraction(job.get("done", 0)) if job.get("done") else bar.pulse()
-        elif not found or now["looking"]:
+        elif not found or now["looking"] or waiting:
             bar.pulse()
         new = (found.get("new") or {}) if go == "Update now" else {}
         while notes.get_first_child():
@@ -1292,17 +1308,27 @@ def updates_page(box):
         back.set_sensitive(bool(found.get("can_go_back")) and not running and go != "Restart now")
         back_text.set_label(f"{name} {found['before']} is still on this PC." if found.get("before") and found["before"] != found.get("version") else
                             "An earlier build is still on this PC." if found.get("can_go_back") else "There's no earlier version on this PC yet.")
-        log = job.get("log") if job.get("state") in ("failed", "ready", "running") else found.get("log")
+        log = job.get("log") if job.get("state") in ("failed", "ready", "running", "none") else found.get("log")
         since = f"This version: {name} {found.get('version')} (build {found.get('build')}), here since {clock(found['since'])}.\n" if found.get("since") else ""
         details.set_label(since + (log or "Nothing went wrong so far."))
 
     def tick():
         if box.get_mapped():
-            state = read_json(RUNNING).get("state")
+            job = read_json(RUNNING)
+            state = job.get("state")
+            if job.get("finished") != now["over"]:
+                now["over"] = job.get("finished")
+                if state == "none" and not now["looking"]:
+                    # Someone else got it first, so "is available" isn't true anymore.
+                    look()
+                    return True
+            now["ticks"] += 1
+            if now["ticks"] % 7 == 0 and state != "running" and not now["looking"] and auto.get_sensitive():
+                look_at_options()   # every 5 seconds: did the automatic update start or end?
             if now["seen"] == "running" and state != "running":
                 now["later"] = False
             now["seen"] = state
-            if state == "running" or not now["found"] or now["looking"]:
+            if state == "running" or not now["found"] or now["looking"] or now["busy"]:
                 show()
             elif state != now.get("shown"):
                 show()

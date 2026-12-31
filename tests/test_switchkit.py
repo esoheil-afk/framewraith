@@ -960,6 +960,12 @@ class Updates(unittest.TestCase):
         self.assertEqual(say(new, {"state": "ready", "version": "0.7.3", "finished": 1})[3], "Restart now")
         self.assertEqual(say(new, {"state": "failed", "finished": 200, "why": "full"})[3], "Try again")
         self.assertEqual(say(new, {"state": "failed", "finished": 50})[3], "Update now")   # looked again since
+        # The automatic update is at it, so there's nothing to click. Sam's desktop, December 31, 2026.
+        waiting = self.window.update_words(new, {}, "Testo", busy=True)
+        self.assertIn("already updating", waiting[1])
+        self.assertIn("Testo 0.7.3", waiting[2])
+        self.assertEqual(waiting[3:], (None, None))
+        self.assertEqual(self.window.update_words({**base, "state": "ready"}, {}, "Testo", busy=True)[3], "Restart now")
 
     def test_notes_fit_on_the_page(self):
         notes = [line for line in (ROOT / "whats-new.txt").read_text().splitlines() if line and not line.startswith("#")]

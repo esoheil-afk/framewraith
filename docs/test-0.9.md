@@ -64,8 +64,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## Found on the desktop, December 31
 
-- [ ] **The Updates page went back to "0.9.1 is available" after Sam clicked Update now, more than once, and the apps he updated came back too.** The PC had been asleep. The button was gray with no progress bar in his first picture (9:17), and at 9:21 it was green again with no reason given. Cause not known yet
-  - Seen in the code: our update waits for the automatic one (`After=uupd.service`), and the page doesn't say that it's waiting. A sleep is likely to make the automatic one start late (a guess)
-  - Seen in the code: when the system says "No upgrade available", we write "none", and the page falls back to its old answer, "is available". The log isn't shown under Show details either
-  - Seen in the code: a failure disappears from the page as soon as it looks again
-  - Whatever the cause is, the page has to say what's happening: "waiting for the automatic update", and look again by itself when an update is over
+- [x] The update to 0.9.1 arrived. The automatic update got it at 9:18 AM, while Sam was clicking. It took 2 minutes and 22 seconds, with the apps
+- [ ] **The Updates page went back to "0.9.1 is available" after he clicked Update now, more than once, and the apps came back too.** The cause is known from his PC's log: after the sleep the automatic update was already at work. Our own waited for it, found "No upgrade available" three times, and the page showed its old answer
+  - Fixed in the code for 0.9.2, not in a build yet: the page says "Your PC is already updating by itself", without buttons. When that's over it looks again and says "Restart to start using 0.9.1". Tried with the same order of events: the old page fails, the new one is right
+  - To test: open Updates right after the PC wakes up
+- [ ] ClamTk, the virus scanner's window, isn't maintained anymore, says Flathub on his PC. Find out what else there is, and what we do with it on our pages

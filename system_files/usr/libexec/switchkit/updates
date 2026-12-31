@@ -216,7 +216,9 @@ def paused_until(now=None):
 
 
 def options():
-    return {"auto": run("systemctl", "is-enabled", TIMER).stdout.strip() == "enabled", "paused": paused_until()}
+    """"busy" is the automatic update at work. It gets the system and the apps, and ours waits for it."""
+    return {"auto": run("systemctl", "is-enabled", TIMER).stdout.strip() == "enabled", "paused": paused_until(),
+            "busy": run("systemctl", "show", "-P", "ActiveState", "uupd.service").stdout.strip() in ("activating", "active")}
 
 
 def choose(what):
