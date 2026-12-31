@@ -282,3 +282,4 @@ kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bott
 .t.bay,.t.bay-off{--p:100% 50%;background-image:url(img/top-hood.webp)}.t.bay-off{background-image:url(img/top-hood-off.webp);opacity:0;animation:ignite 11s ease-in-out infinite}@keyframes ignite{0%,9%{opacity:1}22%,86%{opacity:0}97%,100%{opacity:1}}.top-hood .scene{left:24%}
 @media(min-width:901px){.top-hood .top-text{width:min(520px,40vw)}.doc .top-hood .lead{max-width:440px}}
 @media(max-width:900px){.top-hood .scene{left:0;-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}.t.bay,.t.bay-off{background-size:100% auto;background-position:50% 0}}
+.hero h1 .os{display:block;margin-bottom:.35em;font-size:.5em;line-height:1.1;letter-spacing:.06em;color:var(--bone)}.hero h1 .os b{color:var(--beam);font-weight:inherit}
