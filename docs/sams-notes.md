@@ -6,6 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 30, 2026
 
+- Our own app that blocks websites on the PC, built into Framewraith. The idea came from an ad about a Pi-hole project
 - A page with videos that shows the whole thing in the real world: his desktop starting up, filmed with a camera, signing in, and then the system itself, recorded with OBS. He films and edits, the short clips go on the website
 - His desktop: he bought the parts one by one, from January 25 to March 20, 2020, so it was built around the end of March 2020
 - A new picture for the Switching page, with headlights that dim in and out
