@@ -59,4 +59,5 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 - [ ] After the update, VMware shows a 1024x768 part of a bigger desktop: the taskbar and the right side are cut off. Cause unknown. Nothing of ours that sets the screen size changed after 0.8. It fixed itself within two minutes after sign-in, before Sam had to do anything as far as he said. If it comes back, look at how long it takes
 - [x] The update to 0.9.1 through the Updates page works. The panel says 0.9.1 and shows every card
-- [ ] The small text of Steam in the taskbar stayed on the screen for more than two minutes, also after the Hub was closed. Maybe only because the mouse left VMware while it was over the icon. See if it happens on the desktop too
+- [ ] The small text of Steam in the taskbar stayed on the screen for more than two minutes, also after the Hub was closed. Maybe only because the mouse left VMware while it was over the icon. It was gone a few minutes later. See if it happens on the desktop too
+- [x] The panel with the two gauges and the car wallpaper, both picked by Sam after the update: complete, nothing cut off. "It looks great." The graphics gauge says "No reading" in a virtual machine, as it should
