@@ -6,7 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 31, 2026
 
-- He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from
+- He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from. He picked Framewraith Shield and made the repository
 
 ## December 30, 2026
 

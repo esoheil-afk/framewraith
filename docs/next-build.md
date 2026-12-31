@@ -865,8 +865,8 @@ Sam, December 30, while testing 0.8.1:
 - [ ] **Our own website blocker in the Hub** (Sam's idea, December 30. He decided: after 1.0, in a repository of its own, and we start building now). The idea came from an ad for a Pi-hole project
   - A page with: a switch for ads and trackers, a switch for adult sites, a box to type a site to block, a list of sites to always allow, "pause for 10 minutes", and what was blocked
   - **No AI in it, a regular program like GlassWire** (Sam)
-  - Version 0.1 is written, with the working name Site Blocker. It blocks in the tests, with the real engine and lists. It never ran on a real PC. Its repository doesn't exist yet: a session can't create one, so Sam makes an empty one
-  - **The new design (December 31):** a dark window with a menu on the left, green cards, a big shield, the northern lights and mountains, bars next to the most blocked sites, and a line at the bottom that says if it's on. Name on it: Framewraith Shield. Sam decides the name
+  - Version 0.2 is in its own repository, `framewraith-shield`, private for now, with the new design in it. It blocks in the tests, with the real engine and lists. It never ran on a real PC
+  - **The new design (December 31):** a dark window with a menu on the left, green cards, a big shield, the northern lights and mountains, bars next to the most blocked sites, and a line at the bottom that says if it's on. **Sam picked the name on it: Framewraith Shield**
   - To change in the design: no VW logo, no logos of Google, YouTube or TikTok. Separate pages, not everything on one. It has to work in a small window too
   - Idea with it: a child's account can't turn it off. Version 0.1 already asks for the admin password for every change, not tested on a real PC yet
   - We build the page, not the engine. First choice to try: dnscrypt-proxy on the PC itself, which blocks by name and has a weekly schedule. Compare with AdGuard Home. Not tested yet: how it fits next to systemd-resolved, and which block lists may be used (their licenses)
