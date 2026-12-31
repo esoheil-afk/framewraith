@@ -1015,6 +1015,12 @@ class WhatOpensAFile(unittest.TestCase):
         for end in ("wordprocessingml.document", "spreadsheetml.sheet", "presentationml.presentation", "msword", "ms-excel", "ms-powerpoint"):
             self.assertRegex(text, rf"{re.escape(end)}=org\.onlyoffice\.desktopeditors\.desktop;org\.libreoffice\.LibreOffice\.\w+\.desktop;")
 
+    def test_a_pdf_says_pdf(self):
+        for name in ("large", "22", "16"):
+            picture = (SYS / f"usr/share/switchkit/art/pdf/{name}.svg").read_text()
+            xml.dom.minidom.parseString(picture)
+            self.assertNotIn("<text", picture)
+
     def test_where_the_settings_are(self):
         tool, env = str(SYS / "usr/libexec/switchkit/qtpaths"), {"HOME": "/home/x", "PATH": os.environ["PATH"]}
         ask = lambda *words: subprocess.run([tool, *words], capture_output=True, text=True, env=env).stdout.strip()  # noqa: E731

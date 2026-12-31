@@ -284,6 +284,26 @@ for ours in /usr/share/switchkit/art/icons/*.svg; do
     done
     (( places > 0 )) || { echo "KDE has no icon called ${ours##*/} anymore." >&2; exit 1; }
 done
+# A PDF file gets a red sheet that says PDF. KDE's own small one looks like Adobe's loop.
+large=0 small=0
+for old in /usr/share/icons/breeze{,-dark}/mimetypes/*/application-pdf.svg; do
+    size="$(basename "$(dirname "$old")")"
+    case "$size" in
+        16) ours=16; small=$((small + 1)) ;;
+        22 | 24) ours=22; small=$((small + 1)) ;;
+        *) ours=large; large=$((large + 1)) ;;
+    esac
+    rm -f "$old"
+    install -m 0644 "/usr/share/switchkit/art/pdf/$ours.svg" "$old"
+done
+(( large > 0 && small > 0 )) || { echo "KDE's icons for a PDF moved." >&2; exit 1; }
+# Files shows that icon instead of the first page, so a PDF looks like one. This is only the
+# start value: Files > Configure > Previews turns the pages on again, and that choice stays.
+previews="$(find /usr/lib64/qt6/plugins/kf6/thumbcreator -name '*.so' -printf '%f\n' | sed 's/\.so$//' | sort)"
+grep -qx gsthumbnail <<< "$previews" || { echo "KDE's preview of a PDF has another name now." >&2; echo "$previews" >&2; exit 1; }
+kwriteconfig6 --file /etc/xdg/dolphinrc --group PreviewSettings --key Plugins \
+    "$(grep -vxE 'gsthumbnail|textthumbnail' <<< "$previews" | paste -sd,)"
+grep '^Plugins=' /etc/xdg/dolphinrc
 sed -i 's/^Icon=.*/Icon=system-file-manager/' /usr/share/applications/org.kde.dolphin.desktop
 sed -i 's/^Icon=.*/Icon=utilities-terminal/' /usr/share/applications/org.kde.konsole.desktop
 sed -i 's/^Icon=.*/Icon=spectacle/' /usr/share/applications/org.kde.spectacle.desktop
