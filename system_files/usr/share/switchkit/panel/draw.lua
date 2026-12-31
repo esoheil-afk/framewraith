@@ -154,20 +154,23 @@ local function disk()   -- GB in tens, like on the box the drive came in
 end
 
 local ticks = {}
-local function disk_busy()
-  local now, most = os.time(), 0
+local function disk_speed()   -- KB/s read and written, all drives together. The system counts this anyway, looking costs nothing
+  local now, sums = os.time(), { 0, 0 }
   for line in io.lines('/proc/diskstats') do
     local name, rest = line:match('^%s*%d+%s+%d+%s+(%S+)%s+(.*)$')
     if name and (name:match('^nvme%d+n%d+$') or name:match('^sd%a+$') or name:match('^vd%a+$') or name:match('^mmcblk%d+$')) then
-      local i, spent = 0, 0
-      for n in rest:gmatch('%d+') do i = i + 1; if i == 10 then spent = tonumber(n) end end
-      local old = ticks[name]
-      if old and now > old.at then old.busy = math.min(100, (spent - old.spent) / (now - old.at) / 10) end
-      if not old or now > old.at then ticks[name] = { spent = spent, at = now, busy = old and old.busy or 0 } end
-      most = math.max(most, ticks[name].busy)
+      local seen = {}
+      for n in rest:gmatch('%d+') do seen[#seen + 1] = tonumber(n) end
+      local fresh, old = { at = now, seen[3], seen[7], speed = { 0, 0 } }, ticks[name]   -- in pieces of 512 bytes
+      if old and now <= old.at then fresh = old
+      elseif old then
+        for k = 1, 2 do fresh.speed[k] = math.max(0, fresh[k] - old[k]) / 2 / (now - old.at) end
+      end
+      ticks[name] = fresh
+      for k = 1, 2 do sums[k] = sums[k] + fresh.speed[k] end
     end
   end
-  return most
+  return sums[1], sums[2]
 end
 
 -- Browsers run as many programs with odd names. People know one name, so it shows once.
@@ -193,8 +196,8 @@ local function most()
   return out
 end
 
-local down, up = {}, {}
-for i = 1, 30 do down[i], up[i] = 0, 0 end
+local down, up, got, put = {}, {}, {}, {}
+for i = 1, 30 do down[i], up[i], got[i], put[i] = 0, 0, 0, 0 end
 local function remember(list, value) table.remove(list, 1); list[#list + 1] = value end
 
 local function shield()
@@ -291,8 +294,8 @@ local function list_card(title, sign, rows)
   end }
 end
 
-local function wave(values, x, y, w, h, c)
-  local top = 64   -- KB/s. A quiet line stays flat
+local function wave(values, x, y, w, h, c, calm)
+  local top = calm or 64   -- KB/s. A quiet line stays flat
   for _, one in ipairs(values) do top = math.max(top, one) end
   local function to(i) return x + w * (i - 1) / (#values - 1), y + h - (h - 2) * values[i] / top end
   cairo_move_to(cr, x, y + h)
@@ -323,6 +326,26 @@ local function network_card()
   end }
 end
 
+local function speed_words(kib)
+  if kib >= 1023.5 then return string.format(kib >= 102400 and '%.0f' or '%.1f', kib / 1024), 'MB/s' end
+  return string.format('%.0f', kib), 'KB/s'
+end
+local function drives_card(room)   -- Sam's idea: read and write, like the network
+  return { 112, function(y)
+    heading('Drives', 'storage', y)
+    local low = room.all > 0 and room.free / room.all < .1
+    say(string.format('%.0f GB free', room.free), RIGHT, y + 28, 15.5, low and AMBER or WHITE, true, 1)
+    for i, one in ipairs({ { 'Read', got, GREEN }, { 'Write', put, WHITE } }) do
+      local at = y + 32 + 30 * i
+      local number, unit = speed_words(one[2][#one[2]])
+      say(one[1], LEFT, at, 15, one[3])
+      local wide = say(number, LEFT + 72, at, 15.5, WHITE, true)
+      say(unit, LEFT + 78 + wide, at, 13.5, GRAY)
+      wave(one[2], RIGHT - 112, at - 15, 108, 18, one[3], 2048)
+    end
+  end }
+end
+
 local function gauges_card(n)
   return { 204, function(y)
     local both = { { 'Processor', n.cpu, n.cpuheat, 85, 95 }, { 'Graphics', n.gpu, n.gpuheat, 80, 90 } }   -- processor first everywhere: Sam's choice
@@ -348,12 +371,12 @@ local function cards()
   local power = { 'Power mode', conky_power(), power = true }
   local top = list_card('Using the most', 'most', most())
   if use == 'gaming' then
-    local first, busy = {}, disk_busy()
+    local first = {}
     first[1] = { 'Processor speed', (conky_cpu_speed():gsub('^(%d+) MHz$', function(m) return string.format('%.1f GHz', m / 1000) end)) }
     first[2] = ram
     if n.vram_total then first[3] = { 'Graphics memory', gb(n.vram_used) .. ' of ' .. gb(n.vram_total) .. ' GB', part = n.vram_used / n.vram_total } end
     first[#first + 1] = power
-    return { gauges_card(n), rows_card(first), rows_card({ { 'Disk activity', string.format('%.0f%%', busy), part = busy / 100 }, space }), network_card(), top }
+    return { gauges_card(n), rows_card(first), drives_card(room), network_card(), top }
   end
   if use == 'work' then
     local up_for = math.floor((tonumber((io.lines('/proc/uptime')() or ''):match('^%d+')) or 0) / 60)
@@ -381,6 +404,7 @@ end
 local now, tall = {}, 0
 function conky_room()
   remember(down, tonumber(conky_net_graph()) or 0); remember(up, conky_net_up_number())
+  local read, written = disk_speed(); remember(got, read); remember(put, written)
   now, tall = {}, 74
   for _, one in ipairs(cards()) do
     if tall + one[1] + 11 > tallest and #now > 0 then break end   -- a small screen leaves out what's at the bottom

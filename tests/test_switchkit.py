@@ -1681,6 +1681,8 @@ case "$1" in places) echo "cpuheat {temp}/cpu"; echo "gpuheat {temp}/gpu"; echo 
                         self.assertEqual(done.stderr, "")
                         if use == "gaming":   # processor first, the gauge and the numbers
                             self.assertLess(said.index("Processor"), said.index("Graphics"))
+                            self.assertIn("50.0", said)   # MB/s read, without counting a partition or memory
+                            self.assertIn("512", said)    # KB/s written
                         if use != "work":
                             self.assertIn("52 \u00b0C / 126 \u00b0F" if heat == 51875 else "31 \u00b0C / 88 \u00b0F", said)
 
