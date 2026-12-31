@@ -9,7 +9,7 @@ Updated on December 28, 2026. This is the short version. [The checklist](docs/ne
 | 0.8.1 | Every monitor, games at full speed, screenshots | Test version |
 | 0.8.2 | This PC, drives and easy commands | After that |
 | 0.9 | Looks and comfort | Planned |
-| 0.9.1 | Release candidate: only fixes, tested on real PCs with real games | Planned |
+| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | Planned |
 | 1.0 | The first final version | Planned for **February 1, 2027** |
 
 What isn't ready in time moves to after 1.0. The date stays.
@@ -94,7 +94,7 @@ What comes next, one change at a time:
 
 ## 1.0: February 1, 2027
 
-- [ ] 0.9.1 with its fixes, and nothing new
+- [ ] The release candidate with its fixes, and nothing new
 - [ ] Tested on at least one real AMD PC and one real Nvidia PC
 - [ ] One full review: bugs, security, and anything that doesn't match these notes
 - [ ] The website says plainly how much it was tested, and to try it in a virtual machine or on an older PC first

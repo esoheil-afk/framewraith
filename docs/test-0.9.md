@@ -1,4 +1,4 @@
-# Test list for 0.9
+# Test list for 0.9 and 0.9.1
 
 One line for each change. A check means that Sam has seen it work on a real screen. Bring the result of each one, also when it's "no".
 

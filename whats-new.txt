@@ -1,6 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-A new side panel with gauges. It can go on a second monitor too
-A terminal that's easier to read, and helps when you mistype a word
-Rounded icons for the Mac layout
-Homebrew's statistics are off
+The new side panel stays steady, and it's on the main monitor
+ipconfig, systeminfo, tasklist and cls work in the terminal
+Properties on This PC opens the drive every time
+The side panel can go on a second monitor, see Appearance

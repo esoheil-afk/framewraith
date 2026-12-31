@@ -471,7 +471,8 @@ What's heavy and needs the most testing comes first, looks come later. Small bui
 | 0.8 | Safety, speed and the installer | One new install |
 | 0.8.1 | Things people do every day: copy and paste, drives, apps, antivirus | One update, no new install |
 | 0.9 | Looks and comfort | One update |
-| 0.9.1 | Release candidate: only fixes from here on. Real PCs, real games, other people | One new install from the USB stick |
+| 0.9.1 and up | Every change gets its own number (Sam, December 30) | One update each |
+| The last 0.9 number | Release candidate: only fixes from here on. Real PCs, real games, other people | One new install from the USB stick |
 | 1.0 | February 1, 2027. The release candidate with its fixes | |
 
 Whatever can't be finished and tested in time moves to after 1.0. The date stays, the list gets shorter.
@@ -520,7 +521,7 @@ The build itself:
 
 - [ ] Sam's desktop **updates** to 0.8, no new install (his decision, December 28). It has to be switched to the test version once, because it follows the public one
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
-- [ ] The next new install on his desktop is the release candidate, 0.9.1
+- [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
 ## In 0.8.1
 
