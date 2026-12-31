@@ -20,6 +20,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - His design for that: the lists stay on Cloudflare and never on GitHub. The app gets them from there and checks the SHA-256
 - A PDF file should have an icon that says PDF, so you can tell it apart, a bit like Acrobat's but our own
 - The first video is filmed with a real camera, from his own point of view with the monitor in it, and not recorded with OBS. It should look real and not generated
+- He filmed it: the power button, the startup and the desktop. The full length is for Facebook. The short cut of 28 seconds can go on the website
 
 ## December 30, 2026
 
