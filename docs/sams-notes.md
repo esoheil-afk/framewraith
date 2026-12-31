@@ -26,6 +26,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The question when you go back a version should have the Framewraith logo, not a purple question mark
 - The power mode could go to Track by itself when an install starts
 - The terminal on the ISO should greet people as Framewraith, not as Bazzite
+- The Updates page shouldn't name ChatGPT under What's new. It doesn't sound like a system that doesn't run on AI
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
 
 ## December 30, 2026

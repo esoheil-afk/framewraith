@@ -1,6 +1,7 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-Window buttons like you know them: a line, a square and an X
-Word, Excel and PowerPoint files open in ONLYOFFICE, also with ChatGPT installed
-A PDF file has its own icon, and says PDF
-A box you draw on a screenshot is a red line, and no longer hides what's under it
+A new side panel, and This PC with your folders and drives in one window
+Window buttons like you know them, and a Power button by the clock
+Full speed by itself while a game runs, and a taskbar on every monitor
+Word, Excel and PowerPoint files open in ONLYOFFICE, and a PDF has its own icon
+The Updates page says when your PC is already updating by itself
