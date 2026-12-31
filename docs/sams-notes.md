@@ -11,6 +11,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - It should come with Framewraith, and also run on other systems: Ubuntu, Debian, Mint, Kodachi. Later a download on the website
 - After the update of his virtual machine on December 31, the desktop is bigger than VMware's screen: the right side and the bottom are cut off
 - The block lists of Framewraith Shield can't depend on an account that gets suspended, if it ever goes prime time
+- His design for that: the lists stay on Cloudflare and never on GitHub. The app gets them from there and checks the SHA-256
 
 ## December 30, 2026
 
