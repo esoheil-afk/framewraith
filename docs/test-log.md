@@ -947,3 +947,5 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - **Files has "This PC (Framewraith)" at the left, and calls the Windows drive "Windows (C:)".** On 0.8.2 it was "Basic data partition". The title when that drive is open wasn't in the picture
 - Found: the 2 TB USB drive still has KDE's small USB picture in that list. In the This PC window it's right
 - **The new terminal opens with its two lines, then Home and an arrow.** No user name, no PC name. The window's title is "~ : bash — Terminal". Sam wanted it to say only Terminal (December 29)
+- **`space` works on the desktop:** all six drives with their names, green bars and free space. The two closed ones say how to see how full they are. Sam: "wow look at that"
+- In the same picture, Tab on an empty line lists names like "localhost". That comes from bash itself
