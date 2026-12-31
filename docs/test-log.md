@@ -994,3 +994,7 @@ A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and a
 - The page with the drives: "Windows is on this drive" under the 86 GB one, "Empty" under the 107 GB one
 - Install started at 2:14:55 PM
 - The install finished in 12 minutes: 0:24 to prepare the disk, 7:06 to copy 13.0 GB (31 MB a second on average), 1:40 for the startup and the account. The last screen says version 0.9.3 (build 12312026) and explains the blue screen for Secure Boot. The restart comes next
+- The last of the four steps, copying the apps and finishing up, took 2:51
+- The blue screen for Secure Boot came up once, and Enroll MOK worked
+- The startup menu shows "Framewraith 0.9.3", "UEFI Firmware Settings" and "Start Windows", on the very first start after the install
+- Signing in works. The first desktop is complete: the welcome page, the icons, the taskbar, and the side panel with 0.9.3 on it
