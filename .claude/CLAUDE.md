@@ -45,7 +45,8 @@ Newer than everything below. Keep this part true at the end of every chat.
 - **Next page: "See it run",** with videos he films on December 31. The plan is in `docs/next-build.md`. He built his PC in the spring of 2020
 - **His rule: an update never changes a setting that someone picked.** The website promises it now. `docs/next-build.md` has what still breaks it
 - **Framewraith Shield, a project of its own for after 1.0:** the website blocker, in the private repository `esoheil-afk/framewraith-shield` (attach it with add_repo). Its `docs/plan.md` says what's tested. Next is a first try in a virtual machine, never on his desktop first. No AI in the program
-- Not answered yet: which picture the "is ready" message had, and how the update in the virtual machine ended
+- His virtual machine has 0.9.1 since the morning of December 31, panel complete. The desktop is next
+- Not answered yet: which picture the "is ready" message had
 - Push code with `[skip ci]` while he tests, or his PCs get a new build
 - Never seen on a real screen, so look there first when he sends a picture: the drawn side panel (`panel/draw.lua`, falls back to `panel.conf`), where it goes with two monitors (the main one since 9:12 PM on December 30, Sam's choice. A switch on the Appearance page puts it on the second), the redirect of Properties (`kwin/scripts/switchkit-properties`), "Windows (C:)" in Files, the terminal
 - Not settled yet: whether his 2 TB USB drive is a disk in a case (0.9 draws it as one), if Adaptive Sync is on for his main monitor (it could help with choppy scenes), and why two of the game runs on December 30 were a bit slower
