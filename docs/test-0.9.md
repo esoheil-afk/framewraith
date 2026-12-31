@@ -25,7 +25,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] After the update, Your PC doesn't say that 0.9 is available
 - [ ] Files calls the Windows drive "Windows (C:)", at the left and in the title
 - [ ] Properties on the This PC icon opens the window with the ring. KDE's own window doesn't flash. Expected "no" in the first round: it failed in the automatic test, and the fix is in the second round
-- [ ] "This PC" is still at the left in Files. It was missing in the automatic test
+- [x] "This PC" is still at the left in Files. It was missing in the automatic test
 - [ ] The right-click menu of This PC has Open. A double-click shows that it's opening
 - [ ] Public, Templates and Desktop in Files have green folders with a sign
 - [x] The 2 TB USB drive has the picture of a drive, not of a stick

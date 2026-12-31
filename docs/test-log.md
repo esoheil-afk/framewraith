@@ -944,3 +944,5 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - The right-click menu of This PC has Open and "Properties of this PC's drive". The first line is still "Open with Kate", which would open the icon's file in a text editor
 - The PDF app's window still says "Okular". Expected: PDF Reader isn't in a build yet
 - **Properties on the This PC icon works on the desktop,** with Alt + Enter. Sam: "alt+return or enter did work. nice". Asked if it was our window with the ring or KDE's, so this is read as ours. The automatic test failed because it opens the window with another program, which puts its own name behind the title. The second round changes the script, so try it again there
+- **Files has "This PC (Framewraith)" at the left, and calls the Windows drive "Windows (C:)".** On 0.8.2 it was "Basic data partition". The title when that drive is open wasn't in the picture
+- Found: the 2 TB USB drive still has KDE's small USB picture in that list. In the This PC window it's right
