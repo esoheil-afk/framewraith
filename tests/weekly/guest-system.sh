@@ -113,6 +113,9 @@ echo "TEST press-print-again"; sleep 45
 look "A second one right after" bash -c 'ls /home/tester/Pictures/Screenshots/*.png | wc -l; [[ "$(ls /home/tester/Pictures/Screenshots/*.png | wc -l)" == 2 ]]'
 failed="$(systemctl --failed --no-legend --plain)"
 echo "Services that failed: ${failed:-none}"
+# Sam's laptop, December 31: the startup screen crashed, and the only trace was here
+crashed="$(coredumpctl list --no-legend --no-pager 2>/dev/null | awk '{print $(NF-1)}' | sort | uniq -c | paste -sd ';')"
+echo "Programs that crashed: ${crashed:-none}"
 systemd-analyze
 systemd-analyze blame --no-pager | grep -v '\.device$' | head -15
 journalctl -b -p err --no-pager | tail -n 25

@@ -529,6 +529,7 @@ The build itself:
 
 ## Moved to the version after 0.9.3
 
+- [ ] The Mac layout's start menu: Sam didn't find it (December 31). It's the logo in the top left corner. Does it open, and does it look like a button?
 - [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
 - [ ] **Track while it installs** (Sam, December 31): the power mode goes to Track when the install starts, like during a game. Measure it on a real PC with and without: copying is mostly up to the drive, and unpacking up to the processor. A virtual machine can't show the difference, because the PC around it decides the speed
 - [ ] **The first screen of the ISO** (Sam, December 31): the welcome window can't be moved, and on a small screen it covers the side panel. Give it a bar to grab, or keep it off the panel. The panel there says "Version" without a number, and still has the plain look instead of the gauges
