@@ -258,6 +258,9 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] **A page with videos, "See it run"** (Sam, December 30). First the real startup of his desktop in one piece without cuts, then short clips from OBS, one thing each. Under 25 MB a clip. Say what PC it is and when it was built, once he knows the date. The home page says "about 7 years old", and mid 2020 is six and a half
+- [x] The new home page: Framewraith OS, "Familiar desktop. Your rules.", and why it exists. On the website since 10:31 PM on December 30
+
 - [x] A new top picture for Under the hood, with movement (Sam, December 30): an engine bay made of computer parts. His picture. On the website since 10:16 PM that evening. The one with the lights off is made from the same picture (`top-hood-off.webp`), so both line up
 
 - [x] A page with shortcuts and tips, `site/shortcuts.html` (Sam, December 30), with his picture. On the website since 10 PM that evening. When 0.9 is public, "Coming in the next version" on it moves up into the rest, and History, the plan on the home page and the answers about monitors, games and Homebrew change too
