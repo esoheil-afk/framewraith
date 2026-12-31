@@ -258,7 +258,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
-- [ ] A new top picture for Under the hood, with movement (Sam, December 30): an engine bay made of computer parts. He makes the picture. Ask for the same one with the lights off too, then the light can fade in and out like on the other pages
+- [x] A new top picture for Under the hood, with movement (Sam, December 30): an engine bay made of computer parts. His picture. On the website since 10:16 PM that evening. The one with the lights off is made from the same picture (`top-hood-off.webp`), so both line up
 
 - [x] A page with shortcuts and tips, `site/shortcuts.html` (Sam, December 30), with his picture. On the website since 10 PM that evening. When 0.9 is public, "Coming in the next version" on it moves up into the rest, and History, the plan on the home page and the answers about monitors, games and Homebrew change too
 
