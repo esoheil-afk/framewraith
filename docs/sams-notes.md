@@ -6,6 +6,10 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## December 30, 2026
 
+- **An update never changes a setting that someone picked.** What's off stays off, what's on stays on. It should be one of the key features
+- The website doesn't have to say "Leave Windows". Something like Framewraith OS, a new kind of system that reminds you of Windows but isn't Windows. It should be clearer what it is
+- A mission on the website: why he made it. For people who are tired of turning things off and finding them on again after an update
+- Now is the time to change the words, before the final version
 - He asked why the second build of 0.9 isn't called 0.9.1. He thought every change gets its own number
 - His decision after that: every build gets its own number, starting with 0.9.1. The release candidate takes whatever number comes last
 - Under the hood on the website needs a new picture. It still has the old one of the home page, without any movement. It should come from the engine bay of his Arteon, but show a computer, because not everyone connects with a car

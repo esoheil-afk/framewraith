@@ -608,6 +608,14 @@ The order after that:
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
 
+## Moved to every version: settings stay (Sam, December 30)
+
+- [ ] **An update never changes a setting that someone picked.** Go through every step of ours that runs at sign-in or after an update, and test it: change the settings, update, compare
+  - Read through on December 30: every step of ours that touches an account runs once, and only adds something new or fixes a file of ours. Nothing turns a setting back on. Removed icons and taskbars stay away. A changed file in `/etc` stays changed
+  - One step broke the rule: 0.8.2 turned off the seconds in the clock on the second monitor, for everyone, because they slowed games down. Next time ask, or only change it for new accounts
+  - Our own wallpaper changes to the shape that fits the monitor at every sign-in. Someone who wants the wide one on a tall monitor can't keep it
+  - Not tested yet: the whole thing on a real update, with many settings changed before it
+
 ## Moved to 0.9: every day
 
 Copy and paste with VMware. The plan is further down:
