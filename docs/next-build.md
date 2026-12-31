@@ -258,7 +258,7 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
-- [ ] **A page with videos, "See it run"** (Sam, December 30). First the real startup of his desktop in one piece without cuts, then short clips from OBS, one thing each. Under 25 MB a clip. Say what PC it is and that he built it in the spring of 2020 (the last part was ordered on March 20)
+- [ ] **A page with videos, "See it run"** (Sam, December 30). The page is online since December 31 with his yes: 28 seconds, filmed with a camera (`site/see-it-run.html`). Still to come: the startup in one piece, a game, and short clips. First the real startup of his desktop in one piece without cuts, then short clips from OBS, one thing each. Under 25 MB a clip. Say what PC it is and that he built it in the spring of 2020 (the last part was ordered on March 20)
 - [x] The new picture for Switching. On the website since 10:44 PM on December 30, with his yes. The picture he sent had Microsoft's logo and wallpaper in it, which need a license, so the left window shows our own window sign, the word Windows and settings switches (the sign was Sam's idea)
 - [x] The new home page: Framewraith OS, "Familiar desktop. Your rules.", and why it exists. On the website since 10:31 PM on December 30
 
