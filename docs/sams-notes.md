@@ -7,6 +7,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 ## December 31, 2026
 
 - He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from. He picked Framewraith Shield and made the repository
+- Later, Framewraith Shield should also help against scams: warn when a site is a scam, and with mails like "you owe PayPal $500, please call us". Not right away, the system itself comes first
+- It should come with Framewraith, and also run on other systems: Ubuntu, Debian, Mint, Kodachi. Later a download on the website
 
 ## December 30, 2026
 

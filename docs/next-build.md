@@ -865,6 +865,7 @@ Sam, December 30, while testing 0.8.1:
 - [ ] **Our own website blocker in the Hub** (Sam's idea, December 30. He decided: after 1.0, in a repository of its own, and we start building now). The idea came from an ad for a Pi-hole project
   - A page with: a switch for ads and trackers, a switch for adult sites, a box to type a site to block, a list of sites to always allow, "pause for 10 minutes", and what was blocked
   - **No AI in it, a regular program like GlassWire** (Sam)
+  - Later, not right away: scam sites and scam mails, and packages for Ubuntu, Debian and Mint (Sam, December 31). The list is in its `docs/plan.md`
   - Version 0.2 is in its own repository, `framewraith-shield`, private for now, with the new design in it. It blocks in the tests, with the real engine and lists. It never ran on a real PC
   - **The new design (December 31):** a dark window with a menu on the left, green cards, a big shield, the northern lights and mountains, bars next to the most blocked sites, and a line at the bottom that says if it's on. **Sam picked the name on it: Framewraith Shield**
   - To change in the design: no VW logo, no logos of Google, YouTube or TikTok. Separate pages, not everything on one. It has to work in a small window too
