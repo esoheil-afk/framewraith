@@ -24,6 +24,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - 0.7.4 is too old now for people to test. 0.9.3 should be the next one to download, and his video goes online after that
 - People should get both code editors to choose from: Visual Studio Code and VSCodium
 - The question when you go back a version should have the Framewraith logo, not a purple question mark
+- The power mode could go to Track by itself when an install starts
+- The terminal on the ISO should greet people as Framewraith, not as Bazzite
 
 ## December 30, 2026
 
