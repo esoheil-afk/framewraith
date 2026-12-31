@@ -33,7 +33,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## The terminal
 
-- [ ] A new window: two lines, then Home and an arrow. No user name, no PC name
+- [x] A new window: two lines, then Home and an arrow. No user name, no PC name
 - [ ] `space` looks like the design, `spcae` gets a tip, `ipconfig` says what it's called here
 - [ ] Two tabs next to each other, and PowerShell with the same colors
 
