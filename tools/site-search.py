@@ -12,7 +12,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 NAMES = {"index": "Home", "gaming": "For gaming", "work": "For work and school", "power": "For power users",
          "apps": "Compatibility", "switch": "Switching", "dual-boot": "Next to Windows",
-         "windows-drives": "Your Windows drives", "shortcuts": "Shortcuts and tips", "real-pc": "The first real PC", "download": "Try the beta",
+         "windows-drives": "Your Windows drives", "shortcuts": "Shortcuts and tips", "real-pc": "The first real PC", "see-it-run": "See it run", "download": "Try the beta",
          "privacy": "Privacy", "security": "Security", "under-the-hood": "Under the hood", "history": "History", "rescue": "Rescue USB", "trademarks": "Trademarks"}
 # More words for a place that people use and the page doesn't
 MORE = {"/shortcuts": "keyboard hotkeys keys tricks cheat sheet", "/shortcuts#every-day": "snipping tool screenshot task manager clipboard history", "/privacy#what-i-collect": "telemetry tracking data collection spying personal information", "/privacy#what-your-pc-still-talks-to": "phone home connections servers network traffic",
