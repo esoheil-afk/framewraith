@@ -44,6 +44,8 @@ person busctl --user call org.kde.screensaver /ScreenSaver org.kde.screensaver c
 look "Power icon near the clock" grep -r 'shownItems=.*battery' "$panels"
 look "The Power button in the taskbar" grep -r "plugin=io.github.switchkit.power" "$panels"
 person journalctl --user -b --no-pager -o cat | grep -i "switchkit.power" | head -8
+look "Our own window frame" grep -A9 "org.kde.kdecoration2" "$settings/kwinrc"
+look "KDE could load it" bash -c '! journalctl -b --no-pager -o cat | grep -iE "aurorae|kdecoration" | grep -iE "fail|not|error|could"'
 look "Holidays in the clock" grep -r 'enabledCalendarPlugins=holidaysevents' "$panels"
 look "The desk program runs" person systemctl --user is-active switchkit-desk.service
 person journalctl --user -u switchkit-desk --no-pager -o cat | tail -n 12

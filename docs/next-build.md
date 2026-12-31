@@ -527,7 +527,19 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
-## In 0.8.1
+## In 0.9.3
+
+Meant as the next public beta, if Sam's tests pass (his idea on December 31: 0.7.4 is too old to show with his video).
+
+- [x] Window buttons with a line, a square and an X in both Windows layouts, on new PCs and on ones that have Framewraith already. Someone who picked another window frame keeps it
+- [x] Our small windows, like Clean up and Rename this PC, have the same bar as the Hub
+- [x] A double-click on a Word, Excel or PowerPoint file opens ONLYOFFICE, also with ChatGPT installed
+- [x] A PDF file has a red icon that says PDF
+- [x] An app can become the default, like a new browser
+- [x] A box drawn on a screenshot starts as a red line
+- [x] The side panel says The Hub and not python3, and About this PC shows the PC's name without the router's ending
+
+## In 0.8.1 (built and out, what's still open moved to the tests of 0.9)
 
 Written on the evening of December 29. A line gets its check when Sam has seen it work, see the [test list](test-0.8.1.md).
 

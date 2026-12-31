@@ -21,6 +21,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A PDF file should have an icon that says PDF, so you can tell it apart, a bit like Acrobat's but our own
 - The first video is filmed with a real camera, from his own point of view with the monitor in it, and not recorded with OBS. It should look real and not generated
 - He filmed it: the power button, the startup and the desktop. The full length is for Facebook. The short cut of 28 seconds can go on the website
+- 0.7.4 is too old now for people to test. 0.9.3 should be the next one to download, and his video goes online after that
 
 ## December 30, 2026
 

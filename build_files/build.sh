@@ -289,6 +289,18 @@ for ours in /usr/share/switchkit/art/icons/*.svg; do
     done
     (( places > 0 )) || { echo "KDE has no icon called ${ours##*/} anymore." >&2; exit 1; }
 done
+# The signs on the title bars that apps draw themselves, like our Hub: a line, a square and
+# an X. KDE's are two arrows and an X. Other windows get them from our own window frame.
+for sign in minimize maximize restore close; do
+    places=0
+    for old in /usr/share/icons/breeze{,-dark}/actions/*/"window-$sign-symbolic.svg"; do
+        if [[ -e "$old" || -L "$old" ]]; then rm -f "$old"; install -m 0644 "/usr/share/switchkit/art/signs/window-$sign-symbolic.svg" "$old"; places=$((places + 1)); fi
+    done
+    (( places > 0 )) || { echo "KDE has no icon called window-$sign-symbolic anymore." >&2; exit 1; }
+done
+# Our window frame, and the part of KDE that draws it. Without that part, windows have no title bar.
+sed -i "s/@DISTRO@/$DISTRO_NAME/" /usr/share/aurorae/themes/switchkit/metadata.desktop
+ls /usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so
 # A PDF file gets a red sheet that says PDF. KDE's own small one looks like Adobe's loop.
 large=0 small=0
 for old in /usr/share/icons/breeze{,-dark}/mimetypes/*/application-pdf.svg; do

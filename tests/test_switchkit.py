@@ -84,6 +84,27 @@ class Layouts(unittest.TestCase):
             script = switchkit.script_for(name)
             self.assertLess(script.index("remove()"), script.index("new Panel"))
 
+    def test_our_window_frame(self):
+        frame = SYS / "usr/share/aurorae/themes/switchkit"
+        with tempfile.TemporaryDirectory() as temp:
+            def ends_up(name, had):
+                said, out = {"theme": had}, types.SimpleNamespace(stdout=had + "\n", returncode=0)
+
+                def run(command, **_more):
+                    if command[0] == "kwriteconfig6":
+                        said[command[-2]] = command[-1]
+                    return out
+                with unittest.mock.patch.object(switchkit, "FRAME", frame), unittest.mock.patch.object(switchkit.subprocess, "run", run), \
+                        unittest.mock.patch.object(switchkit, "call"), unittest.mock.patch.dict(os.environ, {"XDG_DATA_HOME": temp}):
+                    switchkit.set_frame(name)
+                return said["theme"]
+            ours = switchkit.OWN_FRAME["theme"]
+            self.assertEqual([ends_up(*one) for one in (("windows", ""), ("classic", "Breeze"), ("mac", ours), ("mac", ""), ("windows", "Oxygen"), ("windows", ours))],
+                             [ours, ours, "Breeze", "", "Oxygen", ours])
+            # Without this copy, going back to an older version would leave windows without a title bar.
+            copy = Path(temp, "aurorae/themes/switchkit")
+            self.assertEqual({one.name: one.read_bytes() for one in copy.iterdir()}, {one.name: one.read_bytes() for one in frame.iterdir()})
+
 
 class Portal(unittest.TestCase):
     ours = (SYS / "usr/share/switchkit/portal/switching.yml").read_text()
