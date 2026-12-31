@@ -67,7 +67,7 @@ class How(unittest.TestCase):
 
     def test_plain_questions(self):
         for question, expected in {
-            "how do I copy files to another computer": "scp ", "what is my ip address": "ip ",
+            "how do I copy files to another computer": "scp ", "what is my ip address": "network",
             "flush dns": "resolvectl", "undo an update": "brh", "how much memory is free": "memory", "how full is my disk": "space",
             "which graphics card do I have": "lspci", "extract a zip": "unzip",
         }.items():
@@ -684,6 +684,22 @@ class EasyCommands(unittest.TestCase):
         self.assertIn("Locked, so nobody can see how full it is. 512 GB in all", out.stdout)
         self.assertIn("df -h", out.stdout)
         self.assertNotIn("\033", out.stdout)   # no colors in a file
+
+    def test_network(self):
+        tool = load("space2", SYS / "usr/bin/space")
+        def card(name, *found):
+            return {"ifname": name, "address": "02:00:00:00:00:01", "addr_info": [{"family": "inet" if "." in a else "inet6", "local": a, "prefixlen": n, "scope": s, **more} for a, n, s, more in found]}
+        cards = [card("lo", ("127.0.0.1", 8, "host", {})), card("enp5s0"), card("enp6s0"), card("docker0", ("172.17.0.1", 16, "global", {})),
+                 card("wlp7s0", ("192.0.2.20", 24, "global", {}), ("2001:db8::9", 64, "global", {"temporary": True}), ("2001:db8::1", 64, "global", {}), ("fe80::1", 64, "link", {}))]
+        said = tool.connections(cards, [{"dev": "wlp7s0", "gateway": "192.0.2.1", "metric": 600}], "Global:\nLink 2 (enp5s0):\nLink 4 (wlp7s0): 192.0.2.1\n",
+                                "wlp7s0:wifi:connected:My\\: Home\nenp5s0:ethernet:unavailable:\nlo:loopback:connected (externally):lo\n", {"enp5s0", "enp6s0", "wlp7s0"})
+        self.assertEqual([(one["title"], one["on"]) for one in said], [("Wi-Fi", True), ("Cable 1", False), ("Cable 2", False)])
+        self.assertEqual((said[0]["called"], said[0]["four"], said[0]["six"][0], said[0]["gate"], said[0]["dns"]),
+                         ("My: Home", [("192.0.2.20", 24)], "2001:db8::1", ["192.0.2.1"], ["192.0.2.1"]))
+        secure = tool.connections(cards, [], "Global: 9.9.9.9#dns.quad9.net\nLink 4 (wlp7s0): 192.0.2.1", "", {"wlp7s0"})
+        self.assertEqual(secure[0]["dns"], ["9.9.9.9"])   # encrypted DNS is on, so that's the one in use
+        self.assertEqual([tool.mask(one) for one in (24, 16, 0, 32, 22)], ["255.255.255.0", "255.255.0.0", "0.0.0.0", "255.255.255.255", "255.255.252.0"])
+        self.assertIn("Network", self.run_it("network").stdout)
 
     def test_the_others_answer_too(self):
         self.assertIn("free -h", self.run_it("memory").stdout)
@@ -1623,7 +1639,7 @@ class Terminal(unittest.TestCase):
     def test_a_mistyped_word(self):
         tool = load("not_found", SYS / "usr/libexec/switchkit/not-found")
         sheet = json.loads((SYS / "usr/share/switchkit/cheatsheet.json").read_text())
-        for word, wanted in (("spcae", "space"), ("memroy", "memory"), ("IPCONFIG", "ip -brief address"), ("ipconfig.exe", "ip -brief address"), ("gti", "git")):
+        for word, wanted in (("spcae", "space"), ("memroy", "memory"), ("IPCONFIG", "network"), ("ipconfig.exe", "network"), ("gti", "git")):
             self.assertEqual(tool.tip(word, sheet, {"git", "gzip"})[0], wanted, word)
         self.assertIsNone(tool.tip("xqzvvq", sheet, {"git"}))
         self.assertIsNone(tool.tip("x", sheet, {"git"}))
@@ -1631,7 +1647,7 @@ class Terminal(unittest.TestCase):
 
     def test_words_from_windows_that_only_show_something_just_work(self):
         tool = load("not_found2", SYS / "usr/libexec/switchkit/not-found")
-        for words, ran in ((["ipconfig"], ["ip", "-brief", "address"]), (["IPCONFIG.EXE", "/all"], ["ip", "-brief", "address"]), (["cls"], ["clear"]),
+        for words, ran in ((["ipconfig"], ["network"]), (["IPCONFIG.EXE", "/all"], ["network", "all"]), (["cls"], ["clear"]),
                            (["ipconfig", "/flushdns"], None), (["del"], None), (["shutdown"], None), (["taskkill"], None), (["spcae"], None)):
             with unittest.mock.patch.object(tool.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run, \
                     unittest.mock.patch.object(tool, "SHARE", SYS / "usr/share/switchkit"), unittest.mock.patch.object(tool.sys, "stderr", io.StringIO()):

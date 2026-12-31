@@ -2,7 +2,7 @@
  {"ask":"copy a file to another computer scp send upload","cmd":"scp FILE USER@COMPUTER:/path/","why":"Copies FILE over an encrypted connection. Swap the two sides to download."},
  {"ask":"copy a folder to another computer scp","cmd":"scp -r FOLDER USER@COMPUTER:/path/","why":"-r means include everything inside."},
  {"ask":"connect log in to another computer remote ssh","cmd":"ssh USER@COMPUTER","why":"Opens a command line on the other computer."},
- {"ask":"ip address ipconfig network","cmd":"ip -brief address","why":"The Linux version of ipconfig."},
+ {"ask":"ip address ipconfig network","cmd":"network","why":"Like ipconfig. The Linux command for this is ip -brief address."},
  {"ask":"flush clear dns cache","cmd":"resolvectl flush-caches","why":"The Linux version of ipconfig /flushdns."},
  {"ask":"test internet ping connection","cmd":"ping -c 4 1.1.1.1","why":"Sends 4 test packets."},
  {"ask":"trace route tracert","cmd":"tracepath example.com","why":"The Linux version of tracert."},

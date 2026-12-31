@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
-SHOWS = {"ipconfig": ["ip", "-brief", "address"], "systeminfo": ["specs"], "tasklist": ["ps", "aux"], "cls": ["clear"]}
+SHOWS = {"ipconfig": ["network"], "systeminfo": ["specs"], "tasklist": ["ps", "aux"], "cls": ["clear"]}
 COLOR = sys.stderr.isatty() and "NO_COLOR" not in os.environ
 
 
@@ -70,8 +70,9 @@ def main(words):
     name = word.lower().removesuffix(".exe")
     if name in SHOWS and (len(words) == 1 or words[1:] in (["/all"], ["/ALL"])):
         try:
-            done = subprocess.run(SHOWS[name], check=False).returncode
-            if name in ("ipconfig", "tasklist"):
+            more = ["all"] if name == "ipconfig" and len(words) > 1 else []
+            done = subprocess.run(SHOWS[name] + more, check=False).returncode
+            if name == "tasklist":
                 print(f"\n{paint('The Linux command for this is', 90)} {paint(' '.join(SHOWS[name]), 1)}", file=sys.stderr)
             return done
         except OSError:

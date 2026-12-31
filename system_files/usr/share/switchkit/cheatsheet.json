@@ -3,6 +3,7 @@
  {"cmd": "space", "what": "How much room is left on each drive"},
  {"cmd": "memory", "what": "How much memory is in use, and by what"},
  {"cmd": "specs", "what": "What this PC is made of"},
+ {"cmd": "network", "what": "Your connections and addresses. network all shows more"},
  {"cmd": "how", "what": "Ask in plain English, like: how copy a file"},
  {"cmd": "commands", "what": "This list"}
 ],
@@ -19,7 +20,7 @@
  {"windows": "rmdir FOLDER", "here": "rmdir FOLDER", "what": "Delete an empty folder"},
  {"windows": "type FILE", "here": "cat FILE", "what": "Show a text file"},
  {"windows": "findstr TEXT FILE", "here": "grep TEXT FILE", "what": "Find a word in a file"},
- {"windows": "ipconfig", "here": "ip -brief address", "what": "This PC's addresses"},
+ {"windows": "ipconfig", "here": "network", "what": "This PC's addresses"},
  {"windows": "ipconfig /flushdns", "here": "resolvectl flush-caches", "what": "Forget old website addresses"},
  {"windows": "ping SITE", "here": "ping -c 4 SITE", "what": "Is it reachable? Without -c 4 it goes on until Ctrl + C"},
  {"windows": "tracert SITE", "here": "tracepath SITE", "what": "The way to a website"},

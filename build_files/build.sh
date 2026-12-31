@@ -53,7 +53,7 @@ sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 
 # --- Our files -------------------------------------------------------------
 # Our easy commands may never cover up a real one.
-for easy in space memory specs commands; do
+for easy in space memory specs network commands; do
     if command -v "$easy"; then echo "There's a real command called $easy now. Ours needs another name." >&2; exit 1; fi
 done
 cp -a /ctx/system_files/. /

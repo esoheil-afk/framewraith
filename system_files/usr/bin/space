@@ -5,6 +5,7 @@ They only show things. Nothing in here can change or delete anything.
   space      how much room is left on each drive
   memory     how much memory is in use, and by what
   specs      what this PC is made of
+  network    this PC's connections and addresses. "network all" shows more
   commands   all of our easy commands, and Windows commands next to the Linux ones
 """
 import json
@@ -125,6 +126,106 @@ def specs():
     linux("inxi -Fz")
 
 
+def ask(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=5, env={**os.environ, "LC_ALL": "C.UTF-8"}).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def connections(addresses, routes, dns, known, real):
+    """Every network card and VPN, the one in use first. The texts are what "ip", "resolvectl"
+    and "nmcli" say. "real" are the cards that are really in the PC."""
+    kinds = {}
+    for line in known.splitlines():
+        bits = [one.replace("\\:", ":") for one in re.split(r"(?<!\\):", line)]
+        if len(bits) == 4:
+            kinds[bits[0]] = bits[1:]
+    servers = {}
+    for line in dns.splitlines():
+        found = re.match(r"(Global|Link \d+ \((.+?)\)):\s*(.*)", line.strip())
+        if found:
+            servers[found[2] or ""] = [one.split("#")[0].split("%")[0] for one in found[3].split()]
+    gates = {}
+    for one in routes:
+        if one.get("gateway"):
+            gates.setdefault(one["dev"], []).append((one.get("metric", 0), one["gateway"]))
+    out = []
+    for one in addresses:
+        name = one["ifname"]
+        kind, _state, called = kinds.get(name, ("", "", ""))
+        vpn = kind in ("wireguard", "tun", "vpn")
+        if name not in real and not vpn:
+            continue   # the PC talking to itself, containers and virtual machines
+        good = [a for a in one.get("addr_info", []) if a.get("scope") == "global" and not a.get("deprecated")]
+        four = [a for a in good if a["family"] == "inet"]
+        # The changing ones are for privacy. The fixed one is what people look for.
+        six = sorted((a for a in good if a["family"] == "inet6"), key=lambda a: bool(a.get("temporary")))
+        what = "VPN" if vpn else "Wi-Fi" if kind == "wifi" or name.startswith("wl") else "Cable"
+        out.append({"name": name, "what": what, "called": called if called != "--" else "", "on": bool(four or six), "mac": one.get("address", ""),
+                    "four": [(a["local"], a["prefixlen"]) for a in four], "six": [a["local"] for a in six],
+                    "gate": [g for _m, g in sorted(gates.get(name, []))], "metric": min((m for m, _g in gates.get(name, [])), default=99999),
+                    "dns": servers.get("") or servers.get(name) or []})
+    for what in ("Cable", "Wi-Fi", "VPN"):
+        same = [one for one in out if one["what"] == what]
+        for number, one in enumerate(same, 1):
+            one["title"] = f"{what} {number}" if len(same) > 1 else what
+    return sorted(out, key=lambda one: (not one["on"], one["metric"], one["title"]))
+
+
+def mask(length):
+    whole = (0xFFFFFFFF << (32 - length)) & 0xFFFFFFFF
+    return ".".join(str(whole >> move & 255) for move in (24, 16, 8, 0))
+
+
+def network(everything=False):
+    def read(*command):
+        try:
+            return json.loads(ask(*command) or "[]")
+        except ValueError:
+            return []
+    real = {one.name for one in Path("/sys/class/net").glob("*") if (one / "device").exists()}
+    found = connections(read("ip", "-j", "address"), read("ip", "-j", "route", "show", "default") + read("ip", "-6", "-j", "route", "show", "default"),
+                        ask("resolvectl", "dns"), ask("nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"), real)
+    show_network(found, ask("nmcli", "networking", "connectivity").strip(), everything)
+
+
+def show_network(found, internet, everything=False):
+    said = {"full": ("The internet works", "32"), "portal": ("This network wants you to sign in first. Open a browser", "33"),
+            "limited": ("Connected, but the internet doesn't answer", "33"), "none": ("No connection", "33")}.get(internet)
+    print("\n  " + paint("Network", "1") + (f"   {paint(said[0], said[1])}" if said else "") + "\n")
+
+    def line(what, value, code=None):
+        if value:
+            print(f"    {what:<16}{paint(value, code) if code else value}")
+    for one in found:
+        if not one["on"]:
+            continue
+        print("  " + paint(one["title"], "1;32"))
+        line("Name", one["called"])
+        for address, length in one["four"]:
+            line("IP address", address, "1")
+            line("Subnet mask", mask(length))
+        line("Router", one["gate"][0] if one["gate"] else "")
+        line("DNS server", ", ".join(one["dns"] if everything else one["dns"][:2]))
+        for address in one["six"] if everything else one["six"][:1]:
+            line("IPv6 address", address)
+        if everything:
+            line("Hardware (MAC)", one["mac"])
+            line("Linux name", one["name"])
+        print()
+    off = [one for one in found if not one["on"]]
+    for one in off:
+        print(f"  {paint(one['title'], '1')}{' ' * (18 - len(one['title']))}{paint('Not connected' + (f', {one["name"]}, {one["mac"]}' if everything else ''), '90')}")
+    if off:
+        print()
+    if not found:
+        print("  No network card found\n")
+    if not everything:
+        print(paint("  More: ", "90") + paint("ipconfig /all", "1"))
+    linux("ip -brief address")
+
+
 def commands():
     sheet = json.loads((SHARE / "cheatsheet.json").read_text(encoding="utf-8"))
     print("\n" + paint("  Easy commands", "1"))
@@ -137,7 +238,9 @@ def commands():
 
 
 def main(words):
-    todo = {"space": space, "memory": memory, "specs": specs, "commands": commands}.get(Path(words[0]).name)
+    todo = {"space": space, "memory": memory, "specs": specs, "network": network, "commands": commands}.get(Path(words[0]).name)
+    if todo is network and words[1:] in (["all"], ["/all"]):
+        words, todo = words[:1], lambda: network(True)
     if todo is None or len(words) > 1:
         print(__doc__)
         return 0 if words[1:] in (["-h"], ["--help"]) else 2
