@@ -52,6 +52,7 @@ Newer than everything below. Keep this part true at the end of every chat.
 - **A game with both monitors on:** 72 or 73 in Shadow of the Tomb Raider on High is what it should be. Anything that moves on a monitor all the time has to be measured with it
 - The website has its search, the privacy page and Under the hood. He likes the car's headlights as they are now: leave them alone. The AI wording stays as it is too
 - **Updates go through the Updates page in the Hub, without any command.** If that fails, the version isn't done
+- **A website push must only change files in `site/`.** `tools/site-search.py` is outside it, so on December 30 a new page also started a build of the public 0.7.4. It was cancelled before release. Push a change to `tools/` on `main` first, by itself, with `[skip ci]`
 - All pages of the website have the same top bar and menu, change them together
 - Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers
 - **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS
