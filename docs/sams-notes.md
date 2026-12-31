@@ -19,6 +19,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The block lists of Framewraith Shield can't depend on an account that gets suspended, if it ever goes prime time
 - His design for that: the lists stay on Cloudflare and never on GitHub. The app gets them from there and checks the SHA-256
 - A PDF file should have an icon that says PDF, so you can tell it apart, a bit like Acrobat's but our own
+- The first video is filmed with a real camera, from his own point of view with the monitor in it, and not recorded with OBS. It should look real and not generated
 
 ## December 30, 2026
 
