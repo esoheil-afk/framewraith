@@ -1000,3 +1000,11 @@ A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and a
 - Signing in works. The first desktop is complete: the welcome page, the icons, the taskbar, and the side panel with 0.9.3 on it
 - "Start Windows" in the menu starts Windows, and its drive is as before. After a normal restart from Windows, the Framewraith menu comes back by itself. From the second start on, the first line says only "Framewraith"
 - **The fresh install of 0.9.3 passed.** Next: the update from an older version straight to 0.9.3, in the 0.7.1 machine with BitLocker on
+
+## From 0.7.4 straight to 0.9.3, in VMware on the laptop, December 31
+
+The 0.7.1 machine, next to Windows 11 with BitLocker on. It has the Mac layout and the world map as wallpaper, and both have to be there after the update.
+
+- It starts from 0.7.4, seen on the side panel. It follows the `test` image, a downloaded one follows `latest`
+- The Updates page of 0.7.4 finds it: "Framewraith 0.9.3 is available, you have 0.7.4, 1.3 GB to download"
+- What's new shows only the four changes of 0.9.3 itself. Someone who comes from 0.7.4 should see what's new since then

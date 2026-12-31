@@ -537,6 +537,7 @@ The build itself:
 
 ## Moved to the day 0.9.3 goes public: the pictures on GitHub
 
+- [ ] What's new on the Updates page: everything big since 0.7.4, not only the four changes of 0.9.3. Sam reads it first
 Sam, December 31: pictures on GitHub should match the website. README and `docs/more.md` use the website's own files, so a new file has to be named in both.
 
 - [ ] New screenshots of 0.9.3 on the website, README and `docs/more.md`: the three layouts, the Hub, This PC, the side panel, the startup menu
