@@ -50,7 +50,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 ## Moved here from 0.8.2
 
 - [ ] ONLYOFFICE from the Apps page: open a Word and an Excel file, change something, save it, open it again
-- [ ] `space`, `memory`, `specs` and `commands` in the terminal. PowerShell from the Apps page
+- [x] `memory` in the terminal (0.9.1, desktop: "works too, and looks great"). For 0.9.2 it says 64 GB instead of 62.7, uses the plain names of the side panel, and adds up programs of the same app
+- [ ] `specs` and `commands` in the terminal. PowerShell from the Apps page
 - [ ] Help in the Hub: "What does this icon mean?" and "Windows commands and the ones here"
 - [ ] Clean up shows sizes, and removes only what you picked
 - [ ] Unplug the second monitor and plug it back in: the message says Framewraith, and the taskbar and the wallpaper are right

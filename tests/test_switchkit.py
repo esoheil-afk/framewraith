@@ -687,6 +687,10 @@ class EasyCommands(unittest.TestCase):
 
     def test_the_others_answer_too(self):
         self.assertIn("free -h", self.run_it("memory").stdout)
+        tool = load("space", SYS / "usr/bin/space")
+        self.assertEqual([tool.in_the_pc(one) for one in (62.7, 15.3, 11.6, 5.7, 13.4)], ["64", "16", "12", "5.7", "13.4"])
+        self.assertEqual(tool.named([("steamwebhelper", 637), ("claude-desktop", 569), ("steam", 162), ("gimp", 9)]),
+                         [("Steam", 799), ("Claude", 569), ("gimp", 9)])
         listed = self.run_it("commands").stdout
         for one in json.loads((SYS / "usr/share/switchkit/cheatsheet.json").read_text())["easy"]:
             self.assertIn(one["cmd"], listed)
