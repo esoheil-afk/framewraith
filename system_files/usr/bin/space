@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Easy commands that show something about this PC in a way people understand at a glance.
+They only show things. Nothing in here can change or delete anything.
+
+  space      how much room is left on each drive
+  memory     how much memory is in use, and by what
+  specs      what this PC is made of
+  network    this PC's connections and addresses. "network all" shows more
+  commands   all of our easy commands, and Windows commands next to the Linux ones
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+LIB = Path(os.environ.get("SWITCHKIT_LIB", Path(__file__).resolve().parent.parent / "libexec/switchkit"))
+SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+PROC = Path(os.environ.get("SWITCHKIT_PROC", "/proc"))
+COLOR = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+WIDE = 30
+
+
+def paint(text, code):
+    return f"\033[{code}m{text}\033[0m" if COLOR else text
+
+
+def bar(part):
+    """Green, and orange when it's nearly full."""
+    full = min(max(round(part * WIDE), 1 if part > 0 else 0), WIDE)
+    if not COLOR:
+        return "\u2588" * full + "\u2591" * (WIDE - full)
+    return paint("\u2584" * full, "33" if part > .9 else "32") + paint("\u2584" * (WIDE - full), "38;5;239")
+
+
+def linux(command):
+    print(paint("  The Linux command for this is ", "90") + paint(command, "1") + "\n")
+
+
+def drives():
+    loader = SourceFileLoader("switchkit_drives", str(LIB / "drives"))
+    module = module_from_spec(spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
+
+def space():
+    tool = drives()
+    print()
+    for one in tool.drives():
+        total = tool.amount(one["size"])
+        print("  " + paint(one["name"], "1") + ("  USB" if one["usb"] and "USB" not in one["name"] else ""))
+        if one["mount"]:
+            print(f"  {bar(one['used'] / max(one['size'], 1))}  {tool.amount(one['free'])} free of {total}\n")
+        elif one["kind"] == "locked":
+            print(f"  Locked, so nobody can see how full it is. {total} in all\n")
+        else:
+            print(f"  Closed. {total} in all. Open it in This PC to see how full it is\n")
+    linux("df -h")
+
+
+def processes():
+    """Memory by program, its helpers counted together. Shared memory counts once."""
+    out = {}
+    for one in PROC.iterdir():
+        if not one.name.isdigit():
+            continue
+        try:
+            status = (one / "status").read_text(encoding="utf-8", errors="replace")
+            name = (one / "comm").read_text(encoding="utf-8", errors="replace").strip()
+            if name.startswith("python"):
+                # Many programs only say "python3". The file they run says which one it is.
+                words = (one / "cmdline").read_text(encoding="utf-8", errors="replace").split("\0")
+                name = Path(words[1]).name if len(words) > 1 and words[1].startswith("/") else name
+        except OSError:
+            continue
+        own = re.search(r"^RssAnon:\s+(\d+)", status, re.M)
+        if own:
+            out[name] = out.get(name, 0) + int(own[1]) * 1024
+    return sorted(out.items(), key=lambda one: -one[1])
+
+
+# The same plain names as in the side panel. Apps keep theirs.
+PLAIN = {"kwin_wayland": "Windows on screen", "plasmashell": "Desktop and taskbar", "conky": "Side panel", "Xwayland": "Older apps",
+         "steam": "Steam", "steamwebhelper": "Steam", "claude-desktop": "Claude", "dolphin": "Files", "konsole": "Terminal",
+         "firefox-bin": "Firefox", "firefox": "Firefox", "brave": "Brave", "chrome": "Chrome", "baloo_file": "File search",
+         "packagekitd": "Updates", "uupd": "Updates", "vmtoolsd": "VMware tools",
+         "switchkit-welcome": "The Hub", "switchkit-pc": "This PC"}
+
+
+def named(found):
+    """One line for each app, also when it runs as several programs."""
+    sums = {}
+    for name, much in found:
+        sums[PLAIN.get(name, name)] = sums.get(PLAIN.get(name, name), 0) + much
+    return sorted(sums.items(), key=lambda one: -one[1])
+
+
+def in_the_pc(usable):
+    """62.7 GB for programs is 64 GB in the PC, like About this PC says."""
+    whole = -(-usable // 4) * 4
+    return f"{whole:.0f}" if usable >= .92 * whole else f"{usable:.1f}"
+
+
+def memory():
+    text = (PROC / "meminfo").read_text(encoding="utf-8")
+    total, left = (int(re.search(rf"^{what}:\s+(\d+)", text, re.M)[1]) * 1024 for what in ("MemTotal", "MemAvailable"))
+    used = total - left
+    print(f"\n  {paint('Memory', '1')}\n  {bar(used / total)}  {left / 1024 ** 3:.1f} GB free of {in_the_pc(total / 1024 ** 3)} GB\n")
+    print("  Programs that use the most")
+    for name, much in named(processes())[:5]:
+        print(f"  {much / 1024 ** 3:6.1f} GB  {name}" if much >= 1024 ** 3 else f"  {much / 1024 ** 2:6.0f} MB  {name}")
+    print()
+    linux("free -h")
+
+
+def specs():
+    pc = json.loads(subprocess.run([str(LIB / "about")], capture_output=True, text=True, check=True).stdout)
+    base, top = pc["speed"]
+    clock = f", {base or top:.2f} GHz" if base or top else ""
+    print()
+    for what, said in (("Processor", f"{pc['processor']}, {pc['cores']} cores{clock}"), ("Graphics", ", ".join(pc["graphics"]) or "Not known"),
+                       ("Memory", f"{pc['memory']} GB"), ("Storage", f"{pc['disk'] / 1e9:.0f} GB, {(pc['disk'] - pc['used']) / 1e9:.0f} GB free"),
+                       ("PC", pc["model"]), ("Version", f"{pc['version']} (build {pc['build']})"), ("Kernel", pc["kernel"])):
+        print(f"  {paint(f'{what:<11}', '1')}{said}")
+    print()
+    linux("inxi -Fz")
+
+
+def ask(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=5, env={**os.environ, "LC_ALL": "C.UTF-8"}).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def connections(addresses, routes, dns, known, real):
+    """Every network card and VPN, the one in use first. The texts are what "ip", "resolvectl"
+    and "nmcli" say. "real" are the cards that are really in the PC."""
+    kinds = {}
+    for line in known.splitlines():
+        bits = [one.replace("\\:", ":") for one in re.split(r"(?<!\\):", line)]
+        if len(bits) == 4:
+            kinds[bits[0]] = bits[1:]
+    servers = {}
+    for line in dns.splitlines():
+        found = re.match(r"(Global|Link \d+ \((.+?)\)):\s*(.*)", line.strip())
+        if found:
+            servers[found[2] or ""] = [one.split("#")[0].split("%")[0] for one in found[3].split()]
+    gates = {}
+    for one in routes:
+        if one.get("gateway"):
+            gates.setdefault(one["dev"], []).append((one.get("metric", 0), one["gateway"]))
+    out = []
+    for one in addresses:
+        name = one["ifname"]
+        kind, _state, called = kinds.get(name, ("", "", ""))
+        vpn = kind in ("wireguard", "tun", "vpn")
+        if name not in real and not vpn:
+            continue   # the PC talking to itself, containers and virtual machines
+        good = [a for a in one.get("addr_info", []) if a.get("scope") == "global" and not a.get("deprecated")]
+        four = [a for a in good if a["family"] == "inet"]
+        # The changing ones are for privacy. The fixed one is what people look for.
+        six = sorted((a for a in good if a["family"] == "inet6"), key=lambda a: bool(a.get("temporary")))
+        what = "VPN" if vpn else "Wi-Fi" if kind == "wifi" or name.startswith("wl") else "Cable"
+        out.append({"name": name, "what": what, "called": called if called != "--" else "", "on": bool(four or six), "mac": one.get("address", ""),
+                    "four": [(a["local"], a["prefixlen"]) for a in four], "six": [a["local"] for a in six],
+                    "gate": [g for _m, g in sorted(gates.get(name, []))], "metric": min((m for m, _g in gates.get(name, [])), default=99999),
+                    "dns": servers.get("") or servers.get(name) or []})
+    for what in ("Cable", "Wi-Fi", "VPN"):
+        same = [one for one in out if one["what"] == what]
+        for number, one in enumerate(same, 1):
+            one["title"] = f"{what} {number}" if len(same) > 1 else what
+    return sorted(out, key=lambda one: (not one["on"], one["metric"], one["title"]))
+
+
+def mask(length):
+    whole = (0xFFFFFFFF << (32 - length)) & 0xFFFFFFFF
+    return ".".join(str(whole >> move & 255) for move in (24, 16, 8, 0))
+
+
+def network(everything=False):
+    def read(*command):
+        try:
+            return json.loads(ask(*command) or "[]")
+        except ValueError:
+            return []
+    real = {one.name for one in Path("/sys/class/net").glob("*") if (one / "device").exists()}
+    found = connections(read("ip", "-j", "address"), read("ip", "-j", "route", "show", "default") + read("ip", "-6", "-j", "route", "show", "default"),
+                        ask("resolvectl", "dns"), ask("nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"), real)
+    show_network(found, ask("nmcli", "networking", "connectivity").strip(), everything)
+
+
+def show_network(found, internet, everything=False):
+    said = {"full": ("The internet works", "32"), "portal": ("This network wants you to sign in first. Open a browser", "33"),
+            "limited": ("Connected, but the internet doesn't answer", "33"), "none": ("No connection", "33")}.get(internet)
+    print("\n  " + paint("Network", "1") + (f"   {paint(said[0], said[1])}" if said else "") + "\n")
+
+    def line(what, value, code=None):
+        if value:
+            print(f"    {what:<16}{paint(value, code) if code else value}")
+    for one in found:
+        if not one["on"]:
+            continue
+        print("  " + paint(one["title"], "1;32"))
+        line("Name", one["called"])
+        for address, length in one["four"]:
+            line("IP address", address, "1")
+            line("Subnet mask", mask(length))
+        line("Router", one["gate"][0] if one["gate"] else "")
+        line("DNS server", ", ".join(one["dns"] if everything else one["dns"][:2]))
+        for address in one["six"] if everything else one["six"][:1]:
+            line("IPv6 address", address)
+        if everything:
+            line("MAC address", one["mac"])
+            line("Linux name", one["name"])
+        print()
+    off = [one for one in found if not one["on"]]
+    for one in off:
+        print(f"  {paint(one['title'], '1')}{' ' * (18 - len(one['title']))}{paint('Not connected' + (f', {one["name"]}, {one["mac"]}' if everything else ''), '90')}")
+    if off:
+        print()
+    if not found:
+        print("  No network card found\n")
+    if not everything:
+        print(paint("  More: ", "90") + paint("ipconfig /all", "1"))
+    linux("ip -brief address")
+
+
+def commands():
+    sheet = json.loads((SHARE / "cheatsheet.json").read_text(encoding="utf-8"))
+    print("\n" + paint("  Easy commands", "1"))
+    for one in sheet["easy"]:
+        print(f"  {paint(f'{one["cmd"]:<12}', '32')}{one['what']}")
+    print("\n" + paint(f"  {'In Windows':<32}{'Here':<34}What it does", "1"))
+    for one in sheet["windows"]:
+        print(f"  {one['windows']:<32}{paint(f'{one["here"]:<34}', '32')}{one['what']}")
+    print("\n  Words in CAPITALS are for you to fill in. The same list is in the Hub, under Help.\n")
+
+
+def main(words):
+    todo = {"space": space, "memory": memory, "specs": specs, "network": network, "commands": commands}.get(Path(words[0]).name)
+    if todo is network and words[1:] in (["all"], ["/all"]):
+        words, todo = words[:1], lambda: network(True)
+    if todo is None or len(words) > 1:
+        print(__doc__)
+        return 0 if words[1:] in (["-h"], ["--help"]) else 2
+    try:
+        todo()
+    except BrokenPipeError:   # someone piped it into head
+        sys.stderr.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

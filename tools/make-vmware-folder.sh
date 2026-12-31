@@ -76,7 +76,8 @@ $DISTRO_NAME in VMware Workstation
 1. Move this folder somewhere outside OneDrive, like C:\\VMs.
 2. Put the ISO in this folder. Keep its name:
    $iso
-3. Double-click $DISTRO_NAME.vmx and press "Power on this virtual machine".
+3. Double-click $DISTRO_NAME.vmx. It opens in VMware. Then click "Power on this
+   virtual machine".
 4. If VMware asks whether you moved or copied it, choose "I copied it".
 
 It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less,
@@ -113,41 +114,43 @@ Windows 11 and $DISTRO_NAME on one virtual PC
 It has two empty drives: 80 GB for Windows, 100 GB for $DISTRO_NAME.
 Both start small and grow. Have about 80 GB free on your PC.
 
-FIRST, WINDOWS
+The same steps with pictures: framewraith.com/dual-boot#practice
+
+GET READY
 1. Move this folder somewhere outside OneDrive, like C:\\VMs.
 2. Put the Windows 11 ISO in this folder and rename it to:
    Windows11.iso
 3. Put the $DISTRO_NAME ISO in this folder too. Keep its name:
    $iso
-4. Double-click $DISTRO_NAME.vmx, but don't power it on yet. Windows 11 needs a
-   TPM, and this adds a virtual one. Your PC's own BIOS doesn't matter for it.
-   VM > Settings > Options > Encryption (in older versions: Access Control) >
-   Encrypt. Pick "Only the files
-   needed to support a TPM", and write the password down. Then Hardware > Add >
-   Trusted Platform Module.
-5. Power it on. When it says "Press any key
-   to boot from CD or DVD", click in the window and press a key right away.
-6. Install Windows on the 80 GB drive. Leave the 100 GB drive empty.
-7. In Windows: Settings > Privacy & security > Device encryption. Turn it off
-   and wait until it's done.
-8. Hold Shift and click Shut down. Take a snapshot named "Windows only".
+4. Double-click $DISTRO_NAME.vmx. It opens in VMware. Don't power it on yet.
+5. Windows 11 needs a TPM, so add a virtual one:
+   VM > Settings > Options > Encryption (Access Control in older versions) >
+   Encrypt. Pick "Only the files needed to support a virtual TPM" and write the
+   password down. Then Hardware > Add > Trusted Platform Module > Finish.
 
-THEN, $DISTRO_NAME
-1. VM > Settings > Options > Advanced: untick "Enable secure boot".
-2. VM > Settings > Hardware: on the CD/DVD with Windows11.iso, untick "Connect
-   at power on". On the CD/DVD with the $DISTRO_NAME ISO, tick it.
-3. VM > Power > Power On to Firmware. Pick the CD/DVD drive.
-4. Install on the 100 GB drive. The installer says Windows is on the other one.
+INSTALL WINDOWS
+6. Power it on. When it says "Press any key to boot from CD or DVD", click in the
+   window and press a key right away.
+7. Install Windows on the 80 GB drive. Leave the 100 GB drive empty.
+8. In Windows, hold Shift and click Shut down. Take a snapshot, so you can come
+   back to this point.
 
-Leave the guest system on Windows 11 (VM > Settings > Options > General), also
-for $DISTRO_NAME. Set to Linux, Windows sometimes stops on its logo.
+INSTALL $DISTRO_NAME
+9. VM > Settings > Hardware. On CD/DVD (Windows11.iso), untick "Connect at power
+   on". On CD/DVD 2 (the $DISTRO_NAME ISO), tick it.
+10. VM > Power > Power On to Firmware. Pick the CD drive that ends in (2.0).
+11. Install on the 100 GB drive. The installer says Windows is on the other one.
+12. Restart. When the blue screen comes up, press a key within 10 seconds, then:
+    Enroll MOK, Continue, Yes. The password is universalblue. Then Reboot.
 
-Windows' encryption back on, after the install: untick "Connect at power on" for
-both CD/DVD drives, tick "Enable secure boot", and start Windows with Restart into
-Windows. Save the recovery key before the next restart.
-
-If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
-virtual PC off and do step 4.
+GOOD TO KNOW
+- Leave the guest system on Windows 11 (VM > Settings > Options > General). Set to
+  Linux, Windows sometimes stops on its logo.
+- Windows can turn on its own encryption. If it did, save the recovery key at
+  aka.ms/myrecoverykey before step 8.
+- If Windows Setup says this PC can't run Windows 11, the TPM is missing. Turn the
+  virtual PC off and do step 5.
+- If the installer comes up again, untick "Connect at power on" for CD/DVD 2.
 
 It uses 4 processor cores and 12 GB of memory. If your PC has 16 GB or less,
 lower it to 8 GB first: VM > Settings > Memory.

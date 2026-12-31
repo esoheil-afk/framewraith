@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Sam"}],
+        "Category": "System Information",
+        "Description": "Cruise, Street or Track: how hard your PC works",
+        "EnabledByDefault": true,
+        "Icon": "switchkit-power-street",
+        "Id": "io.github.switchkit.power",
+        "License": "Apache-2.0",
+        "Name": "Power"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

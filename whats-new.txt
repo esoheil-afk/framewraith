@@ -1,7 +1,7 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-A startup menu with our logo, in place of plain text
-About this PC: your hardware and your version, on one page
-Updates can be paused for a week, and there's a history
-Network and Recycle Bin on the desktop, like in Windows
-Color pictures in the Hub, and a terminal that's called Terminal
+A new side panel, and This PC with your folders and drives in one window
+Window buttons like you know them, and a Power button by the clock
+Full speed by itself while a game runs, and a taskbar on every monitor
+Word, Excel and PowerPoint files open in ONLYOFFICE, and a PDF has its own icon
+Many bugs fixed, found on real PCs. The whole list is on framewraith.com, under History

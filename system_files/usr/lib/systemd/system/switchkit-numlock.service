@@ -1,0 +1,12 @@
+[Unit]
+Description=Num Lock on after startup, on PCs that aren't laptops
+# Some laptops type numbers on the letter keys with it, and then the password is wrong.
+Before=display-manager.service
+ConditionPathExists=!/etc/xdg/kcminputrc
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/numlock
+
+[Install]
+WantedBy=graphical.target

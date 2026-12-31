@@ -3,3 +3,21 @@ application/x-ms-dos-executable=switchkit-open-exe.desktop
 application/x-msdownload=switchkit-open-exe.desktop
 application/vnd.microsoft.portable-executable=switchkit-open-exe.desktop
 application/x-msi=switchkit-open-exe.desktop
+# Office files open in an office app. The first one that's installed gets them. Without this, ChatGPT took
+# Sam's Excel and PowerPoint files (December 31, 2026). What someone picks in Files still counts first.
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.writer.desktop;
+application/msword=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.writer.desktop;
+application/vnd.oasis.opendocument.text=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.writer.desktop;
+application/rtf=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.writer.desktop;
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.calc.desktop;
+application/vnd.ms-excel=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.calc.desktop;
+application/vnd.oasis.opendocument.spreadsheet=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.calc.desktop;
+text/csv=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.calc.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.impress.desktop;
+application/vnd.ms-powerpoint=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.impress.desktop;
+application/vnd.oasis.opendocument.presentation=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.impress.desktop;
+application/pdf=org.kde.okular.desktop;
+
+# "Open with Kate" on the icons of the desktop itself makes no sense. Other text files keep it.
+[Removed Associations]
+application/x-desktop=org.kde.kate.desktop;org.kde.kwrite.desktop;

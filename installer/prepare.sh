@@ -45,6 +45,25 @@ replace system_files/shared/usr/bin/on_gui_login.sh 'conky -c' ''
 # Our own first window, in place of theirs.
 sed -i 's@^    welcome_dialog$@    /usr/libexec/switchkit-live/welcome@' "$IN/system_files/shared/usr/bin/on_gui_login.sh"
 grep -q '^    /usr/libexec/switchkit-live/welcome$' "$IN/system_files/shared/usr/bin/on_gui_login.sh"
+# Their check for another Linux takes any "grub*.efi" for one. HackBGRT, which changes the
+# Windows boot logo, keeps such a file too (Sam's desktop, December 28). The words get
+# plainer. They sit inside a sh -c '...', so no single quotes in them.
+python3 - "$IN/system_files/shared/usr/bin/on_gui_login.sh" <<'PY'
+import re
+import sys
+path = sys.argv[1]
+text = open(path).read()
+skip = '[[ "$base" == "fedora" || "$base" == "boot" ]] && continue'
+words = re.compile(r'echo "Another Linux bootloader seems to be installed on [^\n]*"\n')
+if text.count(skip) != 1 or len(words.findall(text)) != 1 or "Existing Linux bootloader detected" not in text:
+    sys.exit("The check for another Linux changed upstream.")
+text = text.replace(skip, skip.replace('"boot"', '"boot" || "$base" == "hackbgrt"'))
+text = words.sub(lambda _: 'echo "Another Linux left its startup file on $device, in ${dir#$mnt}.\\n\\n'
+                 'Bazzite cannot share that drive with another Linux. Pick a different drive, or use the whole drive, '
+                 'which erases everything on it.\\n\\nYour other drives are fine.\\n"\n', text)
+text = text.replace("Existing Linux bootloader detected", "Another Linux on this PC")
+open(path, "w").write(text)
+PY
 # Replaced by the same info panel as on an installed system.
 rm "$IN/system_files/shared/usr/share/conky/conky.conf"
 # shellcheck disable=SC2016

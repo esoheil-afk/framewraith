@@ -53,6 +53,8 @@ headerbar entry:focus-within { border-color: #2fe39b; outline: none; }
 .side.tight row { padding: 3px 12px; margin-bottom: 0; }
 .side row:hover { background: #141c20; }
 .side row:selected { background: #123227; color: #2fe39b; font-weight: 700; }
+.mono { font-family: "JetBrains Mono", "Noto Sans Mono", monospace; font-size: 13px; color: #b3c0c8; }
+.mono.ours { color: #2fe39b; }
 .group { color: #8fa1ab; font-size: 13px; font-weight: 600; margin: 12px 0 4px 12px; }
 .head { min-height: 128px; }
 .title { font-size: 32px; letter-spacing: -0.6px; font-weight: 800; color: #f4f7f9; }
@@ -67,6 +69,7 @@ headerbar entry:focus-within { border-color: #2fe39b; outline: none; }
 .card-text { font-size: 14px; font-weight: 400; color: #b3c0c8; }
 .card.list { padding: 0 18px; }
 .row { padding: 13px 0; border-top: 1px solid #2a353c; min-height: 36px; }
+.row.slim { padding: 6px 0; min-height: 24px; }
 .row.first { border-top-width: 0; }
 .card.found, .row.found { background: #123227; box-shadow: 0 0 0 2px #2fe39b; border-radius: 8px; }
 .big { font-size: 20px; font-weight: 700; color: #f4f7f9; }
@@ -92,6 +95,7 @@ button.quiet { background: transparent; box-shadow: none; color: #d5dfe5; font-s
 button.quiet:hover, button.quiet:focus-visible { background: #141c20; color: #f4f7f9; }
 button.quiet:disabled { color: #7d8a92; }
 .hello { background: #0b1013; }
+.sky { background-size: cover; background-position: 75% 50%; background-repeat: no-repeat; }
 .hello .name { font-size: 36px; font-weight: 800; letter-spacing: -0.8px; color: #f4f7f9; text-shadow: 0 1px 5px #0b1013; }
 .point { background: #141b20; border: 1px solid #2a353c; border-radius: 12px; padding: 26px 26px 22px; min-height: 86px; }
 .point-title { font-size: 20px; font-weight: 700; color: #f4f7f9; }
@@ -108,7 +112,7 @@ button.next:hover, button.next:focus-visible { background: #6bf0bb; }
 button.remove { background: transparent; color: #9fb0ba; font-weight: 600; box-shadow: none; padding: 6px 10px; }
 button.remove:hover, button.remove:focus-visible { color: #f4f7f9; background: #1c262c; }
 checkbutton { color: #d5dfe5; }
-checkbutton radio:checked { background: #1fae76; color: #ffffff; }
+checkbutton radio:checked, checkbutton check:checked { background: #1fae76; color: #ffffff; }
 button.later { background: transparent; color: #c2ccd4; font-weight: 600; box-shadow: none; }
 .foot { border-top: 1px solid #222c33; padding: 12px 0; margin: 0 28px; }
 .bit { background: #39444c; border-radius: 3px; min-height: 6px; min-width: 28px; }
@@ -246,7 +250,7 @@ def tool_pages(name, text=None):
                     entry["tool"] = (f"echo {shlex.quote(entry['title'])}; echo {shlex.quote(entry['text'])}; echo; "
                                      f"read -rp 'Press Enter to go ahead, or close this window to stop. ' _; {entry['tool']}")
             cards.append(entry)
-        out.append({"icon": TOOL_ICONS.get(short, "gear"), "search": short in ("More apps", "Streaming"), "name": short, "list": True, "title": title.format(name=name), "text": lead.format(name=name), "cards": extra(short) + cards})
+        out.append({**({"under": "Apps"} if short == "More apps" else {}), "icon": TOOL_ICONS.get(short, "gear"), "search": short in ("More apps", "Streaming"), "name": short, "list": True, "title": title.format(name=name), "text": lead.format(name=name), "cards": extra(short) + cards})
     return out
 
 
@@ -436,9 +440,21 @@ def install(name, title, changed, after=None):
     changed()
 
 
+def own_bar(window, title):
+    """Our title bar for the small windows. Without it KDE draws its own, with a strange icon."""
+    bar = Gtk.HeaderBar()
+    bar.set_decoration_layout("close:" if chosen("layout") == "mac" else ":close")
+    bar.pack_start(label(title, "name", wrap=False))
+    bar.set_title_widget(Gtk.Box())
+    window.set_titlebar(bar)
+    window.set_application(Gio.Application.get_default())
+    window.set_destroy_with_parent(True)
+
+
 def see_why(title, text):
     window = Gtk.Window(title=title, default_width=640, default_height=380, modal=True,
                         transient_for=Gio.Application.get_default().props.active_window)
+    own_bar(window, title)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     box.add_css_class("page")
     box.append(label("Check that you're online, then try again. This is what the installer said:", "card-text"))
@@ -471,6 +487,7 @@ def ask(command, answer):
 def small_window(title, width=560):
     window = Gtk.Window(title=title, default_width=width, modal=True, resizable=False,
                         transient_for=Gio.Application.get_default().props.active_window)
+    own_bar(window, title)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=14)
     box.add_css_class("page")
     window.set_child(box)
@@ -970,10 +987,23 @@ def day(build):
         return ""
 
 
+def am_pm():
+    """True for 2:30 PM, False for 14:30: like the clock in the taskbar."""
+    try:
+        place = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "plasma-org.kde.plasma.desktop-appletsrc"
+        picked = re.findall(r"^use24hFormat=([02])$", place.read_text(encoding="utf-8"), re.M)
+    except (OSError, RuntimeError, UnicodeDecodeError):
+        picked = []
+    if picked:
+        return picked[0] == "0"
+    region = os.environ.get("LC_ALL") or os.environ.get("LC_TIME") or os.environ.get("LANG") or "C"
+    return bool(re.match(r"C$|C\.|POSIX|en_(US|CA|AU|NZ|IN|PH)", region))
+
+
 def clock(when):
     then, today = time.localtime(when), time.localtime()
     same = then[:3] == today[:3]
-    return time.strftime("today at %-I:%M %p" if same else "%b %-d at %-I:%M %p", then)
+    return time.strftime(("today at " if same else "%b %-d at ") + ("%-I:%M %p" if am_pm() else "%H:%M"), then)
 
 
 def read_json(path):
@@ -983,7 +1013,7 @@ def read_json(path):
         return {}
 
 
-def update_words(found, job, name, paused=0):
+def update_words(found, job, name, paused=0, busy=False):
     """What the top of the Updates page says: picture, title, text, main button, second button.
     "found" is what the last look brought, "job" is how far an update is. Nothing here
     changes anything, so every state can be checked without a PC to update."""
@@ -999,6 +1029,9 @@ def update_words(found, job, name, paused=0):
         version = job.get("version") or new.get("version")
         when = f"Ready since {clock(job['finished'])}. " if job.get("finished") else ""
         return "restart-on", f"Restart to start using {version or 'the new version'}", when + "Save your work before you restart.", "Restart now", "Later"
+    if found.get("state") == "new" and busy:
+        what = f"{name} {new['version']}" if new.get("version") else "the newest version"
+        return "download-on", "Your PC is already updating by itself", f"It's getting {what} and your app updates. You can keep using your PC, and close this window.", None, None
     if found.get("state") == "new":
         bits = [f"You have {found.get('version')}.", day(new.get("build")), f"{person_size(new['size'])} to download" if new.get("size") else ""]
         if new.get("left"):
@@ -1020,10 +1053,39 @@ def update_words(found, job, name, paused=0):
     return "update-on", "Looking for updates\u2026", "We'll ask before installing anything.", None, None
 
 
+def last_look(last, version, build=None):
+    """What the last look for updates found, or nothing if it's from before this version was
+    started. Otherwise 0.8.2 says that 0.8.2 is available, right after the update to it."""
+    same = last.get("version") == version and (not build or not last.get("build") or last["build"] == build)
+    return last if same else {}
+
+
+def version_words(name, version, build, last, job):
+    """The card under the hardware on About this PC: which version this is, and if there's a newer one.
+    Goes by the last look on the Updates page, so opening About contacts nobody."""
+    last = last_look(last, version, build)
+    title = f"{name} {version}".strip()
+    made = f"Build {build}" if build else ""
+    new = (last.get("new") or {}).get("version")
+    checked = f"Last checked {clock(last['checked'])}" if last.get("checked") else ""
+    if job.get("state") == "running":
+        said, button = "Updating now", "Open Updates"
+    elif "ready" in (job.get("state"), last.get("state")):
+        said, button = f"{job.get('version') or new or 'The new version'} starts with the next restart", "Open Updates"
+    elif last.get("state") == "new":
+        said, button = f"{new or 'A newer version'} is available. {checked}", "See what's new"
+    elif last.get("state") == "none":
+        said, button = f"This is the newest version. {checked}", "Check for updates"
+    else:
+        said, button = "Not checked for a newer version yet", "Check for updates"
+    return title, "  \u2022  ".join(one for one in (made, said.strip()) if one), button
+
+
 def updates_page(box):
     """Looks first, says what it found, and changes nothing until someone clicks."""
     name, _version = names()
-    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0}
+    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0,
+           "busy": False, "ticks": 0, "over": read_json(RUNNING).get("finished")}
     top = Gtk.Box(spacing=18)
     top.add_css_class("card")
     picture = Gtk.Image(pixel_size=32, valign=Gtk.Align.START, margin_top=4)
@@ -1134,7 +1196,13 @@ def updates_page(box):
             auto.set_sensitive(True)
             now["paused"] = got["paused"]
             pause.set_sensitive(not got["paused"])
+            was, now["busy"] = now["busy"], got.get("busy", False)
+            if was and not now["busy"]:
+                look()   # the automatic update is over, so what we knew is old
+                return
             show()
+            if was != now["busy"]:
+                show_apps()
         ask([UPDATES, "options"], show_them)
 
     details = label("", "small")
@@ -1165,6 +1233,11 @@ def updates_page(box):
         if found is None:
             count.set_text("")
             say("Checking your apps\u2026", spin=True)
+            return
+        if now["busy"] and found["apps"]:
+            everything.set_visible(False)
+            count.set_text("")
+            say("Your apps are being updated too\u2026", spin=True)
             return
         if found["state"] == "error":
             count.set_text("")
@@ -1218,7 +1291,7 @@ def updates_page(box):
     def show():
         job = read_json(RUNNING)
         found = now["found"]
-        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"])
+        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"], now["busy"])
         picture.set_from_file(str(SHARE / f"welcome/icons/{image}.svg"))
         title.set_label(big)
         text.set_label(small)
@@ -1228,13 +1301,14 @@ def updates_page(box):
         if now["later"] and go:
             text.set_label("Not now. " + ("It starts with the next restart." if go == "Restart now" else "It's here when you want it."))
         running = job.get("state") == "running"
-        how.set_visible(running or not found or now["looking"])
+        waiting = now["busy"] and found.get("state") == "new"
+        how.set_visible(running or not found or now["looking"] or waiting)
         line.set_visible(running)
         if running:
             step.set_label(job.get("step", ""))
             percent.set_label(f"{job['done']:.0%}" if job.get("done") else "")
             bar.set_fraction(job.get("done", 0)) if job.get("done") else bar.pulse()
-        elif not found or now["looking"]:
+        elif not found or now["looking"] or waiting:
             bar.pulse()
         new = (found.get("new") or {}) if go == "Update now" else {}
         while notes.get_first_child():
@@ -1247,17 +1321,27 @@ def updates_page(box):
         back.set_sensitive(bool(found.get("can_go_back")) and not running and go != "Restart now")
         back_text.set_label(f"{name} {found['before']} is still on this PC." if found.get("before") and found["before"] != found.get("version") else
                             "An earlier build is still on this PC." if found.get("can_go_back") else "There's no earlier version on this PC yet.")
-        log = job.get("log") if job.get("state") in ("failed", "ready", "running") else found.get("log")
+        log = job.get("log") if job.get("state") in ("failed", "ready", "running", "none") else found.get("log")
         since = f"This version: {name} {found.get('version')} (build {found.get('build')}), here since {clock(found['since'])}.\n" if found.get("since") else ""
         details.set_label(since + (log or "Nothing went wrong so far."))
 
     def tick():
         if box.get_mapped():
-            state = read_json(RUNNING).get("state")
+            job = read_json(RUNNING)
+            state = job.get("state")
+            if job.get("finished") != now["over"]:
+                now["over"] = job.get("finished")
+                if state == "none" and not now["looking"]:
+                    # Someone else got it first, so "is available" isn't true anymore.
+                    look()
+                    return True
+            now["ticks"] += 1
+            if now["ticks"] % 7 == 0 and state != "running" and not now["looking"] and auto.get_sensitive():
+                look_at_options()   # every 5 seconds: did the automatic update start or end?
             if now["seen"] == "running" and state != "running":
                 now["later"] = False
             now["seen"] = state
-            if state == "running" or not now["found"] or now["looking"]:
+            if state == "running" or not now["found"] or now["looking"] or now["busy"]:
                 show()
             elif state != now.get("shown"):
                 show()
@@ -1378,6 +1462,21 @@ def about_page(box):
     """What this PC is made of. Design: docs/design/about."""
     app = Gio.Application.get_default()
     name, _version = names()
+    system_card = Gtk.Box(spacing=16)
+    system_card.add_css_class("card")
+    logo = Gtk.Image(pixel_size=44, valign=Gtk.Align.CENTER)
+    logo.set_from_file(str(SHARE / "art/logo-f.svg"))
+    system_card.append(logo)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+    which, newest = label(f"{name} {_version.removeprefix('Version ')}".strip(), "card-title"), label("", "card-text")
+    words.append(which)
+    words.append(newest)
+    system_card.append(words)
+    to_updates = plain_button("Check for updates", lambda: app.go("Updates"))
+    to_updates.set_valign(Gtk.Align.CENTER)
+    system_card.append(to_updates)
+    PLACES["About this PC", "Version"] = system_card
+
     top = Gtk.Grid(column_spacing=12, row_spacing=12, column_homogeneous=False)
     top.columns = 4
     box.append(top)
@@ -1472,6 +1571,7 @@ def about_page(box):
             text["all"] = "\n".join(f"{left}: {right}" for left, right in lines)
         return fill, rows
     device, _rows = section("Device specifications", True, True)
+    box.append(system_card)   # Sam wants it here, right under the hardware
     system, _rows = section(f"{name} specifications", True, False)
     _fill, support = section("Support", False, False)
     more = line_button("More details", "next", lambda: start({"run": "kinfocenter"}), after=True)
@@ -1491,7 +1591,12 @@ def about_page(box):
         clock_text = f"{base:.2f} GHz" if base else f"up to {top_speed:.2f} GHz" if top_speed else ""
         cpu_more.set_label(f"{pc['cores']} core{'s' if pc['cores'] != 1 else ''}" + (f"  •  {clock_text}" if clock_text else ""))
         card_name.set_label(cards[0])
-        card_more.set_label("and " + " and ".join(cards[1:]) if cards[1:] else "")
+        pretend = re.search(r"vmware|qxl|virtio|virtualbox|bochs", cards[0], re.I)
+        card_more.set_label("and " + " and ".join(cards[1:]) if cards[1:] else "In a virtual machine" if pretend else f"{pc['graphics_memory']} GB of its own" if pc.get("graphics_memory") and cards[0].startswith("AMD") else "")
+        title, text, button = version_words(name, pc["version"], pc["build"], read_json(SEEN), read_json(RUNNING))
+        which.set_label(title)
+        newest.set_label(text)
+        to_updates.set_label(button)
         memory.set_label(f"{pc['memory']} GB")
         memory_more.set_label(f"{pc['usable']:.1f} GB usable")
         disk.set_label(f"{pc['disk'] / 1e9:.0f} GB")
@@ -1520,7 +1625,6 @@ def about_page(box):
     def look():
         ask([ABOUT], show)
     box.connect("map", lambda _b: look())
-    del app
 
 
 def rename_window(old, after):
@@ -1564,13 +1668,14 @@ def rename_window(old, after):
 RESTART = "busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot || systemctl reboot"
 
 
-def this_pc():
-    """What the System and Storage tiles say, from the PC itself."""
+def this_pc(gigabytes=None):
+    """What the System and Storage tiles say, from the PC itself. The memory is what programs
+    can use, until "about" has counted what's really in the PC."""
     memory = re.search(r"MemTotal:\s+(\d+)", Path("/proc/meminfo").read_text(encoding="utf-8"))
     cores = {tuple(re.findall(r"^(?:physical id|core id)\s*:\s*(\d+)", one, re.M)) for one in Path("/proc/cpuinfo").read_text(encoding="utf-8").split("\n\n") if one.strip()}
     many = len(cores) if cores and all(cores) else os.cpu_count()
     space = shutil.disk_usage(Path.home())
-    return {"system": f"{many} core{'s' if many != 1 else ''}  \u2022  {round(int(memory[1]) / 1024 ** 2)} GB memory",
+    return {"system": f"{many} core{'s' if many != 1 else ''}  \u2022  {gigabytes or round(int(memory[1]) / 1024 ** 2)} GB memory",
             "storage": f"{space.free / 1e9:.0f} GB free of {space.total / 1e9:.0f} GB", "full": 1 - space.free / space.total}
 
 
@@ -1595,7 +1700,7 @@ def pc_tiles(box):
         row.add(out)
         return text, words
     fresh["system"], _ = tile_button("System", "pc", lambda: Gio.Application.get_default().go("About this PC"))
-    fresh["storage"], words = tile_button("Storage", "drive", lambda: start({"run": "dolphin"}))
+    fresh["storage"], words = tile_button("Storage", "drive", lambda: start({"run": "switchkit-pc"}))
     bar = Gtk.ProgressBar()
     bar.add_css_class("line")
     words.append(bar)
@@ -1603,19 +1708,65 @@ def pc_tiles(box):
     box.append(row)
 
     def look(*_):
-        here = this_pc()
+        here = this_pc(fresh.get("memory"))
         fresh["system"].set_label(here["system"])
         fresh["storage"].set_label(here["storage"])
         bar.set_fraction(here["full"])
-        last, job = read_json(SEEN), read_json(RUNNING)
+        pc, job = fresh.get("pc") or {}, read_json(RUNNING)
+        last = last_look(read_json(SEEN), pc.get("version"), pc.get("build"))
         old = time.time() - last.get("checked", 0) > 86400
         fresh["updates"].set_label(
             "Updating now" if job.get("state") == "running" else
             "Restart to finish" if "ready" in (job.get("state"), last.get("state")) and (job or not old) else
             f"{(last.get('new') or {}).get('version') or 'A new version'} is available" if last.get("state") == "new" else
             "Up to date" if last.get("state") == "none" and not old else "Check for updates")
+
+    def counted(good, text):
+        try:
+            pc = json.loads(text) if good else {}
+            fresh["memory"], fresh["pc"] = pc.get("memory"), pc
+        except (ValueError, KeyError):
+            return
+        look()
     box.connect("map", look)
+    ask([ABOUT], counted)
     look()
+
+
+def commands_page(box, cards):
+    """Our easy commands, then the ones from Windows next to the Linux ones. The terminal
+    has the same list: type "commands"."""
+    sheet = read_json(SHARE / "cheatsheet.json")
+    for title, ones in (("Easy commands of ours. They only show things", [(one["cmd"], "", one["what"]) for one in sheet.get("easy", [])]),
+                        ("A command from Windows, and the one here", [(one["here"], one["windows"], one["what"]) for one in sheet.get("windows", [])])):
+        box.append(label(title, "section"))
+        whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        whole.add_css_class("card")
+        whole.add_css_class("list")
+        for at, (here, there, what) in enumerate(ones):
+            row = Gtk.Box(spacing=16)
+            row.add_css_class("row")
+            if not at:
+                row.add_css_class("first")
+            row.add_css_class("slim")
+            if there:
+                old = label(there, "mono")
+                old.set_size_request(170, -1)
+                row.append(old)
+            new = label(here, "mono")
+            new.add_css_class("ours")
+            new.set_size_request(230 if there else 170, -1)
+            new.set_selectable(True)
+            row.append(new)
+            text = label(what, "card-text")
+            text.set_hexpand(True)
+            row.append(text)
+            whole.append(row)
+            cards.append((row, f"{here} {there} {what}".lower()))
+            if there:
+                PLACES["Commands", there] = row
+        box.append(whole)
+    box.append(label("Words in CAPITALS are for you to fill in. In the terminal, type commands to see this list, or how and a question in plain English.", "card-text"))
 
 
 PLACES = {}   # (page, title) of every card and tile that's on the screen, for the search
@@ -1665,6 +1816,8 @@ def build_page(data):
         about_page(box)
     if data.get("special") == "history":
         history_page(box)
+    if data.get("special") == "commands":
+        commands_page(box, cards)
     for section in data.get("sections", []):
         box.append(label(section["title"], "section"))
         row, first = Columns(3), None
@@ -1755,6 +1908,8 @@ def index(everything):
             continue
         items = [(t["label"], t["text"], t) for one in page.get("sections", []) for t in one["tiles"]]
         items += [(c["title"], c["text"], c) for group in [page, *page.get("groups", [])] for c in group.get("cards", [])]
+        if page.get("special") == "commands":
+            items += [(one["windows"], f"Here: {one['here']}. {one['what']}", {"words": "command"}) for one in read_json(SHARE / "cheatsheet.json").get("windows", [])]
         if page.get("special") == "updates":
             items += [("Check for updates", "The system and your apps, with what's new.", {"words": "windows update upgrade version"}),
                       ("Update automatically", "Turn it on or off.", {"words": "windows update background auto"}),
@@ -1765,6 +1920,7 @@ def index(everything):
             items += [("Processor", "Which one this PC has.", {"words": "cpu intel amd ryzen specs cores"}),
                       ("Graphics", "Which graphics card this PC has.", {"words": "gpu nvidia radeon geforce video card specs"}),
                       ("Memory", "How much this PC has.", {"words": "ram specs"}),
+                      ("Version", "Which version this is, and if there's a newer one.", {"words": "os version build winver about framewraith"}),
                       ("Rename this PC", "Its name on the network.", {"words": "computer name hostname"}),
                       ("Device specifications", "All of the hardware, with a Copy button.", {"words": "about system properties my computer dxdiag msinfo winver"}),
                       ("Support", "Who made this PC, and their website.", {"words": "manufacturer drivers bios maker"})]
@@ -1802,11 +1958,11 @@ def hello_page(name, go, show, short=False):
     in the menu on the left. Design: docs/design/hub-welcome."""
     whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     whole.add_css_class("hello")
-    picture = Gtk.Picture.new_for_filename(str(SHARE / "welcome/header.jpg"))
-    picture.set_content_fit(Gtk.ContentFit.COVER)
-    picture.set_can_shrink(True)
-    banner = Gtk.Overlay(child=Gtk.Box(height_request=150 if short else 200))
-    banner.add_overlay(picture)
+    # As a background, because that one can say what stays: in a narrow window the dark left
+    # side goes first, and the moon on the right is never cut in half.
+    sky = Gtk.Box(height_request=150 if short else 200)
+    sky.add_css_class("sky")
+    banner = Gtk.Overlay(child=sky)
     title = Gtk.Box(spacing=20, valign=Gtk.Align.CENTER, margin_start=64, margin_end=64)
     logo = Gtk.Image.new_from_file(str(SHARE / "art/logo-mark.svg"))
     logo.set_pixel_size(112)
@@ -1883,11 +2039,24 @@ def renamed_icon(ours, desktop):
     if old.is_file() and new.is_file() and re.search(r"^Name=Welcome$", old.read_text(encoding="utf-8"), re.M):
         shutil.copy2(new, old)
         old.chmod(0o755)
+    # Until 0.8.1 This PC opened the home folder in Files.
+    old, new = desktop / "This PC.desktop", ours / "This PC.desktop"
+    if old.is_file() and new.is_file() and "\nExec=dolphin\n" in (text := old.read_text(encoding="utf-8")) and "\nActions=about;\n" in text:
+        shutil.copy2(new, old)
+        old.chmod(0o755)
+    # In 0.8.2 nothing showed that it was opening.
+    if old.is_file() and new.is_file() and "\nExec=switchkit-pc\n" in (text := old.read_text(encoding="utf-8")) and "StartupNotify=" not in text:
+        shutil.copy2(new, old)
+        old.chmod(0o755)
     # Until 0.7.3 a right click on This PC didn't lead to "About this PC".
     old, new = desktop / "This PC.desktop", ours / "This PC.desktop"
     if old.is_file() and new.is_file() and "\nExec=dolphin\n" in (text := old.read_text(encoding="utf-8")) and "Actions=" not in text:
         shutil.copy2(new, old)
         old.chmod(0o755)
+
+
+# Sam's order, from his own desktop on December 28, 2026.
+ICON_ORDER = ["This PC", "Documents", "Network", "Welcome", "Get your Windows apps", "Settings", "Recycle Bin"]
 
 
 def desktop_icons(ours, desktop):
@@ -1907,6 +2076,10 @@ def desktop_icons(ours, desktop):
         if not (desktop / icon.name).exists() and not (desktop / icon.stem).exists():
             shutil.copy2(icon, desktop / icon.name)
             (desktop / icon.name).chmod(0o755)   # or KDE asks before opening it
+        if (desktop / icon.name).is_file():
+            # A new desktop sorts by date, so these dates are their places from the top.
+            place = ICON_ORDER.index(icon.stem) if icon.stem in ICON_ORDER else len(ICON_ORDER)
+            os.utime(desktop / icon.name, (1767225600 + 60 * place,) * 2)
     CONFIG.mkdir(parents=True, exist_ok=True)
     known.write_text("\n".join(had + [icon.name for icon in new]) + "\n", encoding="utf-8")
 
@@ -1942,18 +2115,39 @@ def hide_system_drive(ours, places):
     done.touch()
 
 
+def own_place(places, home, name):
+    """Our own drive in the list at the left in Files. KDE opened a system folder for it and
+    offered to unmount it, so the drive is hidden there (see "rules" in libexec/switchkit/windows)
+    and this takes its place: a click opens your own files. Added once. Gone stays gone."""
+    done = CONFIG / "own-place"
+    if done.exists() or not places.exists():
+        return
+    text = places.read_text(encoding="utf-8")
+    title = f"This PC ({name})".replace("&", "&amp;").replace("<", "&lt;")
+    if f"<title>{title}</title>" not in text and "</xbel>" in text:
+        one = (f' <bookmark href="{home.as_uri()}">\n  <title>{title}</title>\n  <info>\n   <metadata owner="http://freedesktop.org">\n'
+               '    <bookmark:icon name="switchkit-drive-own"/>\n   </metadata>\n   <metadata owner="http://www.kde.org">\n'
+               '    <ID>1767225600/0</ID>\n   </metadata>\n  </info>\n </bookmark>\n')
+        fresh = places.with_name(places.name + ".switchkit")
+        fresh.write_text(text.replace("</xbel>", one + "</xbel>"), encoding="utf-8")
+        os.replace(fresh, places)
+    CONFIG.mkdir(parents=True, exist_ok=True)
+    done.touch()
+
+
 class Welcome(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.github.switchkit.Welcome",
                          flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.menu = self.names = self.outside = None
+        self.under = {}
 
     # Runs in the window that is already open, if there is one.
     def do_command_line(self, line):
         words = line.get_arguments()
         self.activate()
         page = words[words.index("--page") + 1] if "--page" in words[:-1] else os.environ.get("SWITCHKIT_PAGE")
-        if page in self.names or page == HISTORY:
+        if page in self.names or page in self.under:
             self.go(page)
         elif "--hello" in words or "--login" in words or not GREETED.exists():
             self.outside.set_visible_child_name("hello")
@@ -1962,8 +2156,8 @@ class Welcome(Adw.Application):
     def go(self, page, title=None):
         """Opens a page. With a title, it also shows where on the page that is, and runs nothing."""
         self.outside.set_visible_child_name("hub")
-        # The history has no line of its own. It opens on top of its parent, so Back goes there.
-        self.menu.select_row(self.menu.get_row_at_index(self.names.index("Updates" if page == HISTORY else page)))
+        # Some pages have no line of their own. They open on top of their parent, so Back goes there.
+        self.menu.select_row(self.menu.get_row_at_index(self.names.index(self.under.get(page, page))))
         self.show_page(page)
         there = PLACES.get((page, title))
         if there is None:
@@ -1985,7 +2179,7 @@ class Welcome(Adw.Application):
             return
         self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         provider = Gtk.CssProvider()
-        provider.load_from_data(CSS)
+        provider.load_from_data(CSS + f'.sky {{ background-image: url("{(SHARE / "welcome/header.jpg").as_uri()}"); }}'.encode())
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         name, version = names()
@@ -2016,9 +2210,10 @@ class Welcome(Adw.Application):
         side.append(top)
         menu = Gtk.ListBox(margin_top=6, vexpand=True)
         everything = {data["name"]: data for data in pages() + tool_pages(name)}
-        order = list(everything)
+        order = [one for one, data in everything.items() if not data.get("under")]
         # Opens from its parent, and the parent stays marked in the menu.
-        under = {HISTORY: "Updates"}
+        under = {HISTORY: "Updates", **{one: data["under"] for one, data in everything.items() if data.get("under")}}
+        self.under = under
         everything[HISTORY] = {"name": HISTORY, "title": HISTORY, "text": "", "icon": "history", "special": "history", "cards": []}
         steps = [n for n in order if everything[n].get("step")]
         pictures = {}
@@ -2237,6 +2432,7 @@ if __name__ == "__main__":
             print(f"Desktop icons: {problem}", file=sys.stderr)
         try:
             hide_system_drive(Path("/etc/skel/.local/share/user-places.xbel"), Path(GLib.get_user_data_dir()) / "user-places.xbel")
+            own_place(Path(GLib.get_user_data_dir()) / "user-places.xbel", Path.home(), names()[0])
         except (OSError, ValueError, TypeError) as problem:
             print(f"Drives: {problem}", file=sys.stderr)
     if "--login" in sys.argv and OFF.exists():

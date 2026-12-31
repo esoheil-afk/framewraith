@@ -32,3 +32,6 @@ mkdir -p "$1"
 # The pictures for it: our logo, in place of a page of plain text.
 mkdir -p "$1/switchkit-look"
 cp "${LOOK:-/usr/share/switchkit/startup-menu}"/* "$1/switchkit-look/"
+# Windows on another drive, in the menu from the first start. Without it, the system
+# finds Windows during that start, so a problem here must not stop the install.
+"${TOOLS:-/usr/libexec/switchkit}/windows" first "$1" || echo "Windows comes into the startup menu later."

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Power mode
+Comment=Auto, Cruise, Street or Track: how hard your PC works
+Exec=switchkit-welcome --page "Your PC"
+Icon=switchkit-power-track
+Categories=System;
+Keywords=power;cruise;street;track;eco;performance;balanced;energy;battery;fps;fan;
+Terminal=false

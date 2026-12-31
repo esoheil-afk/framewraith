@@ -143,6 +143,16 @@ VMware doesn't show the real graphics card, so this says nothing about AMD graph
 - [ ] The USB stick, made with Rufus 4.6. Written in DD Image mode in 5 minutes 15 on December 28. Still to see: does his PC start from it? Then [his three pictures](screenshots/rufus) go in the dual boot guide on the website. The middle one matters most, because Rufus recommends the other choice
 - [ ] Install on the second drive, and Windows still starts
 - [ ] The Radeon RX 580, sound, Wi-Fi, Bluetooth, sleep, heat, and one real game
+  - First game: Shadow of the Tomb Raider. It has its own benchmark, runs on both systems and cost $3.99 in the Steam sale that ends on January 4 (read on December 28)
+
+## Moved to after 1.0: a speed test in the Hub
+
+Sam said yes to this for the list on December 30. Linux has tests, but no simple window that anyone understands.
+
+- [ ] One page, one button, about 5 minutes
+- [ ] Plain results for the processor, graphics, memory and drive
+- [ ] Results are saved, to compare after an update. It would have shown the clock on the second monitor slowing games down
+- [ ] No tests of our own: a good face on free ones that exist. Check their licenses first. Nothing gets uploaded
 
 ## Moved to a build of its own, after 1.0: make it yours
 
@@ -248,6 +258,25 @@ Sam's idea, December 26, 21:25: update his virtual machine to each new build in 
 
 ## Moved to when Sam says yes: the website
 
+- [ ] **A page with videos, "See it run"** (Sam, December 30). The page is online since December 31 with his yes: 28 seconds, filmed with a camera (`site/see-it-run.html`). Still to come: the startup in one piece, a game, and short clips. First the real startup of his desktop in one piece without cuts, then short clips from OBS, one thing each. Under 25 MB a clip. Say what PC it is and that he built it in the spring of 2020 (the last part was ordered on March 20)
+- [x] The new picture for Switching. On the website since 10:44 PM on December 30, with his yes. The picture he sent had Microsoft's logo and wallpaper in it, which need a license, so the left window shows our own window sign, the word Windows and settings switches (the sign was Sam's idea)
+- [x] The new home page: Framewraith OS, "Familiar desktop. Your rules.", and why it exists. On the website since 10:31 PM on December 30
+
+- [x] A new top picture for Under the hood, with movement (Sam, December 30): an engine bay made of computer parts. His picture. On the website since 10:16 PM that evening. The one with the lights off is made from the same picture (`top-hood-off.webp`), so both line up
+
+- [x] A page with shortcuts and tips, `site/shortcuts.html` (Sam, December 30), with his picture. On the website since 10 PM that evening. When 0.9 is public, "Coming in the next version" on it moves up into the rest, and History, the plan on the home page and the answers about monitors, games and Homebrew change too
+
+- [x] The pages for work and for power users, their two cards on the home page, and GitHub's icon at the top of every page (Sam's idea, December 28). Live since that evening
+- [ ] **Pages for gaming, work and power users,** and three picture cards on the home page that lead to them (Sam's idea, December 28, after seeing Bazzite's website). The draft is on the branch `three-pages`. The gaming page gets real frame rates from his desktop first. He found the first draft too still next to Bazzite's, so the second one moves (neon, rain, a headline that changes)
+- [ ] A short clip of a real game on his desktop, with the frame rate on screen, for the gaming page. The website needs `media-src 'self'` in `_headers` for it, and one file can't be over 25 MB on Cloudflare
+- [ ] Ideas from Kodachi's website (read on December 28): check a downloaded ISO right on the page, without a command. Our download is 8.4 GB, so it has to read the file in pieces. And quotes from people who tried it, once there are real ones
+- [ ] A way to write to Sam without a GitHub account (from the same review). Many Windows users don't have one. An address of its own on framewraith.com, not his private one. Needs his yes
+- [ ] Facts about the project in a form search engines read (structured data), and Google Search Console, which needs Sam's sign-in
+- [ ] Measure Windows and Framewraith on the same PC: memory, startup, one game. Then the home page can drop the numbers from other people
+- [ ] A video of 60 to 90 seconds that shows the real desktop: start, the Hub, installing an app, a game, back to Windows. From a review Sam asked ChatGPT for on December 28. Recorded on his PC, together with the game clip. A file on our site can't be over 25 MB
+- [ ] **Windows 11's install time next to ours** (Sam, December 28). Only with our own measurement: a new Windows 11 virtual machine in VMware on his desktop, same settings as Framewraith's, which took 5:41. Both timed from the click on Install to the first desktop. Found on the web: usually 15 to 25 minutes on an NVMe drive, and people who race it did Windows 11 in about 3 minutes. So never "the fastest"
+
+- [x] A page for installing on a real PC, step by step with pictures: make the USB stick with Rufus, start from it, look around first, the page with the drives, "Use entire disk", Review and install, the first start (Sam's idea during his own install, December 28). Written from what really happened on his desktop, also the parts that were confusing. Only after his PC has started from its own drive. Live since that evening: framewraith.com/real-pc
 - [ ] `www.framewraith.com` opens nothing today, only the address without www does. A small change to the website settings
 
 ## Moved to after dual boot: the new look
@@ -377,6 +406,16 @@ The safest way we see: the Rescue USB doesn't install anything itself. It gets t
 
 ## Moved to a later version: more testers
 
+- [ ] **A gamer who tries it on a strong PC and shows it to people** (Sam, December 28). His own card, a Radeon RX 400/500, isn't made for high frame rates
+- [ ] **Show that games run, instead of comparing with Windows** (Sam decided this on December 29, it replaces the comparison planned before). The Gaming page gets a clip and the numbers of each game, with his hardware next to them: an older PC, so people know what to expect. Never write that it's as fast as Windows, because that isn't measured. A comparison can come later, maybe with a better graphics card
+  - The Gaming page is live since December 29, with Tomb Raider's numbers and two photos. The clips of Tomb Raider and DOOM are on it too
+- [ ] Get listed where people look for distros (Sam asked on December 29): DistroWatch has a form and a waiting list, DistroSea lets people try a distro in the browser. With 1.0, not with the beta. Ask DistroSea first if a system this big works there
+- [x] A second game: DOOM from his library, a Windows game through Proton. Works, December 29
+- [ ] Maybe a racing game with a benchmark after that
+- [ ] **A search on the website** (Sam asked on December 29, only if it's useful. It is: 15 pages, and the answers are spread over them). A magnifying glass in the top bar on every page, results while typing, with the page and the section. A script makes the word list from our own pages, so it can't get old, and a test checks that. It runs in the visitor's browser: nothing is sent anywhere, and `_headers` stays as strict as it is. The app search on Compatibility stays. Not a sitemap page: the menu has every page, and `sitemap.xml` is there for Google
+- [ ] A YouTube channel (Sam, December 29: after the website). First videos: about a minute each of Tomb Raider and DOOM from his recordings, then the 60 to 90 second desktop video. He makes the channel himself
+- [ ] People can send in a video of their own PC (Sam's idea, December 29). Think about how, without an account and without collecting data
+
 Sam tests alone, December 26. More PCs find more bugs.
 
 - [ ] **"Test it on your PC" page on the website:** start from the stick without installing, look at five things (Wi-Fi, sound, Bluetooth, screen, sleep), send the result. Ten minutes, nothing gets erased
@@ -436,59 +475,168 @@ What's heavy and needs the most testing comes first, looks come later. Small bui
 | 0.8 | Safety, speed and the installer | One new install |
 | 0.8.1 | Things people do every day: copy and paste, drives, apps, antivirus | One update, no new install |
 | 0.9 | Looks and comfort | One update |
-| 0.9.1 | Release candidate: only fixes from here on. Real PCs, real games, other people | One new install from the USB stick |
+| 0.9.1 and up | Every change gets its own number (Sam, December 30) | One update each |
+| The last 0.9 number | Release candidate: only fixes from here on. Real PCs, real games, other people | One new install from the USB stick |
 | 1.0 | February 1, 2027. The release candidate with its fixes | |
 
 Whatever can't be finished and tested in time moves to after 1.0. The date stays, the list gets shorter.
 
 **On the website for 1.0:** it says that few people have tested it so far, and to try it in a virtual machine or on an older PC first, with a backup, before it goes on the main PC.
 
-## Moved to 0.8: safety, speed and the installer
+## In 0.8
 
-**Started on December 28 with Sam's yes.** The parts get ready on `next`, without an ISO. The ISO comes after his install on the real desktop, with what that shows.
+**Sam said yes to the build on the evening of December 28,** after his first real install. He updates his desktop to it. The lines he can see for himself come first. "Tested here" means with our own checks, not on a PC.
 
-Updates that can't break a PC:
+After an update:
+
+- [x] "Your PC" and About this PC say the same memory (64 GB), and "Your PC" and the side panel say the same free space. On his desktop it was 63 and 66, and 983 GB and 915G
+- [x] About this PC shows the graphics card's own name, like "AMD Radeon RX 580", and not all seven that share a number
+- [x] The side panel says whose heat it is: Heat (CPU) and Heat (GPU)
+- [x] The side panel shows the processor's speed in MHz, of the fastest core, and its use with a decimal under 10%
+- [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
+
+- [x] The logo on the Gaming and Work wallpapers and on the sign-in screen sits lower, so a wide (21:9) monitor doesn't cut it off (Sam's desktop, December 28). On an even wider one (32:9) it still would
+- [x] "Saving to the disk" in the side panel, where it said btrfs-transaction
+
+Only with a new install, because it comes with the ISO:
+
+- [x] Desktop icons on a new account in Sam's order, from his own desktop: This PC, Documents, Network, Framewraith Hub, Get your Windows apps, Settings, Recycle Bin. An account that exists already keeps its own order
+- [x] Every drive says what's really on it: "Windows is on this drive", "No Windows found, but it has something on it" or "Empty". The installer's own "Currently installed: Windows" is gone, in the list and on the page
+- [x] "Use entire disk" is the choice from the start when Windows is on another drive, and never on a drive that has Windows or a locked part. A choice made by hand stays. Review and install still says what gets erased before anything happens
+- [x] No warning about another Linux because of HackBGRT, and plainer words when there really is one
+- [x] Windows is in the startup menu from the very first start
+- [x] A better guess of the time left. It said 7 minutes with a little over 4 to go
+- [x] (built, not measured in a real install yet) Copy the apps while the system is being put together. Could save about a minute
+
+The build itself:
 
 - [x] **Start and check each weekly system before PCs get it** (works on `next` since December 28: installed on a disk, started, signed in, ten checks passed, 22 minutes in all. It comes to `main` with 0.8) (Sam asked on December 25 for everything that keeps the project alive by itself). Save the weekly build under a waiting name, start it in a virtual machine, sign in, and only then give it to PCs. If it doesn't start, PCs keep the one they have, and the Tracker says so. Try it on the test branch first: a mistake in this one could stop all updates
-- [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
+- [x] List everything that starts by itself, and turn off what most people never use until they need it. Listed on December 28: a later start takes about 14 seconds in GitHub's machine, and no single service that could go takes more than a second
+- [x] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28). Looked at on December 28: a fix is out for 13 of the 14 serious ones. The build takes what Bazzite and Fedora have that day, and the page checks 0.8 by itself once it's public
 
-- [ ] Look at the [Security page](https://framewraith.com/security) before the build: 0.8 takes the newest Bazzite, and says in its notes which serious ones on that list it fixes (Sam, December 28)
-
-Installer. All in one version, so it takes one new install to test:
+## Moved to the next version with a new installer
 
 - [ ] **A Cancel button while it installs** (Sam, December 26), so nobody has to turn the PC off by hand. It asks first, then stops, takes away the parts it made and goes back to the live desktop. No restart. The warning has to be honest: what was on that drive is erased in the first seconds and can't be brought back, so Cancel leaves the drive empty. Next to Windows on the same drive, it only removes our own new parts. It never touches another drive. Test it in every step, also that installing again right after works, and with a startup entry already written
-- [ ] Minutes left is still too high in the middle: it said 6 with 3 and a half to go (December 26)
-- [ ] The installer's time left is too high on a fast PC: 7 minutes shown, a little over 4 needed (Sam's desktop, December 28)
 - [ ] Find out what takes the installer up to 48 seconds to open, and start loading it earlier. 0.7 only makes the wait look alive
 - [ ] Setup and apps still take longer than in 0.4 (1:27 and 2:02, against 0:50 and 1:34). Find out why before changing anything
-- [x] (built, not measured in a real install yet) Copy the apps while the system is being put together. Could save about a minute
 - [ ] Find out if reading the ISO or writing small files holds the copy back
+
+## Moved to the tests of 0.8 and later: which PC gets what
+
+- [ ] Sam's desktop **updates** to 0.8, no new install (his decision, December 28). It has to be switched to the test version once, because it follows the public one
+- [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
+- [ ] The next new install on his desktop is the release candidate, the last 0.9 number
+
+## In 0.9.3
+
+Meant as the next public beta, if Sam's tests pass (his idea on December 31: 0.7.4 is too old to show with his video).
+
+- [x] Window buttons with a line, a square and an X in both Windows layouts, on new PCs and on ones that have Framewraith already. Someone who picked another window frame keeps it
+- [x] Our small windows, like Clean up and Rename this PC, have the same bar as the Hub
+- [x] A double-click on a Word, Excel or PowerPoint file opens ONLYOFFICE, also with ChatGPT installed
+- [x] A PDF file has a red icon that says PDF
+- [x] An app can become the default, like a new browser
+- [x] A box drawn on a screenshot starts as a red line
+- [x] The side panel says The Hub and not python3, and About this PC shows the PC's name without the router's ending
+
+## In 0.8.1 (built and out, what's still open moved to the tests of 0.9)
+
+Written on the evening of December 29. A line gets its check when Sam has seen it work, see the [test list](test-0.8.1.md).
+
+- [ ] **The update from 0.8 to 0.8.1 on Sam's desktop goes through the Updates page, not a command.** That's the test he wanted, and without it 0.8.1 isn't done
+- [ ] **A taskbar on every monitor,** also one that's plugged in later. Start, the pinned and open apps, and the clock. The icons near the clock stay on the main one, like in Windows. Each monitor gets one once, so one that someone removes stays away
+- [ ] **Wallpapers in three shapes:** 16:9, 21:9 and tall, for Gaming and Work. A 32:9 monitor gets the 21:9 one. The aurora and the map have no black block, so they stay
+- [ ] **Full speed while a game runs,** by itself. Steam, and what I know of Epic and GOG through Heroic, and Lutris. It asks the system to hold the setting, so it goes back when the game ends, and a setting picked by hand wins. Not on battery
+- [ ] **Low power after 4 hours** on the lock screen with nothing going on. It counts from when the screen locks, so it needs the automatic lock. Back to normal after signing in
+- [ ] **Power** in the Hub, on Your PC: Automatic, Balanced, Performance. "Power mode" in the start menu opens it
+- [ ] The power icon near the clock is always there
+- [ ] **Screenshots without a window:** Print Screen or Windows + Shift + S, drag a box, let go. Copied, and saved in Pictures, Screenshots. The small message has Annotate. Spectacle itself is still in the start menu
+- [ ] Num Lock on after startup, on every PC that isn't a laptop
+- [ ] US holidays in the clock. Other countries get their own, from the language
+- [ ] One entry each for Claude and ChatGPT, also for someone who has them already
+- [ ] "Files" and "Terminal" in the title bars. Only when the system is in US English. The terminal still shows the folder in front: "~ : bash - Terminal"
+- [ ] "All Tools" in place of "All Framewraith Tools", which was cut off
+- [ ] The message about a Windows drive has our name and plain words, and leads to framewraith.com/windows-drives
+- [ ] The see-through side panel with the logo and the power line (Sam saw the look on December 29 with a test copy)
+
+## Moved to 0.9: the map (Sam said yes to writing the code on December 30, 12:43 PM)
+
+Written and tested here, nothing of it is built. It waits until 0.8.2 has passed on his PCs.
+
+- [ ] **The terminal** from the new design: colors, letters, the two-line greeting, the folder and an arrow to type on, and a tip after a typo. It knows words from Windows too, like `ipconfig`
+  - In the first round `ipconfig` only got a tip. Sam: "ipconfig did not work" (December 30). In the second round the ones that only show something run: `ipconfig`, `systeminfo`, `tasklist`, `cls`. The rest keeps its tip, so nothing gets deleted or closed by surprise
+  - The title of a new window is still "~ : bash — Terminal" on 0.9. Sam wanted only "Terminal" (December 29)
+- [ ] **The three side panels** from the new design. They take about a sixteenth of the processor time of the ones before, because they read the sensors themselves and start no helper program. The plain one stays for a conky that can't draw. It comes back by itself if it ever stops
+- [ ] **The rounded icons** for the Mac layout. They come and go with it
+- [ ] Found by Sam in his virtual machine on December 30, with 0.8.2:
+  - After an update the page Your PC said that the version you just got "is available". It only counts a look for updates that this version made itself
+  - Files called the Windows drive "Basic data partition". KDE's Solid 6.33 asks the wrong object for our name (`Device::description`), so the partition's name says it too now. Tell KDE about it
+  - This PC takes a moment to open from the desktop, and nothing showed that. Now the mouse pointer does. Most of the time goes to loading the window toolkit (GTK), so time it on his desktop first, with a real graphics card, before changing more
+  - "Properties" on the desktop icon shows KDE's window about the icon file. Sam's idea: send it on to ours. A small script in KDE's window manager does that (`switchkit-properties`). Only tried with made-up windows so far. If it flashes or fails, "Drive properties" in the same menu still works
+    - **Doesn't work in the first round of 0.9** (automatic test, December 30): KDE's window stayed open. Its title had the program's name behind it, "This PC.desktop — KIO Client", and the script only knew the title without it. Changed for the second round. The test now also says if KDE runs the script at all
+  - Files had no "This PC" at the left in the automatic test of 0.9. On 0.8.2 it was there, and that code didn't change. In the second round it was there again, without a change to it. So it goes wrong only sometimes. A guess: another program saved the same list at the first sign-in and wiped the line. Look at Sam's Files, he already had the line
+  - In the automatic test, the Updates page on 0.9 offered 0.8.2, the older one. It only happens before a version is released to PCs. It should say nothing about an older version
+  - The right-click menu of This PC gets "Open", which was missing, and "Drive properties" is now "Properties of this PC's drive", because Sam looked for it and didn't see it. Sam wants to keep both (December 30). He would also like it lower, next to the normal Properties, but KDE decides the place
+  - Seen in Sam's picture of that menu on 0.9: "Open with Kate" is at the top, above Open. Sam asked why This PC has "Open With" at all, with KWrite and Okular in it (December 30). KDE sees the icon as a small text file. Find a way to leave both out for our own icons only: real files need them
+  - Public and Templates in Files had KDE's flat pictures, and Desktop had no sign on it. The step that made Desktop green ran after ours
+  - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign. It works in the This PC window. The list at the left in Files still has KDE's small USB picture for it (Sam's picture, December 30)
+- [ ] **Changed by Sam on December 30, 9:12 PM: the side panel is on the main monitor.** "Forget the second screen for now." The switch for the second one stays on the Appearance page. Before that: **with two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
+  - It has to be measured with a game: the seconds on that monitor's clock cost 2 or 3 frames, and this panel changes every 2 seconds. If it costs anything, let it change less often while a game runs
+  - A choice for it on the Appearance page, **done for the second round:** a switch under Side panel puts it on the second one
+  - It flickered on his desktop: a heat with a fraction stopped the drawing. Fixed for the second round, see `docs/test-log.md`
+  - How it looks on an upright monitor
+- [ ] Homebrew's own statistics are off. When 0.9 is public, change that line on the privacy page, and its title back to "Reports that are off"
+
+The order after that:
+
+1. 0.8.2 passes. What Sam finds there gets fixed here
+2. First test build of 0.9, without an ISO, through the Updates page. Measure Shadow of the Tomb Raider with the new panel: 72 or 73 on High with two monitors
+   - In the same round, in the virtual machine on GitHub: OpenSCAP (CUSP) and Lynis on Framewraith and on plain Fedora KDE, same versions, same day. It only reports and never stops a build. The numbers go to Sam first (his yes, December 30)
+3. A second round, only what fits: small things from the lists below. OpenRGB, new apps and the Get drivers page one at a time
+4. The ISO, and a fresh install from it in his virtual machine. No reinstall on his desktop: 0.7.4 was installed there from the ISO on December 28, and the installer doesn't change. If it has to change, tell him before anything goes public
+5. Sam decides if it goes public, and what it's called: Preview was proposed, not decided
+
+## Moved to 0.9: the rest of the 0.8 list
+
+- **Sam's answers, 2:49 PM on December 29.** The split is OK. 0.8.1: wide wallpapers, power during games, screenshots, Num Lock, holidays, one entry each for Claude and ChatGPT, the names. 0.8.2 or 0.9: copying in VMware, Installed apps, antivirus signs, 1Password, the speed round. He writes when his limit is reset: first explain what's in 0.8.1 and in 0.8.2, then build
+  - Screenshots: every other time he gets the box to drag, and the time after that a fixed box he has to move. He wants the mouse to draw it every time, like in Snagit. The window still comes back to the main monitor
+  - "Dolphin" out of the title of the file manager
+  - Files shows the free space of the Framewraith drive, like This PC in Windows. The thin line under its name is there already
+  - **KDE already has the power switch by the clock:** Power & Battery, a slider with Performance at the end. It shows a rocket while it's on. Decide with him if Power Switch in the Hub is still needed, or only the automatic part
+  - A taskbar on the second monitor: yes, in 0.8.1 (8:51 PM)
+- [ ] A screenshot program with more than Spectacle (Sam uses Snagit on Windows, and it doesn't exist for Linux). Offer Flameshot on the Apps page as a choice, Spectacle stays the default. First hear what he misses after a few days. Known so far: no scrolling capture, no library
+
+- [ ] Darken the lit windows behind the panel a little in the wide wallpaper, if words are hard to read
+
+- [ ] **1Password from the Hub: copying doesn't work** (Sam, December 29). The app from Flathub can't copy on Plasma since Fedora 45 (Flathub issue 20). `flatpak override --user --socket=x11 com.onepassword.OnePassword` may fix it, but don't build that in for everyone yet: if the window itself moves to X11, other X11 programs could read what someone types, also the master password. First find out if the window stays on Wayland. Until then the page should say: add 1Password to your browser, it fills everything in, and copying from the app doesn't work right now
+- [ ] Say on the Passwords page that a passkey from a phone doesn't work in Firefox on Linux, and what does
+
+- [ ] Signed system images. On the test branch first, in Sam's virtual machine, because a mistake here could stop updates
 - [ ] The installed apps bring two or more versions of the same shared parts (GNOME, Freedesktop, graphics). Dropping or replacing the apps that need the older ones makes the ISO smaller and the install faster. Goes together with the app list
 - [ ] Go through every installed app: keep, hide or change
-
-A faster start and less memory. Measured before and after, on the same PC:
-
 - [ ] A smaller startup file (153 MB today). Largest in it: the AMD, Intel and older Radeon drivers with their firmware, and 32-bit copies of system files nobody needs there. Time the black screen on Sam's AMD desktop before touching the AMD part. It's what loads during the black screen
-- [x] (built, first start not measured yet) The index of help pages took 11 seconds on the first start, and 21 in 0.7.4. Make it while the system is built, or later when the PC is idle
 - [ ] The step that sets up apps took 4.6 seconds. See what it does on later starts
-- [x] List everything that starts by itself, and turn off what most people never use until they need it. Listed on December 28: a later start takes about 14 seconds in GitHub's machine, and no single service that could go takes more than a second
 - [ ] The side panel comes up a little after the desktop on the first start. Measure how long, and see if it can be there sooner without slowing anything else down
 - [ ] The desktop itself (plasmashell) used about 550 MB. Find out what takes it: the wallpaper, a widget, or the virtual machine having no graphics card
 - [ ] The Welcome window uses about 300 MB while it's open. See what can be loaded later, and make sure closing it gives all of it back
 - [ ] **Speed gets its own round in the next version or two** (Sam, December 27): how fast the disk reads and writes, what in Linux can be faster, and what can be off. This whole list belongs to it
-
-Starting and Secure Boot:
-
 - [ ] When Secure Boot is on and its key was skipped, say so in the Welcome window with a button to ask for it again. Matters for dual boot and Fortnite
 - [ ] Find out why the blue Secure Boot screen came up after installing 0.5 but not after 0.6, with the same settings. It came up again with 0.7.1 on December 26, Secure Boot off, in the virtual machine that had it on for Windows. Add to the installer's steps: "View key 0" is normal, go down to Continue. Sam read it as zero keys. Test the steps with Secure Boot on
-- [ ] **Windows in the startup menu from the very first start** (Sam noticed on December 27). Our system looks for it during its first start, so its line is there from the second one on. The installer could do that at the end of the install
 - [ ] **White areas while starting** (Sam, December 26, 20:42): the logo screen was cut off, with white to the right and below, and it cleared up by itself. Seen once, on the first start with Secure Boot on in VMware. Watch for it, also on his desktop
-- [ ] Whatever the install on his real desktop finds
 
-## Moved to 0.8.1: every day
+## Moved to every version: settings stay (Sam, December 30)
+
+- [ ] **An update never changes a setting that someone picked.** Go through every step of ours that runs at sign-in or after an update, and test it: change the settings, update, compare
+  - Read through on December 30: every step of ours that touches an account runs once, and only adds something new or fixes a file of ours. Nothing turns a setting back on. Removed icons and taskbars stay away. A changed file in `/etc` stays changed
+  - One step broke the rule: 0.8.2 turned off the seconds in the clock on the second monitor, for everyone, because they slowed games down. Next time ask, or only change it for new accounts
+  - Our own wallpaper changes to the shape that fits the monitor at every sign-in. Someone who wants the wide one on a tall monitor can't keep it
+  - Not tested yet: the whole thing on a real update, with many settings changed before it
+
+## Moved to 0.9: every day
 
 Copy and paste with VMware. The plan is further down:
 
+- [ ] The startup menu on a wide monitor: the logo and the letters look stretched (Sam's desktop, December 28). Windows' own logo is stretched there too, so it's the screen size the PC starts with, not our picture. See if the menu can ask for the monitor's own size
 - [ ] Text from Windows to Framewraith, in Kate and in the terminal. No stray character at the end, as in 0.5 and on 0.7.4 (Sam's desktop, December 28)
 - [ ] Text pasted on the desktop makes a normal text file. In 0.5 its type was unknown
 - [ ] A file from Framewraith to Windows. On 0.7.4 paste is greyed out in Windows (Sam, December 28)
@@ -499,19 +647,6 @@ Copy and paste with VMware. The plan is further down:
 - [ ] All of it again after suspending and resuming, and after a restart
 - [ ] A password copied from 1Password: see if it reaches Windows, and decide if it should. Today our helper keeps it inside
 - [ ] A real PC, or a virtual machine without VMware: the service isn't running
-
-Drives, the way Windows people expect them:
-
-- [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
-- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
-- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
-- [ ] "Files" in the window's title too, not "Dolphin", if it can be done without changing KDE's program
-
-From Sam's two-drive test on December 28:
-
-- [ ] Our own drive is called "framewraith" in Files on a new install, not "This PC (Framewraith)". Find out if the name only comes with the second start
-- [ ] No Unmount on our own drive
-- [ ] No "Open with Kate" on the desktop's own icons
 
 Apps and protection:
 
@@ -524,12 +659,138 @@ Apps and protection:
 - [ ] **A dark, locked screen should wake from the mouse,** like in Windows. On 0.5 in VMware only a key did it. Look for a known KDE or VMware bug, try it again on 0.6 with the new VMware tools, and on a real PC. If it's only VMware, say so in the VMware guide
 - [ ] **How long an update took,** on the Updates page when it's done, like "Done in 3 minutes", and next to each version in Update history (Sam, December 27). The time from Update now until it's ready, without the restart
 
+## Moved to 0.8.2: This PC, drives and easy commands
+
+**Written on December 30, before Sam's tests of 0.8.1, and not built yet.** What to look at is in the [test list](test-0.8.2.md).
+
+Sam said yes on December 29, 8:58 PM: This PC and Properties go in 0.8.2, together with everything that fits and can be done in one go. OpenRGB, the lights and the new apps are for 0.9. He's off on December 30 and 31 and wants to test then.
+
+**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
+
+- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
+- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
+- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
+- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
+- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
+- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
+
+The drives in Files, the same code:
+
+- [ ] **Opening an inside drive asks for the password, a USB drive doesn't** (Sam, December 29). When the question is closed, Files shows a red "You are not authorized to perform this operation". Windows doesn't ask. Proposal: no password for the person who set up the PC, and plain words if it still fails. Drives locked by BitLocker still need their key
+- [ ] **Inside drives are there after signing in, with their free space and without a question** (Sam, December 29: after the password each one shows its bar). KDE can open drives at sign-in (Device Auto-Mount). Proposal: the drives with files open by themselves, the one with Windows on it opens with a click, so nobody deletes something in there by accident. Check: a Windows that was only paused (Fast Startup), a missing drive, and that starting doesn't get slower. Before Restart into Windows they have to be closed properly
+- [ ] Icons that tell the drives apart in the list: Windows (NTFS), Framewraith, USB. Our own drawing of a window for the Windows ones, not Microsoft's logo
+- [ ] The main Windows drive says "929.8 GiB Internal Drive (nvme0n1p2)" in the title and the list. It should say Windows. Small system parts like "Windows RE tools" don't belong in the list at all
+
+Drives, the way Windows people expect them:
+
+- [ ] Clicking "This PC (Framewraith)" opens your own files. In 0.7 it has the right name, but still opens a system folder: KDE takes the first place where the disk is in use, and that's `/etc`
+- [ ] Windows drives show as "Windows (C:)", and other drives by their name and size. USB sticks stay under "Removable"
+- [ ] No "C:" for our own disk: on a PC with both systems, the Windows drive is the real C:, and there would be two. Guides that say C:\Users wouldn't work here either. A line in Help explains where C: went
+
+Added on December 30, from his tests of 0.8.1:
+
+- [ ] **PowerShell** as a choice on the Apps page, in the terminal people have already. Its statistics to Microsoft are off (Sam asked for it to move from 0.9)
+- [ ] The Power button in the taskbar, with Cruise, Street and Track
+- [ ] Our own icons for the desktop, the taskbar and the folders, and for updates
+- [ ] "More apps" on the Apps page
+- [ ] Windows + Pause opens About this PC, like in Windows (Sam asked for a quick way, December 30)
+- [ ] About this PC shows the version in plain sight, under Device specifications, with the build, if it's the newest one and when that was checked last (Sam, December 30)
+- [ ] Times on the Updates page look like the clock in the taskbar, 24-hour or AM and PM. They always said PM (Sam, December 30)
+- [ ] A message on the screen for a moment when Num Lock or Caps Lock changes, like Asus laptops do (Sam, December 30)
+- [ ] The Updates page shows what's really going on. In Sam's virtual machine (0.7.3 to 0.8.1, December 30) it said "Looking at what's new" long after all 1.3 GB had come in. Now it goes by the network card too, and says when it's putting the system together
+- [ ] AM and PM in the clock for new installs in the US (Sam said yes on December 30). Other countries get what's normal there. A PC that has Framewraith already keeps its hours, also after a new layout
+- [ ] The message about a new monitor says Framewraith, not "KDED"
+- [ ] A game runs as smoothly with a second monitor as with one. On 0.8.1 it was 70 and 71 with two, 73 and 73 with one. The clock on the second taskbar redrew that monitor every second. Without its seconds it's 73 and 72 with two monitors. Hiding the whole taskbar during a game (Sam's idea) isn't needed for this
+- [ ] The tall monitor gets the tall wallpaper. It got the wide one on 0.8.1, with the front of the car cut off. Cause in KDE unknown, so Framewraith picks the picture for each monitor itself now
+
+From Sam's two-drive test on December 28:
+
+- [ ] Our own drive is called "framewraith" in Files on a new install, not "This PC (Framewraith)". Find out if the name only comes with the second start
+- [ ] No Unmount on our own drive
+- [ ] No "Open with Kate" on the desktop's own icons
+
+Easy commands and Help, they share one list of commands and one page:
+
+- [ ] **Easy commands of our own,** there in every terminal after every start. His example: one word that shows the free space on the drives in a readable way. **Not `free`:** Linux has that already, for memory, and guides use it. Never cover up a real command. `space` it is (Sam, December 29)
+  - `space` prints something people from Windows understand at a glance: each drive by its name, a bar, how much is free and of how much. No `/`, `/var` or `tmpfs`. A Windows drive may say C:, our own doesn't (decided before, because there would be two)
+  - The same for memory, in the way PowerShell shows things: `memory` or a better word
+  - Under the answer one line: "The Linux command for this is `df -h`". That's how people learn it, by seeing both
+  - These commands only show things. Nothing in them can delete or overwrite a file
+- [ ] One command that lists all of them, like `help command`. `help` belongs to the shell, so pick another word or add ours to it. It should fit with `how`, which answers questions in plain English
+- [ ] **A cheat sheet, Windows command next to the Linux one** and ours, on the Help page and on the website, for people who want to learn it
+- [ ] **A Help page that explains the icons:** by the clock, on the drives, and the small signs on files and folders (Sam, December 29). With a picture of each, and what to do when it shows up
+
+## Moved to 0.9: Sam's ideas from the afternoon of December 29
+
+The idea behind all of them, in his words: simplify things for people, because Windows was good at that, and people don't want to learn the command line.
+
+- [ ] The side panel says Firefox once, not "firefox-bin" and "Isolated Web Co"
+- [ ] Password windows with a fingerprint reader: finger and password at the same time. On Sam's PC (December 30) the window waits for the finger first, takes the password but doesn't look at it, and Files gives up with a red error before the reader does. Look at how the sign-in asks for both
+- [ ] A line on the Help page: fingerprint readers from ElanTech that work by swiping are unreliable on Linux. On Sam's PC 9 of 14 swipes didn't count, and the check after a fresh setup still failed. In Windows it's better. How to turn it off: `fprintd-delete $USER`, or Users in Settings
+- [ ] A screenshot program that comes closer to Snagit (Sam, December 30). First he tries what's there: Annotate has arrows, boxes, text, numbers for steps, and blur. Only look for another one if something is missing
+- [ ] The word "beta" on the website: what to call 0.9 and the versions after it, up to February 1 (Sam's idea, December 30: something like pre-release or release candidate). A release candidate has everything in it and only gets fixes
+- [ ] Scanners and all-in-one printers: Sam can't test them, so say so, and ask the first people who have one
+- [ ] Results from independent tools on the Security page (Sam, December 30). OpenSCAP with Fedora's own profile for desktops (CUSP), Lynis, and OpenSSF Scorecard for the project itself. Always with the version, the date and the same test on plain Fedora next to it. Sam sees the numbers before anything goes public
+- [ ] Geekbench on the Hub's apps, for measuring a PC (Sam, December 30). Version 7 is on Flathub as `com.geekbench.Geekbench7`. First he tries it from Bazaar. Check what the free version uploads before it gets a card
+- [ ] **Cloud backup on the Apps page.** Proton first (Proton Drive), then every other good choice there is for Linux. Check each one before it goes in: is there a real Linux app, who makes it, does it back up by itself or only open in the browser
+- [ ] **Snagit and Camtasia** (both from TechSmith): check again if there's a Linux version. If not, say so on the Compatibility page and name what does the job
+- [ ] **Canva:** an app for Linux, or its website as an app with its own window and icon, like the streaming services
+- [ ] Ready links in the browser to sites like these, one click each. Compare with web apps from the Hub first: those work in any browser and don't change someone's bookmarks. No sponsored links
+- [ ] **Go back to an older version of a file,** like Time Machine on a Mac and Previous Versions in Windows (Sam, December 29: "there are still some gaps"). Our disk format (Btrfs) can keep snapshots every hour with very little space. Wanted: snapshots by themselves, and in Files a right-click "Previous versions". Look at what's out there (snapper, Btrfs Assistant, KDE's own plugins) before building anything. Say clearly that this isn't a backup: it's on the same drive. Linux Mint's Timeshift is mostly for the system, and we have going back for that
+- [ ] A YouTube icon on the desktop, for the YouTube app with its own window. Ask him: for everyone, or only for people who add it from the Hub
+- [ ] Test a network cable on Sam's desktop. Wi-Fi works, the cable was never tried on a real PC
+- [ ] The Power & Battery window by the clock: use KDE's slider for the power setting. It shows Sam's UPS as a battery on a desktop, and "claude-desktop is blocking sleep", which nobody understands. See if the words can be plainer
+
+From the website's new privacy page, December 29:
+
+- [ ] Homebrew's own statistics off for everyone (`HOMEBREW_NO_ANALYTICS=1`). Then change that line on the privacy page
+- [ ] A switch for the check at fedoraproject.org every few minutes. Say what stops working without it: the sign-in page of a hotel Wi-Fi
+- [ ] Record what a fresh install sends over a few days, and put the result on the privacy page, whatever it shows
+- [ ] Try a network cable, a Bluetooth device, a printer, a scanner and a NAS on a real PC. The website says they aren't tried yet
+- [ ] A list of tested PCs people can search, once there's more than one real PC
+
+## Moved to after 0.8.1: more that GitHub does by itself
+
+- [ ] **More eyes on the code, before 1.0** (Sam, December 29). What runs already: our own tests, ShellCheck, CodeQL, the start test of every build
+  - CodeRabbit: free for public projects. It reviews pull requests, so one big one with the code for 1.0. Sam has to sign up and allow it on GitHub. It's AI too, so it adds to a person, it doesn't replace one
+  - A person: ask in the Universal Blue community, where Bazzite comes from, with one small part at a time and a clear question. The parts that run with admin rights first
+- [ ] **"github-actions[bot]" as a name on GitHub** (Sam, December 29: "bot" can make people think that something collects data). Three commits have it, from `security.yml` and `upstream.yml`. Both set the name themselves, so new ones can say "Framewraith daily check". It has to stay clear that a person didn't write them. Old commits stay as they are. Issues such as the Tracker are posted by GitHub under its own name, and that can't be renamed. One line in the README says what it is. Small, can go in with the website search
+Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared on that day with the GitHub projects of Bazzite, Bluefin, Aurora and the Universal Blue template. Kodachi has no automation there to look at.
+
+- [ ] **One button that publishes a version,** after Sam's yes. It builds the public ISO, swaps the download, makes the VMware folder, and writes the new version, date, size and checksums into the website, README and history. Then it reads the live page to check. Today all of that after the ISO is done by hand. This saves the most
+- [ ] **It has to run without Claude** (Sam, December 29: he may not keep the subscription forever). Every job is plain code on GitHub, with a page that says in simple steps what to do when one fails. Ready before 1.0
+- [ ] **The Updates page says what kind of update it is** (Sam, December 29), like Windows Update, in a window and in plain words:
+  - "Security update, recommended": which programs were patched, by whom, and the serious ones by name. The list can come from Fedora's security updates, `tools/security.py` reads them already
+  - "New features": what's new, with a link, and "You can wait with this one"
+  - One honest limit: the system is one image, so nobody can skip a feature version for good and still get the security patches that come after it. Waiting is fine, skipping forever isn't. The page has to say so
+- [ ] **How automatic after 1.0?** Proposal for Sam: every week the patches, tested in a virtual machine, with a few days on the test line first. Features only after his yes. A new ISO once a month, because installed PCs get updates without one. A stop switch he can use from his phone
+- [ ] **"What changed" written by itself** for every build: which programs got a new version, from the two system images. Bazzite, Bluefin and Aurora do this (`changelogs.py`, `generate_release.yml`). It can feed `whats-new.txt` and the Updates page
+- [ ] Old system images cleaned up by itself, never the one people have or the one before (all three do it)
+- [ ] A checker for our own workflow files, so a mistake is found before a build runs (Aurora uses zizmor)
+- [ ] Questions that nobody answers get closed after a while, with a friendly note (`actions/stale`). Only once there are many
+- [ ] Not needed: an AI that moderates questions (Bluefin has one), and Renovate, because Dependabot and `upstream.yml` do that here
+
 ## Moved to 0.9: looks and comfort
 
+- [ ] **Okular becomes PDF Reader** (Sam, December 30). In the second round of 0.9: it's a Flatpak, so the way Files and Terminal got their names doesn't reach it. The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. Searching for Okular should still find it. Sam saw the old name again on 0.9 (December 30): not in the first or second round, so it goes in the third
+- [ ] **Sniffnet on the Apps page, as something like GlassWire** (Sam, December 29, he wants the best pick in 0.9). A live picture of the traffic and which programs cause it. It only shows, it doesn't block. A choice, never installed by itself. First find out how it installs without adding a package to the system, and if it may read the network without a terminal. If that doesn't work, tell him before picking another
+  - OpenSnitch, a firewall per app, stays on the roadmap for "Ask before an app goes online". It runs all the time, so measure a game with it on
+  - Not Portmaster: people reported on Bazzite's forum that updates broke it, and that its makers call this kind of system out of scope
+- [ ] **DaVinci Resolve on the Apps page** (Sam, December 29), as a choice, next to Kdenlive. It's free, has a Linux version and isn't on Flathub. Bazzite has a recipe for it (`ujust install-resolve`, with davincibox): check that it's in our image, and give it a button without a terminal
+  - The person downloads it from Blackmagic's own site, and people report that it asks for a registration. We never pass the file on ourselves
+  - Say on the card, before the click: the free version on Linux has trouble with ordinary MP4 files (H.264 only in part, no AAC sound). That's what phones make, and most likely OBS too. Look at converting a file with one click, or an OBS setting that Resolve can open
+  - davincibox is made for AMD cards from the RX 6000 on. Older ones may need another driver (rusticl). Sam's RX 580 is an older one, so test there first, and say on the card which cards work
+- [ ] **More useful apps on the Apps page** (Sam, December 29). His goal: someone from Windows opens the Hub, looks at the list and thinks "I didn't know I could do all that on Linux". Useful ones only, not many of the same kind, sorted by what people want to do, each with one plain sentence. Not every app has to be tested by him, so a card must not say that it was
+  - Video: Shotcut as the easier one next to Kdenlive. CapCut has no version for Linux: check if its website works well enough to be a web app, and say on the card that it's the website
+  - Video helpers: HandBrake (makes files smaller or another format) and LosslessCut (cuts a clip without quality loss)
+  - Photos and drawing: GIMP, Krita, Inkscape, digiKam or something simpler for photos
+  - Sound: Audacity
+  - Every day, for people who only do email and documents: an email program, an office suite, PDF signing and filling, scanning, notes. See what's there already
+  - Check for each: exists on Flathub, who makes the package, free or not, still updated, opens on our system. Add each to `tools/upstream.py`
+- [ ] **GIMP and Blender on the Apps page** (Sam, December 29), one click each from Flathub, not preinstalled. Flathub calls its Blender package community-made, not supported by the Blender Foundation, so say who makes it on the card. Check the same for GIMP. Try Blender with an AMD card: does it use the card for rendering, or only the processor
 - [ ] Start menu organized like Windows: pinned apps, search, All apps from A to Z, and less see-through. Preview picture first
 - [ ] **The area behind the arrow near the clock** (Sam, December 25, for a future version): "Status and Notifications" with Notifications, Vaults, Input Method, Weather, KDE Connect and more. Make it calmer and closer to the one in Windows 11: notifications and quick switches first (Wi-Fi, Bluetooth, privacy mode, firewall, brightness), and hide what most people never use
-- [ ] Desktop icons in Sam's order: This PC, Documents, Settings, Get your Windows apps, Framewraith Hub. Ask him where Network and Recycle Bin go
-- [ ] A 24-hour clock on the login screen, like on the desktop. Also see if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
+- [ ] The login screen: it has AM and PM in the US, and so does the desktop from 0.8.2 on. See if our name can stay sharp there: it's part of the picture, so it gets blurred with it when the password box shows
 - [ ] Look at the size of the pulsing logo on a real screen (Sam asked on December 25 if it should be smaller or more square). It has a fixed size, so it looks larger in a small VMware window. Decide on his desktop
 - [ ] The name on the black screen in solid blocks in place of # signs, so the letters look smooth. Only if it also works on a plain text screen and with Secure Boot on
 - [ ] **A percentage next to the bar on the logo screen** (Sam's idea, December 27). The bar goes by how long the last start took, so the number would be a guess too, and could stand at 90 for a while. Decide after the black screen is shorter, because that's the longer wait
@@ -541,26 +802,22 @@ Apps and protection:
 
 - [ ] **A copy app like TeraCopy on the Apps page** (Sam, December 28): a queue, pause, and a check that the copy is right. He asked for Ultracopier. Its own site says pause and the check are only in the paid version, so compare it with others first, FreeFileSync too. It needs a way to install without a terminal, and has to work with KDE. Not preinstalled
 
-**This PC and drive properties** (Sam, December 28), with the [new design](design/drives). First of the larger pieces:
-
-- [ ] "This PC" on the desktop opens our own page: six folders, then the drives as cards with a bar and the free space. A folder or drive opens in Files. It's a window of its own, because KDE's Files can't show a page like this without patching it
-- [ ] A locked Windows drive shows a lock and its total size. Opening it leads to its properties with Restart into Windows
-- [ ] Right click on a drive or USB stick on that page: the short menu from the design, with Eject only for USB
-- [ ] Properties of a drive: name, type, file system, used and free space as a ring, Clean up, Check drive health. On the locked one the name can't be changed, so no field to type in and no Apply
-- [ ] Clean up: decide what it removes, and show how much each part frees before anything goes. Never the version to go back to
-- [ ] Two places keep KDE's menus: icons on the desktop and the list at the left in Files. Both are fixed in KDE's code. See if Properties there can lead to ours, and if the extra tabs (xattrs) can go
-
 Larger pieces. The first ones to wait if time runs out:
 
 - [ ] **The task manager, closer to the one in Windows 11** (Sam sent pictures of both on December 25). **Keep the Overview page with its round gauges as it is: he loves it.** Add a Performance page next to it: processor, memory, each disk, each network and each graphics card, with a graph of the last 60 seconds. For a disk: how busy it is, read and write speed, size and model. For a graphics card: how busy and how hot. Also a way to startup apps, which KDE keeps in Settings. Check first what its pages allow without changing KDE's program
 - [ ] **A side panel with round gauges, like a car's instrument cluster** (Sam, December 25), as a choice next to the one with bars: processor, graphics, memory and heat, with a needle. Our own design. First check that the panel program in the image can draw it, and measure that it costs no more than the bars
 - [ ] **Streaming services as web apps from Chrome or Brave** (Sam's idea, December 27: he uses YouTube that way on Windows). The service's own website in its own window, with its own icon in the start menu, in place of the community launcher. The browser fetches the icon from the service itself, so we ship nobody's logo
+  - Sam again on December 29, on his desktop: the YouTube button on the Apps page only opens Firefox with tabs and an address bar. He wants its own window and its own icon, like on Windows. So the website cards on Apps count too, not only the Streaming page
+  - The icon: with Chrome from Flathub on Plasma 6.8.2, `--env=CHROME_WEB_APP_DESKTOP_ID_PREFIX=com.google.Chrome.flextop.` in Chrome's start command brings a web app's own icon back in the taskbar (KDE bug 527431, someone's comment). Test it on our system
+  - Firefox can do this on Windows. For Linux it's in development, so look again before building
   - Chrome does this on Linux too, and Google calls it a web app. To test on our system: Chrome from Flathub keeps the app grouped under Chrome's own icon ([report](https://github.com/flathub/com.google.Chrome/issues/435)), and some people say that Brave's web apps don't show up in the menu on Linux ([report](https://community.brave.app/t/brave-pwas-on-linux-do-not-appear-in-application-menu-and-require-manual-launch-via-brave-apps/647785))
   - A website can't be installed that way by our button alone: the browser asks the person. Try making the window and the icon ourselves
   - Needs Chrome or Brave on the PC. If neither is there, say so and offer to install one
   - Try each service signed in before it goes on the page. Disney+ is known to have had trouble with copy protection on Linux
   - VacuumTube stays as a second choice for YouTube, under its own name and icon
-- [ ] No terminal for the rest: Fortnite check, RGB lights, WinBoat, security lab, More apps, Streaming, Manage, Tweaks, Repair
+- [ ] **No terminal for the rest** (Sam ran into it again on December 28, installing OpenRGB on his desktop, and put it in 0.9): More apps, Streaming, RGB lights, Fortnite check, WinBoat, security lab, Manage, Tweaks, Repair. Installing shows the same progress bar on the card as on the Apps page. The text stays behind "Show details"
+  - OpenRGB first. Its recipe also installs Gear Lever, opens it, and leaves two clicks to the person ("Unlock", then "Move to the app menu"). It should be one click, and in the start menu after it. Check if Flathub's OpenRGB finds the same parts as the one he has: four memory sticks, the ASUS board, his mouse and keyboard
+  - An app from a single file (AppImage) shows as "AppRun.wrapped" in the side panel. Show its own name
 - [ ] A picture of the task manager for the website (Sam's idea). Taken on a PC where the red bar is gone, and added with the next published version
 
 Website:
@@ -569,7 +826,73 @@ Website:
 - [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
+- [ ] **A "Lights" page with one-click themes** (Sam, December 28; for later, he hasn't picked a version). OpenRGB stays the engine. Read on December 28:
+  - OpenRGB is open source (GPL 2) and can be changed, but we don't have to: it takes commands from other programs, so the Hub can have the buttons
+  - Its own Effects Plugin has rainbow wave, breathing, color cycling, music and moving pictures. 1.1 is from October 16, 2026, with a file for Linux. The plugin's API number has to match OpenRGB's (1.0 and 1.1 use 5): check which OpenRGB Bazzite's recipe installs
+  - First step: install the plugin together with OpenRGB. Second: themes like Christmas and Halloween that we make ourselves, never ASUS's files
+  - ASUS's lights from a few words use AI. Ours wouldn't, or only if someone turns it on
+  - Someone wrote that two OpenRGB windows at once can break ASUS lights. Not confirmed: check it, and only let one open
+- [ ] **Fans: CoolerControl in the Hub, opt-in** (Sam, December 28). Bazzite has a recipe. Linux knows his board, the ROG Crosshair VIII Hero (Wi-Fi), for heat and fan speed. If it can also change the speed is a test on his desktop. The BIOS can always do it
+
+Sam, December 30, while testing 0.8.1:
+
+- [ ] The second group of our own icons: text editor, zip tool, Hardware monitor, lock screen, app installer, Help, file types, and the signs for warning, error and information. The first group is in 0.8.2. App logos stay as their makers drew them, and so do the small signs by the clock
+- [ ] A second set of icons for the Mac layout: familiar to people who come from a Mac, and clearly our own. Nothing that copies Apple's. They switch together with the layout. The design is there and Sam likes it (December 30): our objects on a dark, rounded tile. Folders inside Files come without the tile, because at 22 pixels it makes them too small
+- [ ] A better looking terminal. The design is final and Sam likes it (December 30):
+  - Background `#0B1013`, 95% solid. Letters: DejaVu Sans Mono. The arrow `#2FE39B`
+  - Normal: `#202C32 #FF808A #2FE39B #F2B84B #85B7FF #C6A3F9 #71D6E5 #D5DFE5`
+  - Bright: `#9FB0BA #FFA8AF #87F8C8 #FFDA8A #B2D3FF #E0C5FF #A8EFF7 #F4F7F9`
+  - The greeting: the name with its version, and one line about `commands`
+  - The line to type on: the folder and a green arrow, no user name and no PC name. **Connected to another PC over SSH, its name shows,** so nobody types in the wrong one
+  - A mistyped command says so in plain words, with the command that comes closest
+  - The title says Terminal only
+- [ ] A new side panel, one for each choice on the Appearance page. Network doesn't read well, and something is missing. A new design comes first. It has to stay light: conky, at most 10% of one core
+  - The design is final and Sam likes it (December 30). Gaming: two gauges (graphics and processor) with heat in C and F, graphics memory, speed, memory, power, disk, network, using the most. Light: three bars, power, network, using the most, free space. Work: storage, network, protection, memory, using the most
+  - Every bar shows what's used. The gauge turns amber when it's warm and red when it's hot, with a word under it. No app twice in the list
+  - Gaming is about 945 pixels tall. On a smaller screen it leaves out parts from the bottom
+  - Measure it with Shadow of the Tomb Raider before it goes in, also on the second monitor. A clock with seconds there cost 2 to 3 frames
+- [ ] A free check of the code with Aikido before 1.0, next to CodeRabbit. Sam signs up himself, for this repo only
+
 ## Moved to after 1.0
+
+- [ ] A small Easter egg on the website about building this with an AI helper, like an inventor and his workshop assistant (Sam, December 29). In our own words and pictures, no movie clips or characters
+- [ ] **Screen modes with one click, in the Hub** (Sam, December 29, for 1.0 or after): Normal, Vivid, Movie, Gaming and Eye care, like Armoury Crate on ASUS laptops. Eye care: KDE's Night Light does it, plus less brightness. Vivid and Movie: a color profile per screen, try it on both of his monitors. HDR only where the monitor has it. Always one click back to Normal, and off by itself for photo work
+- [ ] **Theme packs with one click** (asked again on December 29): icons, colors, wallpaper and lights together, like a cyberpunk one. Close to Windows in feel, with our own or free icons, never Microsoft's. Belongs to "make it yours"
+- [ ] **Framewraith Light** (Sam, December 29, after 1.0; on the roadmap as "A light edition for older PCs"). For entry-level and older PCs: the web, email, documents. Full or Light, chosen in the installer or as a second download, with the difference in plain words
+  - Fewer parts: drivers for one graphics card maker only (AMD and Intel, or Nvidia), fewer effects, no side panel, no game parts. Each choice is an image of its own that has to be built, tested and updated every week, so start with one
+  - Measure first on a real cheap PC with 4 GB of memory. Today we say 8 GB, and Bazzite's limits are UEFI, a 64-bit Intel or AMD processor with 4 cores and 8 GB. Fedora's own smaller base (Kinoite) may be the better start
+  - No Raspberry Pi (Sam dropped it on December 29)
+- [ ] **Framewraith for Chromebooks** (Sam, December 29, after 1.0): the same name and feel, and it may be built on something other than Bazzite. He has two Chromebooks to test on
+  - First: their exact models, the chip (Intel, AMD or ARM), memory and storage. Then look up if other firmware exists for them, and if sound, touchpad and keyboard work in Linux
+  - Compare a few bases on the same Chromebook, Fedora Kinoite first, because most of our parts are made for Fedora and KDE. Then see which of our parts can move over: the Hub, the layouts, the look, Help
+  - Try a ready Linux on one of them before building anything of our own
+  - Changing it erases the Chromebook, and going back has to be possible: write that down first. Never promise "runs on Chromebooks", only name models that were tested
+- [ ] **A Family page in the Hub** (Sam said yes on December 29, for after 1.0). A child's account without admin rights, screen time per day, bedtime, and a web filter, all from one page
+  - The two things that matter most to him: screen time, and blocking adult sites and other sites that are bad for children. Those two first, the rest later
+  - The filter should also turn on safe search and YouTube's restricted mode, and hold for every browser and for the Hub's own Tor Browser and VPN, which would get around it. A child's account shouldn't be able to install those
+  - Say on the page that no filter catches everything
+  - Screen time: Timekpr-nExT, works on KDE. It's a system package with a service, so see how it fits our image, and if it's still looked after. Also look at LiFE Parental Control, made for KDE and in beta in March 2026
+  - Websites: Family Link's website rules do work in Chrome on Linux, but only while the child stays signed in to Chrome, and not in other browsers. A filter for the whole PC (a family DNS) closes that gap, and browsers' own encrypted DNS has to be off for it
+  - Screen time and app limits from Family Link don't work on Linux
+- [ ] **Our own website blocker in the Hub** (Sam's idea, December 30. He decided: after 1.0, in a repository of its own, and we start building now). The idea came from an ad for a Pi-hole project
+  - A page with: a switch for ads and trackers, a switch for adult sites, a box to type a site to block, a list of sites to always allow, "pause for 10 minutes", and what was blocked
+  - **No AI in it, a regular program like GlassWire** (Sam)
+  - Later, not right away: scam sites and scam mails, and packages for Ubuntu, Debian and Mint (Sam, December 31). The list is in its `docs/plan.md`
+  - Version 0.2 is in its own repository, `framewraith-shield`, private for now, with the new design in it. It blocks in the tests, with the real engine and lists. It never ran on a real PC
+  - **The new design (December 31):** a dark window with a menu on the left, green cards, a big shield, the northern lights and mountains, bars next to the most blocked sites, and a line at the bottom that says if it's on. **Sam picked the name on it: Framewraith Shield**
+  - To change in the design: no VW logo, no logos of Google, YouTube or TikTok. Separate pages, not everything on one. It has to work in a small window too
+  - Idea with it: a child's account can't turn it off. Version 0.1 already asks for the admin password for every change, not tested on a real PC yet
+  - We build the page, not the engine. First choice to try: dnscrypt-proxy on the PC itself, which blocks by name and has a weekly schedule. Compare with AdGuard Home. Not tested yet: how it fits next to systemd-resolved, and which block lists may be used (their licenses)
+  - It has to work together with the switch for encrypted DNS (`libexec/switchkit/privacy`), which uses the same setting
+  - Off until someone turns it on, and an update never changes it
+  - Limits to say on the page: it blocks whole sites, not one page. It can't take out ads that come from the same address as the video, like YouTube's. A VPN, Tor Browser and a browser's own encrypted DNS go around it. Someone with the admin password can turn it off
+  - Test: hotel and airport login pages, VPN on and off, games online, sleep and wake, and that the internet still works if the blocker stops
+- [ ] **A family filter for the whole home, as a project of its own** (Sam's idea, December 29; a separate repository, not part of Framewraith). A small Linux box next to the router from the internet provider: blocks adult and bad sites for every device, with a simple page to manage it. Look at what's there first (AdGuard Home, Pi-hole, OPNsense): the useful part would be a setup that anyone can follow
+- [ ] **Framewraith from a USB stick, and it remembers** (Sam, December 29, like Kali Linux). Our ISO already starts from the stick without installing, but forgets everything. Missing: a part of the stick that keeps files and settings. He's fine with more storage for that once people use Framewraith
+- [ ] **For people who'd buy a Chromebook** (Sam, December 29): a part on the website for those who mostly read email, write documents and browse. What Framewraith does beyond a Chromebook, with sources, and without saying that it runs on one
+- [ ] The monthly ISO by itself (`AUTO_RELEASE`): Sam wants it after 1.0. An email tells him that a build is out, he puts it on his desktop, and says if something is wrong
+
+- [ ] Framewraith on a PS5, only an idea (Sam, December 29). Read that day: `VivaLaVent/ps5-bazzite-deck` on GitHub already starts Bazzite on a PS5 and is a bootc image like ours, so ours might fit on top. Not tested. It needs a hacked console with the right system software, and PS5 discs won't run on Linux. Don't buy a console for it before 1.0
 
 - [ ] Clear names for our own lines in the startup menu: "Start Framewraith" and "Framewraith, the version before". The system writes these lines itself at every update, so ours would be overwritten. Look for a way that can't stop a PC from starting
 - [ ] Later, to look at: [efibootnext](https://github.com/graingert/efibootnext) puts a BitLocker-safe Windows line in the menu itself. It's made for Ubuntu, and it loads Linux first to do it, so it's slow

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# What a new terminal says. Two lines and a blank one, see docs/next-build.md.
+set -euo pipefail
+[[ -t 1 ]] || exit 0
+# shellcheck source=/dev/null
+source "${SWITCHKIT_OS:-/etc/os-release}"
+version="${PRETTY_NAME#"$NAME"}"; version="${version# }"; version="${version%% *}"
+printf '\e[1m%s \e[0;32m%s\e[0m\nType "\e[32mcommands\e[0m" to see what you can do here\n\n' "$NAME" "$version"

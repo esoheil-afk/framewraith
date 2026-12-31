@@ -3,6 +3,7 @@
 # Its line in the startup menu has to go away by itself.
 exec > /dev/ttyS0 2>&1
 echo "TEST without-the-windows-drive"
+(systemctl is-system-running --wait; echo "Second start:"; systemd-analyze; systemd-analyze blame --no-pager | grep -v "\.device$" | head -15) 2>&1 | head -40
 for _ in {1..30}; do
     systemctl is-active --quiet switchkit-windows.service || [[ ! -s /run/switchkit/windows ]] || break
     sleep 5

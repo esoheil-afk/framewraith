@@ -670,3 +670,309 @@ December 27, in the virtual machine with BitLocker on. It had 0.7.3.
 | Welcome page after the update | Did not come up, because it only showed on the first sign-in. Sam expects it every time. Changed, not tried by him yet |
 | First start after the update | **Works,** version 0.7.4 (18:49:40). The green name was there at 18:46:33 |
 | The Hub right after signing in, in a small window (1282 x 800) | **Too low.** Its last centimeter sat behind the taskbar, and Repair was cut off. The Hub opens before the taskbar is there. Fixed, not tried by Sam yet |
+
+## 0.7.4, first start on a real PC, Sam's desktop, December 28
+
+AMD Ryzen 9 3900X with a Radeon card, started from a USB stick made with Rufus in DD mode. Nothing installed yet.
+
+- [x] The PC starts from the stick. The first time Framewraith ran outside a virtual machine
+- [x] The loading screen went away much quicker than in VMware (not timed)
+- [x] The desktop comes up, much quicker than in VMware (not timed)
+- [ ] A warning says another Linux is on the first drive. There is none: it's HackBGRT, a program for the Windows boot logo. On the 0.8 list
+- [x] The panel knows the processor and the Radeon RX 400/500 card, shows the heat of both, and all of the 64 GB of memory
+- [x] Wi-Fi works without adding a driver: it lists the networks around it
+- [x] Both monitors show a picture
+- [x] The installer opens
+- [x] The page with the drives: six drives, two of them the same model. It named the one with Windows
+- [ ] "Share disk" is the choice from the start, and it leads to a "Reclaim space" window that asks you to delete things by hand. "Use entire disk" was the right one
+- [x] Review and install said which drive gets erased and that Windows stays
+- [x] **Installed in 2:54.** Preparing 0:20, copying 1:07 (13.0 GB at 193 MB a second), startup and account 0:35, apps and finishing 0:52. The same PC took 5:41 in VMware
+- [x] Secure Boot: the blue screen came up, and Enroll MOK worked
+- [x] **It starts from its own drive.** Sam signed in, and the welcome page and the side panel came up
+- [x] The first start doesn't show Windows in the startup menu yet. That's how 0.7.4 works: it looks for Windows during that start
+- [x] The panel said 0% for the processor in every picture, but it moves: 1% while opening Firefox, then 3 and 4, and back to 0. It was right. With 24 threads, one busy app is only about 4%
+- [x] **Wi-Fi connects** and websites open, without adding a driver
+- [x] **Sound works,** over the optical port on the back
+- [x] A YouTube video plays in Firefox, with sound
+- [ ] Bluetooth is there and on. No device has been connected yet
+- [x] The desktop is "very snappy and responsive" (Sam). The car wallpaper and the Windows 10 style work too
+- [x] About this PC: the right processor, speed, drive and mainboard (ASUS ROG Crosshair VIII Hero)
+- [ ] It says 66 GB of memory, and the PC has 64. Fixed for 0.8
+- [ ] The graphics card's name lists seven cards. Fixed for 0.8
+- [x] "Your PC" found Windows on the other drive by itself: "Found, and it's in the startup menu"
+- [x] **Restart into Windows works on a real PC.** One click in Framewraith Hub, and Windows started like always. BitLocker is off on this PC
+- [x] Windows is as it was: the same desktop, programs and drives
+- [ ] Leaving Windows took about 8 minutes on "Restarting". Sam has seen that before on this PC. The cause isn't known
+- [x] **The startup menu comes up after Windows,** with Framewraith first and Start Windows in it
+- [ ] The logo in the startup menu looks stretched on his wide monitor
+- [x] **Start Windows from the menu works too.** It started and Sam signed in, with Secure Boot on
+- [x] Windows doesn't list the old V: drive anymore. That's expected: Framewraith is on it, and Windows can't read Linux drives. The other eight are still there. Sam thinks the slow restart came from Windows still looking for V:. Possible, not checked: time the next restart
+- [x] Steam opens and shows its sign-in window. Lutris opens and sets itself up. No game yet
+- [x] The side panel follows a download: 9.4 MB a second
+- [x] Two monitors side by side, one wide and one tall, each with the wallpaper
+- [ ] The wallpaper's logo is cut off at the top of the wide monitor. Fixed for 0.8
+- [x] Moving the desktop icons by hand works: Sam put This PC on top
+- [x] **OpenRGB works on the real PC.** It found four memory sticks, the ASUS ROG Crosshair VIII Hero, a Gladius II mouse and a Strix Flare keyboard. Found through the Hub's search
+- [ ] Installing it opened a terminal, and then Gear Lever with two more clicks to do. On the 0.9 list
+- [x] The PC goes to sleep (19:50)
+- [ ] Waking up: Wi-Fi, sound and both monitors come back
+- [x] Sam's first evening on it: "very snappy and fast", and faster than his Windows on the same PC. That's how it feels, not a measurement
+
+## 0.8, automatic test on GitHub, December 28
+
+No person has tried this one yet. It ran in a virtual machine with a pretend Windows drive.
+
+| What | Result |
+|---|---|
+| Windows in the startup menu | **There from the very first start.** Before, it took until the second one |
+| Start Windows from the menu, and with the button | **Work,** with a pretend Windows |
+| The Windows drive after the install | Exactly as it was before |
+| Second start without the Windows drive | Works, and the menu line is gone |
+| Install | 8 minutes 12 seconds. The same test took between 4 and 12 minutes for earlier versions, so this says nothing about 0.8 being slower |
+| Desktop | Welcome page, Files, Apps, Streaming and Lockdown open. Network, Recycle Bin and This PC are at the top left |
+| Not in any picture | The page where you choose a drive, with "Use entire disk" picked and the plainer words. The test installs without clicking through the pages, so a person has to look |
+| Updating a real PC from 0.7.4 to 0.8 | Not tried yet. Sam's desktop is first |
+
+## First automatic weekly build, December 29
+
+Started by itself at 6:57 AM Eastern, planned for 6:17. Built and sent out as `latest` by 7:04 AM. It's 0.7.4 built again from the newest Bazzite, and the kernel is still 7.3.9. Nobody started it before it went out: that check comes with 0.8.
+
+## Sam's desktop, 0.7.4, morning of December 29
+
+| What | Result |
+|---|---|
+| Waking up after a night asleep | **Works.** One mouse click |
+| Wi-Fi after waking up | Connected by itself |
+| Date and time | Right |
+| Both monitors | Both came back |
+| Sound after waking up | **Works,** on YouTube in Firefox. Clear |
+| YouTube in Firefox | Signed in. Sam says it's faster than on Windows (his impression, not measured) |
+| 1Password from the Apps page | **Works.** Installed, signed in, his items are there |
+| "Global Shortcuts Requested" | 1Password asks for a keyboard shortcut the first time. Sam didn't know what to do with it. OK or Cancel are both fine, but the window doesn't explain itself |
+| Copy from the 1Password app | **Doesn't work,** for usernames and passwords. A known bug in the app from Flathub: [issue 20](https://github.com/flathub/com.onepassword.OnePassword/issues/20). It may not use X11, and it needs that to copy. The known fix can make typing less private, so the browser extension comes first |
+| 1Password extension in Firefox | Copying from it **works.** Autofill was offered but filled in nothing. Cause unknown, not tried again yet after reloading the page |
+| `ujust install-claude` | **Installs** without an error, the first time on a real PC. About 3 minutes. The search in the start menu then shows seven entries for it, which is confusing. Opening it, signing in through the browser and sending a message with a screenshot all **work** |
+| Google sign-in with a passkey in Firefox | Doesn't work. Firefox on Linux only takes a physical key, not the one on a phone. "Try another way" and the password is the way around it |
+| Switching to 0.8 with one command | Downloaded and ready in about 2 minutes, without an error |
+| Startup menu after that | Shows Framewraith 0.8 and 0.7.4, UEFI Firmware Settings and Start Windows, with 0.8 picked. The logo looks stretched on the wide monitor |
+
+## Sam's desktop, 0.8, December 29
+
+The first upgrade on a real PC, from 0.7.4 to 0.8. Switched with one command, because 0.8 isn't public yet. In the panel at 10:16 AM Eastern.
+
+| What | Result |
+|---|---|
+| Upgrade and restart | **Works.** Both monitors, Wi-Fi, icons and wallpaper are back |
+| Logo on the wide monitor | **Fixed,** not cut off anymore |
+| Panel | Says AMD Radeon RX 580, Heat (CPU), Heat (GPU) and the processor's speed. Free space in GB |
+| Icons | Still in Sam's order |
+| Memory after signing in | 2.28 of 62.7 GB in the panel, with the welcome window open |
+| Still signed in to Firefox and Claude | Not checked yet |
+| Steam | **Works.** Signed in, and the store opens. Right after a password change, the first sign-in said "There was an error communicating with the Steam servers". A later try worked. Cause unknown |
+| Dark area next to the panel | Still too wide. Planned for 0.8.1 |
+| Side panel | Solid, and it should be 35% see-through. Fixed for 0.8.1 |
+
+### The first game: Shadow of the Tomb Raider, December 29
+
+The game's own Linux version (v1.0 build 296.0_64), from Steam, on Framewraith 0.8. Ryzen 9 3900X, Radeon RX 580 with 8 GB. 1920 x 1080, fullscreen, 75 Hz, VSync off, TAA, FidelityFX CAS off, preset Highest. Processor on its normal power setting. Not compared with Windows yet.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | GPU bound |
+|---|---|---|---|---|
+| 1, OBS open but not recording | 55 | 50 / 68 | 24 / 105 / 38 | 85% |
+| 2, nothing changed | 53 | 48 / 68 | 31 / 86 / 39 | 74% |
+| 3, power setting on performance, game restarted | **62** | 50 / 67 | **53 / 196 / 107** | 99% |
+| 4, performance, preset **High** | **72** | 57 / 73 | 168 / 264 / 180 | 99% |
+| 5, the same as 4, recorded with OBS (1080p, 60, x264) | 69 | 58 / 74 | 155 / 235 / 162 | 99% |
+| 6, the same as 4, nothing recorded | **73** | 58 / 74 | 173 / 268 / 180 | 99% |
+
+- Alt + Tab gets out of the game and back. OBS records the screen with "Screen Capture (PipeWire)"
+
+- It starts, and picture and frame rate display work. Sam saw some chop, with dips to about 30. They match spikes on the processor's side, not the card. It wasn't the first run: the second has more of the spikes. With the performance power setting (`throughput-performance-bazzite` in tuned, before that `balanced-bazzite`) the spikes were gone. One run so far. What's left comes from the card, which is at its limit on Highest. On High, Sam saw no chop at all, and the picture still looks good to him
+- The game shows three windows first: usage statistics, "Unsupported Linux distribution" and "Current CPU governor may impact performance". It runs after them
+- "The Tomb Raider servers are currently unavailable" shows up at the start. The menu says the old Square Enix membership services are switched off
+
+### Shadow of the Tomb Raider again, on 0.8.1, December 30
+
+Same PC, same settings, preset High. 0.8 and 0.8.1 have the same Bazzite and the same kernel underneath, so a difference comes from our own parts or from what's open.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | How it looked |
+|---|---|---|---|---|
+| 1, two monitors, other apps open | 67 | 57 / 74 | 41 / 194 / 112 | Choppy, most of all the first scene |
+| 2, nothing changed | 68 | 58 / 74 | 15 / 213 / 103 | Choppy |
+| 3, after a restart, only Steam open | 70 | 57 / 73 | 110 / 234 / 155 | First scene a little choppy, last scene choppy |
+| 4, nothing changed | 71 | 56 / 73 | 85 / 241 / 139 | Last scene choppy |
+| 5, second monitor unplugged | **73** | 58 / 74 | 173 / 268 / 181 | Smooth, uneven in some places |
+| 6, nothing changed | **73** | 58 / 74 | 167 / 268 / 185 | The same |
+| 7, second monitor back in, its clock without seconds | **73** | 58 / 74 | 171 / 266 / 179 | Not said |
+| 8, nothing changed | **72** | 57 / 74 | 170 / 265 / 179 | Not said |
+
+- **The clock on the second taskbar was the cause.** It shows seconds, so that monitor was redrawn every second while the game ran. Without them, two monitors are as fast as one. Fixed for 0.8.2
+- In runs 1 and 2 other apps were open too, and that cost more than the clock
+- Power went to Performance by itself when the game started, and back to Balanced after it was closed
+- The second monitor was found right away when it was plugged back in. The message about it comes from "KDED", and its wallpaper showed the wide picture instead of the tall one
+
+### The rest of 0.8.1 on the desktop, December 30
+
+| Test | Result |
+|---|---|
+| Print Screen three times in a row, also across both monitors | **Works** |
+| Annotate on the small message | **Works** |
+| Num Lock at the sign-in screen | **On** |
+| Holidays in the clock | There, but Sam had turned them on himself in 0.8. The virtual machine has to show it |
+| Claude and ChatGPT in the start menu | One each. Claude's small text still said "(on claude)", fixed for 0.8.2 |
+| Title bars | "Files" and "Terminal" |
+| Power page | Opens from the start menu, Automatic is picked |
+| Wallpaper on the monitor that stands upright | **No.** It got the wide picture. Fixed for 0.8.2, not seen yet |
+| PCMark 10, a Windows benchmark, with Proton | Opens and starts, then stands still at Video Conferencing. Power went up and back down by itself |
+| The message about drives with the Windows format | Right words, but it only showed after the message center was cleared. The script waits for an answer to the first one, and says nothing about the next drive until then. From 0.8.2 on it shows once, and the drive's picture says it instead |
+| Fingerprint reader (ElanTech, by swiping) | **Unreliable.** 9 of 14 swipes didn't count, and the check after a fresh setup failed. Turned off, and passwords are taken right away |
+| Opening an inside drive | Asks for a password, and waits for the fingerprint reader first. A typed password does nothing until the reader gives up. It opened on the next try |
+
+### 0.8.1 in the virtual machine, December 30
+
+VMware Workstation on Sam's laptop, 4 cores, 12 GB. From 0.7.3 straight to 0.8.1, nothing set by hand before.
+
+| Test | Result |
+|---|---|
+| Update through the Updates page | **Works.** 1.3 GB in 16 minutes 38 seconds, without an error. Earlier ones there took 6 to 8 minutes and were smaller |
+| What the page says meanwhile | **Wrong.** "Looking at what's new" for 16 minutes, then 96% at once. The download had been complete for a while. Changed for 0.8.2: it goes by the network card too |
+| First start | 0.8.1 on top, 0.7.3 and Windows under it. Still the old menu, as expected |
+| Second start | The menu with our logo |
+| Holidays in the clock | **On by themselves.** Nobody had touched them |
+| Hub and side panel | 0.8.1, Power shows Balanced, "Go back" offers 0.7.3 |
+| Restart into Windows, and back | **Works** in the virtual machine (its Windows drive isn't encrypted). After Windows' normal Shut down, powering it on starts Framewraith by itself. On the desktop, going to Windows works too. Windows' own restart takes long there. Sam's guess: it's still looking for V:, the drive that Framewraith is on now |
+| Num Lock | On in the virtual machine. VMware passes it on to the laptop when the mouse goes in and takes it back when it goes out |
+| The green name on a real PC | Sam's desktop shows it for 5 to 7 seconds, with the TPM measuring on |
+
+### The second game: DOOM (2016), December 29
+
+A Windows game without a Linux version, run by Steam's Proton on Framewraith 0.8. Same PC, processor on the performance setting.
+
+- Installs from Steam and starts. The menu runs at 60 with OpenGL, the graphics method it picked by itself
+- Vulkan, preset High, 1920 x 1080, vertical sync off, TSSAA: **between 99 and 176 frames a second** while playing and recording, most of the time above 110. Read from the recording, one number per second for 2 minutes and two per second for the fight. The story scenes stay at 60
+- Vulkan had to be picked by hand, and the game had to restart
+- Both games were recorded with OBS at 1080p60, with picture and sound. Clips are on the Gaming page
+
+## Framewraith 0.8.1 on the desktop, December 30
+
+The same PC as the day before. From 0.8, through the Updates page in the Hub.
+
+- **The update went through the Updates page, without a command.** 317 MB. Ready at 8:52 AM, a few minutes after the click. The message came by itself
+- The restart was fast, in Sam's words "super fast"
+- The side panel says 0.8.1. It's see-through, with the logo on top and Power under Speed
+- **The second monitor has its taskbar**
+- Found: the moon on the welcome page is cut off in a window narrower than 1200, "Screenshot of an area" shows up as a button in the taskbar while taking one, and Network in the side panel doesn't read well. The first two are fixed for 0.8.2
+- **Screenshots work:** drag a box, let go, no window, and pasted into a chat. Sam: "it works so much better". The power icon is by the clock
+- The small message says "Spectacle", "Rectangular Region" and the whole path of the folder. Plainer words are for later
+- **The ChatGPT app works,** the first time on a real PC: it opens, stays signed in and takes pictures. It runs in its own box, see `install-chatgpt`
+
+## Framewraith 0.8.2 in the virtual machine, evening of December 30
+
+Updated from 0.8.1 through the Updates page, without a command. From Sam's first screenshot:
+
+- The panel says 0.8.2. The wallpaper and his own text file on the desktop are still there
+- Our own icons are on the desktop and in the taskbar. "Look at those nice icons"
+- The Power button is by the clock
+- The clock kept 24 hours, which he had before. Only new installs in the US start with AM and PM
+- This PC opens as its own window, with six folders and both drives under the right names. "Wow, look at that"
+- The Windows drive waited for a click, opened without a password, and the message about the Windows format came
+- Not tested: a paused Windows. This one had been shut down for real, there's no `hiberfil.sys` on its drive
+
+| Found | Cause | Fixed for |
+|---|---|---|
+| Your PC says "0.8.2 is available", on 0.8.2 | It remembered the look from before the update | 0.9 |
+| Files calls the Windows drive "Basic data partition" | KDE doesn't use the name it gets | 0.9 |
+| Public and Templates have KDE's flat pictures, Desktop has no sign | Two weren't drawn, and an older step ran after ours | 0.9 |
+
+The Power button: the menu opens with Auto, Cruise, Street and Track. On Auto it says "Street, picked by Auto". After a click on Track the gauge goes into the red, the menu says "picked by you", and the side panel says Track. It works.
+
+Print Screen: a box around part of the screen was saved in Pictures, Screenshots, and the message had its Annotate button. Num Lock isn't clear yet: a white message showed, and that looks like the laptop's own one. Ours is dark. Test it on the desktop.
+
+Properties of this PC's drive: the ring, the numbers and both buttons are right. Sam looked for it on the desktop icon first and got KDE's window about the file. This PC takes a moment to open there. "Drive properties" in the right-click menu opens ours, he only hadn't seen it.
+
+## Framewraith 0.8.2 on the desktop, evening of December 30
+
+Updated from 0.8.1 through the Updates page and restarted.
+
+- This PC shows all six drives under their own names. The three inside drives with files opened by themselves, each with its bar. None asked for a password, also not the one that did on 0.8.1
+- The Windows drive and the USB drive wait for a click, as planned
+- The message that the update is ready still had KDE's yellow picture. It came from 0.8.1. The green one shows with the update after 0.8.2
+- Found: a 2 TB USB drive gets the picture of a small stick
+- The upright monitor still had the wide picture, because both monitors use a picture Sam downloaded himself, an early draft of ours. The new step leaves other people's pictures alone, so that's right. After Command Center on the Appearance page, the upright one got the tall picture with the whole car. It works
+- Num Lock on the desktop: a dark "Num Lock is on" in the middle of the screen, ours. It works. Print Screen caught it
+- Printing: the Brother HL-L2325DW showed up under Printers by itself, over the network. Added with IPP Everywhere, and the test page came out. A PDF then came out on both sides, front and back, exactly like on the screen
+
+### Shadow of the Tomb Raider on 0.8.2, evening of December 30
+
+Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | How it looked |
+|---|---|---|---|---|
+| 1, Claude and Steam's moving store page open | 62 | 56 / 74 | 38 / 155 / 84 | Very choppy, dips to 30 |
+| 2, Steam minimized, Claude's window closed but still by the clock | 71 | 57 / 74 | 82 / 240 / 150 | First scene choppy, the others better |
+| 3, nothing changed | 71 | 58 / 74 | 78 / 236 / 141 | First scene choppy |
+| 4, nothing changed | **72** | 58 / 73 | 174 / 270 / 184 | Not said |
+| 5, Claude quit by the clock too, FidelityFX CAS on | **72** | 57 / 73 | 172 / 271 / 180 | Sharper, richer. "It made it look better" |
+| 6, Resolution Modifier one step lower, CAS on | **73** | 59 / 74 | 172 / 267 / 184 | First scene very smooth |
+
+- Auto went to Track when the game started, and back to Street after it. That works
+- **0.8.2 is as fast as 0.8.1.** Runs 4 and 5 match this morning's best in every number. Compare 0.9 with run 4: CAS off, two monitors, nothing else open
+- What held back runs 2 and 3 isn't known. In the photo of run 2 the taskbar was on top of the game, and its clock has seconds. Claude's icon by the clock wasn't it, it was still there in run 4
+
+### Restart into Windows, with the drives opened by 0.8.2
+
+From the desktop, evening of December 30. Windows started, and the drives that Framewraith had opened by itself open there too. Sam didn't mention any check or repair of a drive.
+
+## Framewraith 0.9 in the virtual machine, evening of December 30
+
+From 0.8.2, through the Updates page. Sam started with the virtual machine, not the desktop.
+
+- **The page says Downloading while it downloads,** with 50% and a bar that fits it, at 8:55 PM. On 0.8.1 it said "Looking at what's new" for 16 minutes and then 96% at once. Sam: "that looks better than this morning update"
+- **"Putting it together. This can take a few minutes" came at the right time,** at 90%, 33 seconds after the 50%. The network was at 0 by then, so the download was really done
+- The message at the end and the restart aren't in yet
+
+## Framewraith 0.9 on the desktop, evening of December 30
+
+Updated from 0.8.2 and restarted. The side panel says 0.9.
+
+- **The new side panel goes to the second monitor, the upright one, and fits there.** When it's complete, everything is right: two gauges, heat in C and F, all five cards. Sam: "it looks really good"
+- **It flickers: most of the time only the gauges show, then the whole panel comes and goes.** Sam's first guess was the second monitor. The cause is ours: his processor says its heat in fractions, like 51.875, and one line in the drawing only takes whole numbers. It stopped there, every time the number wasn't whole. His two pictures fit: 31 C drew everything. The virtual machine on GitHub has no heat sensor, so its test couldn't see it
+- Fixed for the second round. A broken reading now only leaves out its own card, and a new test draws the panel with a heat of 51.875
+- **The 2 TB USB drive has the picture of a drive with the USB sign.** On 0.8.2 it was a small stick
+- About this PC says 0.9, build 12302026, and "Not checked for a newer version yet". It doesn't offer 0.9 on 0.9 anymore. The tile on Your PC wasn't in the picture
+- This PC shows all six drives, and the Properties window has the ring and the right numbers. Which way Sam opened it isn't known yet. Sam: "That looks good"
+- The right-click menu of This PC has Open and "Properties of this PC's drive". The first line is still "Open with Kate", which would open the icon's file in a text editor
+- The PDF app's window still says "Okular". Expected: PDF Reader isn't in a build yet
+- **Properties on the This PC icon works on the desktop,** with Alt + Enter. Sam: "alt+return or enter did work. nice". Asked if it was our window with the ring or KDE's, so this is read as ours. The automatic test failed because it opens the window with another program, which puts its own name behind the title. The second round changes the script, so try it again there
+- **Files has "This PC (Framewraith)" at the left, and calls the Windows drive "Windows (C:)".** On 0.8.2 it was "Basic data partition". The title when that drive is open wasn't in the picture
+- Found: the 2 TB USB drive still has KDE's small USB picture in that list. In the This PC window it's right
+- **The new terminal opens with its two lines, then Home and an arrow.** No user name, no PC name. The window's title is "~ : bash — Terminal". Sam wanted it to say only Terminal (December 29)
+- **`space` works on the desktop:** all six drives with their names, green bars and free space. The two closed ones say how to see how full they are. Sam: "wow look at that"
+- In the same picture, Tab on an empty line lists names like "localhost". That comes from bash itself
+- **A mistyped word gets an error in plain words and a tip.** It was tried with a typo of `ipconfig` that was too far off to guess, so it pointed to `commands`
+- **`ipconfig` only said what it's called here.** That was the plan, but not what someone from Windows expects. Sam: "ipconfig did not work". Changed for the second round
+- `switchkit panel main` ran without an error
+
+## Framewraith 0.9.1 on the desktop, morning of December 31
+
+- The side panel is steady and complete on the main monitor. The flicker of 0.9 is gone
+- **Shadow of the Tomb Raider, first run after the restart: 72.** High, 1080p, two monitors, Resolution Modifier one step lower, CAS on, so it compares with run 6 of the evening before (73)
+
+| | Average | Graphics card, lowest / average / 95% | CPU Render, lowest / average / 95% | Waiting for the graphics card |
+|---|---|---|---|---|
+| 0.8.2, run 6 | 73 | 59 / 74 / not noted | 172 / 267 / 184 | not noted |
+| 0.9.1 | 72 | 56 / 73 / 63 | 157 / 263 / 176 | 99% |
+
+- One run only. The numbers are a little lower, inside what runs differed by on December 30 (71 to 73 without other programs). The graphics card sets the limit, not the processor that draws the panel
+- The Updates page repeated an old answer while the automatic update ran. See `docs/test-0.9.md`
+- Office files: opening, changing and saving a Word file works in ONLYOFFICE. A double-click opened ChatGPT first, set right by hand, and 0.9.3 does it for everyone
+- Drawing on a screenshot works: arrows, boxes, text, blur. Sam: "this is exactly what I do with Snagit"
+
+## Framewraith 0.9.2, December 31
+
+- The update went through on the laptop and on the desktop, both around 11 AM. The panel says 0.9.2
+- Side panel on the desktop: processor before graphics, 64 GB, and the card with the read and write speed of the drives. Sam: "looking great. much better"
+- The wallpaper on the second monitor is right after the restart
+- `ipconfig` in the new layout on the desktop: Wi-Fi with its name, address, router and DNS, the two cable plugs as not connected, and "The internet works". Seen in a picture from Sam
+- Sam asked for the MAC address in `ipconfig /all`. It was in already, as "Hardware (MAC)". From 0.9.3 on the line is called "MAC address"
+- Clean up: 561 MB of temporary files, picked by hand, and gone after. The second look said the drive is tidy

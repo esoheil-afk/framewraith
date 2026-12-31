@@ -61,15 +61,14 @@ if [[ -z "$ROOT" ]]; then
     done < <(find /usr/share/icons /usr/share/pixmaps -name 'io.github.ublue_os.yafti_gtk*' -print0)
 fi
 
-# The message in a new terminal window: our commands and links.
-url="${PROJECT_URL:-https://github.com/esoheil-afk/framewraith}"
-motd="$ROOT/usr/share/ublue-os/motd"
-if [[ -d "$motd" ]]; then
-    sed -e "s/@DISTRO@/$DISTRO_NAME/g" -e "s|@URL@|$url|g" "$BRAND/motd.md" |
-        tee "$motd/template.md" > "$motd/template.sv.md"
-    # shellcheck disable=SC2016
-    echo 'export MOTD_FORCE_THEME="${MOTD_FORCE_THEME:-green}"' >> "$motd/env.sh"
+# What a new terminal says: two lines of ours, see libexec/switchkit/greeting. Upstream's
+# program is asked by every kind of terminal, so ours takes its place.
+if [[ -f "$ROOT/usr/libexec/ublue-motd" ]]; then
+    ln -sf switchkit/greeting "$ROOT/usr/libexec/ublue-motd"
 fi
+# Upstream looks at every new terminal if its own image is a signed one. Ours isn't theirs,
+# and asking takes a moment each time.
+rm -f "$ROOT/etc/profile.d/verify_motd.sh"
 
 # Steam opened by itself at the first login, before people had seen anything.
 rm -f "$ROOT/etc/skel/.config/autostart/steam.desktop"

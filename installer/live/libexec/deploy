@@ -18,6 +18,17 @@ source "$payload/info"   # IMAGE, COMMIT, SYSTEM_BYTES, APPS_BYTES
 "$here/fastcopy" "$payload/repo/objects" "$root/ostree/repo/objects" "$SYSTEM_BYTES" "$progress" copy
 "$here/fastcopy" "$payload/repo/refs" "$root/ostree/repo/refs"
 
+# The apps don't depend on the rest, so they're copied next to it. "copy-apps" moves them
+# into place at the end. Not with a separate drive or part for /var: they'd be on the wrong one.
+state=/run/switchkit-apps
+rm -rf "$state".* "$root/switchkit-apps"
+if ! mountpoint -q "$root/var"; then
+    # shellcheck disable=SC2016
+    setsid bash -c '"$0/fastcopy" /var/lib/flatpak "$1/switchkit-apps" "$2" "$3.json" apps; echo $? > "$3.status"' \
+        "$here" "$root" "$APPS_BYTES" "$state" < /dev/null > "$state.log" 2>&1 &
+    echo $! > "$state.pid"
+fi
+
 "$here/phase" deploy
 origin="$(mktemp)"
 trap 'rm -f "$origin"' EXIT

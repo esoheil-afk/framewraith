@@ -5,10 +5,11 @@ Updated on December 28, 2026. This is the short version. [The checklist](docs/ne
 | Version | What it's about | Where it is |
 |---|---|---|
 | 0.7.4 | Windows and Framewraith on one PC, and the new look | **Public beta** |
-| 0.8 | Safety, speed and the installer | Next |
-| 0.8.1 | Everyday things: copy and paste, drives, apps, antivirus | After that |
+| 0.8 | Safety, speed and the installer | Test version |
+| 0.8.1 | Every monitor, games at full speed, screenshots | Test version |
+| 0.8.2 | This PC, drives and easy commands | After that |
 | 0.9 | Looks and comfort | Planned |
-| 0.9.1 | Release candidate: only fixes, tested on real PCs with real games | Planned |
+| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | Planned |
 | 1.0 | The first final version | Planned for **February 1, 2027** |
 
 What isn't ready in time moves to after 1.0. The date stays.
@@ -40,23 +41,24 @@ An Nvidia PC and other people's PCs come after that.
 ## 0.8: safety, speed and the installer
 
 - [ ] Every weekly build is started and checked before PCs get it
-- [ ] Signed system images
 - [ ] The newest security fixes, with a list of what they fix
 - [ ] A faster start and less memory, measured before and after
-- [ ] A faster install, a Cancel button, and the right time left
+- [ ] A faster install, and the right time left
+- [ ] The right numbers everywhere, and plainer words about each drive in the installer
+- Moved to 0.8.1: signed system images. Moved to the next version with a new installer: the Cancel button
 - [ ] Whatever the first real PC shows
 
 ### Install times so far
 
-Each one is a single install in a virtual machine, with minutes and seconds for each part. 0.2 took about an hour and a half.
+Each one is a single install, with minutes and seconds for each part. The first four ran in a virtual machine. The last one is 0.7.4 on a real PC, from a USB stick (December 28). 0.2 took about an hour and a half.
 
-| Part | 0.3, laptop | 0.4, laptop | 0.6, laptop | 0.7.4, AMD desktop |
-|---|---|---|---|---|
-| Preparing the disk | 0:12 | 0:10 | 0:11 | 0:08 |
-| Copying the system, 13 GB in 240,000 files | 3:25 | 3:16 | 3:11 | 3:31 |
-| Putting it together and setting up | 2:21 | 0:50 | 1:27 | 0:57 |
-| Apps (6.5 GB) and finishing | 1:32 | 1:34 | 2:02 | 1:05 |
-| **All of it** | **7:30** | **5:50** | **6:51** | **5:41** |
+| Part | 0.3, laptop | 0.4, laptop | 0.6, laptop | 0.7.4, AMD desktop in VMware | On the real AMD desktop |
+|---|---|---|---|---|---|
+| Preparing the disk | 0:12 | 0:10 | 0:11 | 0:08 | 0:20 |
+| Copying the system, 13 GB in 240,000 files | 3:25 | 3:16 | 3:11 | 3:31 | 1:07 |
+| Putting it together and setting up | 2:21 | 0:50 | 1:27 | 0:57 | 0:35 |
+| Apps (6.5 GB) and finishing | 1:32 | 1:34 | 2:02 | 1:05 | 0:52 |
+| **All of it** | **7:30** | **5:50** | **6:51** | **5:41** | **2:54** |
 
 What comes next, one change at a time:
 
@@ -65,17 +67,26 @@ What comes next, one change at a time:
 3. See what "Putting it together" does, and do some of it while the ISO is built
 4. Only if that isn't enough: write a ready-made disk image in place of files. Likely the fastest, but the ISO gets a lot bigger
 
-## 0.8.1: everyday things
+## 0.8.1: from the first day on a real desktop
 
-- [ ] Copy and paste with VMware, both ways, for text, pictures and files
-- [ ] Drives with the names people know from Windows
-- [ ] An Installed apps page with Uninstall
-- [ ] Antivirus on the side panel and near the clock
-- [ ] No second password manager popping up
+- [ ] A taskbar on every monitor, and wallpapers for wide and tall ones
+- [ ] Full speed while a game runs, and a Power setting in the Hub
+- [ ] Screenshots like in Windows: drag a box, and it's copied and saved
+- [ ] Holidays in the clock, Num Lock on after startup, plainer names
+
+## 0.8.2: This PC, drives and easy commands
+
+- [ ] This PC with all folders and drives on one page, and drive properties like in Windows ([design](docs/design/drives))
+- [ ] Drives with the names people know from Windows, there after signing in
+- [ ] `space` and other easy commands, and a list of what they are in Windows and Linux
 
 ## 0.9: looks and comfort
 
-- [ ] This PC with all folders and drives on one page, and drive properties like in Windows ([design](docs/design/drives))
+- [ ] Okular, the PDF app, is called PDF Reader, also in its print windows (Sam, December 30)
+- [ ] Copy and paste with VMware, both ways, for text, pictures and files
+- [ ] An Installed apps page with Uninstall
+- [ ] Antivirus on the side panel and near the clock
+- [ ] More useful apps in the Hub, for photos, video and sound
 - [ ] A start menu organized like the one in Windows
 - [ ] A calmer area near the clock
 - [ ] Streaming services as web apps
@@ -83,7 +94,7 @@ What comes next, one change at a time:
 
 ## 1.0: February 1, 2027
 
-- [ ] 0.9.1 with its fixes, and nothing new
+- [ ] The release candidate with its fixes, and nothing new
 - [ ] Tested on at least one real AMD PC and one real Nvidia PC
 - [ ] One full review: bugs, security, and anything that doesn't match these notes
 - [ ] The website says plainly how much it was tested, and to try it in a virtual machine or on an older PC first
@@ -95,6 +106,8 @@ Ideas and larger projects. They have no date and no order yet.
 
 ## Smaller things that are still open
 
+- [ ] **A website blocker in the Hub** (Sam's idea): block ads, adult sites or any site you type in, for the whole PC. Off until you turn it on
+- [ ] **A speed test in the Hub:** one button, about 5 minutes, plain results for the processor, graphics, memory and drive, saved to compare after an update. Built on free tests that exist
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
 - [ ] **Email that feels like Outlook:** Thunderbird is on the Apps page (written, not seen yet). To do: a short guide for Gmail, Outlook.com and work accounts. Check how much of Exchange works (mail, calendar, contacts) before promising it
 - [ ] **Fortnite and Easy Anti-Cheat for Linux v2:** Epic opened a Linux beta in December 2026 and accepts Universal Blue's signing key. Framewraith uses Bazzite's kernel unchanged, signed with that key, and [Epic's list](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) names "derived distros" of Bazzite, so it should qualify. Epic asks distribution maintainers to get in touch: do that once it runs. A button that checks the PC is written. Still to do: play it on real hardware, and write the setup steps
@@ -170,6 +183,7 @@ One switch on the welcome page, off by default, for people who know Linux.
 ## Later: the gamer's control center
 
 - [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
+- [ ] A switch for a sharper picture in games, like FidelityFX CAS in Shadow of the Tomb Raider (Sam, December 30: "There's more details right now than it was before"). vkBasalt can do it for games without that setting, and it's already in the system. On the Tweaks page of the Hub, off at first (Sam), with a line in Help. Picked per game if that's possible: twice sharpened looks bad, and some anti-cheat may not like it. Measure what it costs
 - [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet
 - [ ] Game mode: pauses updates and background work while you play
 - [ ] Benchmark before and after a change, with the results saved side by side

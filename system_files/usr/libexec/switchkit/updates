@@ -134,7 +134,7 @@ def amount(number, unit):
     return float(number) * UNITS[unit.lower()]
 
 
-def progress(text, received=0):
+def progress(text, received=0, expected=None):
     """How far the download is, 0 to 1, and what it's doing, from what rpm-ostree prints:
          ostree chunk layers needed: 40 (1.1 GB)
          [0/40] Fetching ostree chunk 597ed862 (22.9 MB)... done
@@ -145,7 +145,16 @@ def progress(text, received=0):
     if re.search(r"Checking out tree|Staging deployment|Inactive requests", text):
         return 0.96, "Getting it ready"
     if not whole:
-        return 0.0, "Looking at what's new"
+        # Sometimes rpm-ostree says nothing until the end. On Sam's virtual machine the page
+        # said "Looking at what's new" for 16 minutes, with everything downloaded. The network
+        # card knows better, and look() knows the size.
+        if received < 20e6:
+            return 0.0, "Looking at what's new"
+        if not expected:
+            return 0.0, "Downloading"
+        if received >= 0.98 * expected:
+            return 0.9, "Putting it together. This can take a few minutes"
+        return round(0.9 * received / expected, 3), "Downloading"
     parts = re.findall(r"Fetching .*? " + size + r"\.\.\.\s*(done)?", text)
     done = sum(amount(number, unit) for number, unit, end in parts if end)
     if parts and not parts[-1][2]:
@@ -207,7 +216,9 @@ def paused_until(now=None):
 
 
 def options():
-    return {"auto": run("systemctl", "is-enabled", TIMER).stdout.strip() == "enabled", "paused": paused_until()}
+    """"busy" is the automatic update at work. It gets the system and the apps, and ours waits for it."""
+    return {"auto": run("systemctl", "is-enabled", TIMER).stdout.strip() == "enabled", "paused": paused_until(),
+            "busy": run("systemctl", "show", "-P", "ActiveState", "uupd.service").stdout.strip() in ("activating", "active")}
 
 
 def choose(what):
@@ -236,14 +247,16 @@ def get(command=("rpm-ostree", "upgrade")):
     say(state="running", done=0, step="Looking at what's new", **known)
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, "LC_ALL": "C.UTF-8"})
     os.set_blocking(process.stdout.fileno(), False)
+    furthest = 0
     while True:
         over = process.poll() is not None
         more = process.stdout.read()
         text += (more or b"").decode("utf-8", "replace")
         if over:
             break
-        done, step = progress(text, bytes_received() - base)
-        say(state="running", done=done, step=step, **known)
+        done, step = progress(text, bytes_received() - base, new.get("size"))
+        furthest = max(furthest, done)   # the bar never goes back
+        say(state="running", done=furthest, step=step, **known)
         time.sleep(1)
     print(text)
     good = process.returncode == 0
@@ -259,8 +272,21 @@ def get(command=("rpm-ostree", "upgrade")):
     return 0 if good else 1
 
 
+def am_pm():
+    """True for 2:30 PM, False for 14:30: like the clock in the taskbar."""
+    try:
+        place = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "plasma-org.kde.plasma.desktop-appletsrc"
+        picked = re.findall(r"^use24hFormat=([02])$", place.read_text(encoding="utf-8"), re.M)
+    except (OSError, RuntimeError, UnicodeDecodeError):
+        picked = []
+    if picked:
+        return picked[0] == "0"
+    region = os.environ.get("LC_ALL") or os.environ.get("LC_TIME") or os.environ.get("LANG") or "C"
+    return bool(re.match(r"C$|C\.|POSIX|en_(US|CA|AU|NZ|IN|PH)", region))
+
+
 def clock(when):
-    return time.strftime("%-I:%M %p", time.localtime(when))
+    return time.strftime("%-I:%M %p" if am_pm() else "%H:%M", time.localtime(when))
 
 
 def tell():
@@ -275,7 +301,7 @@ def tell():
     else:
         return 0
     # "critical" stays on the screen until someone closes it.
-    return run("notify-send", "-a", "Updates", "-u", "critical", "-i", "system-software-update", title, text).returncode
+    return run("notify-send", "-a", "Updates", "-u", "critical", "-i", "switchkit-update", title, text).returncode
 
 
 def main(what):

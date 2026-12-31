@@ -1,0 +1,27 @@
+[Icon Theme]
+Name=@DISTRO@ rounded
+Comment=The icons of the Mac layout. Our own design
+Inherits=breeze-dark,breeze,hicolor
+Example=folder
+Directories=apps,places,devices
+
+[apps]
+Size=64
+MinSize=40
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[places]
+Size=64
+MinSize=40
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[devices]
+Size=64
+MinSize=40
+MaxSize=512
+Type=Scalable
+Context=Devices

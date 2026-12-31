@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Usage: only-when-asked BOX
+# An app from a box can say that it opens every Excel file, and then a double-click ends up there.
+# This leaves only its own links (like the one for signing in). "Open with" can still be used by hand.
+set -euo pipefail
+for entry in "${XDG_DATA_HOME:-$HOME/.local/share}/applications/$1"-*.desktop; do
+    [[ -f "$entry" ]] || continue
+    links=$({ grep -m1 '^MimeType=' "$entry" || true; } | cut -d= -f2- | tr ';' '\n' | { grep '^x-scheme-handler/' || true; } | tr '\n' ';')
+    sed -i "s|^MimeType=.*|MimeType=$links|" "$entry"
+done
+if command -v update-desktop-database > /dev/null; then update-desktop-database -q "${XDG_DATA_HOME:-$HOME/.local/share}/applications" || true; fi

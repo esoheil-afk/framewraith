@@ -1,0 +1,724 @@
+#!/usr/bin/env python3
+"""This PC: the folders people use and the drives, each with its free space. A folder or a
+drive opens in Files. Design: docs/design/drives.
+
+  switchkit-pc                      open it
+  switchkit-pc --properties         the properties of this PC's own drive
+  switchkit-pc --properties NAME    of another one, like /dev/sdb1
+"""
+import json
+import math
+import os
+import shlex
+import subprocess
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+LIB = Path(os.environ.get("SWITCHKIT_LIB", HERE.parent / "libexec/switchkit"))
+
+
+def neighbor(place):
+    loader = SourceFileLoader("switchkit_" + place.name.replace("-", "_"), str(place))
+    module = module_from_spec(spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
+
+hub = neighbor(HERE / "switchkit-welcome")   # the same look, buttons and small windows
+drives = neighbor(LIB / "drives")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+label, plain_button, line_button, ask = hub.label, hub.plain_button, hub.line_button, hub.ask
+SHARE = hub.SHARE
+ICONS = SHARE.parent / "icons/hicolor/scalable/apps"
+FOLDERS = [("Desktop", "DESKTOP", "look"), ("Documents", "DOCUMENTS", "file"), ("Downloads", "DOWNLOAD", "download"),
+           ("Music", "MUSIC", "music"), ("Pictures", "PICTURES", "picture"), ("Videos", "VIDEOS", "film")]
+CSS = b"""
+.pc .side { padding: 16px 12px; }
+.pc .side button { background: transparent; box-shadow: none; border: 0; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 400; color: #d5dfe5; }
+.pc .side button:hover, .pc .side button:focus-visible { background: #141c20; }
+.pc .side button.here { background: #123227; color: #2fe39b; font-weight: 700; }
+.pc .big-title { font-size: 20px; font-weight: 700; color: #f4f7f9; }
+.pc separator.rule { background: #222c33; min-height: 1px; }
+.pc .drive-name { font-size: 16px; font-weight: 700; color: #f4f7f9; }
+.pc .drive-text { font-size: 14px; color: #b3c0c8; }
+.pc button.sum { padding: 18px; }
+.menu contents { background: #141b20; border: 1px solid #39464e; border-radius: 10px; padding: 7px; }
+.menu button { background: transparent; box-shadow: none; border: 0; border-radius: 7px; padding: 7px 11px; font-weight: 400; font-size: 14px; color: #f4f7f9; }
+.menu button:hover, .menu button:focus-visible { background: #123227; color: #2fe39b; }
+.menu .key { color: #9fb0ba; font-size: 13px; }
+.menu separator { background: #2a353c; margin: 5px 6px; min-height: 1px; }
+.props .foot { padding: 14px 24px; margin: 0; background: #11181c; }
+.props entry { background: #11181c; border: 1px solid #54636d; border-radius: 8px; min-height: 40px; font-size: 15px; box-shadow: none; }
+.props entry:focus-within { border-color: #2fe39b; outline: none; }
+.props .fixed { background: #11181c; border: 1px solid #2a353c; border-radius: 8px; padding: 10px 12px; font-size: 15px; color: #b3c0c8; }
+.props .percent { font-size: 26px; font-weight: 800; color: #f4f7f9; }
+.props .fact { font-size: 15px; font-weight: 700; color: #f4f7f9; }
+.props .dim { font-size: 14px; color: #b3c0c8; }
+.props .round { background: #123227; border-radius: 30px; min-width: 48px; min-height: 48px; }
+.props .actions button { padding: 8px 14px; }
+"""
+
+
+def drawing(name, size):
+    out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER)
+    out.set_from_file(str(ICONS / f"switchkit-{name}.svg"))
+    return out
+
+
+def look_of(one):
+    """The picture for a drive. A USB drive that's locked shows the lock, that matters more."""
+    if one["kind"] == "locked":
+        return "drive-locked"
+    if one["usb"]:
+        return "drive-usb" if one.get("stick", True) else "drive-external"   # a disk in a case isn't a stick
+    return {"own": "drive-own"}.get(one["kind"], "drive-windows" if one["format"] in ("ntfs", "exfat", "vfat") else "drive-data")
+
+
+def files(*what):
+    subprocess.Popen(["dolphin", *what], start_new_session=True)
+
+
+def folder(which):
+    return GLib.get_user_special_dir(getattr(GLib.UserDirectory, "DIRECTORY_" + which)) or str(Path.home())
+
+
+def about(one):
+    """The two lines on a drive's card."""
+    if one["kind"] == "locked":
+        return ("Locked with BitLocker" if one["format"] == "BitLocker" else "Locked with a password"), f"{drives.amount(one['size'])} total"
+    if one["mount"] is None:
+        return "Click to open", f"{drives.amount(one['size'])} total"
+    return "", f"{drives.amount(one['free'])} free of {drives.amount(one['size'])}"
+
+
+def trouble(title, text):
+    window, box = hub.small_window(title, 460)
+    box.append(label(title, "section"))
+    words = label(text, "card-text")
+    words.set_max_width_chars(50)
+    box.append(words)
+    close = plain_button("OK", window.close, "next")
+    close.set_halign(Gtk.Align.END)
+    box.append(close)
+    window.present()
+
+
+def busy(command, answer):
+    """Like ask, in English, so "plain" understands what went wrong."""
+    ask(["env", "LC_ALL=C.UTF-8", *command], answer)
+
+
+def open_drive(one, app, how=()):
+    if one["kind"] == "locked":
+        Properties(one, app)
+        return
+    if one["mount"]:
+        files(*how, one["mount"])
+        return
+
+    def opened(good, text):
+        app.look()
+        problem = "" if good else drives.plain(text)
+        if problem:
+            trouble(f"{one['name']} didn't open", problem)
+            return
+
+        def show(_good, answer):
+            place = next((d["mount"] for d in read(answer) if d["path"] == one["path"]), None)
+            if place:
+                files(*how, place)
+                if one["paused"]:
+                    hub.start({"run": "notify-send -a 'This PC' -i switchkit-drive-windows " + shlex.quote(f"{one['name']} is open to look at, not to change") + " " + shlex.quote(PAUSED)})
+        ask([str(LIB / "drives")], show)
+    busy(["udisksctl", "mount", "-b", one["path"]], opened)
+
+
+PAUSED = "Windows was only paused, so writing here could damage files. To change something, start Windows and choose Restart there, not Shut down."
+
+
+def read(answer):
+    try:
+        return json.loads(answer)
+    except ValueError:
+        return []
+
+
+def eject(one, app):
+    def gone(good, text):
+        app.look()
+        if good:
+            hub.start({"run": "notify-send -a 'This PC' -i switchkit-drive-usb 'You can pull it out now' " + shlex.quote(one["name"])})
+        else:
+            trouble(f"{one['name']} is still in use", drives.plain(text))
+    # Closes every part of the stick, then turns it off.
+    busy(["bash", "-c", 'for part in $(lsblk --noheadings --list --output PATH "$1" | tac); do if findmnt --source "$part" > /dev/null; then udisksctl unmount -b "$part" || exit 1; fi; done; '
+          'udisksctl power-off -b "$1"', "eject", one["disk"]], gone)
+
+
+class Menu(Gtk.Popover):
+    """The short menu of a right click."""
+    def __init__(self, parent, entries, at=None):
+        super().__init__(has_arrow=False, halign=Gtk.Align.START)
+        self.add_css_class("menu")
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, width_request=250)
+        for entry in entries:
+            if entry is None:
+                box.append(Gtk.Separator())
+                continue
+            text, picture, key, clicked = entry
+            inside = Gtk.Box(spacing=12)
+            image = Gtk.Image(pixel_size=18)
+            image.set_from_file(str(SHARE / f"welcome/icons/{picture}.svg"))
+            inside.append(image)
+            words = Gtk.Label(label=text, xalign=0, hexpand=True)
+            inside.append(words)
+            keys = Gtk.Label(label=key)
+            keys.add_css_class("key")
+            inside.append(keys)
+            out = Gtk.Button(child=inside)
+            out.connect("clicked", lambda _b, run=clicked: (self.popdown(), run()))
+            box.append(out)
+        self.set_child(box)
+        self.set_parent(parent)
+        if at:
+            spot = Gdk.Rectangle()
+            spot.x, spot.y, spot.width, spot.height = int(at[0]), int(at[1]), 1, 1
+            self.set_pointing_to(spot)
+        # Not in the middle of its own signal, GTK still needs it there.
+        self.connect("closed", lambda p: GLib.idle_add(lambda: p.unparent() and False))
+        self.popup()
+
+
+def ring(part):
+    """The circle with the used space, starting at the top."""
+    size = 168
+    turn = 2 * math.pi * 74
+    # Close to empty still shows a bit of green, and full never looks open.
+    used = max(.012, min(part, 1)) * turn
+    color = "#f0b653" if part > .9 else "#2fe39b"
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size * 2}" height="{size * 2}" viewBox="0 0 168 168"><g fill="none" stroke-width="16">'
+           f'<circle cx="84" cy="84" r="74" stroke="#44545d"/><circle cx="84" cy="84" r="74" stroke="{color}" stroke-dasharray="{used:.1f} {turn:.1f}" transform="rotate(-90 84 84)"/></g></svg>')
+    place = Path(GLib.get_user_runtime_dir()) / f"switchkit-ring-{os.getpid()}.svg"
+    place.write_text(svg, encoding="utf-8")
+    image = Gtk.Image(pixel_size=size)
+    image.set_from_file(str(place))
+    out = Gtk.Overlay(child=image)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
+    percent, under = label(f"{part * 100:.0f}%", "percent"), label("Used", "dim")
+    for one in (percent, under):
+        one.set_xalign(.5)
+        words.append(one)
+    out.add_overlay(words)
+    return out
+
+
+class Properties(Gtk.Window):
+    def __init__(self, one, app, typing=False):
+        super().__init__(title=f"{one['name']} Properties", default_width=620, resizable=False,
+                         transient_for=app.props.active_window, application=app)
+        self.one, self.app = one, app
+        self.add_css_class("props")
+        bar = Gtk.HeaderBar(show_title_buttons=True)
+        bar.set_decoration_layout("close:" if hub.chosen("layout") == "mac" else ":close")
+        sign = Gtk.Image(pixel_size=18, margin_start=6)
+        sign.set_from_file(str(SHARE / "welcome/icons/drive-on.svg"))
+        bar.pack_start(sign)
+        bar.pack_start(label(f"{one['name']} Properties", "name", wrap=False))
+        bar.set_title_widget(Gtk.Box())
+        self.set_titlebar(bar)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_start=26, margin_end=26, margin_top=22, margin_bottom=22)
+
+        head = Gtk.Box(spacing=22)
+        head.append(drawing(look_of(one), 84))
+        names = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True, valign=Gtk.Align.CENTER)
+        names.append(label("Drive name", "dim"))
+        # Nobody but Windows should rename its own drive, and a locked one can't be written on.
+        self.can_change = one["kind"] in ("own", "data", "usb") and not one["paused"]
+        self.old = one["name"].removeprefix("This PC (").removesuffix(")") if one["kind"] == "own" else one["label"]
+        if self.can_change:
+            self.field = Gtk.Entry(text=self.old, placeholder_text="No name yet")
+            self.field.update_property([Gtk.AccessibleProperty.LABEL], ["Drive name"])
+            self.field.connect("changed", lambda _f: self.changed())
+            self.field.connect("activate", lambda _f: self.save(self.close))
+            names.append(self.field)
+        else:
+            names.append(label(one["name"], "fixed"))
+        self.problem = label("", "small")
+        self.problem.set_visible(False)
+        names.append(self.problem)
+        head.append(names)
+        box.append(head)
+        box.append(Gtk.Separator())
+
+        facts = Gtk.Box(homogeneous=True)
+        second = ("Capacity", drives.amount(one["size"])) if one["mount"] is None else ("File system", drives.FORMATS.get(one["format"], one["format"] or "Not known"))
+        for what, said in (("Type", "USB drive" if one["usb"] else "Local disk"), second):
+            fact = Gtk.Box(spacing=14)
+            fact.append(label(what, "dim"))
+            fact.append(label(said, "fact"))
+            facts.append(fact)
+        box.append(facts)
+        if one["kind"] == "locked":
+            box.append(self.locked())
+        elif one["mount"] is None:
+            box.append(self.note("folder", "This drive is closed.", "Open it to see how much room is left on it.", "Open", "folder", lambda: (self.close(), open_drive(one, app))))
+        else:
+            box.append(self.space())
+        if one["paused"]:
+            words = label(PAUSED, "card-text")
+            words.set_max_width_chars(70)
+            box.append(words)
+        if one["kind"] != "locked":
+            row = Gtk.Box(spacing=14, homogeneous=True)
+            row.add_css_class("actions")
+            if one["kind"] == "own":
+                row.append(line_button("Clean up", "brush-on", lambda: CleanUp(self, app)))
+            row.append(line_button("Check drive health", "pulse-on", lambda: hub.start({"run": "kinfocenter kcm_disks"})))
+            each = row.get_first_child()
+            while each:
+                each.add_css_class("go")
+                each.get_child().set_halign(Gtk.Align.CENTER)
+                each = each.get_next_sibling()
+            box.append(row)
+
+        foot = Gtk.Box(spacing=10, halign=Gtk.Align.FILL)
+        foot.add_css_class("foot")
+        foot.append(Gtk.Box(hexpand=True))
+        self.ok = plain_button("OK", lambda: self.save(self.close), "next")
+        foot.append(self.ok)
+        if self.can_change:
+            foot.append(plain_button("Cancel", self.close))
+            self.apply = plain_button("Apply", lambda: self.save(lambda: None))
+            self.apply.set_sensitive(False)
+            foot.append(self.apply)
+        whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        whole.append(box)
+        whole.append(foot)
+        self.set_child(whole)
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", lambda _c, value, *_: value == Gdk.KEY_Escape and (self.close() or True))
+        self.add_controller(keys)
+        self.present()
+        if typing and self.can_change:
+            self.field.grab_focus()
+        else:
+            self.ok.grab_focus()
+
+    def note(self, picture, title, text, button, button_picture, clicked):
+        whole = Gtk.Box(spacing=18)
+        whole.add_css_class("card")
+        circle = Gtk.Box(valign=Gtk.Align.START, halign=Gtk.Align.CENTER)
+        circle.add_css_class("round")
+        image = Gtk.Image(pixel_size=26, hexpand=True)
+        image.set_from_file(str(SHARE / f"welcome/icons/{picture}-on.svg"))
+        circle.append(image)
+        whole.append(circle)
+        words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        words.append(label(title, "section"))
+        said = label(text, "card-text")
+        said.set_max_width_chars(52)
+        words.append(said)
+        if button:
+            go = line_button(button, f"{button_picture}-on", clicked)
+            go.add_css_class("go")
+            go.set_halign(Gtk.Align.START)
+            go.set_margin_top(6)
+            words.append(go)
+        whole.append(words)
+        return whole
+
+    def locked(self):
+        if self.one["windows"]:
+            return self.note("lock", "Locked with BitLocker.", "Your files are safe.\nTo open them, restart into Windows.", "Restart into Windows", "restart", self.windows)
+        return self.note("lock", "This drive is locked.", "Click it in the list at the left in Files, and type its password or its recovery key.", "Open Files", "folder", files)
+
+    def windows(self):
+        hub.question_window({"question": "Restart into Windows?", "text": "This PC restarts right away. Apps ask about work you haven't saved.", "button": "Restart", "main": True},
+                            lambda _one: subprocess.Popen([str(LIB / "restart-into-windows")], start_new_session=True))
+
+    def space(self):
+        one = self.one
+        whole = Gtk.Box(spacing=42)
+        whole.add_css_class("card")
+        whole.append(ring(one["used"] / max(one["size"], 1)))
+        rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, hexpand=True, valign=Gtk.Align.CENTER)
+        for color, what, much in (("#2fe39b", "Used space", one["used"]), ("#5b6c76", "Free space", one["free"]), (None, "Capacity", one["size"])):
+            if color is None:
+                rows.append(Gtk.Separator())
+            row = Gtk.Box(spacing=10)
+            if color:
+                dot = Gtk.Label(use_markup=True, label=f'<span foreground="{color}">●</span>')
+                row.append(dot)
+            text = label(what, "dim" if color else "fact")
+            text.set_hexpand(True)
+            row.append(text)
+            row.append(label(drives.amount(much), "fact"))
+            rows.append(row)
+        whole.append(rows)
+        return whole
+
+    def changed(self):
+        self.apply.set_sensitive(self.field.get_text().strip() != self.old)
+        self.problem.set_visible(False)
+
+    def say(self, text, bad=True):
+        (self.problem.add_css_class if bad else self.problem.remove_css_class)("bad")
+        self.problem.set_label(text)
+        self.problem.set_visible(True)
+
+    def save(self, after):
+        name = self.field.get_text().strip() if self.can_change else self.old
+        if name == self.old:
+            after()
+            return
+        wrong = drives.bad_name(self.one, name)
+        if wrong:
+            self.say(wrong)
+            return
+        if self.one["kind"] == "own":
+            drives.CONFIG.mkdir(parents=True, exist_ok=True)
+            (drives.CONFIG / "drive-name").write_text(name + "\n", encoding="utf-8")
+            self.done(name, after)
+            return
+        self.say("Changing the name…", bad=False)
+        for one in (self.ok, self.apply, self.field):
+            one.set_sensitive(False)
+
+        def renamed(good, text):
+            for one in (self.ok, self.apply, self.field):
+                one.set_sensitive(True)
+            if good:
+                self.done(name, after)
+                if self.one["mount"]:   # its folder has another name now
+                    hub.start({"run": "notify-send -a 'This PC' -i switchkit-drive-data 'The drive has its new name' 'If Steam or another app uses this drive, show it the folder again.'"})
+            else:
+                self.say(text.strip() or "The name wasn't changed.")
+                self.app.look()
+        ask([sys.executable, "-B", "-c", RENAME, str(LIB / "drives"), json.dumps(self.one), name], renamed)
+
+    def done(self, name, after):
+        self.old = name
+        self.changed()
+        self.app.look()
+        after()
+
+
+# In its own program, because the drive closes and opens again and that takes a moment.
+RENAME = """
+import json, sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+loader = SourceFileLoader("drives", sys.argv[1])
+drives = module_from_spec(spec_from_loader("drives", loader))
+loader.exec_module(drives)
+problem = drives.rename(json.loads(sys.argv[2]), sys.argv[3])
+print(problem)
+sys.exit(1 if problem else 0)
+"""
+
+
+class CleanUp:
+    """Shows how much each part frees. Nothing goes before the button is pressed."""
+    def __init__(self, parent, app):
+        self.app, self.parent = app, parent
+        self.window, self.box = hub.small_window("Clean up", 560)
+        self.window.set_transient_for(parent)
+        self.box.append(label("Clean up", "section"))
+        self.words = label("Looking at what can go…", "card-text")
+        self.words.set_max_width_chars(60)
+        self.box.append(self.words)
+        self.window.present()
+        ask([str(LIB / "cleanup"), "list"], self.show)
+
+    def show(self, good, answer):
+        found = read(answer) if good else []
+        if not found:
+            self.words.set_label("There's nothing to clean up. This drive is tidy already.")
+            self.end([plain_button("OK", self.window.close, "next")])
+            return
+        self.words.set_label("Pick what can go. Your documents, downloads and games are never on this list, and neither is the version to go back to.")
+        self.picks = []
+        whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        whole.add_css_class("card")
+        whole.add_css_class("list")
+        for one in found:
+            row = Gtk.Box(spacing=14)
+            row.add_css_class("row")
+            if one is found[0]:
+                row.add_css_class("first")
+            pick = Gtk.CheckButton(active=one["on"], valign=Gtk.Align.CENTER)
+            pick.update_property([Gtk.AccessibleProperty.LABEL], [one["title"]])
+            pick.connect("toggled", lambda _p: self.count())
+            row.append(pick)
+            both = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+            both.append(label(one["title"], "card-title"))
+            text = label(one["text"], "card-text")
+            text.set_max_width_chars(44)
+            both.append(text)
+            row.append(both)
+            row.append(label(drives.amount(one["size"]), "what", wrap=False))
+            whole.append(row)
+            self.picks.append((pick, one))
+        self.box.append(whole)
+        self.go = plain_button("", self.clean, "next")
+        self.end([plain_button("Cancel", self.window.close), self.go])
+        self.count()
+
+    def end(self, buttons):
+        foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        for one in buttons:
+            foot.append(one)
+        self.box.append(foot)
+
+    def count(self):
+        much = sum(one["size"] for pick, one in self.picks if pick.get_active())
+        self.go.set_label(f"Free up {drives.amount(much)}" if much else "Pick something")
+        self.go.set_sensitive(bool(much))
+
+    def clean(self):
+        ids = [one["id"] for pick, one in self.picks if pick.get_active()]
+        before = sum(one["size"] for pick, one in self.picks if pick.get_active())
+        self.go.set_sensitive(False)
+        self.go.set_label("Cleaning up…")
+
+        def finished(good, _text):
+            self.window.close()
+            self.parent.close()
+            self.app.look()
+            if good:
+                hub.start({"run": "notify-send -a 'This PC' -i switchkit-drive-own " + shlex.quote(f"About {drives.amount(before)} freed up")})
+            else:
+                trouble("Not everything was cleaned up", "Some files are in use. Close your apps, then try again.")
+        ask([str(LIB / "cleanup"), "do", *ids], finished)
+
+
+class ThisPC(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id="io.github.switchkit.PC", flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+        self.shown = self.window = None
+        self.all, self.grids, self.menu = [], [], None
+
+    def do_command_line(self, line):
+        words = line.get_arguments()[1:]
+        self.style()
+        if words[:1] == ["--properties"]:
+            self.hold()
+
+            def show(_good, answer):
+                found = read(answer)
+                one = next((d for d in found if len(words) > 1 and words[1] in (d["path"], d["part"], d["mount"])), None if len(words) > 1 else next(iter(found), None))
+                if one:
+                    Properties(one, self)
+                self.release()
+            ask([str(LIB / "drives")], show)
+            return 0
+        if self.window:
+            self.window.present()
+        else:
+            self.build()
+        return 0
+
+    def style(self):
+        if self.shown is not None:
+            return
+        self.shown = ""
+        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(hub.CSS + CSS)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+
+    def build(self):
+        screens = Gdk.Display.get_default().get_monitors()
+        sizes = [screens.get_item(i).get_geometry() for i in range(screens.get_n_items())]
+        window = Gtk.ApplicationWindow(application=self, title="This PC", icon_name="switchkit-pc",
+                                       default_width=min([1060] + [s.width - 20 for s in sizes]), default_height=min([770] + [s.height - 100 for s in sizes]))
+        window.add_css_class("pc")
+        bar = Gtk.HeaderBar()
+        bar.set_decoration_layout("close,minimize,maximize:" if hub.chosen("layout") == "mac" else ":minimize,maximize,close")
+        bar.pack_start(drawing("pc", 22))
+        bar.pack_start(label("This PC", "name", wrap=False))
+        bar.set_title_widget(Gtk.Box())
+        window.set_titlebar(bar)
+        self.side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, width_request=206, hexpand=False)
+        self.side.add_css_class("side")
+        self.page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_top=20, margin_bottom=24, margin_start=26, margin_end=26)
+        self.page.append(self.heading("Folders"))
+        row = hub.Columns(3)
+        for name, which, _picture in FOLDERS:
+            row.add(self.folder_card(name, which))
+        self.page.append(row)
+        self.page.append(self.heading("Devices and drives"))
+        self.page.get_last_child().set_margin_top(10)
+        self.drives = Gtk.Box()
+        self.page.append(self.drives)
+        self.folders = row
+        clamp = Adw.Clamp(child=self.page, maximum_size=1300, tightening_threshold=1300)
+        port = Gtk.Viewport(child=clamp, vscroll_policy=Gtk.ScrollablePolicy.NATURAL)
+        scroll = Gtk.ScrolledWindow(child=port, hscrollbar_policy=Gtk.PolicyType.EXTERNAL, vexpand=True, hexpand=True)
+        scroll.get_hadjustment().connect("notify::page-size", lambda across, _p: self.arrange(across.get_page_size()))
+        body = Gtk.Box()
+        body.append(Gtk.ScrolledWindow(child=self.side, hscrollbar_policy=Gtk.PolicyType.NEVER))
+        body.append(scroll)
+        window.set_child(body)
+        self.window, self.across = window, scroll.get_hadjustment()
+        window.connect("destroy", lambda _w: setattr(self, "window", None))
+        self.fill([])
+        self.look()
+        window.present()
+
+        def again():
+            if self.window and self.window.is_active() and not self.menu:
+                self.look()
+            return self.window is not None
+        GLib.timeout_add_seconds(3, again)
+
+    def heading(self, text):
+        out = Gtk.Box(spacing=18)
+        out.append(label(text, "big-title", wrap=False))
+        line = Gtk.Separator(hexpand=True, valign=Gtk.Align.CENTER)
+        line.add_css_class("rule")
+        out.append(line)
+        return out
+
+    def arrange(self, width=None):
+        room = min(width or self.across.get_page_size(), 1300) - 52
+        if room > 0:
+            grids = [self.folders, *self.grids]
+            GLib.idle_add(lambda: [hub.refit(one, room) for one in grids] and False)
+
+    def folder_card(self, name, which):
+        inside = Gtk.Box(spacing=18)
+        image = Gtk.Image(pixel_size=54)
+        image.set_from_file(str(SHARE / f"welcome/folders/{name.lower()}.svg"))
+        inside.append(image)
+        inside.append(label(name, "drive-name", wrap=False))
+        out = Gtk.Button(child=inside)
+        out.add_css_class("sum")
+        out.connect("clicked", lambda _b: files(folder(which)))
+        self.on_right_click(out, lambda: [("Open", "folder", "Enter", lambda: files(folder(which))), ("Open in new window", "window", "", lambda: files("--new-window", folder(which)))])
+        return out
+
+    def on_right_click(self, card, entries, keys=None):
+        def show(at=None):
+            self.menu = Menu(card, entries(), at)
+            self.menu.connect("closed", lambda _m: setattr(self, "menu", None))
+        click = Gtk.GestureClick(button=3)
+        click.connect("pressed", lambda _g, _n, x, y: show((x, y)))
+        card.add_controller(click)
+
+        def pressed(_c, value, _code, state):
+            if value == Gdk.KEY_Menu or value == Gdk.KEY_F10 and state & Gdk.ModifierType.SHIFT_MASK:
+                show()
+                return True
+            if keys and value == Gdk.KEY_F2:
+                keys["rename"]()
+                return True
+            if keys and value in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and state & Gdk.ModifierType.ALT_MASK:
+                keys["properties"]()
+                return True
+            return False
+        listen = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        listen.connect("key-pressed", pressed)
+        card.add_controller(listen)
+
+    def drive_card(self, one):
+        first, second = about(one)
+        whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        head = Gtk.Box(spacing=16)
+        head.append(drawing(look_of(one), 60))
+        name = label(one["name"], "drive-name")
+        name.set_max_width_chars(16)
+        name.set_hexpand(True)
+        name.set_lines(2)
+        name.set_ellipsize(3)
+        head.append(name)
+        whole.append(head)
+        if first:
+            line = Gtk.Box(spacing=8)
+            if one["kind"] == "locked":
+                lock = Gtk.Image(pixel_size=15)
+                lock.set_from_file(str(SHARE / "welcome/icons/lock.svg"))
+                line.append(lock)
+            line.append(label(first, "drive-text", wrap=False))
+            whole.append(line)
+        else:
+            full = one["used"] / max(one["size"], 1)
+            bar = Gtk.ProgressBar(fraction=full, margin_top=6, margin_bottom=4)
+            bar.add_css_class("line")
+            if full > .9:
+                bar.add_css_class("amber")
+            whole.append(bar)
+        whole.append(label(second, "drive-text", wrap=False))
+        out = Gtk.Button(child=whole)
+        out.add_css_class("sum")
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"{one['name']}, {first} {second}"])
+        out.connect("clicked", lambda _b: open_drive(one, self))
+
+        def entries():
+            can = one["kind"] in ("own", "data", "usb") and not one["paused"]
+            found = [("Open", "folder", "Enter", lambda: open_drive(one, self))]
+            if one["kind"] != "locked":
+                found.append(("Open in new window", "window", "", lambda: open_drive(one, self, ("--new-window",))))
+            found.append(None)
+            if can:
+                found.append(("Rename", "rename", "F2", lambda: Properties(one, self, typing=True)))
+            found.append(("Properties", "about", "Alt+Enter", lambda: Properties(one, self)))
+            if one["usb"]:
+                found += [None, ("Eject", "eject", "", lambda: eject(one, self))]
+            return found
+        self.on_right_click(out, entries, {"rename": lambda: Properties(one, self, typing=True), "properties": lambda: Properties(one, self)})
+        return out
+
+    def side_button(self, text, picture, clicked, here=False):
+        inside = Gtk.Box(spacing=12)
+        image = Gtk.Image(pixel_size=18)
+        image.set_from_file(str(SHARE / f"welcome/icons/{picture}{'-on' if here else ''}.svg"))
+        inside.append(image)
+        words = Gtk.Label(label=text, xalign=0, ellipsize=3, max_width_chars=18)
+        inside.append(words)
+        out = Gtk.Button(child=inside)
+        if here:
+            out.add_css_class("here")
+        out.connect("clicked", lambda _b: clicked())
+        return out
+
+    def fill(self, found):
+        while self.side.get_first_child():
+            self.side.remove(self.side.get_first_child())
+        self.side.append(self.side_button("This PC", "pc", lambda: None, here=True))
+        self.side.append(label("Folders", "group"))
+        for name, which, picture in FOLDERS:
+            self.side.append(self.side_button(name, picture, lambda w=which: files(folder(w))))
+        if found:
+            self.side.append(label("Devices and drives", "group"))
+        for one in found:
+            self.side.append(self.side_button(one["name"].removeprefix("This PC (").removesuffix(")") if one["kind"] == "own" else one["name"], "lock" if one["kind"] == "locked" else "usb" if one["usb"] else "drive", lambda o=one: open_drive(o, self)))
+        while self.drives.get_first_child():
+            self.drives.remove(self.drives.get_first_child())
+        grid = hub.Columns(3)
+        grid.set_hexpand(True)
+        for one in found:
+            grid.add(self.drive_card(one))
+        self.drives.append(grid)
+        self.grids = [grid] if found else []
+        self.arrange()
+
+    def look(self):
+        """Asks again, and only draws when something people can see is different."""
+        def show(good, answer):
+            found = read(answer)
+            seen = json.dumps([[one["path"], one["name"], one["label"], one["kind"], one["mount"], one["paused"], *about(one)] for one in found])
+            if self.window and good and seen != self.shown:
+                self.shown = seen
+                self.fill(found)
+        if self.window:
+            ask([str(LIB / "drives")], show)
+
+
+if __name__ == "__main__":
+    sys.exit(ThisPC().run(sys.argv))

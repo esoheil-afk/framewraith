@@ -11,6 +11,8 @@
   windows faster on|off|status   leave the TPM out of the startup menu. By itself that's
                    only on in a virtual machine: a real PC would lose Fortnite
   windows drives   every drive and what's on it, for the installer
+  windows first FOLDER   for the installer, when it's done: Windows in the new system's startup
+                   menu, so it's there from the first start. FOLDER has its custom.cfg
 
 Windows drives are only ever read. The menu line goes in custom.cfg, which the
 startup menu (GRUB) reads by itself, so its real settings are never touched.
@@ -30,6 +32,7 @@ CLOCK_DONE = Path("/var/lib/switchkit/windows-clock")
 MENU = Path("/boot/grub2/custom.cfg")
 LINES = Path("/boot/loader/entries")   # one file for every version of our system
 RULE = Path("/run/udev/rules.d/99-switchkit-disk.rules")
+FOUND = Path("/run/switchkit/drives.json")   # what "This PC" and `space` can't find out themselves
 BOOT_FILE = "EFI/Microsoft/Boot/bootmgfw.efi"
 ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
 BEGIN, END = "# Windows: begin. Written again at every start.\n", "# Windows: end\n"
@@ -50,7 +53,7 @@ def run(*command, check=False):
 
 def lsblk():
     return json.loads(run("lsblk", "--json", "--bytes", "--output",
-                          "NAME,PATH,SIZE,TYPE,FSTYPE,UUID,PARTTYPE,PARTUUID,MODEL,RM,TRAN,MOUNTPOINTS", check=True).stdout)["blockdevices"]
+                          "NAME,PATH,SIZE,TYPE,FSTYPE,LABEL,UUID,PARTTYPE,PARTUUID,MODEL,RM,TRAN,MOUNTPOINTS", check=True).stdout)["blockdevices"]
 
 
 @contextlib.contextmanager
@@ -343,6 +346,22 @@ def write_menu(found, locked=False):
     print("The startup menu was updated,", "with Windows in it" if found else "without Windows")
 
 
+def first_menu(folder):
+    """The same lines as at every start, one start earlier. Any trouble leaves the file as it was."""
+    file = Path(folder) / "custom.cfg"
+    found, locked = look(lsblk())
+    before = file.read_text(encoding="utf-8")
+    after = menu(before, [] if locked else found, bool(found and locked))
+    if after == before:
+        return 0
+    checked = check_menu(after)
+    if checked.returncode != 0:
+        print(f"Windows isn't in the startup menu yet: {checked.stderr.strip()}", file=sys.stderr)
+        return 1
+    file.write_text(after, encoding="utf-8")
+    return 0
+
+
 def set_clock(found):
     """Windows keeps local time in the PC's clock. Does the same, once, so nobody who
     changes it back gets it changed again."""
@@ -362,17 +381,153 @@ def our_name():
     return re.search(r'^NAME="?([^"\n]+)', Path("/etc/os-release").read_text(encoding="utf-8"), re.M)[1]
 
 
-def name_our_disk():
-    """Files shows our disk under the name of its file system. This gives it a better one."""
-    name = our_name()
-    source = run("findmnt", "--noheadings", "--output", "SOURCE", "/sysroot", check=True).stdout.split("[")[0].strip()
-    uuid = run("blkid", "--match-tag", "UUID", "--output", "value", source).stdout.strip()
-    if not re.fullmatch(r"[\w-]+", uuid):
-        return
+# Parts that hold no files of anyone: startup, Windows' own repair tools, and a gap it leaves.
+SYSTEM_PARTS = {ESP, "de94bba4-06d1-4d40-a16a-bfd50179d6ac", "e3c9e316-0b5c-4db8-817d-f92df00215ae",
+                "21686148-6449-6e6f-744e-656564454649", "0x27"}
+SYSTEM_NAMES = re.compile(r"(windows re tools|winre( ?tools)?|recovery( image)?|system reserved|bazzite_xboot|efi|"
+                          r"dellsupport|pbr image|myasus)$", re.I)
+NO_FILES = {None, "", "swap", "LVM2_member", "linux_raid_member", "iso9660", "squashfs", "erofs"}
+
+
+def key(part):
+    return part.get("partuuid") or part["path"]
+
+
+def leaf(part):
+    """The part itself, or what's inside when it's encrypted and open."""
+    while part.get("children"):
+        part = part["children"][0]
+    return part
+
+
+def ours(part):
+    return any(m in ("/", "/sysroot", "/var", "/var/home", "/home") for m in part.get("mountpoints") or [] if m)
+
+
+def windows_parts(tree, has=has):
+    """The part that Windows is on, for every Windows inside this PC. Needs the administrator.
+    With BitLocker nobody can look inside. Then it's the largest locked part on a drive
+    that Windows starts from."""
+    out = []
+    for disk in real_disks(tree):
+        if outside(disk):
+            continue
+        parts = partitions(disk)
+        open_ones = [p for p in parts if p["fstype"] == "ntfs" and has(p, "Windows/System32/ntoskrnl.exe")]
+        locked = [p for p in parts if p["fstype"] == "BitLocker"]
+        starts = any(p["fstype"] == "vfat" and p["parttype"] == ESP and has(p, BOOT_FILE) for p in parts)
+        out += [key(p) for p in open_ones] or ([key(max(locked, key=lambda p: p["size"]))] if locked and starts else [])
+    return out
+
+
+def asleep(tree, parts):
+    """True when Windows was only paused (Fast Startup, or hibernated). It then still thinks
+    its drives are open, and writing on them can damage files."""
+    for disk in real_disks(tree):
+        for part in partitions(disk):
+            if key(part) in parts and part["fstype"] == "ntfs":
+                with opened(part) as folder:
+                    try:
+                        with open(folder / "hiberfil.sys", "rb") as file:
+                            if file.read(4).lower() == b"hibr":
+                                return True
+                    except (OSError, TypeError):
+                        pass
+    return False
+
+
+def described(tree, windows=(), paused=False):
+    """Every drive a person would call a drive: its name, what it is, and how large.
+    "hide" is for parts that hold nobody's files."""
+    out, unnamed = [], []
+    for disk in real_disks(tree):
+        away = outside(disk)
+        whole = [disk] if disk.get("fstype") and not disk.get("children") else partitions(disk)
+        for part in whole:
+            inside = leaf(part)
+            kind = inside["fstype"]
+            label = re.sub(r"[^\w .,()&'+-]", " ", inside.get("label") or part.get("label") or "").strip()
+            one = {"path": inside["path"], "part": part["path"], "disk": disk["path"], "key": key(part), "uuid": inside.get("uuid"), "size": part["size"], "format": kind,
+                   "label": label, "usb": away, "stick": away and bool(disk.get("rm")), "mounts": [m for m in inside.get("mountpoints") or [] if m], "paused": False}
+            if ours(inside):
+                one.update(kind="own", name=f"This PC ({our_name()})")
+            elif key(part) in windows:
+                one.update(kind="locked" if kind == "BitLocker" else "windows", name="Windows" + ("" if len(windows) > 1 else " (C:)"))
+            elif kind in ("BitLocker", "crypto_LUKS"):
+                one.update(kind="locked", name="Locked drive")
+            else:
+                one.update(kind="usb" if away else "data", name=label)
+                if not label:
+                    one["name"] = ("USB drive " if away else "") + size(part["size"]) + ("" if away else " drive")
+                    unnamed.append(one)
+            one["windows"] = key(part) in windows
+            one["paused"] = paused and not away and kind in ("ntfs", "exfat", "vfat")
+            one["hide"] = one["kind"] != "own" and not one["windows"] and (
+                kind in NO_FILES or (part.get("parttype") or "").lower() in SYSTEM_PARTS or
+                any(m == "/boot" or m.startswith("/boot/") for m in one["mounts"]) or
+                (not away and part["size"] < 40e9 and bool(SYSTEM_NAMES.match(label))) or
+                (not away and part["size"] < 1.1e9 and one["kind"] != "locked"))
+            out.append(one)
+    shown = [one["name"] for one in out if not one["hide"]]
+    for one in unnamed:   # two of the same size need something to tell them apart
+        if shown.count(one["name"]) > 1:
+            one["name"] += f" ({one['part'].rsplit('/', 1)[-1]})"
+    return out
+
+
+def rules(drives):
+    """What Files gets to know about each drive. KDE takes the name, the picture and "leave
+    this one out" from here."""
+    lines = []
+    for one in drives:
+        part = one["key"] if not one["key"].startswith("/") else ""
+        # Our own one can be inside an encrypted part, and then only the inside has this number.
+        match = f'ENV{{ID_FS_UUID}}=="{one["uuid"]}"' if one["kind"] == "own" or not part else f'ENV{{ID_PART_ENTRY_UUID}}=="{part}"'
+        if not re.fullmatch(r"[\w-]+", (one["uuid"] or "") if "ID_FS" in match else part):
+            continue
+        said = []
+        if one["kind"] == "own" and one["part"] != one["path"] and re.fullmatch(r"[\w-]+", part):
+            lines.append(f'SUBSYSTEM=="block", ENV{{ID_PART_ENTRY_UUID}}=="{part}", ENV{{UDISKS_IGNORE}}="1"')
+        if one["kind"] == "own":
+            # Files opened a system folder for it and offered Unmount. It gets a place of its
+            # own in the list instead, see own_place in switchkit-welcome.
+            said = [("UDISKS_NAME", one["name"]), ("UDISKS_ICON_NAME", "switchkit-drive-own"), ("UDISKS_IGNORE", "1")]
+        elif one["hide"]:
+            said = [("UDISKS_IGNORE", "1")]
+        elif not one["usb"]:
+            picture = "locked" if one["kind"] == "locked" else "windows" if one["format"] in ("ntfs", "exfat", "vfat") else "data"
+            said = [("UDISKS_ICON_NAME", f"switchkit-drive-{picture}")]
+            if one["name"] != one["label"]:
+                said.append(("UDISKS_NAME", one["name"]))
+                # KDE's Solid 6.33 means to use that name, but asks the wrong object for it and gets
+                # nothing (Device::description). A drive without a label then shows as "Basic data
+                # partition", which is the partition's name. So that says it too. The folder the drive
+                # opens in goes by its label, and stays what it was: games in there keep working.
+                if not one["label"]:
+                    said.append(("ID_PART_ENTRY_NAME", one["name"]))
+            if one["paused"]:
+                said.append(("UDISKS_MOUNT_OPTIONS_DEFAULTS", "ro"))
+        if said:
+            lines.append(", ".join(['SUBSYSTEM=="block"', match] + [f'ENV{{{k}}}="{v}"' for k, v in said]))
+    return "\n".join(lines) + "\n"
+
+
+def name_drives():
+    """Files shows drives under the name of their file system. This gives them better ones."""
+    tree = lsblk()
+    parts = windows_parts(tree)
+    paused = asleep(tree, parts)
+    # A locked Windows can't be asked. "This PC" then doesn't open its drives by itself.
+    unknown = any(p["fstype"] == "BitLocker" and key(p) in parts for d in real_disks(tree) for p in partitions(d))
+    FOUND.parent.mkdir(parents=True, exist_ok=True)
+    FOUND.write_text(json.dumps({"windows": parts, "paused": paused, "unknown": unknown}), encoding="utf-8")
+    FOUND.chmod(0o644)
+    drives = described(tree, parts, paused)
     RULE.parent.mkdir(parents=True, exist_ok=True)
-    RULE.write_text(f'SUBSYSTEM=="block", ENV{{ID_FS_UUID}}=="{uuid}", ENV{{UDISKS_NAME}}="This PC ({name})"\n', encoding="utf-8")
+    RULE.write_text(rules(drives), encoding="utf-8")
     run("udevadm", "control", "--reload", check=True)
-    run("udevadm", "trigger", "--action=change", f"--name-match={source}", check=True)
+    for one in drives:
+        run("udevadm", "trigger", "--action=change", f"--name-match={one['path']}")
 
 
 def setup():
@@ -382,10 +537,10 @@ def setup():
     STATE.write_text(state(found, locked, line) + "\n", encoding="utf-8")
     failed = False
     # One that goes wrong doesn't hold up the others.
-    for step in (lambda: write_menu([] if locked else found, bool(found and locked)), name_our_lines, name_our_disk, lambda: set_clock(found)):
+    for step in (name_drives, lambda: write_menu([] if locked else found, bool(found and locked)), name_our_lines, lambda: set_clock(found)):
         try:
             step()
-        except (OSError, RuntimeError, TypeError, subprocess.CalledProcessError) as problem:
+        except (OSError, RuntimeError, TypeError, KeyError, ValueError, subprocess.CalledProcessError) as problem:
             print(problem, file=sys.stderr)
             failed = True
     return int(failed)
@@ -421,6 +576,8 @@ def main(what):
     if what == "drives":
         print(json.dumps(drives(lsblk())))
         return 0
+    if what.startswith("first "):
+        return first_menu(what.split(" ", 1)[1])
     if what in ("faster on", "faster off"):
         return set_faster(what.split()[1])
     if what == "faster status":

@@ -28,7 +28,8 @@ head -8 /etc/os-release
 bootc status --format=json | jq -c '.status.booted.image.image, .status.booted.image.version'
 getenforce
 systemd-analyze
-systemd-analyze blame --no-pager | head -15
+systemd-analyze blame --no-pager | grep -v "\.device$" | head -25
+systemd-analyze critical-chain --no-pager graphical.target plasmalogin.service | head -40
 journalctl -b -u bazzite-hardware-setup --no-pager | tail -20
 ls -l /usr/lib/modules/*/initramfs.img
 systemctl --failed --no-legend --plain
@@ -83,6 +84,8 @@ tester /usr/libexec/switchkit/ask-window io.github.switchkit.Lockdown "Turn the 
 runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --no-pager --plain list-units 'switchkit*'
 /usr/libexec/switchkit/firewall closed
 nmcli networking
+# KDE locks the screen after 5 minutes without a key, and shortcuts do nothing behind the lock.
+loginctl unlock-sessions; sleep 5
 echo "TEST press-lockdown"; sleep 40
 nmcli networking   # "disabled" means the shortcut works
 nmcli networking on

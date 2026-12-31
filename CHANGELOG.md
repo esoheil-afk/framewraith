@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8 (test build)
+
+- Every weekly update is installed, started and checked in a virtual machine before PCs get it
+- About this PC, Framewraith Hub and the side panel agree on your memory and free space, and show your graphics card's own name
+- The side panel shows the processor's speed, and says which heat is the processor and which the graphics card
+- The installer says what's on each drive in plain words, and starts with "Use entire disk" when Windows is on another drive
+- Windows is in the startup menu from the first start
+- Less to do on the first start
+- The logo on the wallpapers and the sign-in screen isn't cut off on a wide monitor
+- This PC is the first icon on the desktop of a new account
+
 ## 0.7.4 (beta)
 
 Everything since 0.5. The test builds 0.6 to 0.7.3 were never published. See [every build](docs/builds.md).

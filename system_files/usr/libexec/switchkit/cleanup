@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""What "Clean up" on This PC can remove, how much each part frees, and removing it.
+
+  cleanup list          as JSON
+  cleanup do ID...      removes only these
+
+Only things that come back by themselves, or that someone threw away already. Downloads,
+documents and the version to go back to are never on this list.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+CACHE = Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache"))
+DATA = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share"))
+# Games keep what they prepared for the graphics card here. Without it they stutter again.
+KEEP = {"com.valvesoftware.Steam", "com.heroicgameslauncher.hgl", "net.lutris.Lutris"}
+
+
+def size(*places):
+    """What's really taken on the disk. A link counts as a link, never as what it points at."""
+    total, seen = 0, set()
+    for place in places:
+        for folder, _folders, files in os.walk(place, onerror=lambda _e: None):
+            for name in files:
+                try:
+                    info = os.lstat(os.path.join(folder, name))
+                except OSError:
+                    continue
+                if (info.st_dev, info.st_ino) not in seen:
+                    seen.add((info.st_dev, info.st_ino))
+                    total += info.st_blocks * 512
+    return total
+
+
+def running():
+    try:
+        done = subprocess.run(["flatpak", "ps", "--columns=application"], capture_output=True, text=True, timeout=15, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return None   # not known, so no app's files get touched
+    return set(done.stdout.split())
+
+
+def app_folders():
+    busy = running()
+    if busy is None:
+        return []
+    return [one for one in sorted((HOME / ".var/app").glob("*/cache"))
+            if one.is_dir() and not one.is_symlink() and one.parent.name not in KEEP | busy]
+
+
+def listed():
+    out = [
+        {"id": "trash", "title": "Trash", "text": "Files you deleted. After this they're gone for good.", "on": False,
+         "size": size(DATA / "Trash/files")},
+        {"id": "pictures", "title": "Small previews", "text": "The little pictures of your photos and videos. Files makes them again when you open a folder.", "on": True,
+         "size": size(CACHE / "thumbnails")},
+        {"id": "apps", "title": "Temporary files of your apps", "text": "Only of apps that are closed right now, and never of Steam. Browsers load websites a bit slower the first time after.", "on": False,
+         "size": size(*app_folders())},
+    ]
+    return [one for one in out if one["size"] >= 1_000_000]
+
+
+def empty(folder):
+    """Everything in a folder goes, the folder stays. A link goes, never what it points at."""
+    for one in folder.iterdir() if folder.is_dir() and not folder.is_symlink() else []:
+        if one.is_dir() and not one.is_symlink():
+            shutil.rmtree(one, ignore_errors=True)
+        else:
+            one.unlink(missing_ok=True)
+
+
+def main(words):
+    if words == ["list"]:
+        print(json.dumps(listed()))
+        return 0
+    if words[:1] == ["do"] and set(words[1:]) <= {"trash", "pictures", "apps"}:
+        for one in words[1:]:
+            if one == "trash":   # KDE's own way, so its icon and its other drives know about it
+                subprocess.run(["ktrash6", "--empty"], check=True)
+            elif one == "pictures":
+                empty(CACHE / "thumbnails")
+            else:
+                for folder in app_folders():
+                    empty(folder)
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

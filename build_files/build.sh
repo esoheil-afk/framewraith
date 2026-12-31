@@ -52,18 +52,35 @@ done
 sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
 
 # --- Our files -------------------------------------------------------------
+# Our easy commands may never cover up a real one.
+# Without qtpaths, no app can become the default for a file or for links.
+if ! command -v qtpaths > /dev/null; then ln -s /usr/libexec/switchkit/qtpaths /usr/bin/qtpaths; fi
+for easy in space memory specs network commands; do
+    if command -v "$easy"; then echo "There's a real command called $easy now. Ours needs another name." >&2; exit 1; fi
+done
 cp -a /ctx/system_files/. /
 # Our window is called after the distro.
 sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/applications/{switchkit-welcome,io.github.switchkit.Welcome}.desktop /etc/xdg/autostart/switchkit-welcome.desktop
-chmod 0755 /usr/bin/how /usr/bin/switchkit /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
+chmod 0755 /usr/bin/how /usr/bin/space /usr/bin/switchkit /usr/bin/switchkit-pc /usr/bin/switchkit-info /usr/bin/switchkit-welcome /usr/bin/switchkit-open-exe /usr/libexec/switchkit/*
 
 # Lets people find our wallpapers in the wallpaper settings too.
-for w in gaming light work map arcade; do
+# The two with the car come in three shapes, so nothing is cut off on a wide or tall monitor.
+for w in gaming work; do
+    package="/usr/share/wallpapers/switchkit-$w"
+    mkdir -p "$package/contents/images"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w.jpg" "$package/contents/images/3840x2160.jpg"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w-wide.jpg" "$package/contents/images/5120x2160.jpg"
+    ln -s "/usr/share/switchkit/art/wallpaper-$w-tall.jpg" "$package/contents/images/2160x3840.jpg"
+    jq -n --arg id "switchkit-$w" --arg name "$DISTRO_NAME ${w^}" \
+        '{KPlugin: {Id: $id, Name: $name, Authors: [{Name: "Sam"}]}}' > "$package/metadata.json"
+done
+for w in light map arcade; do
     ln -s "/usr/share/switchkit/art/wallpaper-$w.jpg" "/usr/share/wallpapers/$DISTRO_NAME-$w.jpg"
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path switchkit-desk.service
+systemctl enable switchkit-numlock.service
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c
 python3 -c 'from gi.repository import Gio, GLib'
@@ -90,6 +107,17 @@ sed -i "s,os-prober | tr,os-prober | grep -vi /EFI/Microsoft/ | tr," "$finder"
 bash -n "$finder"
 systemctl enable switchkit-windows.service switchkit-update-history.service
 
+# The index of help pages is made in the background, see the file in its .service.d.
+# That only works for a service with one command.
+index=fedora-atomic-desktop-mandb-update.service
+systemctl cat "$index"
+[[ "$(systemctl cat "$index" | grep -c '^ExecStart=')" == 1 ]] || { echo "$index looks different. Upstream changed." >&2; exit 1; }
+systemd-analyze verify "$index"
+# What starts by itself, to see what most people never need.
+systemctl list-unit-files --state=enabled --no-pager --no-legend | awk '{print $1}' | paste -sd ' '
+systemctl --global list-unit-files --state=enabled --no-pager --no-legend | awk '{print $1}' | paste -sd ' '
+ls /etc/xdg/autostart
+
 # ujust commands
 JUSTFILE=/usr/share/ublue-os/justfile
 JUST_IMPORT='import "/usr/share/ublue-os/just/70-switchkit.just"'
@@ -112,6 +140,9 @@ desktops().forEach(function (d) {
     // Icons go down the left side, like in Windows.
     d.currentConfigGroup = ["General"]
     d.writeConfig("arrangement", 1)
+    // By date, the oldest first. switchkit-welcome gives our icons dates in Sam's order, and
+    // new files come after them. Moving an icon by hand turns the sorting off.
+    d.writeConfig("sortMode", 2)
 })
 JS
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
@@ -134,7 +165,7 @@ python3 /ctx/build_files/patch-portal.py \
 rm -f /etc/xdg/autostart/bazzite-announcement.desktop /etc/skel/.config/autostart/bazzite-portal.desktop
 python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")'
 { grep -rlZ "Bazzite Portal" /usr/share/applications || true; } |
-    xargs -0r sed -i -e "s/Bazzite Portal/All $DISTRO_NAME Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
+    xargs -0r sed -i -e "s/Bazzite Portal/All Tools/g" -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 
 # Once the welcome window is closed, people look for it on the desktop. These sit
 # on the desktop itself: inside a folder, KDE asks whether to launch an icon or
@@ -146,7 +177,7 @@ install -m 0755 /usr/share/applications/switchkit-apps.desktop "/etc/skel/Deskto
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 # The window behind it says "Updates" too, with an icon that looks like one.
 updater=/usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
-sed -i -e 's/^Name=.*/Name=Updates/' -e 's/^Icon=.*/Icon=system-software-update/' "$updater"
+sed -i -e 's/^Name=.*/Name=Updates/' -e 's/^Icon=.*/Icon=switchkit-update/' "$updater"
 for key in systemUpdateCommand systemRollbackCommand enabled; do
     grep -q "^$key=" /usr/share/bazzite-updater/config.ini || { echo "The updater's settings changed: $key" >&2; exit 1; }
 done
@@ -158,17 +189,81 @@ sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /u
 # One Help: ours. KDE's own book is about KDE, and most of it isn't installed.
 { grep -rlZ '^Exec=khelpcenter' /usr/share/applications || true; } |
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
-# "Files" says what it does. The program's own window keeps saying Dolphin.
+# The Power button also says when Num Lock or Caps Lock changes. That needs this part of KDE.
+test -e /usr/lib64/qt6/qml/org/kde/plasma/private/keyboardindicator/qmldir
+# The side panel is drawn. Without this part of conky, people would get the plain one with text.
+conky -v | grep -i 'cairo' || { echo "This conky can't draw. The panel would fall back to text." >&2; exit 1; }
+# The rounded icons of the Mac layout, and KDE's program that switches between icon themes.
+sed -i "s/@DISTRO@/$DISTRO_NAME/" /usr/share/icons/switchkit-mac/index.theme
+gtk-update-icon-cache --force /usr/share/icons/switchkit-mac
+command -v /usr/libexec/plasma-changeicons kreadconfig6
+# Messages like "Display Detected" came from "KDED", KDE's helper in the background.
+kded=/usr/share/applications/org.kde.kded6.desktop
+[[ "$(grep -cx -e 'Name=KDED' -e 'Icon=.*' "$kded")" == 2 ]] || { echo "KDE's helper changed its name upstream." >&2; exit 1; }
+sed -i -e '/^Name\[/d' -e "s/^Name=KDED$/Name=$DISTRO_NAME/" -e 's/^Icon=.*/Icon=\/usr\/share\/switchkit\/art\/logo-f.svg/' "$kded"
+# "Files" says what it does. The name in its title bar comes from names.py below.
 files=/usr/share/applications/org.kde.dolphin.desktop
 grep -q '^Name=Dolphin$' "$files"
 sed -i -e '/^Name\[/d' -e 's/^Name=Dolphin$/Name=Files/' "$files"
-# "Terminal", like in Windows. Searching for Konsole still finds it. The program's own
-# title bar keeps saying Konsole. Only the first part of the file: the rest are its actions.
+# "Terminal", like in Windows. Searching for Konsole still finds it. Only the first
+# part of the file: the rest are its actions.
 konsole=/usr/share/applications/org.kde.konsole.desktop
 grep -q '^Name=Konsole$' "$konsole"
 sed -i -e '1,/^\[Desktop Action/{/^Name\[/d;/^GenericName/d;/^Keywords/d;s/^Name=Konsole$/Name=Terminal\nGenericName=Command line\nKeywords=konsole;terminal;shell;prompt;command;cmd;powershell;/}' "$konsole"
 [[ "$(grep -c '^Name=Terminal$' "$konsole")" == 1 && "$(grep -c '^Keywords=' "$konsole")" == 1 ]]
 desktop-file-validate "$konsole" || true
+# Its look: colors, letters and margins of our own. Someone who picked a profile keeps it.
+sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/konsole/switchkit.{profile,colorscheme}
+fc-list ':family=DejaVu Sans Mono' | grep . > /dev/null || sed -i 's/^Font=DejaVu Sans Mono/Font=Noto Sans Mono/' /usr/share/konsole/switchkit.profile
+kwriteconfig6 --file /etc/xdg/konsolerc --group "Desktop Entry" --key DefaultProfile switchkit.profile
+bash -n /etc/profile.d/zz-switchkit-terminal.sh
+# The name in their title bars: "Home - Files" and "Terminal". KDE looks the name up in its
+# translations, so two tiny ones from English to English do it, without changing a program.
+# The session asks for them, see switchkit-names.sh.
+python3 /ctx/build_files/names.py /usr/share/locale/en_US@switchkit/LC_MESSAGES
+# Screenshots: Print and Windows + Shift + S capture an area without opening a window.
+# Spectacle itself stays in the start menu, with its other keys.
+shot=/usr/share/applications/org.kde.spectacle.desktop
+grep -qx 'X-KDE-Shortcuts=Print,Meta+Shift+S' "$shot" || { echo "Spectacle's keys changed upstream." >&2; exit 1; }
+sed -i '/^X-KDE-Shortcuts=Print,Meta+Shift+S$/d' "$shot"
+ln -s ../applications/switchkit-screenshot.desktop /usr/share/kglobalaccel/switchkit-screenshot.desktop
+for option in new-instance background region release-capture copy-image output; do
+    QT_QPA_PLATFORM=offscreen spectacle --help 2> /dev/null | grep -e "--$option" > /dev/null || { echo "Spectacle has no --$option anymore." >&2; exit 1; }
+done
+# When someone opens Spectacle itself: copied right away, and no old box on the next one.
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key clipboardGroup PostScreenshotCopyImage
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key useReleaseToCapture true
+kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key rememberSelectionRect Never
+# A box drawn on a screenshot is a red line around something. KDE's starts as a solid red
+# block, which hides what's under it. Colors someone picked themselves stay.
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleFillColor 0,0,0,0
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleStrokeColor 255,0,0,255
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleStrokeWidth 4
+# The holidays in the clock, and the program that keeps the power settings.
+find /usr/lib64/qt6/plugins/plasmacalendarplugins -name 'holidaysevents*' | grep .
+# What the Power button in the taskbar is made of.
+test -d /usr/lib64/qt6/qml/org/kde/plasma/plasma5support
+systemctl cat tuned-ppd.service > /dev/null
+# Bazzite's message about Windows drives says "Unsupported filesystem", as if something
+# were broken. The files on them work, only games don't belong there.
+nag=/usr/libexec/ntfs-exfat-monitor-script
+for old in 'sender="Bazzite"' 'header=("Unsupported filesystem")' 'documentation="https://docs.bazzite.gg' 'warning=("You have mounted'; do
+    grep -qF "$old" "$nag" || { echo "The message about Windows drives changed upstream: $old" >&2; exit 1; }
+done
+sed -i -e "s/sender=\"Bazzite\"/sender=\"$DISTRO_NAME\"/" \
+    -e 's|^documentation=.*|documentation="https://framewraith.com/windows-drives"|' \
+    -e 's/header=("Unsupported filesystem")/header=("This drive uses the Windows format")/' \
+    -e "s/warning=(\"You have mounted.*/warning=(\"Your files on it work. Just don't install or play games from it: some won't start, and it can damage files over time.\")/" \
+    -e 's/firstbutton=("I understand")/firstbutton=("OK")/' -e 's/notify-send -u critical/notify-send -u normal/' "$nag"
+# Once per person is enough, and never for the drives that open by themselves at sign-in.
+[[ "$(grep -c '^        # send notification$' "$nag")" == 1 ]] || { echo "The message about Windows drives changed upstream." >&2; exit 1; }
+# shellcheck disable=SC2016
+sed -i '/^        # send notification$/i\
+        told="${XDG_CONFIG_HOME:-$HOME/.config}/switchkit/told-windows-format"\
+        if [ -e "$told" ] || [ -e "$XDG_RUNTIME_DIR/switchkit-opening" ]; then exfat=$new_exfat; ntfs=$new_ntfs; continue; fi\
+        mkdir -p "${told%/*}" \&\& touch "$told"' "$nag"
+bash -n "$nag"
+grep -A12 '^  \*)' "$nag"
 # The app store gets our own picture. The icon theme comes before the one the app brings.
 store=0
 for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
@@ -179,18 +274,70 @@ for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
     fi
 done
 (( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
-for theme in /usr/share/icons/breeze{,-dark}; do
-    if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
-done
 # The Desktop folder had a pink picture between green ones.
 for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
     desk="${folder%folder.svg}user-desktop.svg"
     if [[ -f "$folder" && -f "$desk" && ! -L "$desk" ]]; then cat "$folder" > "$desk"; fi
 done
+# Our own pictures for what people see every day: the desktop, the taskbar and the folders.
+# Only the larger ones. KDE's small ones are plain lines, and fit the lists they're in.
+# Everything we didn't draw stays KDE's, so nothing is ever blank.
+for ours in /usr/share/switchkit/art/icons/*.svg; do
+    places=0
+    for old in /usr/share/icons/breeze{,-dark}/{apps,places,devices}/{32,48,64,96}/"${ours##*/}"; do
+        if [[ -e "$old" || -L "$old" ]]; then rm -f "$old"; install -m 0644 "$ours" "$old"; places=$((places + 1)); fi
+    done
+    (( places > 0 )) || { echo "KDE has no icon called ${ours##*/} anymore." >&2; exit 1; }
+done
+# The signs on the title bars that apps draw themselves, like our Hub: a line, a square and
+# an X. KDE's are two arrows and an X. Other windows get them from our own window frame.
+for sign in minimize maximize restore close; do
+    places=0
+    for old in /usr/share/icons/breeze{,-dark}/actions/*/"window-$sign-symbolic.svg"; do
+        if [[ -e "$old" || -L "$old" ]]; then rm -f "$old"; install -m 0644 "/usr/share/switchkit/art/signs/window-$sign-symbolic.svg" "$old"; places=$((places + 1)); fi
+    done
+    (( places > 0 )) || { echo "KDE has no icon called window-$sign-symbolic anymore." >&2; exit 1; }
+done
+# Our window frame, and the part of KDE that draws it. Without that part, windows have no title bar.
+sed -i "s/@DISTRO@/$DISTRO_NAME/" /usr/share/aurorae/themes/switchkit/metadata.desktop
+ls /usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so
+# A PDF file gets a red sheet that says PDF. KDE's own small one looks like Adobe's loop.
+large=0 small=0
+for old in /usr/share/icons/breeze{,-dark}/mimetypes/*/application-pdf.svg; do
+    size="$(basename "$(dirname "$old")")"
+    case "$size" in
+        16) ours=16; small=$((small + 1)) ;;
+        22 | 24) ours=22; small=$((small + 1)) ;;
+        *) ours=large; large=$((large + 1)) ;;
+    esac
+    rm -f "$old"
+    install -m 0644 "/usr/share/switchkit/art/pdf/$ours.svg" "$old"
+done
+(( large > 0 && small > 0 )) || { echo "KDE's icons for a PDF moved." >&2; exit 1; }
+# Files shows that icon instead of the first page, so a PDF looks like one. This is only the
+# start value: Files > Configure > Previews turns the pages on again, and that choice stays.
+previews="$(find /usr/lib64/qt6/plugins/kf6/thumbcreator -name '*.so' -printf '%f\n' | sed 's/\.so$//' | sort)"
+grep -qx gsthumbnail <<< "$previews" || { echo "KDE's preview of a PDF has another name now." >&2; echo "$previews" >&2; exit 1; }
+kwriteconfig6 --file /etc/xdg/dolphinrc --group PreviewSettings --key Plugins \
+    "$(grep -vxE 'gsthumbnail|textthumbnail' <<< "$previews" | paste -sd,)"
+grep '^Plugins=' /etc/xdg/dolphinrc
+sed -i 's/^Icon=.*/Icon=system-file-manager/' /usr/share/applications/org.kde.dolphin.desktop
+sed -i 's/^Icon=.*/Icon=utilities-terminal/' /usr/share/applications/org.kde.konsole.desktop
+sed -i 's/^Icon=.*/Icon=spectacle/' /usr/share/applications/org.kde.spectacle.desktop
+for theme in /usr/share/icons/breeze{,-dark}; do
+    if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
+done
 
 # KDE reads a program's shortcut from the program's own file. The other ones from
 # Windows are KDE's own already: Windows + Shift + S and Windows + I.
 ln -s ../applications/switchkit-lockdown.desktop /usr/share/kglobalaccel/switchkit-lockdown.desktop
+# Windows + Pause opens About this PC, like in Windows. Nothing of KDE's may have that key too.
+for f in /usr/share/{applications,kglobalaccel}/*.desktop; do
+    if [[ "$f" != */switchkit-about.desktop && -f "$f" ]] && grep -q '^X-KDE-Shortcuts=.*Meta+Pause' "$f"; then
+        sed -i '/^X-KDE-Shortcuts=/{s/,Meta+Pause//;s/Meta+Pause,*//}' "$f"
+    fi
+done
+ln -s ../applications/switchkit-about.desktop /usr/share/kglobalaccel/switchkit-about.desktop
 for f in /usr/share/{applications,kglobalaccel}/org.kde.plasma-systemmonitor.desktop; do
     if [[ -f "$f" && ! -L "$f" ]]; then sed -i 's/^X-KDE-Shortcuts=Meta+Esc$/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "$f"; fi
     grep -qx 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' "$f"
@@ -279,7 +426,11 @@ for icon in /usr/share/icons/hicolor/scalable/status/switchkit-*.svg; do
 done
 
 # --- Checks: fail the build here, not on someone's PC -----------------------
-for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl; do
+# Every picture on the Hub's page about icons has to exist, or it shows an empty spot.
+for icon in $(jq -r '.pages[] | select(.name == "Icons") | .groups[].cards[].app' /usr/share/switchkit/welcome/pages.json); do
+    find /usr/share/icons/breeze{,-dark} /usr/share/icons/hicolor -name "$icon.svg" | grep . > /dev/null || { echo "No icon called $icon" >&2; exit 1; }
+done
+for cmd in dolphin systemsettings xdg-user-dir scp virt-manager distrobox flatpak kdialog konsole busctl inxi conky ark systemd-run plasma-apply-wallpaperimage brh bazzite-updater bazzite-rollback-helper efibootmgr grub2-script-check losetup chronyc notify-send curl spectacle tuned-adm udisksctl lsblk ktrash6 kinfocenter ntfslabel exfatlabel fatlabel; do
     command -v "$cmd" > /dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
 if [[ "$BOTH_DRIVERS" == yes ]]; then

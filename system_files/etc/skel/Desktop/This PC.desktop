@@ -2,10 +2,21 @@
 Type=Application
 Name=This PC
 Comment=Your files and drives
-Exec=dolphin
+Exec=switchkit-pc
 Icon=computer
 Terminal=false
-Actions=about;
+StartupNotify=true
+Actions=open;properties;about;
+
+[Desktop Action open]
+Name=Open
+Exec=switchkit-pc
+Icon=switchkit-pc
+
+[Desktop Action properties]
+Name=Properties of this PC's drive
+Exec=switchkit-pc --properties
+Icon=switchkit-drive-own
 
 [Desktop Action about]
 Name=About this PC

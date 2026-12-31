@@ -11,13 +11,16 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - `framewraith` is what people install (AMD, Intel and Nvidia drivers, based on `bazzite-nvidia-open`). `framewraith-live` is only the live session on the ISO.
 - **Start with the issue "Tracker" (label `tracker`), not with logs.** `tools/tracker.py` updates it every morning and after every build: the newest ISO with its link, size, checksum and test results, failed jobs with the reason, reminders and the checklist (the owner asked for this on 2026-12-25). It runs from `main` and reads `docs/` from `next`. Dates to remember go in `docs/reminders.json` on `next`.
 - **More that runs by itself since 2026-12-25:** `upstream.yml` checks every morning that Bazzite's images, the projects we use and every Flathub app still exist under the same name. It changes apps that Flathub renamed on `next`, never on `main`. It only reports a system or project that moved: check the new owner before changing a name. `rehearsal.yml` builds `main` every Sunday without saving it, two days before the real one. After a test ISO passes, the Tracker opens a test sheet (label `test-sheet`) from `docs/test-plan.md` and the checklist's finished lines: check a line there when the owner has seen it work. `docs/quality.md` says who does what. Keep it true, also the part about what isn't covered.
+- **`security.yml` (since 2026-12-28) writes `site/security.html` and `docs/security-build.json` on `main` every morning,** between the "found" markers, by `tools/security.py`. So fetch before you push `main`, and merge `main` into `next` before copying `site/` anywhere: an old copy puts old results back. Its text never says "no known vulnerabilities". Kernels are compared by version with the CVE record, everything else with Fedora's security updates. A famous one gets plain words in `KNOWN`
 - When a new dependency comes in (a project, an image, a website), add it to `tools/upstream.py`.
 - Don't poll builds. Schedule one check about 45 minutes later.
-- **Naming, settled by the owner on 2026-12-24. Never change it without asking him:** `framewraith-VERSION-MMDDYYYY.iso`, like `framewraith-0.4-12242026.iso`. No "build 04", no dashes or dots in the date. Every test ISO gets a new version (raise `DISTRO_VERSION`). The screen says "Version 0.4 (build 12242026)". File name, screen, GitHub, website and what you tell him must all match.
+- **Naming, settled by the owner on 2026-12-24. Never change it without asking him:** `framewraith-VERSION-MMDDYYYY.iso`, like `framewraith-0.4-12242026.iso`. No "build 04", no dashes or dots in the date. Every build a PC can get has a new version, with or without an ISO (raise `DISTRO_VERSION`). The screen says "Version 0.4 (build 12242026)". File name, screen, GitHub, website and what you tell him must all match.
 - `docs/builds.md` lists every build, what worked, what didn't, and the lessons. Read it before planning a build. Every build gets a row before it's made and its result after, failed tries too (the owner asked for this).
 - The project is Framewraith. Paddock OS and Umbrapex were earlier names: Paddock OS belongs to another distro, so never bring it back. The repo was renamed from `paddock-os` to `framewraith` on 2026-12-22; an old session may still need the old name for git and API calls.
 - `README.md` is the short front page (since 2026-12-28, the owner's yes): keep it under about 900 words. Long parts go in `docs/more.md`. With a new version, update the picture and version in both.
 - `site/` is the plain HTML website for framewraith.com. Cloudflare publishes it from `main` using `wrangler.jsonc`. Change it, push, and it updates. Never put `[skip ci]` in a commit that changes `site/`: Cloudflare skips it too. System builds already ignore that folder.
+- Videos live in `site/video/`, under 25 MB each. Cloudflare's file hosting can't send a file in parts, and iPhones need that, so `site/_video.js` does it for `/video/` only (since 2026-12-29). `site/.assetsignore` keeps that file off the public site
+- www.framewraith.com goes to framewraith.com by a Redirect Rule in Cloudflare that Sam made on 2026-12-28. It isn't in `wrangler.jsonc`
 - After every website push, check that "Workers Builds: framewraith" says success (it was called paddock-os until 2026-12-28). On 2026-12-24 it said failure twice while the new text was live anyway, so read the live page before deciding. Cause unknown: Cloudflare's log can't be read from a session. Both times `main` and `next` were pushed together, so push `main` first and wait. The home page has version numbers in several places: the status line, the speed section, "Where it's going" and the picture captions.
 - Website rules: keep the logo, the Arteon photo, the fonts and the green and red corner borders. `site/download.html` holds the version, date, size, file name and SHA-256 as plain text: update them with every published ISO. The ISO's name is written inside `site/files/framewraith-vm-*.zip`, so make a new one too (`tools/make-vmware-folder.sh`, on `next`) and update its SHA-256, which is on the page twice for each file. The two file names are in the `certutil` lines as well. `site/_headers` blocks inline styles, inline scripts and every outside host, so nothing on the site can call one. App claims in `site/apps.html` need checking before they change.
 - **Every test ISO comes with its ready VMware folder** (`framewraith-vm-VERSION.zip`), from 0.7 on made by the ISO build. Give the owner both. It only goes on the website with a published version.
@@ -28,6 +31,44 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - No AI by default, ever: no assistant, no suggestions, nothing preinstalled or running. Claude and ChatGPT stay opt-in. Check what upstream Bazzite adds.
 - Run `bash tests/run.sh` before every push.
 - **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
+
+## Start here: Sam tests 0.9, from the evening of December 30
+
+Newer than everything below. Keep this part true at the end of every chat.
+
+- **Where it stands:** 0.8.2 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #10): the update, This PC, the drives, the Power button, the wallpapers, Num Lock, the game, printing. 0.9 is in its first round on `next`, without an ISO. Public is still 0.7.4
+- **The first round of 0.9 passed the check before release** (run 52874998375) and is out as `test` since 8:33 PM on December 30. The issue "Test 0.9" is open. Sam starts with the Updates page, desktop first
+- **On his desktop the panel flickered** (a heat with a fraction, `panel/draw.lua`). **The second round of 0.9 has the fix, passed (run 52884994008) and is out as `test` since 9:49 PM on December 30.** Also in it: the panel back on the main monitor, `ipconfig`, Properties on the This PC icon. OpenSCAP, Lynis, PDF Reader and the ISO move to the round after it
+- **He goes on on December 31:** update the desktop to 0.9.1 through the Updates page, see if the panel stays steady and complete on the main monitor, Properties on This PC once more, `ipconfig`, `memory`. Then the game. After that he wants to record a short fun video for Facebook, not before the panel is fixed. Remind him that `space` and This PC show his drive names
+- **Every build that a PC can get has its own number (Sam's decision, 10:09 PM on December 30), also without an ISO.** Raise `DISTRO_VERSION` before every push to `next` that builds. 0.9 was built twice by mistake. **0.9.1 is the second round of 0.9 with its own number,** passed (run 52891799632) and out as `test` since 10:50 PM on December 30. The release candidate takes the last number before 1.0
+- **Website, evening of December 30:** new home page (Framewraith OS, "Familiar desktop. Your rules.", the mission), Shortcuts and tips, new pictures with moving lights for Under the hood and Switching, History up to 0.9.1. The home page says "On my own PC: 0.9". Make it 0.9.1 when he has updated
+- **"See it run" is online since December 31** with his 28 second video. The full length, with private parts blurred, is for Facebook and Instagram, and he posts it himself. A clip of a game is still to come. He built his PC in the spring of 2020
+- **His rule: an update never changes a setting that someone picked.** The website promises it now. `docs/next-build.md` has what still breaks it
+- **Framewraith Shield, a project of its own for after 1.0:** the website blocker, in the private repository `esoheil-afk/framewraith-shield` (attach it with add_repo). Its `docs/plan.md` says what's tested. Next is a first try in a virtual machine, never on his desktop first. No AI in the program
+- His virtual machine and his desktop have 0.9.1 since the morning of December 31. The panel is steady and complete, and Tomb Raider gives 72. **0.9.2 passed (run 52984534963) and is out as `test` since 10:25 AM on December 31. His laptop and his desktop have it since 11 AM, and the panel looks right.** In it: the Updates page while the automatic update runs, processor first in the panel, 64 GB, read and write speed of the drives, plain names in `memory`, and a clear `ipconfig` (`network`). See `docs/test-0.9.md`
+- **0.9.3 was pushed with `[iso]` on December 31, around 12:25 PM. Sam wants it as the next public beta,** and posts his video after it's out. `docs/builds.md` says if it passed. His tests first: update the desktop, a fresh install in the virtual machine next to Windows, go back one version and come back (the window frame), a game. Then his clear yes, then "How to publish a version" below. Not in it: OpenSCAP and Lynis, the PDF Reader name, the edge in the wide car wallpaper, something in place of ClamTk
+- Not answered yet: which picture the "is ready" message had
+- Push code with `[skip ci]` while he tests, or his PCs get a new build
+- Never seen on a real screen, so look there first when he sends a picture: the drawn side panel (`panel/draw.lua`, falls back to `panel.conf`), where it goes with two monitors (the main one since 9:12 PM on December 30, Sam's choice. A switch on the Appearance page puts it on the second), the redirect of Properties (`kwin/scripts/switchkit-properties`), "Windows (C:)" in Files, the terminal
+- Not settled yet: whether his 2 TB USB drive is a disk in a case (0.9 draws it as one), if Adaptive Sync is on for his main monitor (it could help with choppy scenes), and why two of the game runs on December 30 were a bit slower
+- **Next: his tests of 0.9.** The list is `docs/test-0.9.md`, one test per message. First the game: compare with run 4 of December 30 (72, CPU Render 174 / 270 / 184), because the side panel is new and moves
+- What was left of `docs/test-0.8.2.md` moved to 0.9: Office files, the easy commands, Help, Clean up, unplugging the second monitor
+- Then the second round: OpenSCAP and Lynis, PDF Reader, an ISO and a fresh install in the virtual machine. He decides when 0.9 goes public and what word replaces beta
+- He sometimes uses a second chat, like the one for the printer. Fetch before every push
+- **A game with both monitors on:** 72 or 73 in Shadow of the Tomb Raider on High is what it should be. Anything that moves on a monitor all the time has to be measured with it
+- The website has its search, the privacy page and Under the hood. He likes the car's headlights as they are now: leave them alone. The AI wording stays as it is too
+- **Updates go through the Updates page in the Hub, without any command.** If that fails, the version isn't done
+- **A website push must only change files in `site/`.** `tools/site-search.py` is outside it, so on December 30 a new page also started a build of the public 0.7.4. It was cancelled before release. Push a change to `tools/` on `main` first, by itself, with `[skip ci]`
+- All pages of the website have the same top bar and menu, change them together
+- Double usage ends on January 3 at 7 PM Eastern. Save usage: several steps in one command, one check about 45 minutes after a push, no polling, short answers
+- **How to talk to him:** call him Sam. Plain words, short paragraphs, no em dashes, one test per message. Say when something is a guess. He often dictates, so "frame rate" can mean Framewraith and "OSP" OBS
+- Never "no account", always "no online account". No contest with Windows on the website. Say how old his PC is next to the numbers
+- **His screenshots are private until cropped:** account names, drive names, chats on the second monitor. Nothing of that on the website or in this repo
+- The website has `privacy.html` and `under-the-hood.html` since December 29. A new thing in the system that contacts a server goes on the privacy page too. `site/feed.xml` is written by hand: add an entry with each public version. New pages go in `NAMES` in `tools/site-search.py` and in `sitemap.xml`
+- Website clips keep their sound. Test a change to `site/_video.js` or `wrangler.jsonc` with `npx wrangler dev` first
+- Conky 1.24.2 is what the image has. Settings it calls old don't work anymore, and it only says so in its log: `journalctl --user -u switchkit-panel`
+- `powerprofilesctl` isn't in the image, `tuned-adm` is. Look in the image's own files before giving him a command
+- Later: a short message to the YouTuber with the DOOM clip, about a week into January. Sam sends it himself
 
 ## Status, evening of 2026-12-24
 
@@ -50,6 +91,12 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - **Design files: no names of other design tools in the notes from December 27 on** (his wish). Say "the new design". What's in there from before stays. Don't write that Claude or Sam drew them either: `docs/quality.md` says the drafts are made with AI tools, and that stays true
 
 - The ISO's installer is anaconda-webui 90. Check selectors and class names against that tag, not its main branch.
+
+## 0.8, since the afternoon of December 28
+
+- **Sam said yes to building the parts of 0.8, but no ISO** until he has installed 0.7.4 on his real desktop. Never put `[iso]` in a commit before that
+- A build is now pushed as `latest-waiting` or `test-waiting`, started in a virtual machine (`tests/weekly`), and only then named `latest` or `test`. On `next` first. `main` gets it together with 0.8
+- His desktop will follow `latest`, like everyone's. To test 0.8 on it before it's public, it has to be switched to `test`, and back afterwards
 
 ## Next, from the evening of December 27
 

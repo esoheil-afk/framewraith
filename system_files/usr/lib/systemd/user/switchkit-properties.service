@@ -1,0 +1,5 @@
+[Unit]
+Description=The properties of this PC's own drive
+
+[Service]
+ExecStart=/usr/bin/switchkit-pc --properties

@@ -12,12 +12,17 @@
   switchkit desktop clean    plain dark wallpaper, nothing else
   switchkit desktop map      world map wallpaper with the live info panel
   switchkit panel on|off     show or hide the info panel
+  switchkit panel-second on|off   with two monitors, put it on the second one
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
+  switchkit power auto       Track while a game runs, Street the rest of the time
+  switchkit power cruise|street|track|status   quiet, for every day, or full speed
+  switchkit drives on|off|status   open the other inside drives when you sign in
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,7 +32,13 @@ LAYOUT_DIR = Path(os.environ.get("SWITCHKIT_LAYOUTS", "/usr/share/switchkit/layo
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
 STATE = CONFIG / "switchkit"
 ART = Path("/usr/share/switchkit/art")
+MAC_ICONS = "switchkit-mac"
+# Our own window frame, with a line, a square and an X (Sam's idea, December 31, 2026).
+FRAME = Path(os.environ.get("SWITCHKIT_FRAME", "/usr/share/aurorae/themes/switchkit"))
+OWN_FRAME = {"library": "org.kde.kwin.aurorae.v2", "theme": "__aurorae__svg__switchkit", "BorderSize": "None", "BorderSizeAuto": "false"}
+CHANGE_ICONS = "/usr/libexec/plasma-changeicons"
 PANEL_CONF = "/usr/share/switchkit/panel/panel.conf"
+DRAWN_CONF = "/usr/share/switchkit/panel/drawn.conf"
 PANELS = CONFIG / "plasma-org.kde.plasma.desktop-appletsrc"
 
 # KWin button letters: X close, A maximize, I minimize, M app menu.
@@ -43,7 +54,18 @@ USES = ("gaming", "light", "work")
 PINS = ["preferred://filemanager", "preferred://browser", "applications:steam.desktop",
         "applications:io.github.kolunmi.Bazaar.desktop"]
 
-REMOVE_PANELS = "panels().forEach(function (p) { p.remove(); });\n"
+# The hours are the owner's choice, AM and PM or 24, so a new layout gets the ones from before.
+REMOVE_PANELS = """var HOURS = -1
+panels().forEach(function (p) {
+    var main = p.widgets().some(function (w) { return w.type == "org.kde.plasma.systemtray" })
+    if (main) p.widgets().forEach(function (w) {
+        if (w.type != "org.kde.plasma.digitalclock") return
+        w.currentConfigGroup = ["Appearance"]
+        HOURS = Number(w.readConfig("use24hFormat", 1))
+    })
+})
+panels().forEach(function (p) { p.remove(); });
+"""
 
 
 def script_for(name: str) -> str:
@@ -63,6 +85,55 @@ def set_buttons(name: str) -> None:
     call("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
 
 
+def frame_now() -> str:
+    """The window frame this person has. Nothing in their own file means KDE's usual one."""
+    return subprocess.run(["kreadconfig6", "--file", str(CONFIG / "kwinrc"), "--group", "org.kde.kdecoration2", "--key", "theme"],
+                          check=False, capture_output=True, text=True).stdout.strip()
+
+
+def keep_frame() -> None:
+    """A copy of our frame in the person's own folder. Without it, going back to a version
+    from before 0.9.3 would leave every window without a title bar."""
+    ours = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "aurorae/themes/switchkit"
+    ours.mkdir(parents=True, exist_ok=True)
+    for one in FRAME.iterdir():
+        if not (ours / one.name).exists() or (ours / one.name).read_bytes() != one.read_bytes():
+            shutil.copyfile(one, ours / one.name)
+
+
+def set_frame(name: str) -> None:
+    """The two Windows layouts have our frame, the Mac layout KDE's. Someone who picked
+    another one in the settings keeps that one."""
+    now = frame_now()
+    if name != "mac" and now in ("", "Breeze") and FRAME.is_dir():
+        keep_frame()
+        values = OWN_FRAME
+    elif name == "mac" and now == OWN_FRAME["theme"]:
+        values = {"library": "org.kde.breeze", "theme": "Breeze", "BorderSize": "Normal", "BorderSizeAuto": "true"}
+    else:
+        return
+    for key, value in values.items():
+        subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2", "--key", key, value], check=True)
+    call("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
+
+
+def set_icons(name: str) -> None:
+    """The Mac layout has icons of its own. They come and go with it. Someone who picked
+    another icon theme in the settings keeps that one."""
+    now = subprocess.run(["kreadconfig6", "--file", "kdeglobals", "--group", "Icons", "--key", "Theme", "--default", "breeze-dark"],
+                         check=False, capture_output=True, text=True).stdout.strip() or "breeze-dark"
+    before = STATE / "icons-before"
+    if name == "mac" and now in ("breeze", "breeze-dark"):
+        STATE.mkdir(parents=True, exist_ok=True)
+        before.write_text(now + "\n", encoding="utf-8")
+        wanted = MAC_ICONS
+    elif name != "mac" and now == MAC_ICONS:
+        wanted = before.read_text(encoding="utf-8").strip() if before.exists() else "breeze-dark"
+    else:
+        return
+    subprocess.run([CHANGE_ICONS, wanted], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def current() -> str:
     try:
         return (STATE / "layout").read_text(encoding="utf-8").strip()
@@ -73,6 +144,150 @@ def current() -> str:
 def remember(name: str) -> None:
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "layout").write_text(name + "\n", encoding="utf-8")
+
+
+def ask_plasma(script: str) -> str:
+    """Runs a script in the desktop and returns what it printed."""
+    done = subprocess.run(["busctl", "--user", "--json=short", "call", "org.kde.plasmashell", "/PlasmaShell",
+                           "org.kde.PlasmaShell", "evaluateScript", "s", script],
+                          check=True, capture_output=True, text=True, timeout=60)
+    return json.loads(done.stdout)["data"][0]
+
+
+def monitors() -> list[str]:
+    """The monitors that are plugged in, by the name of their port, like DP-1."""
+    if "SWITCHKIT_SCREENS" in os.environ:
+        return os.environ["SWITCHKIT_SCREENS"].split(",")
+    found = []
+    for port in sorted(Path("/sys/class/drm").glob("card*-*")):
+        try:
+            if (port / "status").read_text().strip() == "connected":
+                found.append(port.name.split("-", 1)[1])
+        except OSError:
+            pass
+    return found
+
+
+def taskbars(again: bool = False) -> None:
+    """A taskbar on every monitor, like in Windows. Each monitor gets one once, so a
+    taskbar that someone removed stays away. A new layout starts over."""
+    known = STATE / "taskbars"
+    try:
+        had = set() if again else set(known.read_text(encoding="utf-8").split())
+    except FileNotFoundError:
+        had = set()
+    new = [name for name in monitors() if name not in had]
+    if not new:
+        return
+    pins = [p for p in PINS if used_for() != "work" or "steam" not in p]
+    script = (f"var STYLE = {json.dumps(current() if current() in BUTTONS else 'windows')}, "
+              f"SCREENS = {json.dumps(new)}, PINS = {json.dumps(pins)};\n"
+              + (LAYOUT_DIR / "second.js").read_text(encoding="utf-8"))
+    answer = ask_plasma(script)
+    print(answer, end="")
+    had.update(line.split()[1] for line in answer.splitlines() if line.startswith("has "))
+    STATE.mkdir(parents=True, exist_ok=True)
+    known.write_text("\n".join(sorted(had)) + "\n", encoding="utf-8")
+
+
+def one_entry_each(apps: Path) -> None:
+    """Claude and ChatGPT live in a box each. The box had an entry of its own in the start
+    menu, with "Terminal entering ..." and "Remove ... from system" under it."""
+    for box in ("claude", "chatgpt"):
+        own = apps / f"{box}.desktop"
+        if own.exists() and "distrobox" in own.read_text(encoding="utf-8"):
+            own.unlink()
+        for entry in apps.glob(f"{box}-*.desktop"):
+            text = entry.read_text(encoding="utf-8")
+            plain = re.sub(rf"^((?:Generic)?Name(?:\[[^\]]*\])?=.*?) \(on {box}\)$", r"\1", text, flags=re.M)
+            if plain != text:
+                entry.write_text(plain, encoding="utf-8")
+
+
+def power_button() -> None:
+    """The Power button in the taskbar. Once per account, and again after a new layout."""
+    laptop = any(Path("/sys/class/power_supply").glob("BAT*"))
+    print(ask_plasma(f"var LAPTOP = {json.dumps(laptop)};\n" + (LAYOUT_DIR / "power.js").read_text(encoding="utf-8")), end="")
+
+
+def shapes() -> None:
+    """The car wallpaper that fits each monitor: wide, tall or normal."""
+    print(ask_plasma((LAYOUT_DIR / "wallpaper.js").read_text(encoding="utf-8")), end="")
+
+
+def settle() -> None:
+    """Once per account: what a newer version adds to the desktop someone already has."""
+    if frame_now() == OWN_FRAME["theme"] and FRAME.is_dir():
+        keep_frame()   # a newer drawing
+    if not (STATE / "settled-0.9.3").exists():
+        set_frame(current())
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "settled-0.9.3").touch()
+    if not (STATE / "settled-0.8.2").exists():
+        power_button()
+        print(ask_plasma((LAYOUT_DIR / "clocks.js").read_text(encoding="utf-8")), end="")
+        one_entry_each(Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "applications")
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "settled-0.8.2").touch()
+    done = STATE / "settled-0.8.1"
+    if done.exists():
+        return
+    print(ask_plasma((LAYOUT_DIR / "settle.js").read_text(encoding="utf-8")), end="")
+    one_entry_each(Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "applications")
+    # The clock's holidays. KDE guesses the country from the language, and has none for "C".
+    regions = CONFIG / "plasma_calendar_holiday_regions"
+    if not regions.exists() and re.match(r"C$|C\.|POSIX|en_US", os.environ.get("LC_TIME") or os.environ.get("LANG") or "C"):
+        subprocess.run(["kwriteconfig6", "--file", regions.name, "--group", "General",
+                        "--key", "selectedRegions", "us_en-us"], check=True)
+    STATE.mkdir(parents=True, exist_ok=True)
+    done.touch()
+
+
+def power_mode() -> str:
+    return read_state("power", ("auto", "eco", "balanced", "performance"), "auto")
+
+
+# Sam's wish: names a gamer and a car person get right away. The files keep the plain words.
+GEARS = {"cruise": "eco", "street": "balanced", "track": "performance"}
+
+
+def power(choice: str, quietly: bool = False) -> None:
+    """switchkit-desk does the automatic part. It looks at this file."""
+    if choice == "status":
+        print(power_mode())
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "power").write_text(choice + "\n", encoding="utf-8")
+    done = subprocess.run(["busctl", "call", "org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles",
+                    "org.freedesktop.DBus.Properties", "Set", "ssv", "org.freedesktop.UPower.PowerProfiles",
+                    "ActiveProfile", "s", {"performance": "performance", "eco": "power-saver"}.get(choice, "balanced")],
+                   check=False, capture_output=True, text=True)
+    if done.returncode:
+        say("The power setting didn't change", (done.stderr.strip().splitlines() or ["No reason given"])[-1])
+        sys.exit(done.stderr.strip() or 1)
+    if quietly:   # the Power button shows it already
+        return
+    say({"auto": "Power: Auto", "eco": "Power: Cruise", "balanced": "Power: Street", "performance": "Power: Track"}[choice],
+        {"auto": "Track while a game runs. Street the rest of the time.",
+         "eco": "Quiet and cool. Uses the least power.",
+         "balanced": "For every day, also in games.",
+         "performance": "Full speed all the time. Warmer and louder."}[choice])
+
+
+def drives(choice: str) -> None:
+    """The other drives inside this PC, at sign-in. See libexec/switchkit/drives."""
+    closed = STATE / "drives-closed"
+    if choice == "status":
+        print("off" if closed.exists() else "on")
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    if choice == "off":
+        closed.touch()
+        say("Your drives open with a click", "From the next time you sign in.")
+        return
+    closed.unlink(missing_ok=True)
+    subprocess.run(["/usr/libexec/switchkit/drives", "open-all"], check=False)
+    say("Your drives open when you sign in", "The one with Windows on it still opens with a click.")
 
 
 def apply(name: str) -> None:
@@ -86,7 +301,14 @@ def apply(name: str) -> None:
     if used_for() == "work":
         call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "evaluateScript", "s", pins_script("work"))
     set_buttons(name)
+    set_frame(name)
+    set_icons(name)
     remember(name)
+    try:
+        power_button()
+        taskbars(again=True)
+    except (subprocess.SubprocessError, OSError, ValueError) as problem:   # the main one is there
+        print(f"The other monitors: {problem}", file=sys.stderr)
 
 
 def undo() -> None:
@@ -101,6 +323,8 @@ def undo() -> None:
     finally:
         subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell.service"], check=True)
     set_buttons(previous if previous in BUTTONS else "windows")
+    set_frame(previous)
+    set_icons(previous)
     remember(previous)
 
 
@@ -180,14 +404,88 @@ def panel_stop() -> None:
                    check=False, stderr=subprocess.DEVNULL)
 
 
+def panel_file() -> str:
+    """The drawn panel, or the plain one with text when this conky can't draw."""
+    plain = os.environ.get("SWITCHKIT_PLAIN_PANEL") or (STATE / "plain-panel").exists()
+    can = "" if plain else subprocess.run(["conky", "-v"], check=False, capture_output=True, text=True).stdout
+    return DRAWN_CONF if re.search(r"^\s*\*\s*Cairo", can, re.M | re.I) else PANEL_CONF
+
+
+def room_for_panel(folder: Path = Path("/sys/class/drm")) -> int:
+    """How tall the panel may be. Goes by the lowest monitor that's plugged in: the first
+    line in "modes" is the size a monitor likes to have."""
+    tall = []
+    for port in folder.glob("card*-*"):
+        try:
+            first = (port / "modes").read_text().split("\n")[0]
+            if (port / "status").read_text().strip() == "connected" and re.match(r"\d+x\d+", first):
+                tall.append(int(first.split("x")[1].rstrip("ip")))
+        except (OSError, ValueError):
+            pass
+    return max(400, min(tall, default=1080) - 110)   # the taskbar, and some air
+
+
+def x_monitors() -> list[tuple[int, int, int, int]]:
+    """Left, top, width and height of each monitor, in the order conky counts them: the main
+    one is always first. Two that show the same picture count once."""
+    import ctypes
+    class Screen(ctypes.Structure):
+        _fields_ = [("number", ctypes.c_int), *((name, ctypes.c_short) for name in ("x", "y", "width", "height"))]
+    try:
+        x11, more = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXinerama.so.1")
+        x11.XOpenDisplay.restype, more.XineramaQueryScreens.restype = ctypes.c_void_p, ctypes.POINTER(Screen)
+        x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+        more.XineramaQueryScreens.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+        x11.XFree.argtypes = x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        place = x11.XOpenDisplay(None)
+        if not place:
+            return []
+        many = ctypes.c_int()
+        found = more.XineramaQueryScreens(place, ctypes.byref(many))
+        out = [(found[i].x, found[i].y, found[i].width, found[i].height) for i in range(many.value)] if found else []
+        if found:
+            x11.XFree(found)
+        x11.XCloseDisplay(place)
+        return out
+    except (OSError, AttributeError):
+        return []
+
+
+def panel_place() -> tuple[int, int]:
+    """Which monitor the panel goes on, and how tall it may be there. The main one,
+    unless someone picked the second on the Appearance page (Sam's choice, December 30)."""
+    found = x_monitors()
+    head = 1 if len(found) > 1 and found[1][:2] != found[0][:2] and (STATE / "panel-second").exists() else 0
+    return head, max(400, found[head][3] - 110) if found else room_for_panel()
+
+
+def panel_at() -> Path:
+    return Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "switchkit-panel-at"
+
+
+def panel_follows() -> None:
+    """After a monitor was plugged in or taken away."""
+    try:
+        now = panel_at().read_text(encoding="utf-8")
+    except OSError:
+        return
+    if panel_wanted() and now != "{} {}".format(*panel_place()):
+        panel_start()
+
+
 def panel_start() -> None:
-    """Runs the panel with a hard limit, so it can never slow down a game."""
+    """Runs the panel with a hard limit, so it can never slow down a game. If it ever stops
+    by itself, it comes back a few seconds later."""
     panel_stop()
+    head, tall = panel_place()
+    panel_at().write_text(f"{head} {tall}", encoding="utf-8")
     subprocess.run(
         ["systemd-run", "--user", "--quiet", "--collect", "--unit=switchkit-panel",
          "--property=MemoryMax=200M", "--property=CPUQuota=10%", "--property=Nice=15",
+         "--property=Restart=on-failure", "--property=RestartSec=5",
          f"--setenv=SWITCHKIT_USE={used_for()}", f"--setenv=SWITCHKIT_ADDRESSES={addresses_shown()}",
-         "conky", "-c", PANEL_CONF], check=True)
+         f"--setenv=SWITCHKIT_TALLEST={tall}",
+         "conky", "-c", panel_file(), "-m", str(head)], check=True)
 
 
 def panel(choice: str) -> None:
@@ -219,6 +517,10 @@ def steam(choice: str) -> None:
 def desktop(choice: str) -> None:
     picture = {"command": f"wallpaper-{used_for()}.jpg", "map": "wallpaper-map.jpg"}.get(choice, "wallpaper-plain.jpg")
     subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
+    try:
+        shapes()
+    except (subprocess.SubprocessError, OSError, ValueError) as problem:   # the normal one is there
+        print(f"The shape of the wallpaper: {problem}", file=sys.stderr)
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "desktop").write_text(choice + "\n", encoding="utf-8")
     panel("off" if choice == "clean" else "on")
@@ -228,8 +530,30 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "panel" and argv[1] in ("on", "off", "start"):
         panel(argv[1])
         return 0
+    if argv in (["panel", "main"], ["panel", "second"], ["panel-second", "on"], ["panel-second", "off"]):   # the switch in the Hub says on or off
+        STATE.mkdir(parents=True, exist_ok=True)
+        if argv[1] in ("second", "on"):
+            (STATE / "panel-second").touch()
+        else:
+            (STATE / "panel-second").unlink(missing_ok=True)
+        panel_follows()
+        return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])
+        return 0
+    if len(argv) in (2, 3) and argv[0] == "power" and argv[2:] in ([], ["quietly"]) and argv[1] in ("auto", "eco", "balanced", "performance", "status", *GEARS):
+        power(GEARS.get(argv[1], argv[1]), argv[2:] == ["quietly"])
+        return 0
+    if len(argv) == 2 and argv[0] == "drives" and argv[1] in ("on", "off", "status"):
+        drives(argv[1])
+        return 0
+    if argv in (["taskbars"], ["settle"]):   # switchkit-desk calls these
+        if argv == ["settle"]:
+            settle()
+        else:
+            taskbars()
+            shapes()
+            panel_follows()
         return 0
     if len(argv) == 2 and argv[0] in ("addresses", "public-address") and argv[1] in ("on", "off"):
         addresses(argv[0], argv[1])

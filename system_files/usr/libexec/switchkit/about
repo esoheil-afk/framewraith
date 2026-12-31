@@ -77,6 +77,14 @@ def speed(text):
     return (round(base, 2) if base else None), top
 
 
+def exact_card(slot):
+    """AMD sells many cards under one number. The revision says which one this is."""
+    place = f"sys/bus/pci/devices/{slot if slot.count(':') == 2 else '0000:' + slot}/"
+    device, revision = (read(place + one).upper().removeprefix("0X") for one in ("device", "revision"))
+    found = device and re.search(rf"^{device},\s*{revision},\s*(.+)$", read("usr/share/libdrm/amdgpu.ids"), re.M | re.I)
+    return re.sub(r" (Series|Graphics)$", "", found[1].strip()) if found else None
+
+
 def graphics(text):
     """The graphics cards from "lspci -mm". One that isn't part of the processor comes first."""
     out = []
@@ -90,9 +98,19 @@ def graphics(text):
         who = "NVIDIA" if "NVIDIA" in maker else "AMD" if re.search(r"AMD|ATI", maker) else "Intel" if "Intel" in maker else "VMware" if "VMware" in maker else ""
         model = re.sub(r" / Max-Q| Graphics$|\s+Mobile$| Adapter$", "", model).strip()
         name = model if not who or model.startswith(who) else f"{who} {model}"
+        if "/" in name and who == "AMD":
+            name = exact_card(line.split()[0]) or name
         built_in = who == "Intel" and "Arc" not in name or who == "AMD" and not re.search(r"\bRX\b|Pro W|\bXT\b", name)
         out.append((built_in, name))
     return [name for _built_in, name in sorted(out, key=lambda one: one[0])]
+
+
+def graphics_memory():
+    """The memory of an AMD card, in GB. Only its driver writes it down, and the small part
+    that graphics inside a processor borrow would only confuse people."""
+    found = [int(read(one.relative_to(ROOT))) for one in ROOT.glob("sys/class/drm/card*/device/mem_info_vram_total") if read(one.relative_to(ROOT)).isdigit()]
+    most = round(max(found, default=0) / 1024 ** 3)
+    return most if most >= 2 else None
 
 
 def installed_memory():
@@ -104,6 +122,10 @@ def installed_memory():
         whole = round(on * size / 1024 ** 3)
     except (OSError, ValueError):
         whole = 0
+    # Big PCs count in pieces of 2 GB, and the last one can be mostly empty: 64 GB said 66.
+    # Memory comes in fours, except in a small or virtual PC.
+    if whole // 4 * 4 >= usable:
+        whole = whole // 4 * 4
     # A strange answer is worse than a round one.
     return (whole if usable <= whole < usable * 1.25 + 1 else round(usable)), usable
 
@@ -165,9 +187,10 @@ def main():
     maker, model, site = machine()
     chassis = read("sys/class/dmi/id/chassis_type")
     print(json.dumps({
-        "name": read("proc/sys/kernel/hostname") or "This PC", "model": model, "maker": maker, "site": site,
+        # A router can add its own ending to the name, like .home. That part isn't the PC's name.
+        "name": read("proc/sys/kernel/hostname").split(".")[0] or "This PC", "model": model, "maker": maker, "site": site,
         "laptop": chassis in ("8", "9", "10", "14", "30", "31", "32"),
-        "processor": processor(cpu), "cores": cores(cpu), "speed": speed(cpu), "graphics": graphics(run("lspci", "-mm")),
+        "processor": processor(cpu), "cores": cores(cpu), "speed": speed(cpu), "graphics": graphics(run("lspci", "-mm")), "graphics_memory": graphics_memory(),
         "memory": whole, "usable": round(usable, 1), "disk": space.total, "used": space.total - space.free,
         "type": "64-bit" if os.uname().machine in ("x86_64", "aarch64") else os.uname().machine, "touch": touch(),
         "version": version[1] if version else "Not known", "build": version[3] + version[2] if version and version[2] else "Not known",

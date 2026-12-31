@@ -39,3 +39,8 @@ privacy STATE="status":
 [group("switching")]
 install-security-lab:
     @/usr/libexec/switchkit/install-security-lab
+
+# Install or update PowerShell, in your own folder. Take it out with: ujust install-powershell remove
+[group("switching")]
+install-powershell what="":
+    @/usr/libexec/switchkit/install-powershell {{ what }}

@@ -13,14 +13,18 @@ var tasks = panel.addWidget("org.kde.plasma.taskmanager")
 tasks.currentConfigGroup = ["General"]
 tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser", "applications:steam.desktop", "applications:io.github.kolunmi.Bazaar.desktop"])
 panel.addWidget("org.kde.plasma.marginsseparator")
-panel.addWidget("org.kde.plasma.systemtray")
+var tray = panel.addWidget("org.kde.plasma.systemtray")
+tray.currentConfigGroup = ["General"]
+tray.writeConfig("shownItems", ["org.kde.plasma.battery"])   // the power setting, one click away
 var clock = panel.addWidget("org.kde.plasma.digitalclock")
 clock.currentConfigGroup = ["Appearance"]
 clock.writeConfig("showSeconds", 2)
-// 24-hour time everywhere. US systems get 12/24/2026, and so does the ISO's
-// desktop ("C"). Other countries keep their own date order.
-clock.writeConfig("use24hFormat", 2)
-if (/^C$|_US/.test(locale)) {
+// In the US: 2:30 PM and 12/24/2026, and so does the ISO's desktop ("C"). Other countries
+// get what's normal there. Someone who changes the layout keeps the hours they had.
+var US = /^C$|_US/.test(locale)
+clock.writeConfig("use24hFormat", typeof HOURS != "undefined" && HOURS >= 0 ? HOURS : US ? 0 : 1)
+clock.writeConfig("enabledCalendarPlugins", ["holidaysevents"])   // holidays, of the country in the settings
+if (US) {
     clock.writeConfig("dateFormat", "custom")
     clock.writeConfig("customDateFormat", "MM/dd/yyyy")
 }

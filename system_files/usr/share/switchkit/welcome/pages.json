@@ -112,6 +112,20 @@
      ]
     }
    ],
+   "groups": [
+    {
+     "title": "Side panel",
+     "cards": [
+      {
+       "title": "Show it on the second monitor",
+       "text": "For PCs with two monitors. You can then see it during a game.",
+       "toggle": "switchkit panel-second",
+       "state": "switchkit/panel-second",
+       "icon": "pc"
+      }
+     ]
+    }
+   ],
    "icon": "look",
    "step": true
   },
@@ -374,6 +388,14 @@
        "app_name": "FileZilla"
       },
       {
+       "title": "PowerShell",
+       "text": "The command line you know from Windows. Most commands work, the ones for Windows settings don't. Its statistics to Microsoft are turned off.",
+       "button": "Install",
+       "run": "/usr/libexec/switchkit/install-window ujust install-powershell",
+       "icon": "command",
+       "words": "pwsh terminal cmd shell script microsoft powercli"
+      },
+      {
        "title": "GitHub Desktop",
        "text": "For programmers. The Linux version is made by volunteers, not by GitHub.",
        "install": "github",
@@ -393,6 +415,14 @@
      "install": "--update",
      "icon": "update",
      "tone": "green"
+    },
+    {
+     "title": "More apps",
+     "text": "Extras for gamers and builders: lights, fans, controllers, playing on another screen, code editors and more.",
+     "icon": "grid",
+     "button": "Open",
+     "run": "switchkit-welcome --page \"More apps\"",
+     "words": "bazzite extra rgb openrgb sunshine visual studio code vscodium waydroid android decky"
     }
    ]
   },
@@ -630,7 +660,41 @@
      "title": "PC tools",
      "cards": [
       {
-       "title": "Windows on this PC", "color": "windows",
+       "title": "Power",
+       "text": "How hard your PC works. The rev counter near the clock changes it too.",
+       "icon": "bolt",
+       "status": "switchkit power status",
+       "choices": [
+        {
+         "value": "auto",
+         "label": "Auto (recommended)",
+         "text": "Track while a game runs, Street the rest of the time. Cruise when nobody has been here for 4 hours.",
+         "run": "switchkit power auto"
+        },
+        {
+         "value": "eco",
+         "label": "Cruise",
+         "text": "Quiet and cool. Uses the least power.",
+         "run": "switchkit power cruise"
+        },
+        {
+         "value": "balanced",
+         "label": "Street",
+         "text": "Balanced, for every day.",
+         "run": "switchkit power street"
+        },
+        {
+         "value": "performance",
+         "label": "Track",
+         "text": "Full speed all the time. Warmer and louder.",
+         "run": "switchkit power track"
+        }
+       ],
+       "words": "power switch mode profile energy saver performance balanced fps game speed battery fan noise cruise street track eco automatic"
+      },
+      {
+       "title": "Windows on this PC",
+       "color": "windows",
        "text": "Looking for Windows on your drives.",
        "icon": "windows",
        "status": "/usr/libexec/switchkit/windows status",
@@ -663,7 +727,29 @@
        "words": "dual boot bitlocker reboot"
       },
       {
-       "title": "Back up your files", "color": "backup",
+       "title": "Open my drives when I sign in",
+       "text": "The other drives inside this PC are ready right away. The one with Windows on it opens with a click.",
+       "icon": "drive",
+       "status": "switchkit drives status",
+       "choices": [
+        {
+         "value": "on",
+         "label": "On",
+         "text": "They show their free space right after you sign in.",
+         "run": "switchkit drives on"
+        },
+        {
+         "value": "off",
+         "label": "Off",
+         "text": "Each one opens when you click it.",
+         "run": "switchkit drives off"
+        }
+       ],
+       "words": "mount automount automatic disk ntfs steam library"
+      },
+      {
+       "title": "Back up your files",
+       "color": "backup",
        "text": "Pika Backup saves your own files to a USB drive, by itself if you like. The system isn't in it: reinstalling that takes minutes.",
        "icon": "backup",
        "install": "backup",
@@ -671,14 +757,16 @@
        "words": "backup restore usb file history"
       },
       {
-       "title": "Hardware monitor", "color": "monitor",
+       "title": "Hardware monitor",
+       "color": "monitor",
        "text": "Check the processor, memory and graphics card with Mission Center and CPU-X.",
        "install": "hardware",
        "icon": "gauge",
        "words": "task manager hwinfo cpu-z gpu-z temperature heat ram"
       },
       {
-       "title": "Drive speed test", "color": "speed",
+       "title": "Drive speed test",
+       "color": "speed",
        "text": "Measure read and write speeds with KDiskMark. It writes to the drive, so don't run it all day.",
        "install": "disk-speed",
        "icon": "gauge",
@@ -768,6 +856,30 @@
    "icon": "bulb",
    "cards": [
     {
+     "title": "What does this icon mean?",
+     "text": "The ones by the clock, on drives, and the small signs on files and folders.",
+     "icon": "about",
+     "button": "Show me",
+     "run": "switchkit-welcome --page Icons",
+     "words": "symbol tray sign lock arrow emblem"
+    },
+    {
+     "title": "Windows commands and the ones here",
+     "text": "A cheat sheet, and our own easy commands like space and memory. In the terminal, type commands.",
+     "icon": "command",
+     "button": "Show me",
+     "run": "switchkit-welcome --page Commands",
+     "words": "cheat sheet cmd powershell terminal linux learn space memory specs"
+    },
+    {
+     "title": "See how much room is left",
+     "text": "Open This PC on the desktop, or type space in the terminal. For a full drive: right-click it there, Properties, then Clean up.",
+     "icon": "drive",
+     "button": "Open",
+     "run": "switchkit-pc",
+     "words": "disk space full storage free cleanup delete"
+    },
+    {
      "title": "Change the wallpaper",
      "text": "Right-click an empty spot on the desktop and choose Desktop and Wallpaper.",
      "icon": "look",
@@ -775,7 +887,7 @@
      "run": ""
     },
     {
-     "title": "Show the clock with AM and PM",
+     "title": "AM and PM, or a 24-hour clock",
      "text": "Right-click the clock and choose Configure Digital Clock. The 12 or 24-hour choice is under Time display.",
      "icon": "look",
      "button": "",
@@ -853,7 +965,7 @@
     },
     {
      "title": "Take a picture of part of the screen",
-     "text": "Press Windows key + Shift + S. Same keys as Windows.",
+     "text": "Press Print Screen, or Windows key + Shift + S, and drag a box. The picture is copied, so you can paste it right away, and saved in Pictures, Screenshots. To draw on it, click Annotate on the small message. Escape stops. For another key: Settings, Shortcuts, then Screenshot of an area.",
      "icon": "eye",
      "button": "",
      "run": ""
@@ -916,10 +1028,11 @@
     },
     {
      "title": "Where is my C: drive?",
-     "text": "Windows gives drives letters, this system doesn't. Your own files are under Home in Files. A drive with Windows on it shows up there too.",
+     "text": "It's Windows (C:) under This PC on the desktop, if Windows is on this PC. The other systems don't use letters: your own files are in the folders at the top of that page.",
      "icon": "pc",
      "button": "",
-     "run": ""
+     "run": "",
+     "words": "c d drive letter disk this pc my computer"
     },
     {
      "title": "Host a game for others at home",
@@ -927,9 +1040,240 @@
      "icon": "wall",
      "button": "",
      "run": ""
+    },
+    {
+     "title": "My other drive opens to look at, not to change",
+     "text": "Windows was only paused, and writing there now could damage files. Start Windows and choose Restart there, not Shut down. In Windows, turning off Fast Startup stops this for good.",
+     "icon": "lock",
+     "button": "",
+     "run": "",
+     "words": "read only ntfs drive fast startup hibernate hiberboot write protected"
+    },
+    {
+     "title": "Take out a USB drive",
+     "text": "Right-click it in This PC and choose Eject, or click the arrow next to it in Files. Wait for the message, then pull it out.",
+     "icon": "usb",
+     "button": "",
+     "run": "",
+     "words": "stick eject remove safely unplug"
     }
    ],
    "list": true
+  },
+  {
+   "name": "Icons",
+   "under": "Help",
+   "title": "What does this icon mean?",
+   "text": "What it is, and what to do when it shows up.",
+   "search": true,
+   "icon": "about",
+   "groups": [
+    {
+     "title": "By the clock",
+     "list": true,
+     "cards": [
+      {
+       "title": "Small arrow",
+       "text": "More icons are behind it. Drag one out to keep it next to the clock.",
+       "app": "arrow-up",
+       "button": "",
+       "run": ""
+      },
+      {
+       "title": "Speaker",
+       "text": "The volume. Click it to pick another speaker or headset. Turn the mouse wheel over it to change how loud it is.",
+       "app": "audio-volume-high",
+       "button": "",
+       "run": "",
+       "words": "sound audio"
+      },
+      {
+       "title": "Microphone",
+       "text": "An app is listening right now. Click it to see which one.",
+       "app": "audio-input-microphone",
+       "button": "",
+       "run": "",
+       "words": "mic recording"
+      },
+      {
+       "title": "Waves",
+       "text": "Connected over Wi-Fi. Click it to see the networks around you.",
+       "app": "network-wireless-on",
+       "button": "",
+       "run": "",
+       "words": "wifi wireless internet"
+      },
+      {
+       "title": "Network plug",
+       "text": "Connected with a cable.",
+       "app": "network-wired-activated",
+       "button": "",
+       "run": "",
+       "words": "ethernet lan internet"
+      },
+      {
+       "title": "Bluetooth sign",
+       "text": "Click it to connect a headset, a mouse or a controller.",
+       "app": "network-bluetooth",
+       "button": "",
+       "run": ""
+      },
+      {
+       "title": "Battery, on a laptop",
+       "text": "How much is left, and how bright the screen is.",
+       "app": "battery-full",
+       "button": "",
+       "run": "",
+       "words": "energy performance"
+      },
+      {
+       "title": "Clipboard",
+       "text": "What you copied lately. Click one to copy it again. Windows + V opens it too.",
+       "app": "klipper",
+       "button": "",
+       "run": "",
+       "words": "copy paste history"
+      },
+      {
+       "title": "Bell",
+       "text": "Messages from your apps. Click it to read the ones you missed, or to turn them off for a while.",
+       "app": "notifications",
+       "button": "",
+       "run": "",
+       "words": "notification do not disturb"
+      },
+      {
+       "title": "Drive with a green light, or a USB stick",
+       "text": "Something was plugged in. Click it to open it, or to take it out safely.",
+       "app": "device-notifier",
+       "button": "",
+       "run": "",
+       "words": "usb disk removable"
+      },
+      {
+       "title": "Arrows in a circle",
+       "text": "An update is ready. Click it to see what's new.",
+       "app": "switchkit-update",
+       "button": "",
+       "run": "",
+       "words": "updates"
+      }
+     ]
+    },
+    {
+     "title": "Ours, by the clock",
+     "list": true,
+     "cards": [
+      {
+       "title": "Rev counter",
+       "text": "Power. The needle shows how hard your PC works: Cruise, Street or Track. Click it to change gears.",
+       "app": "switchkit-power-track",
+       "button": "",
+       "run": "",
+       "words": "power performance balanced eco speed"
+      },
+      {
+       "title": "Shield",
+       "text": "Privacy mode is on. Click it to read what it does.",
+       "app": "switchkit-privacy",
+       "button": "",
+       "run": ""
+      },
+      {
+       "title": "Yellow wall",
+       "text": "The firewall is off, or set to Private network. Click it to see which, and to close it again.",
+       "app": "switchkit-firewall-amber",
+       "button": "",
+       "run": "",
+       "words": "firewall orange"
+      }
+     ]
+    },
+    {
+     "title": "Drives",
+     "list": true,
+     "cards": [
+      {
+       "title": "Drive with our logo",
+       "text": "The one this system is on, with your own files.",
+       "app": "switchkit-drive-own",
+       "button": "",
+       "run": ""
+      },
+      {
+       "title": "Drive with a small window",
+       "text": "Uses the Windows format. Your files on it work, but don't install games there.",
+       "app": "switchkit-drive-windows",
+       "button": "",
+       "run": "",
+       "words": "ntfs exfat"
+      },
+      {
+       "title": "Drive with a lock",
+       "text": "Encrypted. The one with Windows opens in Windows. Another one asks for its password.",
+       "app": "switchkit-drive-locked",
+       "button": "",
+       "run": "",
+       "words": "bitlocker encrypted luks"
+      },
+      {
+       "title": "Plain drive",
+       "text": "Another drive inside this PC, in a Linux format. Good for games.",
+       "app": "switchkit-drive-data",
+       "button": "",
+       "run": "",
+       "words": "ext4 btrfs"
+      },
+      {
+       "title": "USB stick",
+       "text": "A drive you plugged in. Eject it before you pull it out.",
+       "app": "switchkit-drive-usb",
+       "button": "",
+       "run": ""
+      }
+     ]
+    },
+    {
+     "title": "Small signs on files and folders",
+     "list": true,
+     "cards": [
+      {
+       "title": "Curved arrow or chain",
+       "text": "A link. The real file is somewhere else. Deleting the link keeps the file.",
+       "app": "emblem-symbolic-link",
+       "button": "",
+       "run": "",
+       "words": "shortcut symlink"
+      },
+      {
+       "title": "Lock",
+       "text": "You can't open it, because it belongs to the system or to someone else.",
+       "app": "emblem-locked",
+       "button": "",
+       "run": "",
+       "words": "permission denied"
+      },
+      {
+       "title": "Crossed pencil or closed sign",
+       "text": "You can look at it, but not change it.",
+       "app": "emblem-readonly",
+       "button": "",
+       "run": "",
+       "words": "read only"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Commands",
+   "under": "Help",
+   "title": "Commands",
+   "text": "For people who want to learn them. You never have to.",
+   "search": true,
+   "icon": "command",
+   "special": "commands",
+   "cards": []
   }
  ],
  "extra": {

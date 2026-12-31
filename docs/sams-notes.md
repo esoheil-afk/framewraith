@@ -4,6 +4,136 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## December 31, 2026
+
+- He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from. He picked Framewraith Shield and made the repository
+- Later, Framewraith Shield should also help against scams: warn when a site is a scam, and with mails like "you owe PayPal $500, please call us". Not right away, the system itself comes first
+- It should come with Framewraith, and also run on other systems: Ubuntu, Debian, Mint, Kodachi. Later a download on the website
+- The side panel is fixed on his desktop with 0.9.1. The processor's gauge should be the first one
+- He found that a double-click on an Excel or PowerPoint file opens ChatGPT
+- The buttons to minimize and maximize a window should look more like in Windows
+- `ipconfig` works on his desktop. Now it should look better too, like `memory` does
+- The side panel should show how fast the drive reads and writes, like it does for the network. "Disk activity" with a percent looked wrong to him
+- He picked a new picture for the Updates page on the website, because it shows apps with updates too
+- After the update of his virtual machine on December 31, the desktop is bigger than VMware's screen: the right side and the bottom are cut off
+- The block lists of Framewraith Shield can't depend on an account that gets suspended, if it ever goes prime time
+- His design for that: the lists stay on Cloudflare and never on GitHub. The app gets them from there and checks the SHA-256
+- A PDF file should have an icon that says PDF, so you can tell it apart, a bit like Acrobat's but our own
+- The first video is filmed with a real camera, from his own point of view with the monitor in it, and not recorded with OBS. It should look real and not generated
+- He filmed it: the power button, the startup and the desktop. The full length is for Facebook. The short cut of 28 seconds can go on the website
+- 0.7.4 is too old now for people to test. 0.9.3 should be the next one to download, and his video goes online after that
+
+## December 30, 2026
+
+- Our own app that blocks websites on the PC, built into Framewraith. The idea came from an ad about a Pi-hole project. After 1.0, in its own repository. No AI in it, a regular program like GlassWire, because Framewraith has no AI on the computer
+- A page with videos that shows the whole thing in the real world: his desktop starting up, filmed with a camera, signing in, and then the system itself, recorded with OBS. He films and edits, the short clips go on the website
+- His desktop: he bought the parts one by one, from January 25 to March 20, 2020, so it was built around the end of March 2020
+- A new picture for the Switching page, with headlights that dim in and out
+- **An update never changes a setting that someone picked.** What's off stays off, what's on stays on. It should be one of the key features
+- The website doesn't have to say "Leave Windows". Something like Framewraith OS, a new kind of system that reminds you of Windows but isn't Windows. It should be clearer what it is
+- A mission on the website: why he made it. For people who are tired of turning things off and finding them on again after an update
+- Now is the time to change the words, before the final version
+- He asked why the second build of 0.9 isn't called 0.9.1. He thought every change gets its own number
+- His decision after that: every build gets its own number, starting with 0.9.1. The release candidate takes whatever number comes last
+- Under the hood on the website needs a new picture. It still has the old one of the home page, without any movement. It should come from the engine bay of his Arteon, but show a computer, because not everyone connects with a car
+- A page on the website with shortcuts, tips and tricks. Its picture is his idea: tiles like the one-tap apps in a car app, but in our own look
+- History and the other pages on the website should say where we are now, with 0.9
+- A short, fun video for Facebook, after the side panel is fixed. He doesn't want to rush it
+- He tried `ipconfig` in the terminal and it "did not work": he got a tip, not his addresses
+- He asked why This PC has "Open With" in its right-click menu
+- He found that the new side panel flickers on his desktop. When it's complete, "it looks really good". He decided to put it back on the main screen and forget the second one for now
+- The print window shouldn't say "Okular". It needs a name people understand. He said yes to "PDF Reader"
+- He looked for double-sided printing in the printer's Properties window and found no setting for it there. It's in the print window itself, under Options, and he found it
+
+## December 29, 2026
+
+- Never write "no account". There is one, on your own PC. Say "no online account": nothing on someone else's web server
+- YouTube from the Hub should feel like an app: its own window and icon, no address bar and no tabs, like on Windows
+- The terminal is called Terminal in the start menu, and its window should say only Terminal too
+- A screenshot should land on the clipboard, so he can paste it directly
+- The clock shows holidays, with the USA as the default
+- He likes Snagit, and wants to see if there's a better screenshot program than the one we have
+- Upgrades on his desktop should be tested through Framewraith Hub
+- The dark area for the side panel is far too wide on his wide monitor
+- The startup menu shows two versions of Framewraith, never more
+- Print Screen should let you drag a box around the part you want, like Windows 11
+- The screenshot window should stay on the second monitor when he puts it there
+- Num Lock should always be on. He uses the number pad a lot
+- Show on the website what's really tested, so nobody installs it and is disappointed
+- He likes the draft of the wide wallpaper. The side panel should be more see-through, so it blends into it
+- He saw that the panel isn't see-through at all on his PC. From the three previews he picked the first
+- A YouTube channel for Framewraith comes next. For now there's the website
+- No comparison with Windows on the website. The point is to show that it runs games, not to make a contest out of it. A comparison can come later
+- Two games in videos, maybe one of them a racing game. People could send in a video from their own PC
+- An older card like his RX 580 may be the best test there is. It shows people with older hardware what to expect, more than a $1,000 card does
+- Ideas for 0.8.2 or 0.9: cloud backup apps like Proton's, Canva, ready links in the browser, PowerShell, easy commands of our own with a list of them, and a cheat sheet that puts Windows and Linux commands side by side. The point of the whole system is to make things simple
+- His goal: narrow the gap and get as close to Windows as possible
+- `space` should show free space so that someone from Windows understands it, and then name the Linux command, so people learn by seeing both
+- Older versions of a file, like Time Machine on a Mac
+- A search with a magnifying glass on the website
+- Let GitHub do as much as possible by itself, and look at how other systems do it
+- The update to 0.8.1 goes through the Updates page, with no command. That's the rule for the next version
+- Everything should run on GitHub by itself, also without Claude one day, and update the website too
+- Updates should say if they're security or features, and what's in them, so people can decide
+- Screen modes with one click: vivid, movie, gaming and easy on the eyes. Other systems don't have that
+- Theme packs, like cyberpunk, icons included
+- After 1.0 the ISO comes out by itself. He gets an email, tests it on his desktop and says if something is wrong
+- Windows drives ask for a password when he opens them, and the warning about them says Bazzite
+- All drives should be there after signing in, without a password for each. Windows drives get their own icon
+- A help page that explains what the icons mean
+- A new chat for every version
+- An app like GlassWire, to see what each program does on the network
+- GIMP and Blender in the Hub, for people who want them. Nothing preinstalled
+- The app like GlassWire goes in 0.9
+- DaVinci Resolve in the Hub too, for 0.9, if it's free and runs on Linux
+- After a whole day on Framewraith on his desktop: the browser and everything else feel much faster to him than in Windows, and day and night compared to the virtual machine. His impression, not measured
+- The Hub should have many useful apps, so that people from Windows see how much they can do. Not random ones
+- A lot of people only do email and documents, or buy a Chromebook. Framewraith can be for them too, and the website should say so
+- After 1.0: Framewraith Light for entry-level PCs, chosen in the installer. A version for Chromebooks too, on another base if Bazzite doesn't fit. He has two to test on. No Raspberry Pi. And one that runs from a USB stick, like Kali
+- The name "bot" on GitHub can scare people off. A name that says what it does is better
+- A Family page in the Hub, in place of Google Family Link: mainly screen time, and blocking adult and other bad sites for kids
+- A separate project for later: a small Linux box that filters bad sites for the whole home, free and on GitHub
+- A taskbar on the second monitor too, just like Windows
+- After a screenshot no window should open in front of everything. Drag a box, it's captured, and the editor only opens when he clicks. That's how his Snagit is set up
+- This PC and Properties move up to 0.8.2, with everything that fits together. OpenRGB waits for 0.9
+- The power icon by the clock should always be there. Performance starts with the game, not with Steam, and goes back when the game is closed. After 4 hours without anyone at the PC, low power
+- He wants the code looked at from outside: by tools, and best by people who make other systems, like Bazzite, Fedora, Debian or Ubuntu
+- He doesn't hide behind the code: the idea and the decisions are his, and AI did most of the writing
+- Explain on the website how Linux is different from Windows for people who don't know it: no registry, and uninstalling without a cleanup program
+- The headlights on the home page: the small one never goes fully dark. Done, and he wants to leave it like that
+- He brought a list of ideas for the website that he had worked on with ChatGPT, about privacy first: "remember when you just picked a name for your PC". What makes sense goes in, what leaves the plan stays out
+- The parts about uninstalling and the registry on the website stay
+- KDE's icons should become Framewraith ones, wherever people see them
+- A side panel for each choice on the Appearance page, and a better look for Network in it
+- "More apps" belongs under Apps in the Hub
+- The terminal window should look better, and PowerShell should come with 0.8.2
+- The power setting belongs in the taskbar, with names that gamers and car people get, in place of High performance, Balanced and Eco
+- Icons that people who come from a Mac can relate to, but not copies of Apple's
+- His plan for December 30: test 0.8.1 all day, with the code of 0.8.2 written and waiting. Nothing of it is built or published before his tests are done
+- The orange arrow in the message about a finished update should look like Framewraith
+- While a game runs, the taskbar on the second monitor could go away by itself
+- The message about a new monitor should look like Framewraith, not "KDED"
+- Geekbench among the apps, to measure a PC
+- Linux needs a benchmark that's new and simple. A speed test in the Hub, after 1.0
+- People should see whether Num Lock is on
+- AM and PM for new installs in the US, after 24-hour for everyone since December 24
+- 0.8.2, then everything new goes to 0.9, and 0.9 becomes the public version. Another word than beta for it
+- Wants to do on Framewraith what he does on Windows: print to his Brother over Wi-Fi, Office files, screenshots like in Snagit
+- Write the code of 0.9 while 0.8.2 is being built, and build it only when 0.8.2 is good
+- No fresh install on his desktop for 0.9. The virtual machine is enough, as long as the installer stays the same
+- The Security page should show a score from a third party, a tool that people know and that isn't ours
+- Properties on the This PC icon should open our window, not KDE's. When I said KDE can't swap it: "can you put a redirect?"
+- With two monitors, the side panel belongs on the second one, so you can see it while a game covers the first
+- Saw that the privacy page had no picture on his phone, only black sky. He brought three and picked the locked car door with the northern lights in the window
+- FidelityFX CAS made Shadow of the Tomb Raider look sharper and richer at the same frame rate. He wants that to be on
+- He found the power slider in the corner by the clock
+- Screenshots: the mouse should draw the box every time, like in Snagit
+- Take the word Dolphin out of the file manager, and show the free space of the drive there
+- The side panel gets the logo, and shows the power setting
+- A small app that switches between balanced and performance, without a console
+- The PC should switch to the performance power setting when Steam starts, and stay on balanced in normal use
+- An idea, not a plan: Framewraith on a PS5. He saw a video of Windows 11 on one, and thinks Linux would be faster and without the bloatware
+
 ## December 28
 
 - First 0.7.4 in VMware on his AMD desktop. Then he backs the desktop up and installs Framewraith on its second drive, on the real hardware
@@ -28,6 +158,39 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - A copy app like TeraCopy, as something people can install. For 0.9
 - 0.8 can be built now, but no ISO yet. First he installs 0.7.4 on his real desktop, then 0.8 gets finished, and he updates the desktop to it
 - Look at why the 0.2 install went from an hour and a half to minutes, and find more of that: a faster install, a faster start, faster every day. And more security
+- The website gets a new look, a little like Kodachi's but not a copy. He saw the preview of the home page and liked it, so it went live the same day
+- The heat in the side panel should say what it belongs to, like CPU in parentheses. For 0.8
+- The installer shouldn't say "Currently installed: Windows" on drives without Windows. It should say that nothing was found there. For 0.8
+- About the page that lists the drives: "This is like bulletproof. You cannot mess this up"
+- The website needs a section for installing on a real PC, with his pictures from the desktop
+- The side panel should show the processor's MHz too. It said 0% on his desktop and didn't move, which doesn't look right
+- After the first start on the desktop: "It's really fast. Too fast, to be honest"
+- Build 0.8 now, and update his desktop to it (evening of December 28)
+- This PC goes on top of the desktop icons, and the wallpaper's logo a bit lower, because a big monitor cuts it off
+- The graphics card should be the one in the PC, not a list
+- He updates his desktop to 0.8 and doesn't install it again. A second PC with two Xeon processors can be wiped for tests
+- The website should have its own pages for gaming, for work and for power users, with some movement in them, and a clip of a game running on his desktop
+- GitHub gets its icon at the top of the website, not the word
+- Every page gets one picture that moves, and GitHub shows what the website shows
+- On the Work page the LED bar itself should pulse, from bright green to dim and back, with the light going across the car. No glow next to it. When it lights up, it should be much brighter
+- On the Power page, dots travel along the lines between the continents, like data, and made-up IP addresses pop up every few seconds
+- On the Security page the LED bar pulses red: green when it's dim, bright red when it lights up
+- On the download page the northern lights should move across the page
+- Cloudflare's Web Analytics script is off for the website since December 28, with his yes. Cloudflare still counts visits on its own servers, without a script
+- On his iPhone he couldn't tap "On the home page" in the website's menu, and asked what it was. It was only a heading
+- Credit for Bazzite goes at the bottom of a help page. The page itself shouldn't send people away
+- The car on the home page goes from color to black and white and back, while a light runs back and forth through its LED strips, like in Knight Rider. He saw a version with a green tint first, and asked for this one instead
+- What Bazzite's docs say about NTFS and dual boot belongs on our website too, for people who come from Windows
+- Compare the install time with Windows. Maybe not on the website
+- After his first evening on his own desktop: "everything right now yields success". Small things are left to sort out
+- He wants to see frame rates in real games, and a real gamer to test it
+- When 0.8 is the public beta, the website and GitHub get everything that's new in it
+- Installing an app should never open a console, also not from the search. It can go in 0.9, and so can whatever he finds from here on while 0.8 is being built
+- Dual boot on his real desktop: "This is major. It's working as expected"
+- OpenRGB found the lights on his mainboard, memory, keyboard and mouse, and that's a big deal: many people keep Armoury Crate just for that. But setting it up feels very advanced
+- He misses one-click presets: rainbow, static, pulsing, random colors and holiday themes. On Windows he has ASUS's Christmas lights on, and it can make a light show from a few words. Maybe an add-on, a change to OpenRGB or our own app. Not now, for later
+- Fan control for ASUS mainboards would be useful. Overclocking matters less
+- For the first game: he only had Call of Duty on Windows. It should be a known game that runs on both systems
 
 ## December 27, 2026
 

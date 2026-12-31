@@ -7,17 +7,18 @@
     const VERSION = "@VERSION@";
 
     // What the person sees, and which of the installer's phases belong to it.
-    // USUAL is how long each phase takes compared to the others, from Sam's
-    // laptop with 0.4 and 0.5. The copy shows how fast this PC is, and the rest
-    // follows from it. Better early than late.
+    // USUAL is how long each phase takes, from Sam's laptop and desktop and GitHub's
+    // machine. The copy shows how fast this PC is. The apps are copied while the
+    // system is set up, so their own step is only what's left of them.
     const STEPS = [
         { text: "Preparing your disk", phases: ["waiting"] },
         { text: "Copying " + NAME, phases: ["copy"] },
         { text: "Setting up startup and your account", phases: ["deploy", "setup"] },
         { text: "Copying the apps and finishing up", phases: ["apps", "finish"] },
     ];
-    const USUAL = { waiting: 11, copy: 165, deploy: 95, setup: 7, apps: 65, finish: 45 };
-    const SAVING = 45;   // after the last file, until everything is on the disk
+    const USUAL = { waiting: 11, copy: 165, deploy: 55, setup: 7, apps: 14, finish: 36 };
+    const LATER = 0.6;   // a PC that copies three times as slowly isn't three times as slow at the rest
+    const SAVING = 40;   // after the last file, until everything is on the disk
     const ORDER = Object.keys(USUAL);
     const SLIDES = [
         ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
@@ -118,16 +119,16 @@
                 // The further it is from usual, the sooner it counts.
                 slower = 1 + (seen - 1) * share ** Math.max(0.6, 2.4 - 0.6 * seen);
             }
-            if (phase === "copy" && here < 35) return { rest: null, rate };
-            const pace = slower;
+            if (phase === "copy" && (here < 35 || (data.done < 0.06 * data.total && here < 120))) return { rest: null, rate };
+            const pace = slower, after = slower ** LATER;
             let rest;
             if (fullAt) rest = (phase === "copy" ? SAVING : 10) * pace - (now() - fullAt);
             else if (phase === "copy") rest = (USUAL.copy * (1 - data.done / data.total) + SAVING) * pace;
-            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 3 * USUAL[phase] * pace);
-            else rest = USUAL[phase] * pace - here;
+            else if (copying && rate > 0) rest = Math.min((data.total - data.done) / rate, 6 * USUAL[phase] * after);
+            else rest = USUAL[phase] * after - here;
             // A step can always take a bit longer than expected.
             rest = Math.max(rest, 4);
-            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * pace;
+            for (const later of ORDER.slice(ORDER.indexOf(phase) + 1)) rest += USUAL[later] * after;
             return { rest, rate };
         };
     }
@@ -163,9 +164,18 @@
     function driveHolds(drive) {
         if (drive.windows.length) return ["windows", "Windows is on this drive"];
         if (drive.locked.length) return ["windows", "Locked with BitLocker, most likely Windows"];
-        return drive.parts.length ? ["other", "Has something on it"] : ["empty", "Empty"];
+        return drive.parts.length ? ["other", "No Windows found, but it has something on it"] : ["empty", "Empty"];
     }
-    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds }; return; }   // for the tests
+    // "Share disk" is the installer's first choice, and on a full drive it leads to a window
+    // where people delete things by hand. With Windows on another drive, the whole drive is
+    // what they came for. Never for a drive that may have Windows itself.
+    function wantsWhole(all, picked) {
+        const has = drive => drive.windows.length + drive.locked.length > 0;
+        const mine = all.filter(drive => picked.includes(drive.id));
+        return mine.length > 0 && mine.length === picked.length && !mine.some(has) &&
+            all.some(drive => !picked.includes(drive.id) && has(drive));
+    }
+    if (typeof module !== "undefined") { module.exports = { estimator, driveWords, driveHolds, wantsWhole }; return; }   // for the tests
     const estimate = estimator(now);
 
     // Which drive has Windows, and what happens to each one. Our own look at the
@@ -180,11 +190,12 @@
 
     function markDrives() {
         for (const drive of drives) {
-            const text = drive.windows.length ? "Windows is on this drive"
-                : drive.locked.length ? "Locked with BitLocker, most likely Windows" : "";
+            const [kind, text] = driveHolds(drive);
             for (const start of ["anaconda-screen-method-disk-selection-menu-item-", "anaconda-screen-method-target-disk-"]) {
                 const row = el(start + drive.id);
-                if (row && text) row.setAttribute("data-sk-drive", text);
+                if (!row) continue;
+                row.setAttribute("data-sk-drive", text);
+                row.setAttribute("data-sk-kind", kind);
             }
         }
     }
@@ -222,6 +233,19 @@
         button.addEventListener("click", () => link.click());
         offer.appendChild(button);
         group.parentNode.insertBefore(offer, group);
+    }
+
+    // Once for each choice of drives, so another choice made by hand stays.
+    let wholeFor = "";
+    function preferWhole() {
+        const start = "anaconda-screen-method-target-disk-";
+        const picked = [...document.querySelectorAll('[id^="' + start + '"]')].map(row => row.id.slice(start.length));
+        const group = document.querySelector(".anaconda-screen-method-scenario-group");
+        const whole = el("anaconda-screen-method-scenario-erase-all");
+        if (!picked.length || !group || !whole || whole.disabled || !group.dataset.scenario) return;
+        if (wholeFor === picked.join()) return;
+        wholeFor = picked.join();
+        if (group.dataset.scenario === "use-free-space" && wantsWhole(drives, picked)) whole.click();
     }
 
     function reviewDrives() {
@@ -356,6 +380,7 @@
         if (drives) {
             markDrives();
             offerDrives();
+            preferWhole();
             reviewDrives();
         }
         const good = document.querySelector(".anaconda-screen-progress-status-success");

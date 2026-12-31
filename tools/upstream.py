@@ -24,6 +24,7 @@ IMAGES = ("ublue-os/bazzite-nvidia-open", "ublue-os/bazzite")
 PROJECTS = {"ublue-os/bazzite": "the system underneath and the ISO's installer",
             "ublue-os/titanoboa": "how the ISO is put together",
             "rfrench3/bazzite-updater": "the Updates window",
+            "PowerShell/PowerShell": "PowerShell on the Apps page",
             "goproslowyo/ovt-wayland": "copy and paste with VMware, planned for 0.8",
             "cisagov/kev-data": "which vulnerabilities are used in attacks, for the Security page"}
 PLACES = {"Website": "https://framewraith.com/", "Download": "https://dl.framewraith.com/framewraith.iso.sha256",

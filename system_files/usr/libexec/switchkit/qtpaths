@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# xdg-mime asks "qtpaths" where a person's settings are. Fedora with only Qt 6 has no program with
+# that name, so "make this my default app" failed for every app that asks xdg-mime or xdg-settings
+# (seen on Sam's desktop, December 31, 2026). This answers the few questions it asks.
+# build.sh puts it in place only when the real one isn't there.
+set -euo pipefail
+config="${XDG_CONFIG_HOME:-$HOME/.config}" data="${XDG_DATA_HOME:-$HOME/.local/share}"
+places() {
+    case "$1" in
+        ConfigLocation | GenericConfigLocation) echo "$config:${XDG_CONFIG_DIRS:-/etc/xdg}" ;;
+        GenericDataLocation) echo "$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+        ApplicationsLocation) echo "$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" | sed 's#/*:#/applications:#g; s#/*$#/applications#' ;;
+        *) return 1 ;;
+    esac
+}
+case "${1:-}" in
+    --writable-path) all="$(places "${2:-}")"; echo "${all%%:*}" ;;
+    --paths) places "${2:-}" ;;
+    --locate-file | --locate-files)
+        IFS=: read -ra all <<< "$(places "${2:-}")"
+        for one in "${all[@]}"; do
+            if [[ -f "$one/${3:-}" ]]; then echo "$one/$3"; [[ "$1" == --locate-files ]] || exit 0; fi
+        done ;;
+    *) echo "This small qtpaths only knows --writable-path, --paths and --locate-file" >&2; exit 1 ;;
+esac
