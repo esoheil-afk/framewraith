@@ -54,3 +54,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] Clean up shows sizes, and removes only what you picked
 - [ ] Unplug the second monitor and plug it back in: the message says Framewraith, and the taskbar and the wallpaper are right
 - [ ] Annotate on a screenshot: an arrow, a box, numbers for steps, and something blurred
+
+## Found in the virtual machine, December 31
+
+- [ ] After the update, VMware shows a 1024x768 part of a bigger desktop: the taskbar and the right side are cut off. Cause unknown. Nothing of ours that sets the screen size changed after 0.8. First try: VMware's full screen and back, so it sends a new size
