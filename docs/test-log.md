@@ -928,4 +928,5 @@ From the desktop, evening of December 30. Windows started, and the drives that F
 From 0.8.2, through the Updates page. Sam started with the virtual machine, not the desktop.
 
 - **The page says Downloading while it downloads,** with 50% and a bar that fits it, at 8:55 PM. On 0.8.1 it said "Looking at what's new" for 16 minutes and then 96% at once. Sam: "that looks better than this morning update"
-- The rest of the update isn't in yet
+- **"Putting it together. This can take a few minutes" came at the right time,** at 90%, 33 seconds after the 50%. The network was at 0 by then, so the download was really done
+- The message at the end and the restart aren't in yet
