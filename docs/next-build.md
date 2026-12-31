@@ -554,7 +554,7 @@ Written and tested here, nothing of it is built. It waits until 0.8.2 has passed
   - Files had no "This PC" at the left in the automatic test of 0.9. On 0.8.2 it was there, and that code didn't change. A guess: another program saved the same list at the first sign-in and wiped the line. Look at Sam's Files, he already had the line
   - In the automatic test, the Updates page on 0.9 offered 0.8.2, the older one. It only happens before a version is released to PCs. It should say nothing about an older version
   - The right-click menu of This PC gets "Open", which was missing, and "Drive properties" is now "Properties of this PC's drive", because Sam looked for it and didn't see it. Sam wants to keep both (December 30). He would also like it lower, next to the normal Properties, but KDE decides the place
-  - Seen in Sam's picture of that menu on 0.9: "Open with Kate" is at the top, above Open. On This PC it makes no sense, so see if KDE lets us leave it out
+  - Seen in Sam's picture of that menu on 0.9: "Open with Kate" is at the top, above Open. Sam asked why This PC has "Open With" at all, with KWrite and Okular in it (December 30). KDE sees the icon as a small text file. Find a way to leave both out for our own icons only: real files need them
   - Public and Templates in Files had KDE's flat pictures, and Desktop had no sign on it. The step that made Desktop green ran after ours
   - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign
 - [ ] **With two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
