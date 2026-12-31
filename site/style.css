@@ -283,6 +283,6 @@ kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bott
 @media(min-width:901px){.top-hood .top-text{width:min(520px,40vw)}.doc .top-hood .lead{max-width:440px}}
 @media(max-width:900px){.top-hood .scene{left:0;-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}.t.bay,.t.bay-off{background-size:100% auto;background-position:50% 0}}
 .hero h1 .os{display:block;margin-bottom:.35em;font-size:.5em;line-height:1.1;letter-spacing:.06em;color:var(--bone)}.hero h1 .os b{color:var(--beam);font-weight:inherit}
-.t.move,.t.move-off{--p:100% 40%;background-image:url(img/top-switch.webp)}.t.move-off{background-image:url(img/top-switch-off.webp);opacity:0;animation:blink 3.6s ease-in-out infinite alternate}.top-switch .scene{left:24%}
+.t.move,.t.move-off{--p:100% 40%;background-image:url(img/top-switch-2.webp)}.t.move-off{background-image:url(img/top-switch-2-off.webp);opacity:0;animation:blink 3.6s ease-in-out infinite alternate}.top-switch .scene{left:24%}
 @media(min-width:901px){.top-switch .top-text{width:min(500px,38vw)}.doc .top-switch .lead{max-width:430px}}
 @media(max-width:900px){.top-switch .scene{left:0;-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}.t.move,.t.move-off{background-size:100% auto;background-position:50% 0}}
