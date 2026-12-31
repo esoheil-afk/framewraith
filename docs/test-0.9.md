@@ -61,3 +61,11 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [x] The update to 0.9.1 through the Updates page works. The panel says 0.9.1 and shows every card
 - [ ] The small text of Steam in the taskbar stayed on the screen for more than two minutes, also after the Hub was closed. Maybe only because the mouse left VMware while it was over the icon. It was gone a few minutes later. See if it happens on the desktop too
 - [x] The panel with the two gauges and the car wallpaper, both picked by Sam after the update: complete, nothing cut off. "It looks great." The graphics gauge says "No reading" in a virtual machine, as it should
+
+## Found on the desktop, December 31
+
+- [ ] **The Updates page went back to "0.9.1 is available" after Sam clicked Update now, more than once, and the apps he updated came back too.** The PC had been asleep. The button was gray with no progress bar in his first picture (9:17), and at 9:21 it was green again with no reason given. Cause not known yet
+  - Seen in the code: our update waits for the automatic one (`After=uupd.service`), and the page doesn't say that it's waiting. A sleep is likely to make the automatic one start late (a guess)
+  - Seen in the code: when the system says "No upgrade available", we write "none", and the page falls back to its old answer, "is available". The log isn't shown under Show details either
+  - Seen in the code: a failure disappears from the page as soon as it looks again
+  - Whatever the cause is, the page has to say what's happening: "waiting for the automatic update", and look again by itself when an update is over
