@@ -537,7 +537,7 @@ The build itself:
 
 ## Moved to the day 0.9.3 goes public: the pictures on GitHub
 
-- [ ] A line on the website for people who have 0.7.4: this one update can take a while, and the Update now button can stay gray while it works by itself. Leave the PC on
+- [ ] A note on the website for people who have 0.7.4 (Sam, December 31), online together with 0.9.3: "This one update can take up to an hour. The Update now button can stay gray while your PC works by itself, so leave it on. When the button is green again, close the Hub and open it once more. It should say Restart to start using 0.9.3." On the download page and in History. From 0.9.2 on the page says it by itself
 - [ ] What's new on the Updates page: everything big since 0.7.4, without ChatGPT's name (Sam, December 31). Written in `whats-new.txt`. It has to go into the public 0.9.3 together with the tested code. Sam reads it first
 Sam, December 31: pictures on GitHub should match the website. README and `docs/more.md` use the website's own files, so a new file has to be named in both.
 
