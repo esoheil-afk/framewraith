@@ -705,6 +705,7 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 
 ## Moved to 0.9: looks and comfort
 
+- [ ] **Okular gets a plain name** (Sam, December 30). The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. The new name isn't picked yet. Searching for Okular should still find it
 - [ ] **Sniffnet on the Apps page, as something like GlassWire** (Sam, December 29, he wants the best pick in 0.9). A live picture of the traffic and which programs cause it. It only shows, it doesn't block. A choice, never installed by itself. First find out how it installs without adding a package to the system, and if it may read the network without a terminal. If that doesn't work, tell him before picking another
   - OpenSnitch, a firewall per app, stays on the roadmap for "Ask before an app goes online". It runs all the time, so measure a game with it on
   - Not Portmaster: people reported on Bazzite's forum that updates broke it, and that its makers call this kind of system out of scope

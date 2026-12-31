@@ -4,6 +4,11 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## December 30, 2026
+
+- The print window shouldn't say "Okular". It needs a name people understand
+- He looked for double-sided printing in the printer's Properties window and found no setting for it there. It's in the print window itself, under Options, and he found it
+
 ## December 29, 2026
 
 - Never write "no account". There is one, on your own PC. Say "no online account": nothing on someone else's web server

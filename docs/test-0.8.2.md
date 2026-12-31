@@ -61,7 +61,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 
 ## Real life, for the first time (Sam, December 30)
 
-- [ ] Printing over Wi-Fi: the Brother HL-L2325DW shows up under Printers by itself, and a page comes out
+- [x] Printing over Wi-Fi: the Brother HL-L2325DW shows up under Printers by itself, and a page comes out
 - [ ] ONLYOFFICE from the Apps page: open a Word and an Excel file, change something, save it, open it again
 - [ ] Annotate on a screenshot: an arrow, a box, numbers for steps, and something blurred
 
