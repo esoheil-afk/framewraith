@@ -4,6 +4,10 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## December 31, 2026
+
+- He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from
+
 ## December 30, 2026
 
 - Our own app that blocks websites on the PC, built into Framewraith. The idea came from an ad about a Pi-hole project. After 1.0, in its own repository. No AI in it, a regular program like GlassWire, because Framewraith has no AI on the computer
