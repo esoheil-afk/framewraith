@@ -708,6 +708,8 @@ class EasyCommands(unittest.TestCase):
         self.assertEqual(tool.named([("steamwebhelper", 637), ("claude-desktop", 569), ("steam", 162), ("gimp", 9)]),
                          [("Steam", 799), ("Claude", 569), ("gimp", 9)])
         listed = self.run_it("commands").stdout
+        head, first = listed.split("In Windows")[1].split("\n")[:2]
+        self.assertEqual(listed.split("\n")[[one.strip()[:10] for one in listed.split("\n")].index("In Windows")].index("Here"), first.index("ls"), head)
         for one in json.loads((SYS / "usr/share/switchkit/cheatsheet.json").read_text())["easy"]:
             self.assertIn(one["cmd"], listed)
             self.assertTrue((SYS / "usr/bin" / one["cmd"]).exists())

@@ -231,7 +231,7 @@ def commands():
     print("\n" + paint("  Easy commands", "1"))
     for one in sheet["easy"]:
         print(f"  {paint(f'{one["cmd"]:<12}', '32')}{one['what']}")
-    print("\n" + paint(f"  {'In Windows':<20}{'Here':<34}What it does", "1"))
+    print("\n" + paint(f"  {'In Windows':<32}{'Here':<34}What it does", "1"))
     for one in sheet["windows"]:
         print(f"  {one['windows']:<32}{paint(f'{one["here"]:<34}', '32')}{one['what']}")
     print("\n  Words in CAPITALS are for you to fill in. The same list is in the Hub, under Help.\n")

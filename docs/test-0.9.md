@@ -52,7 +52,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] ONLYOFFICE from the Apps page: open a Word and an Excel file, change something, save it, open it again
 - [x] `memory` in the terminal (0.9.1, desktop: "works too, and looks great"). For 0.9.2 it says 64 GB instead of 62.7, uses the plain names of the side panel, and adds up programs of the same app
 - [ ] `ipconfig` in a clear layout, for 0.9.2 (Sam: "see if the networking can look even better"). It says if the internet works, then the connection in use with its name, address, subnet mask, router and DNS server. Cards that aren't connected get one line each. `ipconfig /all` shows more. Also as `network`. Tested with made-up cards, not on a real PC yet
-- [ ] `specs` and `commands` in the terminal. PowerShell from the Apps page
+- [x] `specs` and `commands` in the terminal (0.9.1, desktop: "great"). The headings of `commands` stood beside their columns, fixed for 0.9.2
+- [ ] PowerShell from the Apps page
 - [ ] Help in the Hub: "What does this icon mean?" and "Windows commands and the ones here"
 - [ ] Clean up shows sizes, and removes only what you picked
 - [ ] Unplug the second monitor and plug it back in: the message says Framewraith, and the taskbar and the wallpaper are right
