@@ -7,7 +7,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 ## December 30, 2026
 
 - A page with videos that shows the whole thing in the real world: his desktop starting up, filmed with a camera, signing in, and then the system itself, recorded with OBS. He films and edits, the short clips go on the website
-- His desktop: he built it around the middle of 2020. He'll check the exact date
+- His desktop: he bought the parts one by one, from January 25 to March 20, 2020, so it was built around the end of March 2020
+- A new picture for the Switching page, with headlights that dim in and out
 - **An update never changes a setting that someone picked.** What's off stays off, what's on stays on. It should be one of the key features
 - The website doesn't have to say "Leave Windows". Something like Framewraith OS, a new kind of system that reminds you of Windows but isn't Windows. It should be clearer what it is
 - A mission on the website: why he made it. For people who are tired of turning things off and finding them on again after an update
