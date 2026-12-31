@@ -910,6 +910,9 @@ Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
 | 1, Claude and Steam's moving store page open | 62 | 56 / 74 | 38 / 155 / 84 | Very choppy, dips to 30 |
 | 2, Steam minimized, Claude's window closed but still by the clock | 71 | 57 / 74 | 82 / 240 / 150 | First scene choppy, the others better |
 | 3, nothing changed | 71 | 58 / 74 | 78 / 236 / 141 | First scene choppy |
+| 4, nothing changed | **72** | 58 / 73 | 174 / 270 / 184 | Not said |
+| 5, Claude quit by the clock too, FidelityFX CAS on | **72** | 57 / 73 | 172 / 271 / 180 | Sharper, richer. "It made it look better" |
 
 - Auto went to Track when the game started, and back to Street after it. That works
-- Runs 2 and 3 look like this morning's 70 and 71, when something still redrew a monitor every second. Not found yet. In the photo of run 2 the taskbar was on top of the game, and Claude was still running
+- **0.8.2 is as fast as 0.8.1.** Runs 4 and 5 match this morning's best in every number. Compare 0.9 with run 4: CAS off, two monitors, nothing else open
+- What held back runs 2 and 3 isn't known. In the photo of run 2 the taskbar was on top of the game, and its clock has seconds. Claude's icon by the clock wasn't it, it was still there in run 4
