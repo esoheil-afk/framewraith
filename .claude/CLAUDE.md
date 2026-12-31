@@ -32,14 +32,15 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 - Run `bash tests/run.sh` before every push.
 - **When the owner asks for a feature or a fix, write it in `docs/next-build.md` (the checklist) and ROADMAP.md right away,** because a chat can get lost (he asked for this on 2026-12-24). Before a build, go through every line of that checklist and tell him what's in and what isn't. The ISO job stops at any open line under a heading without "Moved to" in it, so later lists need those words (0.7.2 stopped on this). If something he was promised has to move to a later version, say so clearly at that moment.
 
-## Start here: Sam tests 0.8.2, from the evening of December 30
+## Start here: Sam tests 0.9, from the evening of December 30
 
-Newer than everything below. Sam starts a new chat for each version (his wish), so keep this part true at the end of every chat.
+Newer than everything below. Keep this part true at the end of every chat.
 
-- **Where it stands:** 0.8.1 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #9). 0.8.2 was pushed to `next` on December 30 with his yes, without an ISO. `docs/builds.md` says if it passed the check before release. His desktop and his virtual machine follow `test`. Public is still 0.7.4
-- **Next: his tests of 0.8.2.** The list is `docs/test-0.8.2.md`. One test per message, the update through the Updates page first. Most of it has never run on a real desktop: the Power button, the names in Files, drives that open by themselves, the icons, the message for Num Lock
-- **His virtual machine 0.7.3 has a Windows drive that was shut down normally** (Fast Startup), so its drive should open to look at only. The one with BitLocker is the virtual machine 0.7.1
-- **After that 0.9.** New ideas go there, not into 0.8.2. The designs are final and noted in `docs/next-build.md`: Mac icons, three side panels, the terminal. He wants 0.9 to be the next public version, with another word than beta
+- **Where it stands:** 0.8.2 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #10): the update, This PC, the drives, the Power button, the wallpapers, Num Lock, the game, printing. 0.9 is in its first round on `next`, without an ISO. `docs/builds.md` says if it passed the check before release. Public is still 0.7.4
+- **Next: his tests of 0.9.** The list is `docs/test-0.9.md`, one test per message. First the game: compare with run 4 of December 30 (72, CPU Render 174 / 270 / 184), because the side panel moves on the second monitor now
+- What was left of `docs/test-0.8.2.md` moved to 0.9: Office files, the easy commands, Help, Clean up, unplugging the second monitor
+- Then the second round: OpenSCAP and Lynis, PDF Reader, an ISO and a fresh install in the virtual machine. He decides when 0.9 goes public and what word replaces beta
+- He sometimes uses a second chat, like the one for the printer. Fetch before every push
 - **A game with both monitors on:** 72 or 73 in Shadow of the Tomb Raider on High is what it should be. Anything that moves on a monitor all the time has to be measured with it
 - The website has its search, the privacy page and Under the hood. He likes the car's headlights as they are now: leave them alone. The AI wording stays as it is too
 - **Updates go through the Updates page in the Hub, without any command.** If that fails, the version isn't done

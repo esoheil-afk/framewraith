@@ -72,6 +72,10 @@ look "It closes and opens again" inside bash -c 'part="$(findmnt -no SOURCE "/ru
 app switchkit-pc; sleep 9; look "This PC opens" pgrep -u tester -f switchkit-pc
 echo "TEST show-this-pc"; sleep 6; pkill -f switchkit-pc; sleep 1
 app switchkit-pc --properties; sleep 7; echo "TEST show-properties"; sleep 6; pkill -f switchkit-pc
+# KDE's window about the icon gets swapped for ours, see kwin/scripts/switchkit-properties.
+app kioclient openProperties "file:///home/tester/Desktop/This%20PC.desktop"; sleep 10
+look "Properties on the icon opens ours" pgrep -af "switchkit-pc --properties"
+echo "TEST show-swapped"; sleep 6; pkill -f switchkit-pc; pkill -f "kioclient openProp"
 person journalctl --user -b --no-pager -o cat | grep -A12 "Traceback" | head -40
 # Two monitors: a second desktop inside this one, that nobody sees.
 install -d -m 700 -o tester -g tester /tmp/two /tmp/two/home

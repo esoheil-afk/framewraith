@@ -189,6 +189,12 @@ sed -i 's/^Name=Virtual Machine Manager$/Name=Virtual Machine Manager (KVM)/' /u
     xargs -0r sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true'
 # The Power button also says when Num Lock or Caps Lock changes. That needs this part of KDE.
 test -e /usr/lib64/qt6/qml/org/kde/plasma/private/keyboardindicator/qmldir
+# The side panel is drawn. Without this part of conky, people would get the plain one with text.
+conky -v | grep -i 'cairo' || { echo "This conky can't draw. The panel would fall back to text." >&2; exit 1; }
+# The rounded icons of the Mac layout, and KDE's program that switches between icon themes.
+sed -i "s/@DISTRO@/$DISTRO_NAME/" /usr/share/icons/switchkit-mac/index.theme
+gtk-update-icon-cache --force /usr/share/icons/switchkit-mac
+command -v /usr/libexec/plasma-changeicons kreadconfig6
 # Messages like "Display Detected" came from "KDED", KDE's helper in the background.
 kded=/usr/share/applications/org.kde.kded6.desktop
 [[ "$(grep -cx -e 'Name=KDED' -e 'Icon=.*' "$kded")" == 2 ]] || { echo "KDE's helper changed its name upstream." >&2; exit 1; }
@@ -204,6 +210,11 @@ grep -q '^Name=Konsole$' "$konsole"
 sed -i -e '1,/^\[Desktop Action/{/^Name\[/d;/^GenericName/d;/^Keywords/d;s/^Name=Konsole$/Name=Terminal\nGenericName=Command line\nKeywords=konsole;terminal;shell;prompt;command;cmd;powershell;/}' "$konsole"
 [[ "$(grep -c '^Name=Terminal$' "$konsole")" == 1 && "$(grep -c '^Keywords=' "$konsole")" == 1 ]]
 desktop-file-validate "$konsole" || true
+# Its look: colors, letters and margins of our own. Someone who picked a profile keeps it.
+sed -i "s/@DISTRO@/$DISTRO_NAME/g" /usr/share/konsole/switchkit.{profile,colorscheme}
+fc-list ':family=DejaVu Sans Mono' | grep . > /dev/null || sed -i 's/^Font=DejaVu Sans Mono/Font=Noto Sans Mono/' /usr/share/konsole/switchkit.profile
+kwriteconfig6 --file /etc/xdg/konsolerc --group "Desktop Entry" --key DefaultProfile switchkit.profile
+bash -n /etc/profile.d/zz-switchkit-terminal.sh
 # The name in their title bars: "Home - Files" and "Terminal". KDE looks the name up in its
 # translations, so two tiny ones from English to English do it, without changing a program.
 # The session asks for them, see switchkit-names.sh.
@@ -256,6 +267,11 @@ for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
     fi
 done
 (( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
+# The Desktop folder had a pink picture between green ones.
+for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
+    desk="${folder%folder.svg}user-desktop.svg"
+    if [[ -f "$folder" && -f "$desk" && ! -L "$desk" ]]; then cat "$folder" > "$desk"; fi
+done
 # Our own pictures for what people see every day: the desktop, the taskbar and the folders.
 # Only the larger ones. KDE's small ones are plain lines, and fit the lists they're in.
 # Everything we didn't draw stays KDE's, so nothing is ever blank.
@@ -271,11 +287,6 @@ sed -i 's/^Icon=.*/Icon=utilities-terminal/' /usr/share/applications/org.kde.kon
 sed -i 's/^Icon=.*/Icon=spectacle/' /usr/share/applications/org.kde.spectacle.desktop
 for theme in /usr/share/icons/breeze{,-dark}; do
     if [[ -f "$theme/icon-theme.cache" ]]; then gtk-update-icon-cache --force "$theme"; fi
-done
-# The Desktop folder had a pink picture between green ones.
-for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
-    desk="${folder%folder.svg}user-desktop.svg"
-    if [[ -f "$folder" && -f "$desk" && ! -L "$desk" ]]; then cat "$folder" > "$desk"; fi
 done
 
 # KDE reads a program's shortcut from the program's own file. The other ones from

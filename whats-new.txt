@@ -1,6 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-This PC has its own page now: your folders and drives, with the free space on each
-Drives inside this PC open without a password, and are ready when you sign in
-A Power button in the taskbar: Cruise, Street or Track
-Type space, memory or commands in the terminal. Help explains the icons too
+A new side panel with gauges. With two monitors, it is on the second one
+A terminal that's easier to read, and helps when you mistype a word
+Rounded icons for the Mac layout
+Homebrew's statistics are off

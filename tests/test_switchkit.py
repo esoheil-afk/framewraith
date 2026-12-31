@@ -534,6 +534,7 @@ class DriveNames(unittest.TestCase):
         lines = {re.search(r"id-\w+|pu-\w+", line)[0]: line for line in self.tool.rules(self.tool.described(tree, parts, True)).splitlines()}
         self.assertIn('ENV{UDISKS_NAME}="Windows (C:)"', lines["pu-nvme0n1p3"])
         self.assertIn('ENV{UDISKS_ICON_NAME}="switchkit-drive-windows"', lines["pu-nvme0n1p3"])
+        self.assertIn('ENV{ID_PART_ENTRY_NAME}="Windows (C:)"', lines["pu-nvme0n1p3"])   # Files shows this one, see rules
         self.assertIn('ENV{UDISKS_MOUNT_OPTIONS_DEFAULTS}="ro"', lines["pu-sda1"])     # Windows is only paused
         self.assertNotIn("MOUNT_OPTIONS", lines["pu-sda2"])                              # not a Windows format
         for hidden in ("pu-nvme0n1p1", "pu-nvme0n1p2", "pu-nvme0n1p4", "pu-nvme1n1p1", "pu-nvme1n1p2", "id-nvme1n1p3"):
@@ -905,6 +906,9 @@ class Updates(unittest.TestCase):
         self.assertIn("next restart", said(checked, {"state": "ready", "version": "0.9"})[1])
         # Right after an update, the last look was from the version before.
         self.assertIn("Not checked", said({"checked": 1, "state": "none", "version": "0.8.1"})[1])
+        # Sam's virtual machine, December 30: 0.8.2 said that 0.8.2 is available.
+        self.assertIn("Not checked", said({"checked": 1, "state": "new", "version": "0.8.1", "new": {"version": "0.8.2"}})[1])
+        self.assertEqual(self.window.last_look({"version": "0.8.2", "build": "12302026"}, "0.8.2", "12312026"), {})
 
     def test_times_look_like_the_clock_in_the_taskbar(self):
         noon = 1798650480
@@ -1417,8 +1421,60 @@ class UpdateOptions(unittest.TestCase):
         self.assertEqual(self.updates.choose("anything"), 2)
 
 
+@unittest.skipUnless(shutil.which("node"), "needs node")
+class PropertiesOfThisPC(unittest.TestCase):
+    def test_only_the_window_about_the_icon_is_swapped(self):
+        script = (SYS / "usr/share/kwin/scripts/switchkit-properties/contents/code/main.js").read_text()
+        play = """
+        let come; const calls = [], closed = [];
+        const workspace = {windowAdded: {connect: f => come = f}, activeWindow: null};
+        const callDBus = (...words) => calls.push(words);
+        SCRIPT
+        const open = (caption, resourceClass) => { const w = {caption, resourceClass, opacity: 1, closeWindow() { closed.push(caption); }}; come(w); return w; };
+        open("Properties for Text File.txt", "org.kde.plasmashell");
+        open("This PC.desktop \u2014 Kate", "org.kde.kate");
+        const early = open("This PC (Framewraith) Properties", "io.github.switchkit.PC");
+        const first = workspace.activeWindow;
+        open("Properties for This PC.desktop", "org.kde.plasmashell");
+        const ours = open("This PC (Framewraith) Properties", "io.github.switchkit.PC");
+        console.log(JSON.stringify({closed, calls, first, front: workspace.activeWindow === ours}));
+        """.replace("SCRIPT", script)
+        said = json.loads(subprocess.run(["node", "-e", play], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(said["closed"], ["Properties for This PC.desktop"])
+        self.assertEqual(said["calls"][0][3:], ["StartUnit", "switchkit-properties.service", "replace"])
+        self.assertEqual(len(said["calls"]), 1)
+        self.assertIsNone(said["first"])
+        self.assertTrue(said["front"])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class MacIcons(unittest.TestCase):
+    def test_every_icon_of_ours_has_a_rounded_one(self):
+        ours = {one.name for one in (SYS / "usr/share/switchkit/art/icons").glob("*.svg")}
+        rounded = {one.name for one in (SYS / "usr/share/icons/switchkit-mac").glob("*/*.svg")}
+        self.assertEqual(ours, rounded)
+
+    def test_they_come_and_go_with_the_layout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            theme, changed = ["breeze-dark"], []
+
+            def run(command, **_more):
+                if command[0] == "kreadconfig6":
+                    return subprocess.CompletedProcess(command, 0, theme[0] + "\n", "")
+                theme[0] = command[1]
+                changed.append(command[1])
+                return subprocess.CompletedProcess(command, 0)
+            with unittest.mock.patch.object(switchkit.subprocess, "run", run), unittest.mock.patch.object(switchkit, "STATE", Path(temp)):
+                for layout in ("windows", "mac", "mac", "classic"):
+                    switchkit.set_icons(layout)
+                self.assertEqual(changed, ["switchkit-mac", "breeze-dark"])
+                theme[0] = "Papirus"      # picked by the person
+                switchkit.set_icons("mac")
+                switchkit.set_icons("windows")
+                self.assertEqual(len(changed), 2)
 
 
 class SidePanel(unittest.TestCase):
@@ -1528,6 +1584,99 @@ class Desk(unittest.TestCase):
             desk.look()
             self.assertEqual(log[-1], "performance")
             desk.locked(False)
+
+
+class Terminal(unittest.TestCase):
+    LINE = SYS / "etc/profile.d/zz-switchkit-terminal.sh"
+
+    def line(self, folder, failed=0, **more):
+        env = {"HOME": "/tmp", "PATH": os.environ["PATH"], "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TERM": "xterm-256color", **more}
+        done = subprocess.run(["bash", "--norc", "-ic", f'source "$1"; cd "$2"; __switchkit_line {failed}', "_", self.LINE, folder],
+                              capture_output=True, text=True, env=env, check=True)
+        return re.sub(r"\x01.*?\x02", "", done.stdout)
+
+    def test_the_line_has_the_folder_and_no_names(self):
+        said = self.line("/usr/share")
+        self.assertRegex(said, r"^(root )?share \u279c $")   # these tests can run as root
+        self.assertRegex(self.line("/tmp"), r"^(root )?Home \u279c $")
+        self.assertRegex(self.line("/"), r"^(root )?/ \u279c $")
+        self.assertIn(">", self.line("/usr", TERM="linux"))
+
+    def test_from_another_pc_it_says_which_one_this_is(self):
+        self.assertTrue(self.line("/usr", SSH_CONNECTION="1 2 3 4").startswith(os.uname().nodename.split(".")[0] + " "))
+
+    def test_nothing_changes_for_scripts(self):
+        done = subprocess.run(["bash", "-c", f'PS1=mine; source "{self.LINE}"; echo "$PS1"; type command_not_found_handle'], capture_output=True, text=True)
+        self.assertEqual(done.stdout.strip(), "mine")
+
+    def test_a_mistyped_word(self):
+        tool = load("not_found", SYS / "usr/libexec/switchkit/not-found")
+        sheet = json.loads((SYS / "usr/share/switchkit/cheatsheet.json").read_text())
+        for word, wanted in (("spcae", "space"), ("memroy", "memory"), ("IPCONFIG", "ip -brief address"), ("ipconfig.exe", "ip -brief address"), ("gti", "git")):
+            self.assertEqual(tool.tip(word, sheet, {"git", "gzip"})[0], wanted, word)
+        self.assertIsNone(tool.tip("xqzvvq", sheet, {"git"}))
+        self.assertIsNone(tool.tip("x", sheet, {"git"}))
+        self.assertEqual((tool.far("spcae", "space"), tool.far("dir", "dir"), tool.far("", "abc")), (1, 0, 3))
+
+    def test_every_color_can_be_read(self):
+        text = (SYS / "usr/share/konsole/switchkit.colorscheme").read_text()
+        colors = {name: [int(one) for one in value.split(",")] for name, value in re.findall(r"\[(\w+)\]\nColor=([\d,]+)", text)}
+
+        def light(color):
+            parts = [one / 255 / 12.92 if one / 255 <= 0.03928 else ((one / 255 + 0.055) / 1.055) ** 2.4 for one in color]
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+        behind = light(colors["Background"])
+        for name, color in colors.items():
+            if not name.startswith(("Background", "Color0")) or name == "Color0Intense":
+                self.assertGreater((light(color) + 0.05) / (behind + 0.05), 7, name)
+
+
+class SidePanel(unittest.TestCase):
+    PANEL = SYS / "usr/share/switchkit/panel"
+
+    def test_the_drawing_is_valid(self):
+        for name in ("draw", "net"):
+            if shutil.which("luac"):
+                subprocess.run(["luac", "-p", self.PANEL / f"{name}.lua"], check=True)
+        self.assertIn("own_window_colour = '#00000000'", (self.PANEL / "drawn.conf").read_text())
+
+    def test_the_plain_one_is_there_when_conky_cannot_draw(self):
+        for said, wanted in (("Lua bindings:\n  * Cairo\n", "drawn.conf"), ("Lua bindings:\n", "panel.conf")):
+            with unittest.mock.patch.object(switchkit.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, said, "")), \
+                    unittest.mock.patch.object(switchkit, "STATE", Path("/nowhere")):
+                self.assertTrue(switchkit.panel_file().endswith(wanted), said)
+
+    def test_it_fits_the_lowest_monitor(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for name, status, modes in (("card1-DP-1", "connected", "2560x1080\n1920x1080\n"), ("card1-DP-2", "connected", "1366x768\n"), ("card1-HDMI-A-1", "disconnected", "")):
+                (Path(temp) / name).mkdir()
+                (Path(temp) / name / "status").write_text(status + "\n")
+                (Path(temp) / name / "modes").write_text(modes)
+            self.assertEqual(switchkit.room_for_panel(Path(temp)), 658)
+            self.assertEqual(switchkit.room_for_panel(Path(temp, "none")), 970)
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)):
+            for found, place in (([(0, 0, 3440, 1440)], (0, 1330)), ([(0, 0, 3440, 1440), (3440, 0, 1080, 1920)], (1, 1810)),
+                                 ([(0, 0, 1920, 1080), (0, 0, 1920, 1080)], (0, 970))):
+                with unittest.mock.patch.object(switchkit, "x_monitors", lambda found=found: found):
+                    self.assertEqual(switchkit.panel_place(), place)
+            Path(temp, "panel-monitor").write_text("main\n")
+            with unittest.mock.patch.object(switchkit, "x_monitors", lambda: [(0, 0, 3440, 1440), (3440, 0, 1080, 1920)]):
+                self.assertEqual(switchkit.panel_place(), (0, 1330))
+
+    def test_sensors_are_found_once(self):
+        info = load("info3", SYS / "usr/bin/switchkit-info")
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for place, words in (("hwmon/hwmon1/name", "k10temp"), ("hwmon/hwmon1/temp1_input", "48000"), ("hwmon/hwmon2/name", "amdgpu"), ("hwmon/hwmon2/temp1_input", "67000"),
+                                 ("pci/0/vendor", "0x1002"), ("pci/0/class", "0x030000"), ("pci/0/gpu_busy_percent", "78"), ("pci/0/mem_info_vram_total", "8589934592"), ("pci/0/mem_info_vram_used", "5")):
+                (root / place).parent.mkdir(parents=True, exist_ok=True)
+                (root / place).write_text(words + "\n")
+            with unittest.mock.patch.multiple(info, HWMON=root / "hwmon", PCI=root / "pci"):
+                said = dict(line.split(" ", 1) for line in info.places())
+                self.assertEqual(set(said), {"cpuheat", "gpuheat", "gpu", "vram_used", "vram_total"})
+                self.assertIn("vram_total 8.0", info.numbers())
+                (root / "pci/0/vendor").write_text("0x10de")
+                self.assertEqual(info.places(), ["ask numbers"])
 
 
 class EveryMonitor(unittest.TestCase):

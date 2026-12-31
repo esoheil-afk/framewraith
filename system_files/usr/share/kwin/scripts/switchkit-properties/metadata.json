@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "switchkit-properties",
+        "Name": "Properties of This PC",
+        "Description": "Properties on the This PC icon shows the drive, not the icon's file",
+        "EnabledByDefault": true,
+        "License": "Apache-2.0"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

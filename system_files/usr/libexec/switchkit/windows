@@ -448,7 +448,7 @@ def described(tree, windows=(), paused=False):
             kind = inside["fstype"]
             label = re.sub(r"[^\w .,()&'+-]", " ", inside.get("label") or part.get("label") or "").strip()
             one = {"path": inside["path"], "part": part["path"], "disk": disk["path"], "key": key(part), "uuid": inside.get("uuid"), "size": part["size"], "format": kind,
-                   "label": label, "usb": away, "mounts": [m for m in inside.get("mountpoints") or [] if m], "paused": False}
+                   "label": label, "usb": away, "stick": away and bool(disk.get("rm")), "mounts": [m for m in inside.get("mountpoints") or [] if m], "paused": False}
             if ours(inside):
                 one.update(kind="own", name=f"This PC ({our_name()})")
             elif key(part) in windows:
@@ -499,6 +499,12 @@ def rules(drives):
             said = [("UDISKS_ICON_NAME", f"switchkit-drive-{picture}")]
             if one["name"] != one["label"]:
                 said.append(("UDISKS_NAME", one["name"]))
+                # KDE's Solid 6.33 means to use that name, but asks the wrong object for it and gets
+                # nothing (Device::description). A drive without a label then shows as "Basic data
+                # partition", which is the partition's name. So that says it too. The folder the drive
+                # opens in goes by its label, and stays what it was: games in there keep working.
+                if not one["label"]:
+                    said.append(("ID_PART_ENTRY_NAME", one["name"]))
             if one["paused"]:
                 said.append(("UDISKS_MOUNT_OPTIONS_DEFAULTS", "ro"))
         if said:

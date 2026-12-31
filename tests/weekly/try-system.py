@@ -57,9 +57,12 @@ def main(disk, results):
     machine.watch(26 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
                               "TEST show-this-pc": lambda: machine.picture("this-pc"),
                               "TEST show-properties": lambda: machine.picture("properties"),
+                              "TEST show-swapped": lambda: machine.picture("swapped"),
                               "TEST press-print": lambda: screenshot(machine),
                               "TEST press-print-again": lambda: screenshot(machine)})
     vm.show_pictures(results, "system")
+    for name in ("this-pc", "properties", "swapped", "screenshot"):
+        vm.show_pictures(results, name)
     log = machine.log()
     print(log[-30000:])
     if "TEST system-up" not in log:

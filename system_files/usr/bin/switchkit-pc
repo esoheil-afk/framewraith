@@ -75,7 +75,7 @@ def look_of(one):
     if one["kind"] == "locked":
         return "drive-locked"
     if one["usb"]:
-        return "drive-usb"
+        return "drive-usb" if one.get("stick", True) else "drive-external"   # a disk in a case isn't a stick
     return {"own": "drive-own"}.get(one["kind"], "drive-windows" if one["format"] in ("ntfs", "exfat", "vfat") else "drive-data")
 
 

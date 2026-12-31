@@ -918,3 +918,7 @@ Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
 - Auto went to Track when the game started, and back to Street after it. That works
 - **0.8.2 is as fast as 0.8.1.** Runs 4 and 5 match this morning's best in every number. Compare 0.9 with run 4: CAS off, two monitors, nothing else open
 - What held back runs 2 and 3 isn't known. In the photo of run 2 the taskbar was on top of the game, and its clock has seconds. Claude's icon by the clock wasn't it, it was still there in run 4
+
+### Restart into Windows, with the drives opened by 0.8.2
+
+From the desktop, evening of December 30. Windows started, and the drives that Framewraith had opened by itself open there too. Sam didn't mention any check or repair of a drive.

@@ -24,6 +24,7 @@ end
 function conky_net_down() return words(speed('downspeedf')) end
 function conky_net_up() return words(speed('upspeedf')) end
 function conky_net_graph() return speed('downspeedf') end
+function conky_net_up_number() return speed('upspeedf') end
 
 -- Runs a block of switchkit-info every so often, and right away when one of our
 -- switches says something changed. Looking at that note costs nothing.

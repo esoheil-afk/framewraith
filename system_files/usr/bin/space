@@ -31,7 +31,9 @@ def paint(text, code):
 def bar(part):
     """Green, and orange when it's nearly full."""
     full = min(max(round(part * WIDE), 1 if part > 0 else 0), WIDE)
-    return paint("\u2588" * full, "38;5;208" if part > .9 else "32") + paint("\u2591" * (WIDE - full), "90")
+    if not COLOR:
+        return "\u2588" * full + "\u2591" * (WIDE - full)
+    return paint("\u2584" * full, "33" if part > .9 else "32") + paint("\u2584" * (WIDE - full), "38;5;239")
 
 
 def linux(command):

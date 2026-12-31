@@ -1037,9 +1037,17 @@ def update_words(found, job, name, paused=0):
     return "update-on", "Looking for updates\u2026", "We'll ask before installing anything.", None, None
 
 
+def last_look(last, version, build=None):
+    """What the last look for updates found, or nothing if it's from before this version was
+    started. Otherwise 0.8.2 says that 0.8.2 is available, right after the update to it."""
+    same = last.get("version") == version and (not build or not last.get("build") or last["build"] == build)
+    return last if same else {}
+
+
 def version_words(name, version, build, last, job):
     """The card under the hardware on About this PC: which version this is, and if there's a newer one.
     Goes by the last look on the Updates page, so opening About contacts nobody."""
+    last = last_look(last, version, build)
     title = f"{name} {version}".strip()
     made = f"Build {build}" if build else ""
     new = (last.get("new") or {}).get("version")
@@ -1050,7 +1058,7 @@ def version_words(name, version, build, last, job):
         said, button = f"{job.get('version') or new or 'The new version'} starts with the next restart", "Open Updates"
     elif last.get("state") == "new":
         said, button = f"{new or 'A newer version'} is available. {checked}", "See what's new"
-    elif last.get("state") == "none" and last.get("version", version) == version:
+    elif last.get("state") == "none":
         said, button = f"This is the newest version. {checked}", "Check for updates"
     else:
         said, button = "Not checked for a newer version yet", "Check for updates"
@@ -1665,7 +1673,8 @@ def pc_tiles(box):
         fresh["system"].set_label(here["system"])
         fresh["storage"].set_label(here["storage"])
         bar.set_fraction(here["full"])
-        last, job = read_json(SEEN), read_json(RUNNING)
+        pc, job = fresh.get("pc") or {}, read_json(RUNNING)
+        last = last_look(read_json(SEEN), pc.get("version"), pc.get("build"))
         old = time.time() - last.get("checked", 0) > 86400
         fresh["updates"].set_label(
             "Updating now" if job.get("state") == "running" else
@@ -1675,7 +1684,8 @@ def pc_tiles(box):
 
     def counted(good, text):
         try:
-            fresh["memory"] = json.loads(text)["memory"] if good else None
+            pc = json.loads(text) if good else {}
+            fresh["memory"], fresh["pc"] = pc.get("memory"), pc
         except (ValueError, KeyError):
             return
         look()
@@ -1993,6 +2003,10 @@ def renamed_icon(ours, desktop):
     # Until 0.8.1 This PC opened the home folder in Files.
     old, new = desktop / "This PC.desktop", ours / "This PC.desktop"
     if old.is_file() and new.is_file() and "\nExec=dolphin\n" in (text := old.read_text(encoding="utf-8")) and "\nActions=about;\n" in text:
+        shutil.copy2(new, old)
+        old.chmod(0o755)
+    # In 0.8.2 nothing showed that it was opening.
+    if old.is_file() and new.is_file() and "\nExec=switchkit-pc\n" in (text := old.read_text(encoding="utf-8")) and "StartupNotify=" not in text:
         shutil.copy2(new, old)
         old.chmod(0o755)
     # Until 0.7.3 a right click on This PC didn't lead to "About this PC".

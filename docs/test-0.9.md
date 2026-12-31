@@ -1,0 +1,54 @@
+# Test list for 0.9
+
+One line for each change. A check means that Sam has seen it work on a real screen. Bring the result of each one, also when it's "no".
+
+## First
+
+- [ ] Update from 0.8.2 with the Updates page. The page says Downloading and Putting it together at the right time
+- [ ] Shadow of the Tomb Raider with both monitors on: 72 or 73 on High, with the new side panel
+
+## The side panel
+
+- [ ] All gaming: two gauges that move, heat in C and F, and every bar matches its number
+- [ ] Light and Work look like the design. Switch between them on the Start page
+- [ ] Words are easy to read on the wallpaper, also on the bright part
+- [ ] Firefox shows up once in "Using the most"
+- [ ] During a game, the power mode says Track
+- [ ] In the virtual machine: no sensors, and it says so instead of showing 0
+
+- [ ] With two monitors it's on the second one, also after a restart. Unplug that one: it comes to the main one, and goes back later
+- [ ] It looks right on an upright monitor
+
+## Found on 0.8.2
+
+- [ ] The message "is ready" has the Framewraith arrow, not the yellow one
+- [ ] After the update, Your PC doesn't say that 0.9 is available
+- [ ] Files calls the Windows drive "Windows (C:)", at the left and in the title
+- [ ] Properties on the This PC icon opens the window with the ring. KDE's own window doesn't flash
+- [ ] The right-click menu of This PC has Open. A double-click shows that it's opening
+- [ ] Public, Templates and Desktop in Files have green folders with a sign
+- [ ] The 2 TB USB drive has the picture of a drive, not of a stick
+
+## The terminal
+
+- [ ] A new window: two lines, then Home and an arrow. No user name, no PC name
+- [ ] `space` looks like the design, `spcae` gets a tip, `ipconfig` says what it's called here
+- [ ] Two tabs next to each other, and PowerShell with the same colors
+
+## The Mac layout
+
+- [ ] Pick it on the Appearance page: rounded icons on the desktop and in the dock
+- [ ] Back to Windows 11: the icons from before are back
+
+## With the ISO
+
+- [ ] A fresh install in the virtual machine, next to Windows
+
+## Moved here from 0.8.2
+
+- [ ] ONLYOFFICE from the Apps page: open a Word and an Excel file, change something, save it, open it again
+- [ ] `space`, `memory`, `specs` and `commands` in the terminal. PowerShell from the Apps page
+- [ ] Help in the Hub: "What does this icon mean?" and "Windows commands and the ones here"
+- [ ] Clean up shows sizes, and removes only what you picked
+- [ ] Unplug the second monitor and plug it back in: the message says Framewraith, and the taskbar and the wallpaper are right
+- [ ] Annotate on a screenshot: an arrow, a box, numbers for steps, and something blurred

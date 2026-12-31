@@ -286,9 +286,8 @@ def gpuload():
     return [str(load() or 0)]
 
 
-def protection():
-    """Colors are for the panel. Off isn't a warning: it's the normal state."""
-    on, off, look = "${color1}", "${color2}", "${color3}"
+def guards():
+    """(name, on, off or look, words). Off isn't a warning: it's the normal state."""
     vpn = re.search(r"^(vpn|wireguard|tun)$", run("nmcli", "-t", "-f", "TYPE", "connection", "show", "--active"), re.M)
     # Empty when it's off. Without "no", asking could wake it up again.
     wall = run("busctl", "--auto-start=no", "call", "org.fedoraproject.FirewallD1", "/org/fedoraproject/FirewallD1",
@@ -298,16 +297,72 @@ def protection():
     except (ValueError, KeyError):
         waiting = False
     auto = run("systemctl", "is-enabled", "uupd.timer").strip() == "enabled"
-    rows = [("Privacy mode", on + "On" if PRIVACY.exists() else off + "Off"),
-            ("VPN", on + "On" if vpn else off + "Off"),
-            ("Firewall", look + "Off" if not wall else look + "Private network" if "FedoraWorkstation" in wall else on + "On"),
-            ("Updates", look + "Restart to finish" if waiting else on + "Automatic" if auto else off + "By hand")]
-    return ["${color2}" + label + "${alignr}" + value + "${color}" for label, value in rows]
+    rows = [("Privacy mode", *(("on", "On") if PRIVACY.exists() else ("off", "Off"))),
+            ("VPN", *(("on", "On") if vpn else ("off", "Off"))),
+            ("Firewall", *(("look", "Off") if not wall else ("look", "Private network") if "FedoraWorkstation" in wall else ("on", "On"))),
+            ("Updates", *(("look", "Restart to finish") if waiting else ("on", "Automatic") if auto else ("off", "By hand")))]
+    return rows
+
+
+def protection():
+    """The same with the plain panel's colors."""
+    paint = {"on": "${color1}", "off": "${color2}", "look": "${color3}"}
+    return ["${color2}" + label + "${alignr}" + paint[state] + words + "${color}" for label, state, words in guards()]
+
+
+def shield():
+    """For the drawn panel."""
+    return ["\t".join(one) for one in guards()]
+
+
+def places():
+    """Where the readings are, once at the start: "name file" on each line. The drawn panel
+    then reads the files itself, which costs next to nothing. Nvidia has no files, so the
+    panel has to ask "numbers" every few seconds there."""
+    if any(read(d / "vendor") == "0x10de" and read(d / "class").startswith("0x03") for d in PCI.glob("*")):
+        return ["ask numbers"]
+
+    def hottest(names):
+        found = [h / "temp1_input" for h in sorted(HWMON.glob("*")) if read(h / "name") in names and read(h / "temp1_input").isdigit()]
+        return max(found, key=lambda one: int(read(one)), default=None)
+    cards = [d for d in PCI.glob("*") if (d / "gpu_busy_percent").exists()]
+    card = max(cards, key=lambda d: int(read(d / "mem_info_vram_total") or 0), default=None)
+    out = {"cpuheat": hottest(("coretemp", "k10temp", "zenpower")), "gpuheat": hottest(("amdgpu",))}
+    if card:
+        out["gpu"] = card / "gpu_busy_percent"
+        if int(read(card / "mem_info_vram_total") or 0) >= 2 * 1024 ** 3:
+            out["vram_used"], out["vram_total"] = card / "mem_info_vram_used", card / "mem_info_vram_total"
+    lines = [f"{key} {value}" for key, value in out.items() if value]
+    if not out["cpuheat"] or not out["gpuheat"]:
+        lines.append("why " + ("In a virtual machine" if no_sensor().startswith("hidden") else "No sensor"))
+    return lines
+
+
+def numbers():
+    """All readings of the hardware at once, for the drawn panel: "name value" on each line.
+    What this PC can't say is left out, and "why" has the reason in words."""
+    out = {"cpuheat": sensor(("coretemp", "k10temp", "zenpower")), "gpu": load(), "gpuheat": sensor(("amdgpu",))}
+    card = nvidia()
+    if card and card.endswith("F"):
+        out["gpuheat"] = int(card.split()[0])
+        said = run("nvidia-smi", "--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits").replace(",", " ").split()
+        if len(said) >= 2 and said[0].isdigit() and said[1].isdigit():
+            out["vram_used"], out["vram_total"] = (round(int(one) / 1024, 2) for one in said[:2])
+    else:
+        # The card with the most memory. What's built into a processor borrows a little of the PC's.
+        cards = [(int(read(d / "mem_info_vram_total")), int(read(d / "mem_info_vram_used") or 0)) for d in PCI.glob("*") if read(d / "mem_info_vram_total").isdigit()]
+        if cards and max(cards)[0] >= 2 * 1024 ** 3:
+            out["vram_total"], out["vram_used"] = (round(one / 1024 ** 3, 2) for one in max(cards))
+    if out["cpuheat"] is None or out["gpuheat"] is None:
+        out["why"] = "In a virtual machine" if no_sensor().startswith("hidden") else "No sensor"
+    return [f"{key} {value}" for key, value in out.items() if value is not None]
+
+
 
 
 BLOCKS = {f.__name__: f for f in (name, title, version, system, cpu, cpuname, temp, heat, gpu, gpuheat, gpuname, gputemp,
-                                  gpustat, gpuload, protection, net, disks, addresses, alladdresses)}
-WIDE = ("protection", "addresses", "alladdresses")
+                                  gpustat, gpuload, protection, shield, numbers, places, net, disks, addresses, alladdresses)}
+WIDE = ("protection", "shield", "numbers", "places", "addresses", "alladdresses")
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in BLOCKS:

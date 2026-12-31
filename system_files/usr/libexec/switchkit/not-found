@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""What the terminal says about a word it doesn't know: what's wrong, and one tip.
+
+  not-found WORD ...
+
+Knows the words from Windows too, and the commands that come closest. Never runs anything."""
+import json
+import os
+import sys
+from pathlib import Path
+
+SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
+COLOR = sys.stderr.isatty() and "NO_COLOR" not in os.environ
+
+
+def paint(text, code):
+    return f"\033[{code}m{text}\033[0m" if COLOR else text
+
+
+def far(one, two):
+    """How many slips of the finger are between two words. Two swapped letters are one."""
+    rows = [list(range(len(two) + 1))]
+    for i, a in enumerate(one, 1):
+        rows.append([i])
+        for j, b in enumerate(two, 1):
+            best = min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a != b))
+            if i > 1 and j > 1 and a == two[j - 2] and one[i - 2] == b:
+                best = min(best, rows[i - 2][j - 2] + 1)
+            rows[i].append(best)
+    return rows[-1][-1]
+
+
+def programs():
+    found = set("cd echo exit export history alias source jobs".split())
+    for folder in os.environ.get("PATH", "").split(":"):
+        try:
+            found.update(os.listdir(folder or "."))
+        except OSError:
+            pass
+    return found
+
+
+def tip(word, sheet, there):
+    """(what to type, why) or None."""
+    word_low = word.lower()
+    for one in sheet.get("windows", []):
+        if one["windows"].split()[0].lower().removesuffix(".exe") == word_low.removesuffix(".exe") and one["here"].split()[0] != word:
+            return one["here"], one["what"]
+    ours = [one["cmd"] for one in sheet.get("easy", [])]
+    if len(word) < 2:
+        return None
+    reach = 1 if len(word) < 5 else 2
+    # Ours first, then the short list people use, then anything else on this PC.
+    known = ours + sorted({one["here"].split()[0] for one in sheet.get("windows", []) if one["here"][0].islower()})
+    for words in (known, sorted(there)):
+        near = sorted((far(word_low, one.lower()), one[0] != word_low[0], one) for one in words if abs(len(one) - len(word)) <= reach)
+        if near and near[0][0] <= reach:
+            return near[0][2], None
+    return None
+
+
+def main(words):
+    if not words:
+        return 127
+    word = words[0]
+    try:
+        sheet = json.loads((SHARE / "cheatsheet.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        sheet = {}
+    print(f"{paint('Error:', '1;31')} There's no command called {paint(word, 1)}.", file=sys.stderr)
+    found = tip(word, sheet, programs())
+    if found and found[1]:
+        print(f"{paint('Tip:', 1)} Here it's {paint(found[0], '32')}. {found[1]}", file=sys.stderr)
+    elif found:
+        print(f"{paint('Tip:', 1)} Did you mean {paint(found[0], '32')}?", file=sys.stderr)
+    else:
+        print(f"{paint('Tip:', 1)} Type {paint('commands', '32')} for a list, or ask, like {paint('how copy a file', '32')}", file=sys.stderr)
+    return 127
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

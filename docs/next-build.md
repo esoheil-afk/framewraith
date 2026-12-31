@@ -538,6 +538,36 @@ Written on the evening of December 29. A line gets its check when Sam has seen i
 - [ ] The message about a Windows drive has our name and plain words, and leads to framewraith.com/windows-drives
 - [ ] The see-through side panel with the logo and the power line (Sam saw the look on December 29 with a test copy)
 
+## Moved to 0.9: the map (Sam said yes to writing the code on December 30, 12:43 PM)
+
+Written and tested here, nothing of it is built. It waits until 0.8.2 has passed on his PCs.
+
+- [ ] **The terminal** from the new design: colors, letters, the two-line greeting, the folder and an arrow to type on, and a tip after a typo. It knows words from Windows too, like `ipconfig`
+- [ ] **The three side panels** from the new design. They take about a sixteenth of the processor time of the ones before, because they read the sensors themselves and start no helper program. The plain one stays for a conky that can't draw. It comes back by itself if it ever stops
+- [ ] **The rounded icons** for the Mac layout. They come and go with it
+- [ ] Found by Sam in his virtual machine on December 30, with 0.8.2:
+  - After an update the page Your PC said that the version you just got "is available". It only counts a look for updates that this version made itself
+  - Files called the Windows drive "Basic data partition". KDE's Solid 6.33 asks the wrong object for our name (`Device::description`), so the partition's name says it too now. Tell KDE about it
+  - This PC takes a moment to open from the desktop, and nothing showed that. Now the mouse pointer does. Most of the time goes to loading the window toolkit (GTK), so time it on his desktop first, with a real graphics card, before changing more
+  - "Properties" on the desktop icon shows KDE's window about the icon file. Sam's idea: send it on to ours. A small script in KDE's window manager does that (`switchkit-properties`). Only tried with made-up windows so far. If it flashes or fails, "Drive properties" in the same menu still works
+  - The right-click menu of This PC gets "Open", which was missing, and "Drive properties" is now "Properties of this PC's drive", because Sam looked for it and didn't see it. Sam wants to keep both (December 30). He would also like it lower, next to the normal Properties, but KDE decides the place
+  - Public and Templates in Files had KDE's flat pictures, and Desktop had no sign on it. The step that made Desktop green ran after ours
+  - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign
+- [ ] **With two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
+  - It has to be measured with a game: the seconds on that monitor's clock cost 2 or 3 frames, and this panel changes every 2 seconds. If it costs anything, let it change less often while a game runs
+  - A choice for it on the Appearance page, for people who want it on the main monitor
+  - How it looks on an upright monitor
+- [ ] Homebrew's own statistics are off. When 0.9 is public, change that line on the privacy page, and its title back to "Reports that are off"
+
+The order after that:
+
+1. 0.8.2 passes. What Sam finds there gets fixed here
+2. First test build of 0.9, without an ISO, through the Updates page. Measure Shadow of the Tomb Raider with the new panel: 72 or 73 on High with two monitors
+   - In the same round, in the virtual machine on GitHub: OpenSCAP (CUSP) and Lynis on Framewraith and on plain Fedora KDE, same versions, same day. It only reports and never stops a build. The numbers go to Sam first (his yes, December 30)
+3. A second round, only what fits: small things from the lists below. OpenRGB, new apps and the Get drivers page one at a time
+4. The ISO, and a fresh install from it in his virtual machine. No reinstall on his desktop: 0.7.4 was installed there from the ISO on December 28, and the installer doesn't change. If it has to change, tell him before anything goes public
+5. Sam decides if it goes public, and what it's called: Preview was proposed, not decided
+
 ## Moved to 0.9: the rest of the 0.8 list
 
 - **Sam's answers, 2:49 PM on December 29.** The split is OK. 0.8.1: wide wallpapers, power during games, screenshots, Num Lock, holidays, one entry each for Claude and ChatGPT, the names. 0.8.2 or 0.9: copying in VMware, Installed apps, antivirus signs, 1Password, the speed round. He writes when his limit is reset: first explain what's in 0.8.1 and in 0.8.2, then build
@@ -664,6 +694,7 @@ The idea behind all of them, in his words: simplify things for people, because W
 - [ ] A screenshot program that comes closer to Snagit (Sam, December 30). First he tries what's there: Annotate has arrows, boxes, text, numbers for steps, and blur. Only look for another one if something is missing
 - [ ] The word "beta" on the website: what to call 0.9 and the versions after it, up to February 1 (Sam's idea, December 30: something like pre-release or release candidate). A release candidate has everything in it and only gets fixes
 - [ ] Scanners and all-in-one printers: Sam can't test them, so say so, and ask the first people who have one
+- [ ] Results from independent tools on the Security page (Sam, December 30). OpenSCAP with Fedora's own profile for desktops (CUSP), Lynis, and OpenSSF Scorecard for the project itself. Always with the version, the date and the same test on plain Fedora next to it. Sam sees the numbers before anything goes public
 - [ ] Geekbench on the Hub's apps, for measuring a PC (Sam, December 30). Version 7 is on Flathub as `com.geekbench.Geekbench7`. First he tries it from Bazaar. Check what the free version uploads before it gets a card
 - [ ] **Cloud backup on the Apps page.** Proton first (Proton Drive), then every other good choice there is for Linux. Check each one before it goes in: is there a real Linux app, who makes it, does it back up by itself or only open in the browser
 - [ ] **Snagit and Camtasia** (both from TechSmith): check again if there's a Linux version. If not, say so on the Compatibility page and name what does the job
@@ -705,7 +736,7 @@ Sam's idea (December 29): GitHub does the work, not him and not Claude. Compared
 
 ## Moved to 0.9: looks and comfort
 
-- [ ] **Okular becomes PDF Reader** (Sam, December 30). The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. Searching for Okular should still find it
+- [ ] **Okular becomes PDF Reader** (Sam, December 30). In the second round of 0.9: it's a Flatpak, so the way Files and Terminal got their names doesn't reach it. The print window says "Printer Properties — Okular", which means nothing to someone from Windows. Same idea as Files and Terminal: the start menu, the title bar and its print windows. Searching for Okular should still find it
 - [ ] **Sniffnet on the Apps page, as something like GlassWire** (Sam, December 29, he wants the best pick in 0.9). A live picture of the traffic and which programs cause it. It only shows, it doesn't block. A choice, never installed by itself. First find out how it installs without adding a package to the system, and if it may read the network without a terminal. If that doesn't work, tell him before picking another
   - OpenSnitch, a firewall per app, stays on the roadmap for "Ask before an app goes online". It runs all the time, so measure a game with it on
   - Not Portmaster: people reported on Bazzite's forum that updates broke it, and that its makers call this kind of system out of scope

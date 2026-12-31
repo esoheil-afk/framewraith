@@ -83,6 +83,11 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - AM and PM for new installs in the US, after 24-hour for everyone since December 24
 - 0.8.2, then everything new goes to 0.9, and 0.9 becomes the public version. Another word than beta for it
 - Wants to do on Framewraith what he does on Windows: print to his Brother over Wi-Fi, Office files, screenshots like in Snagit
+- Write the code of 0.9 while 0.8.2 is being built, and build it only when 0.8.2 is good
+- No fresh install on his desktop for 0.9. The virtual machine is enough, as long as the installer stays the same
+- The Security page should show a score from a third party, a tool that people know and that isn't ours
+- Properties on the This PC icon should open our window, not KDE's. When I said KDE can't swap it: "can you put a redirect?"
+- With two monitors, the side panel belongs on the second one, so you can see it while a game covers the first
 - Saw that the privacy page had no picture on his phone, only black sky. He brought three and picked the locked car door with the northern lights in the window
 - FidelityFX CAS made Shadow of the Tomb Raider look sharper and richer at the same frame rate. He wants that to be on
 - He found the power slider in the corner by the clock

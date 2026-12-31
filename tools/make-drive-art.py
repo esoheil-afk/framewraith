@@ -87,6 +87,10 @@ draw(ICONS / "switchkit-drive-data.svg", DRIVE, SLITS)
 draw(ICONS / "switchkit-drive-windows.svg", DRIVE, SLITS, WINDOW)
 draw(ICONS / "switchkit-drive-locked.svg", DRIVE, LOCK)
 draw(ICONS / "switchkit-drive-usb.svg", USB)
+# The sign of USB, small, on the front of a drive in a case.
+PLUG = """<g fill="none" stroke="#2fe39b" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="M48 47V25M48 41l-8-5v-5M48 37l8-4v-4"/></g><path d="m48 19 4.500 6.500h-9z" fill="#2fe39b"/><circle cx="40" cy="29.500" r="2.900" fill="#2fe39b"/><rect x="53.300" y="24.500" width="5.400" height="5.400" fill="#2fe39b"/><circle cx="48" cy="47" r="3.200" fill="#2fe39b"/>"""
+BADGE = '<rect x="33" y="15.500" width="30" height="36" rx="5" fill="#0e1216"/>'
+draw(ICONS / "switchkit-drive-external.svg", DRIVE, SLITS, '<g transform="translate(48 35) scale(.74) translate(-48 -33.500)">', BADGE, PLUG, "</g>")
 draw(ICONS / "switchkit-pc.svg", PC)
 draw(ICONS / "switchkit-update.svg", UPDATE)
 for name, sign in SIGNS.items():
@@ -94,9 +98,12 @@ for name, sign in SIGNS.items():
 
 DESK = ROOT / "switchkit/art/icons"
 HOUSE = '<path d="M3 11 12 3l9 8M5.500 9.500V21h13V9.500M10 21v-6h4v6"/>'
+PEOPLE = '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.800-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.200.9 3.500 3 3.500 6"/>'
+STENCIL = '<path d="M4 3v17h17zM8.500 13v2.800h2.800z"/>'
 draw(DESK / "folder.svg", KDE, ANY_FOLDER)
 for names, sign in (("user-home", HOUSE), ("user-desktop", SIGNS["desktop"]), ("folder-documents", SIGNS["documents"]), ("folder-download folder-downloads", SIGNS["downloads"]),
-                    ("folder-music", SIGNS["music"]), ("folder-pictures folder-image", SIGNS["pictures"]), ("folder-videos folder-video", SIGNS["videos"])):
+                    ("folder-music", SIGNS["music"]), ("folder-pictures folder-image", SIGNS["pictures"]), ("folder-videos folder-video", SIGNS["videos"]),
+                    ("folder-public folder-publicshare", PEOPLE), ("folder-templates", STENCIL)):
     for name in names.split():
         draw(DESK / f"{name}.svg", KDE, ANY_FOLDER, ANY_SIGN % sign)
 for names, parts in (("computer", [PC]), ("network-workgroup", [NETWORK]), ("preferences-system systemsettings", [SETTINGS]), ("user-trash", [LID, BIN]), ("user-trash-full", [PAPER, BIN]),
@@ -104,6 +111,46 @@ for names, parts in (("computer", [PC]), ("network-workgroup", [NETWORK]), ("pre
                      ("drive-removable-media-usb drive-removable-media-usb-pendrive", [USB])):
     for name in names.split():
         draw(DESK / f"{name}.svg", *parts)
+
+# The same objects on a dark, rounded glass tile, for the Mac layout. An icon theme of its own,
+# so it comes and goes with the layout. Only for large icons: in the lists inside Files, 16 to
+# 32 pixels, the tile would make them too small, and there the ones above stay.
+GLASS = """<defs><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c454b"/><stop offset=".45" stop-color="#22292d"/><stop offset="1" stop-color="#14191c"/></linearGradient>
+<radialGradient id="shine" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="2" y="2" width="92" height="92" rx="22" fill="url(#glass)"/><rect x="2" y="2" width="92" height="30" rx="22" fill="url(#shine)"/><rect x="3" y="3" width="90" height="90" rx="21" fill="none" stroke="#8b979e" stroke-opacity=".5" stroke-width="2"/>"""
+MAC = ROOT / "icons/switchkit-mac"
+
+
+def tiled(place, *parts, small=.7):
+    draw(place, KDE, GLASS, f'<g transform="translate({48 - 48 * small:.2f} {48 - 48 * small:.2f}) scale({small})">', *parts, "</g>")
+
+
+for name, sign in {"folder": None, "user-home": HOUSE, "user-desktop": SIGNS["desktop"], "folder-documents": SIGNS["documents"], "folder-download": SIGNS["downloads"],
+                   "folder-downloads": SIGNS["downloads"], "folder-music": SIGNS["music"], "folder-pictures": SIGNS["pictures"], "folder-image": SIGNS["pictures"],
+                   "folder-videos": SIGNS["videos"], "folder-video": SIGNS["videos"],
+                   "folder-public": PEOPLE, "folder-publicshare": PEOPLE, "folder-templates": STENCIL}.items():
+    tiled(MAC / f"places/{name}.svg", ANY_FOLDER, *([ANY_SIGN % sign] if sign else []), small=.8)
+for group, names, parts, small in (
+        ("devices", "computer", [PC], .72), ("places", "network-workgroup", [NETWORK], .68), ("places", "user-trash", [LID, BIN], .7), ("places", "user-trash-full", [PAPER, BIN], .7),
+        ("apps", "preferences-system systemsettings", [SETTINGS.removeprefix(TILE)], 1.02), ("apps", "system-file-manager", [FILES], .72), ("apps", "utilities-terminal", [TERMINAL], .74),
+        ("apps", "spectacle", [CAMERA], .72), ("devices", "drive-harddisk", [DRIVE, SLITS], .8), ("devices", "drive-harddisk-root", [DRIVE, SLITS, MARK], .8),
+        ("devices", "drive-removable-media-usb drive-removable-media-usb-pendrive", [USB], .74)):
+    for name in names.split():
+        tiled(MAC / f"{group}/{name}.svg", *parts, small=small)
+(MAC / "index.theme").write_text("""[Icon Theme]
+Name=@DISTRO@ rounded
+Comment=The icons of the Mac layout. Our own design
+Inherits=breeze-dark,breeze,hicolor
+Example=folder
+Directories=apps,places,devices
+""" + "".join(f"""
+[{one}]
+Size=64
+MinSize=40
+MaxSize=512
+Type=Scalable
+Context={what}
+""" for one, what in (("apps", "Applications"), ("places", "Places"), ("devices", "Devices"))), encoding="utf-8")
 
 # The Power button: a rev counter. The green fills up with each gear, and Track has the redline.
 # The arc and the needle are thicker than on a real one, because it sits in the taskbar at 22 pixels.
