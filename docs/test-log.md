@@ -1008,3 +1008,5 @@ The 0.7.1 machine, next to Windows 11 with BitLocker on. It has the Mac layout a
 - It starts from 0.7.4, seen on the side panel. It follows the `test` image, a downloaded one follows `latest`
 - The Updates page of 0.7.4 finds it: "Framewraith 0.9.3 is available, you have 0.7.4, 1.3 GB to download"
 - What's new shows only the four changes of 0.9.3 itself. Someone who comes from 0.7.4 should see what's new since then
+- The automatic update started by itself at 2:42:55 PM. Sam clicked Update now at 2:51, so his click waits behind it. The button is gray, and the old page doesn't say why. That's the bug from his desktop, fixed in 0.9.2, but everyone on 0.7.4 can see it once more on this update
+- Read from the system's own log: the download of 1.29 GB was done at 3:07:15 (24 minutes), and building the new system from it at 3:22:43 (15 minutes and a half). Nothing gets written during that second step, so it looks as if it stands still

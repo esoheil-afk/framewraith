@@ -537,6 +537,7 @@ The build itself:
 
 ## Moved to the day 0.9.3 goes public: the pictures on GitHub
 
+- [ ] A line on the website for people who have 0.7.4: this one update can take a while, and the Update now button can stay gray while it works by itself. Leave the PC on
 - [ ] What's new on the Updates page: everything big since 0.7.4, without ChatGPT's name (Sam, December 31). Written in `whats-new.txt`. It has to go into the public 0.9.3 together with the tested code. Sam reads it first
 Sam, December 31: pictures on GitHub should match the website. README and `docs/more.md` use the website's own files, so a new file has to be named in both.
 
