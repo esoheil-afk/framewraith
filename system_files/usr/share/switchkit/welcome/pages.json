@@ -117,10 +117,10 @@
      "title": "Side panel",
      "cards": [
       {
-       "title": "Keep it on the main monitor",
-       "text": "With two monitors, the side panel goes on the second one, so you can see it during a game.",
-       "toggle": "switchkit panel-main",
-       "state": "switchkit/panel-main",
+       "title": "Show it on the second monitor",
+       "text": "For PCs with two monitors. You can then see it during a game.",
+       "toggle": "switchkit panel-second",
+       "state": "switchkit/panel-second",
        "icon": "pc"
       }
      ]

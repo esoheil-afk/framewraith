@@ -16,7 +16,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] During a game, the power mode says Track
 - [ ] In the virtual machine: no sensors, and it says so instead of showing 0
 
-- [ ] With two monitors it's on the second one, also after a restart. Unplug that one: it comes to the main one, and goes back later
+- [ ] It's on the main monitor, also after a restart. "Show it on the second monitor" on the Appearance page moves it there, and back
+- [ ] It stays complete and doesn't flicker
 - [ ] It looks right on an upright monitor
 
 ## Found on 0.8.2

@@ -557,9 +557,9 @@ Written and tested here, nothing of it is built. It waits until 0.8.2 has passed
   - Seen in Sam's picture of that menu on 0.9: "Open with Kate" is at the top, above Open. Sam asked why This PC has "Open With" at all, with KWrite and Okular in it (December 30). KDE sees the icon as a small text file. Find a way to leave both out for our own icons only: real files need them
   - Public and Templates in Files had KDE's flat pictures, and Desktop had no sign on it. The step that made Desktop green ran after ours
   - A 2 TB drive on USB had the picture of a small stick. A disk that isn't a stick gets a drive with the USB sign. It works in the This PC window. The list at the left in Files still has KDE's small USB picture for it (Sam's picture, December 30)
-- [ ] **With two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
+- [ ] **Changed by Sam on December 30, 9:12 PM: the side panel is on the main monitor.** "Forget the second screen for now." The switch for the second one stays on the Appearance page. Before that: **with two monitors, the side panel is on the second one** (Sam, December 30), so it can be seen during a game. It follows when a monitor is plugged in or taken away. `switchkit panel main` keeps it on the main one
   - It has to be measured with a game: the seconds on that monitor's clock cost 2 or 3 frames, and this panel changes every 2 seconds. If it costs anything, let it change less often while a game runs
-  - A choice for it on the Appearance page, for people who want it on the main monitor. **Done for the second round,** a switch under Side panel. Sam asked for the main screen when it flickered (December 30), then liked how it looks on the second one. Ask him again when it's steady
+  - A choice for it on the Appearance page, **done for the second round:** a switch under Side panel puts it on the second one
   - It flickered on his desktop: a heat with a fraction stopped the drawing. Fixed for the second round, see `docs/test-log.md`
   - How it looks on an upright monitor
 - [ ] Homebrew's own statistics are off. When 0.9 is public, change that line on the privacy page, and its title back to "Reports that are off"

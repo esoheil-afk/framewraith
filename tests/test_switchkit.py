@@ -1681,14 +1681,14 @@ case "$1" in places) echo "cpuheat {temp}/cpu"; echo "gpuheat {temp}/gpu"; echo 
             self.assertEqual(switchkit.room_for_panel(Path(temp)), 658)
             self.assertEqual(switchkit.room_for_panel(Path(temp, "none")), 970)
         with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)):
-            for found, place in (([(0, 0, 3440, 1440)], (0, 1330)), ([(0, 0, 3440, 1440), (3440, 0, 1080, 1920)], (1, 1810)),
+            for found, place in (([(0, 0, 3440, 1440)], (0, 1330)), ([(0, 0, 3440, 1440), (3440, 0, 1080, 1920)], (0, 1330)),
                                  ([(0, 0, 1920, 1080), (0, 0, 1920, 1080)], (0, 970))):
                 with unittest.mock.patch.object(switchkit, "x_monitors", lambda found=found: found):
                     self.assertEqual(switchkit.panel_place(), place)
             with unittest.mock.patch.object(switchkit, "panel_follows"):
-                switchkit.main(["panel-main", "on"])
+                switchkit.main(["panel-second", "on"])
             with unittest.mock.patch.object(switchkit, "x_monitors", lambda: [(0, 0, 3440, 1440), (3440, 0, 1080, 1920)]):
-                self.assertEqual(switchkit.panel_place(), (0, 1330))
+                self.assertEqual(switchkit.panel_place(), (1, 1810))
 
     def test_sensors_are_found_once(self):
         info = load("info3", SYS / "usr/bin/switchkit-info")
