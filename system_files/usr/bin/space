@@ -216,7 +216,7 @@ def show_network(found, internet, everything=False):
         for address in one["six"] if everything else one["six"][:1]:
             line("IPv6 address", address)
         if everything:
-            line("Hardware (MAC)", one["mac"])
+            line("MAC address", one["mac"])
             line("Linux name", one["name"])
         print()
     off = [one for one in found if not one["on"]]
