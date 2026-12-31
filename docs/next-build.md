@@ -529,6 +529,8 @@ The build itself:
 
 ## Moved to the version after 0.9.3
 
+- [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
+- [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
 - [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
 - [ ] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
 - [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
