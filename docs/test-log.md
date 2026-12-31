@@ -967,3 +967,9 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - The Updates page repeated an old answer while the automatic update ran. See `docs/test-0.9.md`
 - Office files: opening, changing and saving a Word file works in ONLYOFFICE. A double-click opened ChatGPT first, set right by hand, and 0.9.3 does it for everyone
 - Drawing on a screenshot works: arrows, boxes, text, blur. Sam: "this is exactly what I do with Snagit"
+
+## Framewraith 0.9.2, December 31
+
+- The update went through on the laptop and on the desktop, both around 11 AM. The panel says 0.9.2
+- Side panel on the desktop: processor before graphics, 64 GB, and the card with the read and write speed of the drives. Sam: "looking great. much better"
+- The wallpaper on the second monitor is right after the restart
