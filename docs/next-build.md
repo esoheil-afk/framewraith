@@ -560,6 +560,11 @@ What's missing:
 - [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
 - [ ] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
 - [ ] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
+- [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
+- [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
+
+## Moved to 0.9.6: backup and cloud storage (Sam, December 31: split it up, but have both in place)
+
 - [ ] **The backup strategy, two ways to choose from** (Sam, December 31). The first is the one we recommend: an external drive with Pika Backup, every day while the PC is in use. Cheap, and it stays in your hands. The second is for people who want one more copy somewhere else, or who are used to OneDrive saving their desktop, documents and downloads by itself: a cloud
 - [ ] **Proton Drive as that cloud** (Sam). Its app for Linux is in early access since December 22, 2026, only for Proton's Visionary members so far ([Privacy Guides](https://discuss.privacyguides.net/t/proton-drive-is-coming-to-linux/43189)). Test it when everyone can get it: does it save Desktop, Documents and Downloads by itself, like OneDrive? Until then, only say what works today: the website in a browser, and a command line tool without syncing by itself. The Hub offers it only when the app is out and we tried it
 - [ ] **"Cloud storage" as a group of its own on the Apps page** (Sam, December 31). Nothing is installed or suggested by itself: people pick one if they want it. So nobody has to say "I lost my OneDrive, I can't use this". Read on December 31, nothing tried yet:
@@ -570,8 +575,8 @@ What's missing:
   - Proton Drive comes first in the list once its app is out
 - [ ] The website says it for people who come from a Mac: Framewraith runs on Intel and AMD processors, so not on a Mac with an M1 or newer
 - [ ] Test Pika Backup for real: a USB drive, the first backup, the next day by itself, a deleted file back, and what it says when the drive isn't plugged in
-- [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
-- [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
+- [ ] **Prices next to each other on the Backup and recovery page** (Sam): what OneDrive gives for free and in its first paid steps, and what the others give. With the date they were read, from each maker's own page, because they change. Read on December 31 on other sites, so check again: OneDrive 5 GB free, 100 GB for $19.99 a year, 1 TB for $99.99 a year together with Office. MEGA 20 GB free, paid plans in euros, and the sites don't agree on them. Dropbox 2 GB free, 2 TB for about $120 a year. Proton Drive 5 GB free, 200 GB for about $48 a year. A USB drive is paid once
+- [ ] **What free means, on the home page or on Switching** (Sam): no license, no activation key, no subscription. And what someone could save: Microsoft 365 Personal is $99.99 a year, and ONLYOFFICE is free and opens the same files. A new Windows 11 Home license is $139 in Microsoft's store, but most PCs come with one, so that only counts for people who build a PC. Say that too
 
 ## Moved to January: finding people, and Fortnite
 

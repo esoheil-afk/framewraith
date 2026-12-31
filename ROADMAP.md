@@ -6,7 +6,8 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 |---|---|---|
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
 | 0.9.4 | A Security page in the Hub, and what Sam found while testing 0.9.3 | January 1 to 3 |
-| 0.9.5 | Everyday use: installed apps, downloads you can follow, copy and paste | January 4 to 15 |
+| 0.9.5 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | Started on January 2, done by January 10 |
+| 0.9.6 | Backup and cloud storage to choose from | January 11 to 15 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
 
@@ -28,14 +29,18 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 - [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
-- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
-- [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
 - [ ] An Installed apps page with Uninstall
 - [ ] Show how far an app's download is
 - [ ] An antivirus app that's still maintained, in place of ClamTk, and PDF Reader as the name of the PDF app
 - [ ] Copy and paste with VMware, both ways
 - [ ] A test for the promise that an update never changes a setting you picked
 - [ ] Fortnite on Sam's PC. If it runs, he writes to Epic, which asks the makers of Linux systems to get in touch
+
+**0.9.6**
+
+- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
+- [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
+- [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
 
 **Wanted: people with an Nvidia card**
 

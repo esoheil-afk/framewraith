@@ -41,6 +41,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The Hub should have links to the pages with information on the website: known vulnerabilities, shortcuts and tips, and the others like that. Only those
 - Two ways to back up, side by side: an external drive, which is cheap and keeps you in control, and Proton Drive for people who want one more copy of important files, or who are used to OneDrive. Cloud isn't what we recommend first, but people can choose it
 - Cloud storage as a section of its own in the Hub, with a few to choose from, so people who are used to OneDrive or iCloud aren't lost. Nothing gets installed by itself: "giving the option is always a good thing"
+- Split the big list: undo a mistake first, then backup and cloud storage. Both have to be in place
+- Prices next to each other on the website: OneDrive's free and first paid step, and the other clouds. People who give up a Microsoft subscription save money. Framewraith has no license, no activation key and no subscription, and the website should say how much people can save
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
 
 ## December 30, 2026
