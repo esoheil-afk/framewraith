@@ -531,6 +531,14 @@ The build itself:
 
 - [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
 
+## Moved to the day 0.9.3 goes public: the pictures on GitHub
+
+Sam, December 31: pictures on GitHub should match the website. README and `docs/more.md` use the website's own files, so a new file has to be named in both.
+
+- [ ] New screenshots of 0.9.3 on the website, README and `docs/more.md`: the three layouts, the Hub, This PC, the side panel, the startup menu
+- [ ] The README's banner still says "Leave Windows. Keep your games." The website says "Familiar desktop. Your rules." Same words in both
+- [x] README leads to the video page
+
 ## In 0.9.3
 
 Meant as the next public beta, if Sam's tests pass (his idea on December 31: 0.7.4 is too old to show with his video).
