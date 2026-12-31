@@ -545,7 +545,8 @@ The build itself:
 - [ ] **Someone with an Nvidia card and a spare drive** (Sam, December 31). He asks in his posts from January 1. If nobody is found by the middle of January, he puts a card in his own PC
 - [ ] What to test with it, on one page: install, start, two monitors, sleep, one game, one update. Ten minutes for the first part
 - [ ] If there's no Nvidia test by February 1: decide with Sam. One way is that 1.0 is final for AMD and Intel, and Nvidia is still called a beta next to the download
-- [ ] **Fortnite:** try it on Sam's desktop first (Secure Boot, TPM 2.0 and IOMMU on, `ujust check-anticheat`). Then he writes to linux-gaming@epicgames.com, the address Epic gives for makers of Linux systems ([Epic, December 2](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta))
+- [ ] **Fortnite:** try it on Sam's desktop first (Secure Boot, TPM 2.0 and IOMMU on, `ujust check-anticheat`). Then he writes to linux-gaming@epicgames.com, the address Epic gives for makers of Linux systems ([Epic, December 2](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta)). It isn't on Steam: it comes from the Epic Games Launcher, which has a Linux version now ([Starry Hope](https://www.starryhope.com/linux/fortnite-linux-easy-anti-cheat/)). The key of Bazzite's kernel is on Epic's list. The mail is a draft in Sam's mailbox, with an empty line for the result. He sends it after the test
+- [ ] Put the Epic Games Launcher for Linux on the Games page, next to the Fortnite check, if the test shows that it works
 - [ ] **DistroWatch:** its form at distrowatch.com/dwres.php?resource=submit. New systems wait on a list first, so early January is better than February. Sam sends it himself
 - [ ] **Framewraith Shield with 1.0** (Sam, December 31: maybe by February 1). Only if it has run in a virtual machine and on his desktop by January 20 without losing the internet. Off until someone turns it on
 
