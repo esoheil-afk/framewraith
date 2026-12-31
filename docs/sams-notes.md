@@ -37,6 +37,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Get Framewraith on the websites that list Linux systems, and to Epic for Fortnite
 - 0.9.3 is the best version so far
 - A safeguard for people who don't know Linux: if they break a file by accident, they can go back by themselves, without asking anyone. Like the snapshots in Linux Mint, or Time Machine
+- A page about backup and recovery on the website, after it's built: how people protect their files, and what the limits are. Every system has limits. That it was thought about and built in is what counts
+- The Hub should have links to the pages with information on the website: known vulnerabilities, shortcuts and tips, and the others like that. Only those
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
 
 ## December 30, 2026

@@ -560,6 +560,8 @@ What's missing:
 - [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
 - [ ] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
 - [ ] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
+- [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
+- [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
 
 ## Moved to January: finding people, and Fortnite
 
