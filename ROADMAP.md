@@ -1,18 +1,45 @@
 # Roadmap
 
-Updated on December 28, 2026. This is the short version. [The checklist](docs/next-build.md) has every open line, [every build](docs/builds.md) says what worked and what didn't, and the [test log](docs/test-log.md) has the results.
+Updated on December 31, 2026. This is the short version. [The checklist](docs/next-build.md) has every open line, [every build](docs/builds.md) says what worked and what didn't, and the [test log](docs/test-log.md) has the results.
 
-| Version | What it's about | Where it is |
+| Version | What it's about | When |
 |---|---|---|
-| 0.7.4 | Windows and Framewraith on one PC, and the new look | **Public beta** |
-| 0.8 | Safety, speed and the installer | Test version |
-| 0.8.1 | Every monitor, games at full speed, screenshots | Test version |
-| 0.8.2 | This PC, drives and easy commands | After that |
-| 0.9 | Looks and comfort | Planned |
-| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | Planned |
-| 1.0 | The first final version | Planned for **February 1, 2027** |
+| 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
+| 0.9.4 | A Security page in the Hub, and what Sam found while testing 0.9.3 | January 1 to 3 |
+| 0.9.5 | Everyday use: installed apps, downloads you can follow, copy and paste | January 4 to 15 |
+| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
+| 1.0 | The first final version | **February 1, 2027** |
 
-What isn't ready in time moves to after 1.0. The date stays.
+The dates before February 1 are a plan, not a promise. What isn't ready in time moves to after 1.0. The date stays.
+
+## January: getting to 1.0
+
+Sam uses Framewraith on his own PC for the whole month, and what he misses goes on the list. From here on it's fixes and small improvements, no big changes.
+
+**0.9.4**
+
+- [ ] **Security as its own place in the Hub** (Sam's idea): protection, antivirus, firewall, VPN, passwords and the security lab together, and not spread over other pages
+- [ ] A faster start in VMware, and the startup screen that crashed there
+- [ ] The Mac layout: a start menu that looks like a button, and one kind of window buttons
+- [ ] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
+- [ ] The Go back question in our own look, and two code editors on the Apps page
+
+**0.9.5**
+
+- [ ] An Installed apps page with Uninstall
+- [ ] Show how far an app's download is
+- [ ] An antivirus app that's still maintained, in place of ClamTk, and PDF Reader as the name of the PDF app
+- [ ] Copy and paste with VMware, both ways
+- [ ] A test for the promise that an update never changes a setting you picked
+- [ ] Fortnite on Sam's PC. If it runs, he writes to Epic, which asks the makers of Linux systems to get in touch
+
+**Wanted: people with an Nvidia card**
+
+The Nvidia driver is in every download, and nobody has tried it yet. Sam looks for someone with an Nvidia card and a spare drive until the middle of January. If nobody is found, he puts one in his own PC.
+
+**Framewraith Shield,** the website blocker, can come with 1.0 if it's tested in time. It would be off until you turn it on. If not, it comes after 1.0.
+
+**Being found:** DistroWatch and other places where people look for Linux systems.
 
 ## Works today, in 0.7.4
 
@@ -95,7 +122,7 @@ What comes next, one change at a time:
 ## 1.0: February 1, 2027
 
 - [ ] The release candidate with its fixes, and nothing new
-- [ ] Tested on at least one real AMD PC and one real Nvidia PC
+- [ ] Tested on at least one real AMD PC and one real Nvidia PC. If the Nvidia test doesn't happen in time, the website says so next to the download
 - [ ] One full review: bugs, security, and anything that doesn't match these notes
 - [ ] The website says plainly how much it was tested, and to try it in a virtual machine or on an older PC first
 - [ ] Then a new download every month

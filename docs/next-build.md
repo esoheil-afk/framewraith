@@ -527,8 +527,9 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
-## Moved to the version after 0.9.3
+## Moved to 0.9.4, January 1 to 3 (Sam's yes to the plan, December 31, 4:58 PM)
 
+- [ ] **Security as its own page in the Hub** (Sam, December 31). Today there is "Privacy & Security", but the antivirus, the VPN, the ad blocker and the security lab are hidden behind "More tools" at the bottom, and the password managers are under Apps. Sam didn't find them. One page called Security, with everything in sight: how protected you are, firewall, antivirus, VPN, privacy, passwords, and the security lab with its Kali tools. The password managers stay under Apps as well. The search still has to find the old words
 - [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
 - [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
 - [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
@@ -538,6 +539,15 @@ The build itself:
 - [ ] **The first screen of the ISO** (Sam, December 31): the welcome window can't be moved, and on a small screen it covers the side panel. Give it a bar to grab, or keep it off the panel. The panel there says "Version" without a number, and still has the plain look instead of the gauges
 - [ ] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
 - [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
+
+## Moved to January: finding people, and Fortnite
+
+- [ ] **Someone with an Nvidia card and a spare drive** (Sam, December 31). He asks in his posts from January 1. If nobody is found by the middle of January, he puts a card in his own PC
+- [ ] What to test with it, on one page: install, start, two monitors, sleep, one game, one update. Ten minutes for the first part
+- [ ] If there's no Nvidia test by February 1: decide with Sam. One way is that 1.0 is final for AMD and Intel, and Nvidia is still called a beta next to the download
+- [ ] **Fortnite:** try it on Sam's desktop first (Secure Boot, TPM 2.0 and IOMMU on, `ujust check-anticheat`). Then he writes to linux-gaming@epicgames.com, the address Epic gives for makers of Linux systems ([Epic, December 2](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta))
+- [ ] **DistroWatch:** its form at distrowatch.com/dwres.php?resource=submit. New systems wait on a list first, so early January is better than February. Sam sends it himself
+- [ ] **Framewraith Shield with 1.0** (Sam, December 31: maybe by February 1). Only if it has run in a virtual machine and on his desktop by January 20 without losing the internet. Off until someone turns it on
 
 ## Moved to the day 0.9.3 goes public: the pictures on GitHub
 

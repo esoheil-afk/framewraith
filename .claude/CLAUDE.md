@@ -36,6 +36,9 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 Newer than everything below. Keep this part true at the end of every chat.
 
+- **The plan until February 1 is in ROADMAP.md, with Sam's yes (December 31, 4:58 PM).** Next is 0.9.4: "Moved to 0.9.4" in `docs/next-build.md`, starting with the Security page. Build it before January 3, 7 PM. He finds what's missing by using it every day, so ask him first what he found
+- **0.9.3 is public:** the system is out as `latest` since 4:50 PM on December 31. The ISO is run 53044907647, and the website comes after it. His video goes online by itself on January 1 at 11:05 AM on Facebook and Instagram, and says that 0.9.3 is out
+- He looks for a tester with an Nvidia card. The date for that is January 15 (`docs/reminders.json`)
 - **Where it stands:** 0.8.2 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #10): the update, This PC, the drives, the Power button, the wallpapers, Num Lock, the game, printing. 0.9 is in its first round on `next`, without an ISO. Public is still 0.7.4
 - **The first round of 0.9 passed the check before release** (run 52874998375) and is out as `test` since 8:33 PM on December 30. The issue "Test 0.9" is open. Sam starts with the Updates page, desktop first
 - **On his desktop the panel flickered** (a heat with a fraction, `panel/draw.lua`). **The second round of 0.9 has the fix, passed (run 52884994008) and is out as `test` since 9:49 PM on December 30.** Also in it: the panel back on the main monitor, `ipconfig`, Properties on the This PC icon. OpenSCAP, Lynis, PDF Reader and the ISO move to the round after it

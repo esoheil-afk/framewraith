@@ -30,6 +30,12 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He didn't see the start menu in the Mac layout. It's the small logo in the top left corner, and it doesn't look like a button
 - The website should tell people who have 0.7.4 what this one update is like
 - **His yes to publish 0.9.3 as the new public version, at 4:19 PM**
+- The plan until February 1 goes in the roadmap. He uses Framewraith himself for all of January, to find what makes it friendlier
+- He looks for someone with an Nvidia card and a spare drive. If there's nobody by the middle of January, he puts one in his own PC. A final release without that test doesn't feel right to him
+- **Security should have its own place in the Hub:** antivirus, VPN, the Kali tools and everything else that's about security. In 0.9.4
+- Framewraith Shield could maybe come with 1.0, as another layer of security
+- Get Framewraith on the websites that list Linux systems, and to Epic for Fortnite
+- 0.9.3 is the best version so far
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
 
 ## December 30, 2026
