@@ -900,3 +900,16 @@ Updated from 0.8.1 through the Updates page and restarted.
 - Found: a 2 TB USB drive gets the picture of a small stick
 - The upright monitor still had the wide picture, because both monitors use a picture Sam downloaded himself, an early draft of ours. The new step leaves other people's pictures alone, so that's right. After Command Center on the Appearance page, the upright one got the tall picture with the whole car. It works
 - Num Lock on the desktop: a dark "Num Lock is on" in the middle of the screen, ours. It works. Print Screen caught it
+
+### Shadow of the Tomb Raider on 0.8.2, evening of December 30
+
+Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
+
+| Run | Average | Graphics card, lowest / average | CPU Render, lowest / average / 95% | How it looked |
+|---|---|---|---|---|
+| 1, Claude and Steam's moving store page open | 62 | 56 / 74 | 38 / 155 / 84 | Very choppy, dips to 30 |
+| 2, Steam minimized, Claude's window closed but still by the clock | 71 | 57 / 74 | 82 / 240 / 150 | First scene choppy, the others better |
+| 3, nothing changed | 71 | 58 / 74 | 78 / 236 / 141 | First scene choppy |
+
+- Auto went to Track when the game started, and back to Street after it. That works
+- Runs 2 and 3 look like this morning's 70 and 71, when something still redrew a monitor every second. Not found yet. In the photo of run 2 the taskbar was on top of the game, and Claude was still running
