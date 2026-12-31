@@ -88,7 +88,7 @@ def processes():
 PLAIN = {"kwin_wayland": "Windows on screen", "plasmashell": "Desktop and taskbar", "conky": "Side panel", "Xwayland": "Older apps",
          "steam": "Steam", "steamwebhelper": "Steam", "claude-desktop": "Claude", "dolphin": "Files", "konsole": "Terminal",
          "firefox-bin": "Firefox", "firefox": "Firefox", "brave": "Brave", "chrome": "Chrome", "baloo_file": "File search",
-         "packagekitd": "Updates", "uupd": "Updates", "vmtoolsd": "VMware tools",
+         "packagekitd": "Updates", "uupd": "Updates", "rpm-ostree": "Updates", "rpm-ostreed": "Updates", "vmtoolsd": "VMware tools",
          "switchkit-welcome": "The Hub", "switchkit-pc": "This PC"}
 
 

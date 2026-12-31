@@ -50,7 +50,7 @@ end
 local plain = {
   kwin_wayland = 'Windows on screen', plasmashell = 'Desktop and taskbar', conky = 'This panel',
   Xwayland = 'Older apps', pipewire = 'Sound', wireplumber = 'Sound', baloo_file = 'File search',
-  packagekitd = 'Updates', uupd = 'Updates', bootc = 'Updates', ['rpm-ostreed'] = 'Updates', systemd = 'System',
+  packagekitd = 'Updates', uupd = 'Updates', bootc = 'Updates', ['rpm-ostreed'] = 'Updates', ['rpm-ostree'] = 'Updates', systemd = 'System',
   vmtoolsd = 'VMware tools', ksystemstats = 'Hardware readings', dolphin = 'Files', konsole = 'Terminal', steam = 'Steam', steamwebhelper = 'Steam',
 }
 -- Many programs only say "python3". The file they run says which one it is.
