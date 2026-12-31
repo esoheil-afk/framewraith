@@ -527,6 +527,10 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
+## Moved to the version after 0.9.3
+
+- [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
+
 ## In 0.9.3
 
 Meant as the next public beta, if Sam's tests pass (his idea on December 31: 0.7.4 is too old to show with his video).
