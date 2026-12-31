@@ -71,7 +71,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] Clean up shows sizes, and removes only what you picked
 - [x] Unplug the second monitor: the wallpaper was cut off at first and then fixed itself, with the full image (0.9.1, desktop, December 31). Sam: "I call that a fix"
 - [ ] The same test, what he didn't mention: the taskbar, the side panel, and whether the message says Framewraith
-- [ ] Annotate on a screenshot: an arrow, a box, numbers for steps, and something blurred
+- [x] Drawing on a screenshot: arrows, boxes, text and a blurred word (0.9.1, desktop, December 31). Sam: "this is exactly what I do with Snagit". The numbers for steps weren't in his pictures
+- [ ] The box starts as a solid red block that hides what's under it (KDE's own start value). In the code for 0.9.3 it's a red line. Look at it on a PC where nobody picked a color yet, like a fresh install
 
 ## Found in the virtual machine, December 31
 

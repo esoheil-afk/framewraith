@@ -234,6 +234,11 @@ done
 kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key clipboardGroup PostScreenshotCopyImage
 kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key useReleaseToCapture true
 kwriteconfig6 --file /etc/xdg/spectaclerc --group General --key rememberSelectionRect Never
+# A box drawn on a screenshot is a red line around something. KDE's starts as a solid red
+# block, which hides what's under it. Colors someone picked themselves stay.
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleFillColor 0,0,0,0
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleStrokeColor 255,0,0,255
+kwriteconfig6 --file /etc/xdg/spectaclerc --group Annotations --key rectangleStrokeWidth 4
 # The holidays in the clock, and the program that keeps the power settings.
 find /usr/lib64/qt6/plugins/plasmacalendarplugins -name 'holidaysevents*' | grep .
 # What the Power button in the taskbar is made of.
