@@ -540,6 +540,27 @@ The build itself:
 - [ ] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
 - [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
 
+## Moved to 0.9.5: undo a mistake (Sam, December 31)
+
+Sam: people who don't know Linux may change or delete a file they shouldn't, and should be able to go back without a support ticket or a search on the web. Like Linux Mint's snapshots or Time Machine. It's the same wish as "Go back to an older version of a file" from December 29, so this list replaces that line.
+
+What protects people today:
+
+- The system's own files can't be changed, also not with vi. Every version is kept next to the one before, and Go back on the Updates page returns to it
+- Settings of the whole PC (`/etc`) can be changed with the admin password. Each version has its own copy of them, and the untouched originals are in `/usr/etc`
+- A person's own files have nothing yet, unless they set up Pika Backup
+
+What's missing:
+
+- [ ] **Snapshots of the home folder by themselves,** every hour, kept for a few weeks. Bazzite has the parts (snapper, `ujust configure-snapshots`), switched off. Today it's a line in the Hub that opens a tool for experts
+- [ ] Games stay out, or the drive fills up: a deleted 100 GB game would keep its space as long as a snapshot has it. Steam's folder needs a volume of its own. Moving it on a PC that already has games is the risky part, so try that in a virtual machine first
+- [ ] It stops and says so when the drive gets full, and it doesn't run during a game
+- [ ] Right-click a file or folder in Files, "Previous versions". The add-on kio-snapshot does this, but it didn't find the home folder on Bazzite ([issue 5751](https://github.com/ublue-os/bazzite/issues/5751)). See if that's fixed
+- [ ] **One page in the Hub, "Undo a mistake":** a file of mine is gone or broken, the desktop looks wrong, a system setting is broken, an update made trouble. Each leads to the right way back, in plain words
+- [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
+- [ ] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
+- [ ] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
+
 ## Moved to January: finding people, and Fortnite
 
 - [ ] **Someone with an Nvidia card and a spare drive** (Sam, December 31). He asks in his posts from January 1. If nobody is found by the middle of January, he puts a card in his own PC

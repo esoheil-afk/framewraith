@@ -26,6 +26,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 **0.9.5**
 
+- [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] An Installed apps page with Uninstall
 - [ ] Show how far an app's download is
 - [ ] An antivirus app that's still maintained, in place of ClamTk, and PDF Reader as the name of the PDF app
