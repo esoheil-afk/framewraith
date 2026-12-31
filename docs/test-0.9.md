@@ -34,7 +34,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 ## The terminal
 
 - [x] A new window: two lines, then Home and an arrow. No user name, no PC name
-- [ ] `space` looks like the design, `spcae` gets a tip, `ipconfig` shows the addresses
+- [x] `ipconfig` shows the addresses (0.9.1, desktop: "it works great"), and `space` looks like the design (0.9)
+- [ ] `spcae` gets a tip
 - [ ] Two tabs next to each other, and PowerShell with the same colors
 
 ## The Mac layout
