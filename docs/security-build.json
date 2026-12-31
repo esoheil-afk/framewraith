@@ -1,7 +1,7 @@
 {
-"digest": "sha256:985c7d07788b02a8646525595e784d9bd0825c03aff4e44d63d0940e35dc08c8",
-"version": "0.7.4",
-"built": "2026-12-29",
+"digest": "sha256:5be83c7d29db10b6d7dee24eb0f21ab6a596fcfc87e98a04ad9f50cae3fb9ebf",
+"version": "0.9.3",
+"built": "2026-12-31",
 "fedora": "45",
 "kernel": "7.3.9-ogc1.1.fc45",
 "packages": {
@@ -1165,7 +1165,7 @@
 "libmtp": "0:1.1.22-4.fc45",
 "libmusicbrainz5": "0:5.1.0-32.fc45",
 "libmysofa": "0:1.3.5-1.fc45",
-"libnbd": "0:1.25.9-2.fc45",
+"libnbd": "0:1.25.10-1.fc45",
 "libndp": "0:1.9-6.fc45",
 "libnet": "0:1.3-8.fc45",
 "libnetapi": "2:4.25.3-1.fc45",
