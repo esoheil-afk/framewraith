@@ -23,6 +23,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He filmed it: the power button, the startup and the desktop. The full length is for Facebook. The short cut of 28 seconds can go on the website
 - 0.7.4 is too old now for people to test. 0.9.3 should be the next one to download, and his video goes online after that
 - People should get both code editors to choose from: Visual Studio Code and VSCodium
+- The question when you go back a version should have the Framewraith logo, not a purple question mark
 
 ## December 30, 2026
 
