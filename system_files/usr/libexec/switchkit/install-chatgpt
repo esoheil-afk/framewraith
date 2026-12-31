@@ -16,4 +16,5 @@ curl -fLo "$RPM" https://persistent.oaistatic.com/codex-app-prod/linux/rpm/lates
 sudo dnf install -y "$RPM"
 distrobox-export --app chatgpt --export-label none
 INNER
+/usr/libexec/switchkit/only-when-asked "$BOX"
 echo "Done. Look for ChatGPT in the app menu. To update it later, run: distrobox upgrade $BOX. To remove it: distrobox rm $BOX"

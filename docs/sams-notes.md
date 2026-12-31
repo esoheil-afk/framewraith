@@ -10,6 +10,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Later, Framewraith Shield should also help against scams: warn when a site is a scam, and with mails like "you owe PayPal $500, please call us". Not right away, the system itself comes first
 - It should come with Framewraith, and also run on other systems: Ubuntu, Debian, Mint, Kodachi. Later a download on the website
 - The side panel is fixed on his desktop with 0.9.1. The processor's gauge should be the first one
+- He found that a double-click on an Excel or PowerPoint file opens ChatGPT
 - The buttons to minimize and maximize a window should look more like in Windows
 - `ipconfig` works on his desktop. Now it should look better too, like `memory` does
 - The side panel should show how fast the drive reads and writes, like it does for the network. "Disk activity" with a percent looked wrong to him

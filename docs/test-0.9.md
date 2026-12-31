@@ -50,10 +50,14 @@ One line for each change. A check means that Sam has seen it work on a real scre
 ## Moved here from 0.8.2
 
 - [x] ONLYOFFICE from the Apps page opens, with a new empty document, in the dark look (0.9.1, desktop, December 31)
-- [ ] ONLYOFFICE with a real Word and a real Excel file: open, change something, save, open it again
-- [ ] **Window buttons like people know them from Windows** (Sam): a line, a square and an X instead of two arrows and an X. For 0.9.3 at the earliest, after his yes to the picture
+- [x] ONLYOFFICE shows a Word, an Excel and a PowerPoint file right, with pictures, table, chart and notes. The PDF opens in Okular, with its contents at the left (0.9.1, desktop, December 31)
+- [ ] The same files after a change: save, close, open again
+- [ ] **A double-click on an Excel or PowerPoint file opened ChatGPT** (Sam). The app says it can open them, and nothing of ours said who goes first. In the code for 0.9.3: office files go to ONLYOFFICE, or LibreOffice if that's the one that's there, and PDF files to the PDF app. What someone picks by hand still counts first. The apps in a box, ChatGPT and Claude, keep only their own links when they're installed. Try it on his desktop: if ChatGPT was written into his own settings, he has to pick once
+- The empty white previews of the Word and PowerPoint file came from the test files themselves, not from us. Fixed in the files
+- [ ] **Window buttons like people know them from Windows** (Sam): a line, a square and an X instead of two arrows and an X. **For 0.9.3. Sam said yes to the picture on December 31**
   - KDE's own look (Breeze) can't change its signs. Its theme engine Aurorae is in the image already: a window frame of our own with our own drawings. Only the default changes, whoever picked another frame keeps it. The Mac layout keeps its own
   - Apps that draw their own title bar (our Hub, probably ONLYOFFICE) take the signs from the icon theme: replace them there while building, like our folders
+  - Drawn and tried in KDE's window manager (version 5.27, the one that was at hand): the buttons, the red Close, the two squares, maximized. `tools/make-window-frame.py` makes it. **Still to do before 0.9.3: switch it on for the two Windows layouts** (`org.kde.kwin.aurorae.v2`, `BorderSize=None`), also for PCs that have Framewraith already, and the signs in our Hub
   - Look at: shadow, round corners, resizing at the edges, maximized windows, sharpness at 125 and 150%, a game in fullscreen
 - [ ] ONLYOFFICE has a tab "AI Tools", seen in Sam's picture. Its makers put it in since version 10, switched on. It does nothing until someone adds an AI service with their own key. Our rule is no AI by default, so: say it on the card, and see if the app can come with the tab off when it's installed from our Apps page. By hand: Plugins, Background plugins, AI Tools
 - [x] `memory` in the terminal (0.9.1, desktop: "works too, and looks great"). For 0.9.2 it says 64 GB instead of 62.7, uses the plain names of the side panel, and adds up programs of the same app

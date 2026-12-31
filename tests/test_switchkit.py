@@ -1008,6 +1008,24 @@ class Updates(unittest.TestCase):
         self.assertEqual(len(titles), len(set(titles)))   # the search finds a card by its title
 
 
+class WhatOpensAFile(unittest.TestCase):
+    """ChatGPT opened Sam's Excel and PowerPoint files (December 31, 2026)."""
+    def test_office_files_open_in_an_office_app(self):
+        text = (SYS / "etc/xdg/kde-mimeapps.list").read_text().split("[Removed")[0]
+        for end in ("wordprocessingml.document", "spreadsheetml.sheet", "presentationml.presentation", "msword", "ms-excel", "ms-powerpoint"):
+            self.assertRegex(text, rf"{re.escape(end)}=org\.onlyoffice\.desktopeditors\.desktop;org\.libreoffice\.LibreOffice\.\w+\.desktop;")
+
+    def test_an_app_from_a_box_keeps_only_its_own_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            place = Path(temp, "applications")
+            place.mkdir()
+            for name, types_ in (("chatgpt-chatgpt", "text/csv;x-scheme-handler/chatgpt;application/pdf;"), ("other-app", "text/csv;"), ("chatgpt-two", "text/csv;")):
+                (place / f"{name}.desktop").write_text(f"[Desktop Entry]\nName=A\nMimeType={types_}\nExec=a\n")
+            subprocess.run([str(SYS / "usr/libexec/switchkit/only-when-asked"), "chatgpt"], check=True, env={**os.environ, "XDG_DATA_HOME": temp})
+            left = {one.stem: re.search(r"^MimeType=(.*)$", one.read_text(), re.M)[1] for one in place.glob("*.desktop")}
+        self.assertEqual(left, {"chatgpt-chatgpt": "x-scheme-handler/chatgpt;", "other-app": "text/csv;", "chatgpt-two": ""})
+
+
 class WelcomeWindow(unittest.TestCase):
     @staticmethod
     def fake():

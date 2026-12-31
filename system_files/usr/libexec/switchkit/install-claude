@@ -29,4 +29,5 @@ sudo apt-get update
 sudo apt-get install -y claude-desktop
 distrobox-export --app claude-desktop --export-label none
 INNER
+/usr/libexec/switchkit/only-when-asked "$BOX"
 echo "Done. Look for Claude in the app menu. To update it later, run: distrobox upgrade $BOX. To remove it: distrobox rm $BOX"
