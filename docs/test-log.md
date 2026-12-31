@@ -912,6 +912,7 @@ Same PC, two monitors, High, 1080p. This morning's best on 0.8.1 was 72 and 73.
 | 3, nothing changed | 71 | 58 / 74 | 78 / 236 / 141 | First scene choppy |
 | 4, nothing changed | **72** | 58 / 73 | 174 / 270 / 184 | Not said |
 | 5, Claude quit by the clock too, FidelityFX CAS on | **72** | 57 / 73 | 172 / 271 / 180 | Sharper, richer. "It made it look better" |
+| 6, Resolution Modifier one step lower, CAS on | **73** | 59 / 74 | 172 / 267 / 184 | First scene very smooth |
 
 - Auto went to Track when the game started, and back to Street after it. That works
 - **0.8.2 is as fast as 0.8.1.** Runs 4 and 5 match this morning's best in every number. Compare 0.9 with run 4: CAS off, two monitors, nothing else open
