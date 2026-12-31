@@ -29,6 +29,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - The Updates page shouldn't name ChatGPT under What's new. It doesn't sound like a system that doesn't run on AI
 - He didn't see the start menu in the Mac layout. It's the small logo in the top left corner, and it doesn't look like a button
 - The website should tell people who have 0.7.4 what this one update is like
+- **His yes to publish 0.9.3 as the new public version, at 4:19 PM**
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
 
 ## December 30, 2026
