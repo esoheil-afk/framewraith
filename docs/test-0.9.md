@@ -28,7 +28,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] "This PC" is still at the left in Files. It was missing in the automatic test
 - [ ] The right-click menu of This PC has Open. A double-click shows that it's opening
 - [ ] Public, Templates and Desktop in Files have green folders with a sign
-- [ ] The 2 TB USB drive has the picture of a drive, not of a stick
+- [x] The 2 TB USB drive has the picture of a drive, not of a stick
 
 ## The terminal
 

@@ -938,3 +938,6 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - **The new side panel goes to the second monitor, the upright one, and fits there.** When it's complete, everything is right: two gauges, heat in C and F, all five cards. Sam: "it looks really good"
 - **It flickers: most of the time only the gauges show, then the whole panel comes and goes.** Sam's first guess was the second monitor. The cause is ours: his processor says its heat in fractions, like 51.875, and one line in the drawing only takes whole numbers. It stopped there, every time the number wasn't whole. His two pictures fit: 31 C drew everything. The virtual machine on GitHub has no heat sensor, so its test couldn't see it
 - Fixed for the second round. A broken reading now only leaves out its own card, and a new test draws the panel with a heat of 51.875
+- **The 2 TB USB drive has the picture of a drive with the USB sign.** On 0.8.2 it was a small stick
+- About this PC says 0.9, build 12302026, and "Not checked for a newer version yet". It doesn't offer 0.9 on 0.9 anymore. The tile on Your PC wasn't in the picture
+- This PC shows all six drives, and the Properties window has the ring and the right numbers. Which way Sam opened it isn't known yet. Sam: "That looks good"
