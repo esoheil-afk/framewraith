@@ -68,4 +68,8 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] **The Updates page went back to "0.9.1 is available" after he clicked Update now, more than once, and the apps came back too.** The cause is known from his PC's log: after the sleep the automatic update was already at work. Our own waited for it, found "No upgrade available" three times, and the page showed its old answer
   - Fixed in the code for 0.9.2, not in a build yet: the page says "Your PC is already updating by itself", without buttons. When that's over it looks again and says "Restart to start using 0.9.1". Tried with the same order of events: the old page fails, the new one is right
   - To test: open Updates right after the PC wakes up
+- [x] **The side panel no longer flickers.** 0.9.1 on Sam's desktop at 9:25 AM: "the side bar is fixed". Complete, on the main monitor, with both heats
+- [ ] The processor's gauge comes first, before graphics (Sam). Changed in the code for 0.9.2: processor, then graphics. Under it: processor speed, memory, graphics memory
+- [ ] The panel said "of 63 GB" where About this PC says 64. Changed in the code for 0.9.2, both say 64
+- [ ] The car wallpaper on his wide monitor: to the right of the car, the added part of the city has a visible edge, like a pasted strip. Paint it better
 - [ ] ClamTk, the virus scanner's window, isn't maintained anymore, says Flathub on his PC. Find out what else there is, and what we do with it on our pages

@@ -141,6 +141,11 @@ local function memory()
   return (all - free) / 1048576, all / 1048576
 end
 
+local function in_the_pc(all)   -- 62.7 GB for programs is 64 GB in the PC, like About this PC says
+  local whole = math.ceil(all / 4) * 4
+  return all >= .92 * whole and whole or all
+end
+
 local function disk()   -- GB in tens, like on the box the drive came in
   return every(30, 'disk', function()
     local all, free = (lines_of('LC_ALL=C df -B1 --output=size,avail /var/home 2>/dev/null || LC_ALL=C df -B1 --output=size,avail /')[2] or ''):match('(%d+)%s+(%d+)')
@@ -320,7 +325,7 @@ end
 
 local function gauges_card(n)
   return { 204, function(y)
-    local both = { { 'Graphics', n.gpu, n.gpuheat, 80, 90 }, { 'Processor', n.cpu, n.cpuheat, 85, 95 } }
+    local both = { { 'Processor', n.cpu, n.cpuheat, 85, 95 }, { 'Graphics', n.gpu, n.gpuheat, 80, 90 } }   -- processor first everywhere: Sam's choice
     for i, one in ipairs(both) do
       local x = WIDTH / 2 + (i == 1 and -78 or 78)
       local tint, word = mood(one[3], one[4], one[5])
@@ -337,16 +342,17 @@ local function cards()
   local n = numbers()
   n.cpu = conky_cpu_bar()
   local used, all = memory()
-  local ram = { 'Memory', gb(used) .. ' of ' .. gb(all) .. ' GB', part = used / all, tint = used / all > .9 and AMBER or GREEN }
+  local ram = { 'Memory', gb(used) .. ' of ' .. gb(in_the_pc(all)) .. ' GB', part = used / all, tint = used / all > .9 and AMBER or GREEN }
   local room = disk()
   local space = { 'Free space', string.format('%.0f GB', room.free), room.all > 0 and room.free / room.all < .1 and AMBER or WHITE }
   local power = { 'Power mode', conky_power(), power = true }
   local top = list_card('Using the most', 'most', most())
   if use == 'gaming' then
     local first, busy = {}, disk_busy()
-    if n.vram_total then first[1] = { 'Graphics memory', gb(n.vram_used) .. ' of ' .. gb(n.vram_total) .. ' GB', part = n.vram_used / n.vram_total } end
-    first[#first + 1] = { 'Processor speed', (conky_cpu_speed():gsub('^(%d+) MHz$', function(m) return string.format('%.1f GHz', m / 1000) end)) }
-    first[#first + 1] = ram; first[#first + 1] = power
+    first[1] = { 'Processor speed', (conky_cpu_speed():gsub('^(%d+) MHz$', function(m) return string.format('%.1f GHz', m / 1000) end)) }
+    first[2] = ram
+    if n.vram_total then first[3] = { 'Graphics memory', gb(n.vram_used) .. ' of ' .. gb(n.vram_total) .. ' GB', part = n.vram_used / n.vram_total } end
+    first[#first + 1] = power
     return { gauges_card(n), rows_card(first), rows_card({ { 'Disk activity', string.format('%.0f%%', busy), part = busy / 100 }, space }), network_card(), top }
   end
   if use == 'work' then
