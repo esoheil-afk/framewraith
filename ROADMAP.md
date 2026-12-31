@@ -82,7 +82,7 @@ What comes next, one change at a time:
 
 ## 0.9: looks and comfort
 
-- [ ] A plain name for Okular, the PDF app, also in its print windows (Sam, December 30)
+- [ ] Okular, the PDF app, is called PDF Reader, also in its print windows (Sam, December 30)
 - [ ] Copy and paste with VMware, both ways, for text, pictures and files
 - [ ] An Installed apps page with Uninstall
 - [ ] Antivirus on the side panel and near the clock
