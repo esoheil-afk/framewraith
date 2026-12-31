@@ -53,10 +53,29 @@ local plain = {
   packagekitd = 'Updates', uupd = 'Updates', bootc = 'Updates', ['rpm-ostreed'] = 'Updates', systemd = 'System',
   vmtoolsd = 'VMware tools', ksystemstats = 'Hardware readings', dolphin = 'Files', konsole = 'Terminal', steam = 'Steam', steamwebhelper = 'Steam',
 }
+-- Many programs only say "python3". The file they run says which one it is.
+local proc = os.getenv('SWITCHKIT_PROC') or '/proc'
+function script_name(pid)
+  local f = io.open(proc .. '/' .. pid .. '/cmdline')
+  local line = f and f:read('*a') or ''
+  if f then f:close() end
+  local first = true
+  for word in line:gmatch('%Z+') do
+    if not first then
+      if word:sub(1, 1) == '/' then return ({ ['switchkit-welcome'] = 'The Hub' })[word:match('[^/]+$')] or word:match('[^/]+$') end
+      if word == '-c' or word == '-m' then break end
+    end
+    first = false
+  end
+end
 function conky_top_name(i)
   local name = conky_parse('${top name ' .. i .. '}'):gsub('^%s+', ''):gsub('%s+$', '')
   if name:match('^btrfs%-') then return 'Saving to the disk' end
   if name:match('^kworker') or name:match('^ksoftirqd') or name:match('^irq/') then return 'System' end
+  if name:match('^python') then
+    local script = script_name(conky_parse('${top pid ' .. i .. '}'):gsub('%s+', ''), nil)
+    if script then return script end
+  end
   return plain[name] or name
 end
 

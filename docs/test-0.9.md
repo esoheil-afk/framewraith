@@ -91,5 +91,7 @@ One line for each change. A check means that Sam has seen it work on a real scre
 - [ ] The processor's gauge comes first, before graphics (Sam). Changed in the code for 0.9.2: processor, then graphics. Under it: processor speed, memory, graphics memory
 - [ ] The panel said "of 63 GB" where About this PC says 64. Changed in the code for 0.9.2, both say 64
 - [ ] **Read and write speed of the drives in the side panel** (Sam's idea). "Disk activity" with a percent was easy to take for how full the drive is. In the code for 0.9.2: a card "Drives" with read, write, a small line for each and the free space. Tried with a real panel and a pretend drive. No extra program and no extra cost to speak of: the panel read the same system file before
+- [x] The panel on 0.9.2: processor first, 64 GB, the Drives card with read and write, the new order (desktop, December 31). "Looking great. Much better"
+- [ ] "Using the most" called the Hub `python3`, and About this PC showed the PC's name with the router's ending behind it. Both seen in Sam's pictures of 0.9.2, both fixed in the code for 0.9.3. Test: open the Hub and look at both
 - [ ] The car wallpaper on his wide monitor: to the right of the car, the added part of the city has a visible edge, like a pasted strip. Paint it better
 - [ ] ClamTk, the virus scanner's window, isn't maintained anymore, says Flathub on his PC. Find out what else there is, and what we do with it on our pages

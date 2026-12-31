@@ -598,6 +598,19 @@ class Gears(unittest.TestCase):
                 self.assertEqual(run.call_args[0][0][-1], profile)
                 say.assert_not_called()
 
+    @unittest.skipUnless(shutil.which("lua"), "needs lua")
+    def test_the_panel_knows_python_programs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for pid, line in (("7", "/usr/bin/python3\0/usr/bin/switchkit-welcome\0--page\0start\0"), ("8", "python3\0-m\0http.server\0"),
+                              ("9", "/usr/bin/python3\0-I\0/usr/bin/protonup\0")):
+                Path(temp, pid).mkdir()
+                Path(temp, pid, "cmdline").write_text(line)
+            code = (f"dofile('{SYS}/usr/share/switchkit/panel/net.lua') "
+                    "function conky_parse(t) return t:find('name') and 'python3 ' or (tonumber(t:match('%d+')) + 6) .. ' ' end "
+                    "print(conky_top_name(1), conky_top_name(2), conky_top_name(3))")
+            out = subprocess.run(["lua", "-e", code], capture_output=True, text=True, check=True, env={**os.environ, "SWITCHKIT_PROC": temp})
+            self.assertEqual(out.stdout.split("\t"), ["The Hub", "python3", "protonup\n"])
+
     def test_every_place_uses_the_same_names(self):
         widget = (SYS / "usr/share/plasma/plasmoids/io.github.switchkit.power/contents/ui/main.qml").read_text()
         panel = (SYS / "usr/share/switchkit/panel/net.lua").read_text()

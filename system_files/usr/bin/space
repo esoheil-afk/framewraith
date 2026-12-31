@@ -72,6 +72,10 @@ def processes():
         try:
             status = (one / "status").read_text(encoding="utf-8", errors="replace")
             name = (one / "comm").read_text(encoding="utf-8", errors="replace").strip()
+            if name.startswith("python"):
+                # Many programs only say "python3". The file they run says which one it is.
+                words = (one / "cmdline").read_text(encoding="utf-8", errors="replace").split("\0")
+                name = Path(words[1]).name if len(words) > 1 and words[1].startswith("/") else name
         except OSError:
             continue
         own = re.search(r"^RssAnon:\s+(\d+)", status, re.M)
@@ -84,7 +88,8 @@ def processes():
 PLAIN = {"kwin_wayland": "Windows on screen", "plasmashell": "Desktop and taskbar", "conky": "Side panel", "Xwayland": "Older apps",
          "steam": "Steam", "steamwebhelper": "Steam", "claude-desktop": "Claude", "dolphin": "Files", "konsole": "Terminal",
          "firefox-bin": "Firefox", "firefox": "Firefox", "brave": "Brave", "chrome": "Chrome", "baloo_file": "File search",
-         "packagekitd": "Updates", "uupd": "Updates", "vmtoolsd": "VMware tools"}
+         "packagekitd": "Updates", "uupd": "Updates", "vmtoolsd": "VMware tools",
+         "switchkit-welcome": "The Hub"}
 
 
 def named(found):

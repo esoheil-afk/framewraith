@@ -187,7 +187,8 @@ def main():
     maker, model, site = machine()
     chassis = read("sys/class/dmi/id/chassis_type")
     print(json.dumps({
-        "name": read("proc/sys/kernel/hostname") or "This PC", "model": model, "maker": maker, "site": site,
+        # A router can add its own ending to the name, like .home. That part isn't the PC's name.
+        "name": read("proc/sys/kernel/hostname").split(".")[0] or "This PC", "model": model, "maker": maker, "site": site,
         "laptop": chassis in ("8", "9", "10", "14", "30", "31", "32"),
         "processor": processor(cpu), "cores": cores(cpu), "speed": speed(cpu), "graphics": graphics(run("lspci", "-mm")), "graphics_memory": graphics_memory(),
         "memory": whole, "usable": round(usable, 1), "disk": space.total, "used": space.total - space.free,
