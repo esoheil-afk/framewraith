@@ -1015,6 +1015,13 @@ class WhatOpensAFile(unittest.TestCase):
         for end in ("wordprocessingml.document", "spreadsheetml.sheet", "presentationml.presentation", "msword", "ms-excel", "ms-powerpoint"):
             self.assertRegex(text, rf"{re.escape(end)}=org\.onlyoffice\.desktopeditors\.desktop;org\.libreoffice\.LibreOffice\.\w+\.desktop;")
 
+    def test_where_the_settings_are(self):
+        tool, env = str(SYS / "usr/libexec/switchkit/qtpaths"), {"HOME": "/home/x", "PATH": os.environ["PATH"]}
+        ask = lambda *words: subprocess.run([tool, *words], capture_output=True, text=True, env=env).stdout.strip()  # noqa: E731
+        self.assertEqual(ask("--writable-path", "ConfigLocation"), "/home/x/.config")
+        self.assertEqual(ask("--writable-path", "ApplicationsLocation"), "/home/x/.local/share/applications")
+        self.assertEqual(ask("--paths", "ApplicationsLocation"), "/home/x/.local/share/applications:/usr/local/share/applications:/usr/share/applications")
+
     def test_an_app_from_a_box_keeps_only_its_own_links(self):
         with tempfile.TemporaryDirectory() as temp:
             place = Path(temp, "applications")
