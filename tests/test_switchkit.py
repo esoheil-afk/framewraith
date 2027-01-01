@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import types
 import time
 import unittest
@@ -460,6 +461,18 @@ class Windows(unittest.TestCase):
         self.assertEqual(out["ostree-1.conf"], entry(1, "Framewraith, the version before"))
         self.assertEqual(self.tool.named(out, "Framewraith"), {})
         self.assertEqual(self.tool.named(files, "Framewraith", {1})["ostree-1.conf"], entry(1, "Framewraith, the newer version"))
+        # With the version of each (Sam, January 1), first the one that starts by itself.
+        out = self.tool.named(files, "Framewraith", (), ["0.9.6", "0.9.5"])
+        self.assertEqual(out, {"ostree-2.conf": entry(2, "Framewraith 0.9.6"), "ostree-1.conf": entry(1, "Framewraith 0.9.5, the version before")})
+        self.assertEqual(self.tool.named(out, "Framewraith", (), ["0.9.6", "0.9.5"]), {})
+        self.assertEqual(self.tool.named(files, "Framewraith", (), ["0.9.6", ""])["ostree-1.conf"], entry(1, "Framewraith, the version before"))
+        self.assertEqual(self.tool.named(files, "Framewraith", (), ["0.9.6"])["ostree-2.conf"], entry(2, "Framewraith"))   # they don't fit
+        with tempfile.TemporaryDirectory() as temp:
+            place = Path(temp, "default/deploy/abc.0/usr/lib")
+            place.mkdir(parents=True)
+            (place / "os-release").write_text('NAME="Framewraith"\nVERSION="0.9.6 (01012027)"\nVERSION_ID=45\n')
+            self.assertEqual(self.tool.version_of({"checksum": "abc"}, Path(temp)), "0.9.6")
+            self.assertEqual(self.tool.version_of({"checksum": "gone"}, Path(temp)), "")
 
     def test_a_locked_windows_gets_a_line_that_says_where_to_start_it(self):
         with unittest.mock.patch.object(self.tool, "our_name", lambda: "Testo"):
@@ -880,6 +893,198 @@ class SecurityLab(unittest.TestCase):
                 self.assertEqual(subprocess.run(["bash", "-c", command], capture_output=True, text=True).stdout, "on\n")
             said = subprocess.run([f"{tmp}/nmap", "-p", "1 2"], capture_output=True, text=True).stdout
             self.assertEqual(said, "[--unprivileged][-p][1 2]")
+
+
+class Versions(unittest.TestCase):
+    """Undo a mistake, with real files in a made-up home folder."""
+    HOUR = 3600
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.home = Path(os.path.realpath(self.temp.name))
+        self.tool = load("versions", SYS / "usr/libexec/switchkit/versions")
+        store = self.home / ".local/share/switchkit-versions"
+        patch = unittest.mock.patch.multiple(self.tool, HOME=self.home, STORE=store, COPY=True, MODE=self.home / ".config/switchkit/versions",
+                                             room=lambda: (100, 10))
+        patch.start()
+        self.addCleanup(patch.stop)
+        (self.home / "Documents").mkdir()
+        self.letter = self.home / "Documents/letter.txt"
+        self.now = 1_800_000_000
+
+    def write(self, text, at, path=None):
+        path = path or self.letter
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        os.utime(path, (at, at))
+
+    def save(self, at):
+        with unittest.mock.patch("builtins.print"):
+            return self.tool.save(at)
+
+    def test_a_changed_file_comes_back(self):
+        self.write("good", self.now)
+        self.save(self.now)
+        self.save(self.now + self.HOUR)
+        self.write("broken", self.now + 2 * self.HOUR)
+        self.save(self.now + 2 * self.HOUR)
+        found = self.tool.listed(str(self.letter))
+        self.assertEqual([(one["name"], one["size"]) for one in found["versions"]], [("letter.txt", 4)])
+        self.tool.restore(found["versions"][0]["id"])
+        self.assertEqual(self.letter.read_text(), "good")
+        # And the one it replaced isn't lost either.
+        again = self.tool.listed(str(self.letter))["versions"]
+        self.assertEqual([one["size"] for one in again], [6])
+        there = self.tool.restore(again[0]["id"], beside=True)
+        self.assertEqual((Path(there).read_text(), self.letter.read_text()), ("broken", "good"))
+        self.assertRegex(Path(there).name, r"^letter \(\w+ \d+, [\d.]+ [AP]M\)\.txt$")
+
+    def test_what_was_never_saved_isnt_lost_by_putting_an_older_one_back(self):
+        self.write("good", self.now)
+        self.save(self.now)
+        self.write("an hour of work", self.now + 60)   # not saved yet
+        self.tool.restore(self.tool.listed(str(self.letter))["versions"][0]["id"])
+        self.assertEqual(self.letter.read_text(), "good")
+        self.assertEqual([one["size"] for one in self.tool.listed(str(self.letter))["versions"]], [len("an hour of work")])
+
+    def test_a_deleted_file_and_its_folder_come_back(self):
+        photo = self.home / "Pictures/Trip/one.jpg"
+        self.write("photo", self.now, photo)
+        self.write("x", self.now)
+        self.save(self.now)
+        shutil.rmtree(photo.parent)
+        self.save(self.now + self.HOUR)
+        gone = self.tool.gone()
+        self.assertEqual([one["path"] for one in gone], ["Pictures/Trip/one.jpg"])
+        self.assertEqual(self.tool.listed(str(self.home / "Pictures"))["gone"], gone)
+        self.tool.restore(gone[0]["id"])
+        self.assertEqual(photo.read_text(), "photo")
+        self.assertEqual(self.tool.gone(), [])
+        self.assertEqual(self.tool.listed(str(self.home / "Pictures"))["changed"], [])   # it's the same again
+
+    def test_a_moved_file_isnt_called_deleted(self):
+        self.write("same", self.now)
+        self.save(self.now)
+        self.letter.rename(self.letter.with_name("other.txt"))
+        self.save(self.now + self.HOUR)
+        self.assertEqual(self.tool.gone(), [])
+
+    def test_games_hidden_and_huge_files_stay_out(self):
+        for path in ("Games/big.pak", ".ssh/key", ".hidden", "My Steam/steamapps/common/x", "code/node_modules/a.js", "code/.git/b"):
+            self.write("x", self.now, self.home / path)
+        self.write("x", self.now, self.home / "code/main.py")
+        os.symlink("/etc/passwd", self.home / "link")
+        with open(self.home / "film.mkv", "wb") as film:
+            film.truncate(self.tool.LARGEST + 1)
+        self.save(self.now)
+        kept = self.tool.Kept()
+        self.assertEqual([os.fsdecode(one[0]) for one in kept.list.execute("select path from versions")], ["code/main.py"])
+
+    def test_they_get_fewer_and_then_go(self):
+        for hour in range(50):
+            self.write(str(hour), self.now + hour * self.HOUR)
+            self.save(self.now + hour * self.HOUR)
+        end = self.now + 49 * self.HOUR
+        count = len(self.tool.listed(str(self.letter))["versions"])
+        self.assertTrue(24 <= count <= 28, count)
+        self.save(end + 29 * self.tool.DAY)
+        self.assertTrue(1 <= len(self.tool.listed(str(self.letter))["versions"]) <= 4)
+        # After a month without a change, what the file looks like now stays. Deleted then, it's still there.
+        self.save(end + 60 * self.tool.DAY)
+        self.assertEqual(self.tool.listed(str(self.letter))["versions"], [])
+        self.letter.unlink()
+        self.save(end + 61 * self.tool.DAY)
+        self.assertEqual(len(self.tool.gone()), 1)
+        self.save(end + 92 * self.tool.DAY)
+        self.assertEqual(self.tool.gone(), [])
+        self.assertEqual([one for one in (self.tool.STORE / "data").glob("*/*")], [])
+
+    def test_a_full_drive(self):
+        for hour in range(5):
+            self.write("x" * 100 + str(hour), self.now + hour * self.HOUR)
+            self.save(self.now + hour * self.HOUR)
+        with unittest.mock.patch.object(self.tool, "room", lambda: (50, 200)):   # two of them are enough
+            self.assertEqual(self.save(self.now + 6 * self.HOUR), 0)
+        self.assertEqual(len(self.tool.listed(str(self.letter))["versions"]), 2)
+        with unittest.mock.patch.object(self.tool, "room", lambda: (50, 10 ** 9)):
+            self.assertEqual(self.save(self.now + 7 * self.HOUR), 1)
+        self.assertEqual(self.tool.status()["state"], "full")
+        self.assertEqual(self.tool.status()["files"], 1)
+
+    def test_a_drive_that_cant(self):
+        self.write("x", self.now)
+        with unittest.mock.patch.object(self.tool, "COPY", False), unittest.mock.patch.object(self.tool.fcntl, "ioctl", side_effect=OSError):
+            self.assertEqual(self.save(self.now), 1)
+            self.assertFalse(self.tool.status()["possible"])
+        self.assertEqual(self.tool.status()["state"], "impossible")
+
+    def test_a_damaged_list_starts_again(self):
+        self.write("x", self.now)
+        self.save(self.now)
+        (self.tool.STORE / "list.db").write_bytes(b"not a list" * 500)
+        self.assertEqual(self.save(self.now + self.HOUR), 0)
+        self.assertEqual(self.tool.status()["files"], 1)
+
+    def test_on_off_forget_and_private(self):
+        self.assertEqual(self.tool.mode(), "off")
+        self.tool.main(["on"])
+        with unittest.mock.patch.object(self.tool, "a_game_runs", lambda: False):
+            self.assertEqual(self.tool.main(["wanted"]), 0)
+        with unittest.mock.patch.object(self.tool, "a_game_runs", lambda: True):
+            self.assertEqual(self.tool.main(["wanted"]), 1)
+        self.assertIn(self.tool.a_game_runs(), (True, False))   # it finds the program that knows
+        self.write("one", self.now)
+        self.save(self.now)
+        self.write("two", self.now + 1)
+        self.save(self.now + 1)
+        self.assertEqual(self.tool.STORE.stat().st_mode & 0o777, 0o700)
+        self.assertTrue((self.tool.STORE / "CACHEDIR.TAG").read_text().startswith("Signature: 8a477f597d28d172789f06886806bc55"))
+        old = self.tool.listed(str(self.letter))["versions"][0]["id"]
+        copy = Path(self.tool.look(old))
+        self.assertEqual((copy.read_text(), copy.stat().st_mode & 0o777), ("one", 0o400))
+        with unittest.mock.patch("builtins.print"):
+            self.tool.main(["forget"])
+        self.assertEqual(self.tool.listed(str(self.letter))["versions"], [])
+        self.assertRaises(OSError, self.tool.restore, old)
+        self.assertEqual(self.tool.listed("/etc/passwd")["kind"], "elsewhere")
+
+
+class UndoPage(unittest.TestCase):
+    def test_words(self):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window_undo", SYS / "usr/bin/switchkit-welcome")
+        now = time.mktime((2027, 1, 2, 9, 0, 0, 0, 0, -1))
+        with unittest.mock.patch.object(window, "am_pm", lambda: True):
+            self.assertEqual([window.when_words(now - back, now) for back in (3600, 86400, 3 * 86400, 20 * 86400)],
+                             ["Today, 8:00 AM", "Yesterday, 9:00 AM", "Dec 30, 2026, 9:00 AM", "Dec 13, 2026, 9:00 AM"])
+        self.assertEqual([window.file_size(n) for n in (3, 34000, 2_400_000)], ["3 bytes", "34 KB", "2 MB"])
+        for now, words, bad in (({"possible": False}, "needs Btrfs", True), ({"mode": "off"}, "Off. Turn it on", False),
+                                ({"mode": "on", "state": "full"}, "almost full", True), ({"mode": "on"}, "first time", False),
+                                ({"mode": "on", "saved": 1, "state": "many"}, "left out", False)):
+            said = window.saving_words(now)
+            self.assertIn(words, said[0])
+            self.assertEqual(said[1], bad)
+
+    def test_new_accounts_have_it_and_others_get_asked(self):
+        for before, picked, told in (((), "on\n", False), (("settled-0.8.1",), None, True), (("versions",), "off\n", False)):
+            with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.object(switchkit, "STATE", Path(temp)), \
+                    unittest.mock.patch.object(switchkit, "say") as say:
+                for one in before:
+                    Path(temp, one).write_text("off\n")
+                switchkit.earlier_versions()
+                switchkit.earlier_versions()
+                there = Path(temp, "versions")
+                self.assertEqual(there.read_text() if there.exists() else None, picked)
+                self.assertEqual(say.call_count, 1 if told else 0)   # once, not at every sign-in
+
+    def test_the_right_click_and_the_clock(self):
+        menu = (SYS / "usr/share/kio/servicemenus/switchkit-versions.desktop")
+        self.assertIn("Exec=switchkit-welcome --versions %f", menu.read_text())
+        self.assertTrue(os.access(menu, os.X_OK))   # KDE doesn't trust it otherwise
+        self.assertIn("switchkit-versions.timer", (ROOT / "build_files/build.sh").read_text())
+        self.assertIn("ExecCondition=/usr/libexec/switchkit/versions wanted", (SYS / "usr/lib/systemd/user/switchkit-versions.service").read_text())
 
 
 class Epic(unittest.TestCase):

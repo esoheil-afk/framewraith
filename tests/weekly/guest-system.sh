@@ -44,6 +44,24 @@ person busctl --user call org.kde.screensaver /ScreenSaver org.kde.screensaver c
 look "Power icon near the clock" grep -r 'shownItems=.*battery' "$panels"
 look "The Power button in the taskbar" grep -r "plugin=io.github.switchkit.power" "$panels"
 person journalctl --user -b --no-pager -o cat | grep -i "switchkit.power" | head -8
+# Undo a mistake (0.9.6). A new account has it on, and this is a real drive.
+look "Undo a mistake is on for a new account" grep -x on "$settings/switchkit/versions"
+look "Its clock runs" person systemctl --user is-active switchkit-versions.timer
+cat > /tmp/undo.sh <<'END'
+set -e
+tool=/usr/libexec/switchkit/versions; file=~/Documents/letter.txt; mkdir -p ~/Documents
+findmnt -no FSTYPE --target ~
+echo good > "$file"; $tool save; sleep 1; echo broken > "$file"; $tool save
+$tool restore "$($tool list "$file" | jq '.versions[0].id')"; grep -x good "$file"
+rm "$file"; $tool save; $tool restore "$($tool gone | jq '.[0].id')"; grep -x good "$file"
+$tool status
+systemctl --user start switchkit-versions.service; systemctl --user show -P Result switchkit-versions.service | grep -x success
+END
+chmod 755 /tmp/undo.sh; look "A changed and a deleted file come back" inside bash /tmp/undo.sh
+look "The right-click in Files" bash -c 'desktop-file-validate /usr/share/kio/servicemenus/switchkit-versions.desktop; test -x /usr/share/kio/servicemenus/switchkit-versions.desktop'
+app switchkit-welcome --versions /home/tester/Documents/letter.txt; sleep 8; echo "TEST show-versions"; sleep 6; pkill -f "welcome --versions"
+app switchkit-welcome --page "Undo a mistake"; sleep 10; echo "TEST show-undo"; sleep 6
+app switchkit-welcome --page Games; sleep 6; echo "TEST show-games"; sleep 6; pkill -f switchkit-welcome
 look "Our own window frame" grep -A9 "org.kde.kdecoration2" "$settings/kwinrc"
 look "KDE could load it" bash -c '! journalctl -b --no-pager -o cat | grep -iE "aurorae|kdecoration" | grep -iE "fail|not|error|could"'
 look "Holidays in the clock" grep -r 'enabledCalendarPlugins=holidaysevents' "$panels"

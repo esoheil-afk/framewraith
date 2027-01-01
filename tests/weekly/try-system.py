@@ -54,10 +54,13 @@ def main(disk, results):
     with open(second, "wb") as file:
         file.truncate(4 * 1024 ** 3)
     machine = vm.Machine("system", "guest-system.sh", None, disk, results, tools, second)
-    machine.watch(26 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
+    machine.watch(29 * 60, on={"TEST login": lambda: machine.type("tester1\n"),
                               "TEST show-this-pc": lambda: machine.picture("this-pc"),
                               "TEST show-properties": lambda: machine.picture("properties"),
                               "TEST show-swapped": lambda: machine.picture("swapped"),
+                              "TEST show-versions": lambda: machine.picture("versions"),
+                              "TEST show-undo": lambda: machine.picture("undo"),
+                              "TEST show-games": lambda: machine.picture("games"),
                               "TEST press-print": lambda: screenshot(machine),
                               "TEST press-print-again": lambda: screenshot(machine)})
     vm.show_pictures(results, "system")

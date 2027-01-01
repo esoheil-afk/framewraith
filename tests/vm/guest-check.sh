@@ -70,7 +70,7 @@ runuser -u tester -- /usr/libexec/switchkit/about
 for way in pause resume off on; do systemctl start "switchkit-updates-set@$way.service"; echo "updates after $way: $(/usr/libexec/switchkit/updates options)"; done
 ls -l /boot/grub2/switchkit-look
 grep -A3 'Look: begin' /boot/grub2/custom.cfg
-grep -H '^title' /boot/loader/entries/*.conf || true   # our names, without version numbers
+grep -H '^title' /boot/loader/entries/*.conf || true   # our names, with the version
 find /usr/share/switchkit/welcome/apps -name '*VacuumTube*' -o -name '*PlexHTPC*' -o -name '*JellyfinDesktop*' -o -name '*OpenRGB*'
 ls -l /var/home/tester/Desktop
 /usr/libexec/switchkit/updates look

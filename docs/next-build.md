@@ -564,7 +564,7 @@ What to know about these:
 - The ISO's side panel shows the version now. It has the plain look on a small screen, like in VMware. Look at it again on the next ISO
 - On Sam's desktop the launcher is in his own folder already. Our button doesn't know that one and gets its own copy. Delete the first one after that
 - The frame rate card on the Games page says that Fortnite has its own counter (Sam tried the shortcut on January 1)
-- **For 0.9.6: the version in the startup menu, on every start** (Sam, January 1: with the number it's "working great"). The system's own names have it on the first start after an update, then ours replace them. Ours can read the version of each installed system, like the Go back button does
+- **In the code since January 1: the version in the startup menu, on every start** (Sam, January 1: with the number it's "working great"). The system's own names have it on the first start after an update, then ours replace them. Ours can read the version of each installed system, like the Go back button does
 - **For 0.9.6: the Fortnite window and "How protected am I?" can be made bigger** (Sam, January 1), and all ten checks fit without scrolling. In the code, seen in a drawn window only
 - **For 0.9.6: OpenRGB is a normal app, from Flathub** (Sam, January 1). Install, Open, Uninstall and updates work like for every other app, without a terminal and without Gear Lever. Whoever still has the old file gets Open. In the code, with a test. The app itself works on Sam's desktop, also with the Fortnite settings on, and the Effects part comes with it. The Hub's card isn't tried yet.
   - Why: Bazzite's recipe downloads a file, opens Gear Lever and deletes the file when that command ends. With Gear Lever open already, that's right away, so the second click on Install hangs on "Installing..." forever PowerShell's card always says Install too, and clicking it again updates it. Find better words for that one
@@ -594,6 +594,13 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 
 ## Moved to 0.9.6: undo a mistake (Sam, December 31)
 
+**Written on January 1, 2027, another way than planned.** No snapshots of the whole home folder: those would keep deleted games, and Steam's folder would have to move on PCs that have games already. Instead `libexec/switchkit/versions` gives every file in the folders people see a second name on the drive (a reflink, which takes no room until the file changes). So nothing has to move, no administrator is needed, and it works on a PC that was installed earlier.
+
+- What it keeps: everything of the last day, then one version per day, for 30 days. Not: games, apps, hidden folders, files over 1 GB
+- It stops and makes room when less than a tenth of the drive is free (50 GB at most), and it waits while a game runs
+- Backup programs leave its folder out (`CACHEDIR.TAG`), because the versions would take their full room there
+- Known limits: it only looks once an hour, so a file made and deleted in between isn't there. A very large folder (over 200,000 files) isn't followed completely. What someone deletes can still be found for 30 days, so the page has a button that deletes it for good, and Clean up has it too
+
 Sam: people who don't know Linux may change or delete a file they shouldn't, and should be able to go back without a support ticket or a search on the web. Like Linux Mint's snapshots or Time Machine. It's the same wish as "Go back to an older version of a file" from December 29, so this list replaces that line.
 
 What protects people today:
@@ -604,16 +611,16 @@ What protects people today:
 
 What's missing:
 
-- [ ] **Snapshots of the home folder by themselves,** every hour, kept for a few weeks. Bazzite has the parts (snapper, `ujust configure-snapshots`), switched off. Today it's a line in the Hub that opens a tool for experts
-- [ ] Games stay out, or the drive fills up: a deleted 100 GB game would keep its space as long as a snapshot has it. Steam's folder needs a volume of its own. Moving it on a PC that already has games is the risky part, so try that in a virtual machine first
-- [ ] It stops and says so when the drive gets full, and it doesn't run during a game
-- [ ] Right-click a file or folder in Files, "Previous versions". The add-on kio-snapshot does this, but it didn't find the home folder on Bazzite ([issue 5751](https://github.com/ublue-os/bazzite/issues/5751)). See if that's fixed
-- [ ] **One page in the Hub, "Undo a mistake":** a file of mine is gone or broken, the desktop looks wrong, a system setting is broken, an update made trouble. Each leads to the right way back, in plain words
+- [x] **Snapshots of the home folder by themselves,** every hour, kept for a few weeks. Bazzite has the parts (snapper, `ujust configure-snapshots`), switched off. Today it's a line in the Hub that opens a tool for experts
+- [x] Games stay out, or the drive fills up: a deleted 100 GB game would keep its space as long as a snapshot has it. Steam's folder needs a volume of its own. Moving it on a PC that already has games is the risky part, so try that in a virtual machine first
+- [x] It stops and says so when the drive gets full, and it doesn't run during a game
+- [x] Right-click a file or folder in Files, "Previous versions". The add-on kio-snapshot does this, but it didn't find the home folder on Bazzite ([issue 5751](https://github.com/ublue-os/bazzite/issues/5751)). See if that's fixed
+- [x] **One page in the Hub, "Undo a mistake":** a file of mine is gone or broken, the desktop looks wrong, a system setting is broken, an update made trouble. Each leads to the right way back, in plain words
 - [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
-- [ ] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
-- [ ] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
+- [x] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
+- [x] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
 - [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
-- [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
+- [x] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
 
 ## Moved to 0.9.7: backup and cloud storage (Sam, December 31: split it up, but have both in place)
 

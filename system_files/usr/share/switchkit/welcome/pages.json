@@ -389,8 +389,8 @@
       },
       {
        "title": "PowerShell",
-       "text": "The command line you know from Windows. Most commands work, the ones for Windows settings don't. Its statistics to Microsoft are turned off.",
-       "button": "Install",
+       "text": "The command line you know from Windows. Most commands work, the ones for Windows settings don't. Its statistics to Microsoft are turned off. The same button updates it.",
+       "button": "Install or update",
        "run": "/usr/libexec/switchkit/install-window ujust install-powershell",
        "icon": "command",
        "words": "pwsh terminal cmd shell script microsoft powercli"
@@ -876,6 +876,53 @@
    "cards": []
   },
   {
+   "name": "Undo a mistake",
+   "title": "Undo a mistake",
+   "text": "Get back a file you changed or deleted.",
+   "icon": "undo",
+   "special": "undo",
+   "groups": [
+    {
+     "title": "Something else went wrong?",
+     "cards": [
+      {
+       "title": "I want an older version of a file",
+       "text": "Right-click the file in Files and pick Previous versions. It works on a folder too, and shows what was deleted in it.",
+       "button": "Open Files",
+       "run": "xdg-open \"$HOME\"",
+       "icon": "file",
+       "words": "previous versions restore overwritten saved over time machine shadow copy"
+      },
+      {
+       "title": "My desktop looks wrong",
+       "text": "Pick your layout again. That puts the taskbar back the way it came. Your files and apps stay.",
+       "button": "Open Appearance",
+       "run": "switchkit-welcome --page Appearance",
+       "icon": "look",
+       "words": "taskbar gone panel missing reset"
+      },
+      {
+       "title": "An update gives me trouble",
+       "text": "Go back to the version before. Your files and apps stay as they are.",
+       "button": "Open Updates",
+       "run": "switchkit-welcome --page Updates",
+       "icon": "update",
+       "words": "rollback go back older system"
+      },
+      {
+       "title": "This isn't a backup",
+       "text": "These versions are on the same drive as your files. If that drive dies or gets lost, they're gone with it. Put a real copy on another drive.",
+       "button": "Back up my files",
+       "run": "switchkit-welcome --page \"Your PC\"",
+       "icon": "backup",
+       "words": "pika backup usb drive"
+      }
+     ]
+    }
+   ],
+   "cards": []
+  },
+  {
    "name": "Virtual machines",
    "title": "Run another system in a window",
    "text": "Bring the system's ISO file. Windows needs its own license.",
@@ -937,6 +984,14 @@
    "search": true,
    "icon": "bulb",
    "cards": [
+    {
+     "title": "Get back a file I changed or deleted",
+     "text": "Right-click it in Files and pick Previous versions. Deleted files are in the Trash first, and after that under Undo a mistake.",
+     "icon": "undo",
+     "button": "Show me",
+     "run": "switchkit-welcome --page \"Undo a mistake\"",
+     "words": "restore recover undelete lost overwritten version time machine"
+    },
     {
      "title": "What does this icon mean?",
      "text": "The ones by the clock, on drives, and the small signs on files and folders.",
@@ -1140,7 +1195,63 @@
      "words": "stick eject remove safely unplug"
     }
    ],
-   "list": true
+   "list": true,
+   "groups": [
+    {
+     "title": "Read more on our website",
+     "list": true,
+     "cards": [
+      {
+       "title": "Shortcuts and tips",
+       "text": "The keys from Windows that work here too, and tips like Resizable BAR.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/shortcuts",
+       "words": "website keyboard keys bios rebar"
+      },
+      {
+       "title": "Your privacy",
+       "text": "What this system sends, and to whom. In plain words.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/privacy",
+       "words": "website telemetry data tracking"
+      },
+      {
+       "title": "Security, checked every morning",
+       "text": "Known problems in the parts we use, and if they're fixed.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/security",
+       "words": "website cve vulnerabilities"
+      },
+      {
+       "title": "Under the hood",
+       "text": "What it's made of, for people who like to know.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/under-the-hood",
+       "words": "website fedora bazzite kernel"
+      },
+      {
+       "title": "Use your Windows drives",
+       "text": "Open the drives you have from Windows, and what to watch out for.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/windows-drives",
+       "words": "website ntfs bitlocker"
+      },
+      {
+       "title": "Every version so far",
+       "text": "What came with each version, what worked and what didn't.",
+       "icon": "globe",
+       "button": "Open",
+       "run": "xdg-open https://framewraith.com/history",
+       "words": "website changelog release notes"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Icons",

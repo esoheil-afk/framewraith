@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep earlier versions of your own files
+ConditionUser=!@system
+ConditionPathExists=%E/switchkit/versions
+
+[Service]
+Type=oneshot
+# Not while a game runs, and only when it's on. Then the next hour does it.
+ExecCondition=/usr/libexec/switchkit/versions wanted
+ExecStart=/usr/libexec/switchkit/versions save
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=500M

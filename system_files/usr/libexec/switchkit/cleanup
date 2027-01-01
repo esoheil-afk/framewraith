@@ -17,6 +17,7 @@ from pathlib import Path
 HOME = Path.home()
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache"))
 DATA = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share"))
+VERSIONS = Path(__file__).resolve().parent / "versions"
 # Games keep what they prepared for the graphics card here. Without it they stutter again.
 KEEP = {"com.valvesoftware.Steam", "com.heroicgameslauncher.hgl", "net.lutris.Lutris"}
 
@@ -53,6 +54,17 @@ def app_folders():
             if one.is_dir() and not one.is_symlink() and one.parent.name not in KEEP | busy]
 
 
+def older():
+    """What the earlier versions take at most. Nothing when someone never used them."""
+    if not (DATA / "switchkit-versions/list.db").exists():
+        return 0
+    done = subprocess.run([str(VERSIONS), "status"], capture_output=True, text=True)
+    try:
+        return json.loads(done.stdout)["size"]
+    except (ValueError, KeyError):
+        return 0
+
+
 def listed():
     out = [
         {"id": "trash", "title": "Trash", "text": "Files you deleted. After this they're gone for good.", "on": False,
@@ -61,6 +73,8 @@ def listed():
          "size": size(CACHE / "thumbnails")},
         {"id": "apps", "title": "Temporary files of your apps", "text": "Only of apps that are closed right now, and never of Steam. Browsers load websites a bit slower the first time after.", "on": False,
          "size": size(*app_folders())},
+        {"id": "versions", "title": "Older versions of your files", "text": "What Undo a mistake keeps: how files were before you changed or deleted them. Your files stay as they are now.", "on": False,
+         "size": older()},
     ]
     return [one for one in out if one["size"] >= 1_000_000]
 
@@ -78,12 +92,14 @@ def main(words):
     if words == ["list"]:
         print(json.dumps(listed()))
         return 0
-    if words[:1] == ["do"] and set(words[1:]) <= {"trash", "pictures", "apps"}:
+    if words[:1] == ["do"] and set(words[1:]) <= {"trash", "pictures", "apps", "versions"}:
         for one in words[1:]:
             if one == "trash":   # KDE's own way, so its icon and its other drives know about it
                 subprocess.run(["ktrash6", "--empty"], check=True)
             elif one == "pictures":
                 empty(CACHE / "thumbnails")
+            elif one == "versions":
+                subprocess.run([str(VERSIONS), "forget"], check=True, stdout=subprocess.DEVNULL)
             else:
                 for folder in app_folders():
                     empty(folder)

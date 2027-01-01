@@ -213,8 +213,24 @@ def shapes() -> None:
     print(ask_plasma((LAYOUT_DIR / "wallpaper.js").read_text(encoding="utf-8")), end="")
 
 
+def earlier_versions() -> None:
+    """Undo a mistake: on for a new account. Who was here before gets told about it once,
+    because an update never turns something on by itself."""
+    picked, told = STATE / "versions", STATE / "versions-told"
+    if picked.exists() or told.exists():
+        return
+    new = not any(STATE.glob("settled-*"))
+    STATE.mkdir(parents=True, exist_ok=True)
+    if new:
+        picked.write_text("on\n", encoding="utf-8")
+        return
+    told.touch()
+    say("New: undo a mistake", "This PC can keep earlier versions of your files, and the ones you delete. Turn it on in the Hub, under Undo a mistake.")
+
+
 def settle() -> None:
     """Once per account: what a newer version adds to the desktop someone already has."""
+    earlier_versions()
     if frame_now() == OWN_FRAME["theme"] and FRAME.is_dir():
         keep_frame()   # a newer drawing
     if not (STATE / "settled-0.9.3").exists():

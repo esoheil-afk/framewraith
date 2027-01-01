@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Undo a mistake: earlier versions of a person's own files, and the ones they deleted.
+
+  versions save              looks for changed files and keeps them. Runs every hour
+  versions wanted            exit 0 when that should happen now (on, and no game is running)
+  versions on | off          off keeps what was saved
+  versions status            as JSON
+  versions list PATH         the versions of a file, or what's different in a folder, as JSON
+  versions gone              files that were deleted, newest first, as JSON
+  versions restore ID [beside]   puts a version back, or next to the file
+  versions look ID           prints a copy to open, which can't change the saved one
+  versions forget            removes everything except what files look like now
+
+A saved version is a reflink: a second name for the same place on the drive. It takes no room
+until the file changes or goes. That needs Btrfs, which our installer uses. Nothing leaves this PC.
+It's on the same drive, so it's no backup.
+"""
+import errno
+import fcntl
+import json
+import os
+import shutil
+import sqlite3
+import sys
+import time
+import uuid
+from collections import Counter
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+HOME = Path(os.path.realpath(Path.home()))
+MODE = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config")) / "switchkit/versions"
+STORE = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "switchkit-versions"
+COPY = bool(os.environ.get("SWITCHKIT_COPY"))   # only for the tests, on a drive without reflinks
+FICLONE = 0x40049409
+DAY = 86400
+KEEP = 30 * DAY
+LARGEST = 1 << 30          # a larger file would fill the drive after it's deleted
+MOST = 200_000
+# Games and apps come back from where they came from. Hidden folders are settings and caches.
+SKIP = {"Games", "Applications", "SteamLibrary", "node_modules", "__pycache__", "lost+found"}
+
+
+def clone(old, new):
+    """Gives a file a second name on the drive, or fails."""
+    with open(old, "rb") as there, open(new, "xb") as here:
+        try:
+            fcntl.ioctl(here.fileno(), FICLONE, there.fileno())
+        except OSError:
+            if not COPY:
+                os.unlink(new)
+                raise
+            shutil.copyfileobj(there, here)
+    shutil.copystat(old, new)
+
+
+def possible():
+    """If this drive can do it. Tried for real, with an empty-looking little file."""
+    STORE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    one, two = STORE / f".try-{uuid.uuid4().hex}", STORE / f".try-{uuid.uuid4().hex}"
+    try:
+        one.write_bytes(b"x" * 8192)
+        clone(one, two)
+        return True
+    except OSError as problem:
+        return problem.errno == errno.ENOSPC   # full is something else, see room()
+    finally:
+        one.unlink(missing_ok=True)
+        two.unlink(missing_ok=True)
+
+
+def mode():
+    try:
+        return MODE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return "off"
+
+
+def room():
+    """Free space, and how much has to stay free: a tenth of the drive, 50 GB at most."""
+    drive = os.statvfs(STORE)
+    whole, free = drive.f_blocks * drive.f_frsize, drive.f_bavail * drive.f_frsize
+    return free, min(whole // 10, 50 * 1000 ** 3)
+
+
+class Kept:
+    def __init__(self):
+        STORE.mkdir(parents=True, exist_ok=True, mode=0o700)
+        STORE.chmod(0o700)
+        # Backup programs know this file. They leave the folder out, because each version
+        # would take its full room there.
+        tag = STORE / "CACHEDIR.TAG"
+        if not tag.exists():
+            tag.write_text("Signature: 8a477f597d28d172789f06886806bc55\n# Earlier versions of files, made by reflinks.\n")
+        self.lock = open(STORE / "lock", "w")
+        fcntl.flock(self.lock, fcntl.LOCK_EX)
+        self.list = self.open()
+
+    def __del__(self):   # lets go of the lock, and of the list
+        if hasattr(self, "list"):
+            self.list.close()
+        self.lock.close()
+
+    def open(self):
+        place = STORE / "list.db"
+        for again in (False, True):
+            out = sqlite3.connect(place)
+            try:
+                out.execute("create table if not exists versions (id integer primary key, path blob not null, saved integer not null, "
+                            "mtime integer not null, size integer not null, object text not null, until integer)")
+                out.execute("create index if not exists by_path on versions (path)")
+                out.execute("create table if not exists facts (name text primary key, value text)")
+                return out
+            except sqlite3.DatabaseError:
+                out.close()
+                if again:
+                    raise
+                # Damaged. What's in it can't be found anymore, so the folder starts again.
+                place.rename(STORE / f"damaged-{int(time.time())}.db")
+                shutil.rmtree(STORE / "data", ignore_errors=True)
+
+    def fact(self, name, value=None):
+        if value is not None:
+            self.list.execute("insert or replace into facts values (?, ?)", (name, json.dumps(value)))
+            return value
+        found = self.list.execute("select value from facts where name = ?", (name,)).fetchone()
+        return json.loads(found[0]) if found else None
+
+    def place(self, thing):
+        return STORE / "data" / thing[:2] / thing
+
+    def now(self, path):
+        return self.list.execute("select id, mtime, size from versions where path = ? and until is null", (os.fsencode(path),)).fetchone()
+
+    def keep(self, path, when):
+        """Saves one file when it isn't saved like this yet. Says if it did."""
+        whole = HOME / path
+        info = os.lstat(whole)
+        last = self.now(path)
+        if last and last[1:] == (info.st_mtime_ns, info.st_size):
+            return False
+        thing = uuid.uuid4().hex
+        self.place(thing).parent.mkdir(parents=True, exist_ok=True)
+        clone(whole, self.place(thing))
+        if last:
+            self.list.execute("update versions set until = ? where id = ?", (when, last[0]))
+        self.list.execute("insert into versions (path, saved, mtime, size, object) values (?, ?, ?, ?, ?)",
+                          (os.fsencode(path), when, info.st_mtime_ns, info.st_size, thing))
+        return True
+
+    def drop(self, rows):
+        """The list first. A file without a line in it is found and removed by tidy()."""
+        rows = list(rows)
+
+        def forget():
+            self.list.executemany("delete from versions where id = ?", [(one[0],) for one in rows])
+            self.list.commit()
+        try:
+            forget()
+            written = True
+        except sqlite3.OperationalError:   # so full that not even the list can change. The files first, then
+            self.list.rollback()
+            written = False
+        for _id, thing in rows:
+            self.place(thing).unlink(missing_ok=True)
+        if not written and rows:
+            os.sync()
+            forget()
+        return len(rows)
+
+    def thin(self, when):
+        """Everything of the last day, then one version per day, for 30 days."""
+        gone, days = [], {}
+        for one, thing, path, saved, until in self.list.execute(
+                "select id, object, path, saved, until from versions where until is not null order by saved desc"):
+            if until < when - KEEP:
+                gone.append((one, thing))
+            elif until < when - DAY:
+                day = (path, time.strftime("%Y%m%d", time.localtime(saved)))
+                if day in days:
+                    gone.append((one, thing))
+                days[day] = True
+        self.drop(gone)
+
+    def make_room(self):
+        """When the drive gets full, the oldest versions go first. The system gives the room
+        back a little later, so this counts what it removed and doesn't ask again."""
+        free, wanted = room()
+        if free >= wanted:
+            return True
+        # A file that was put back shares its room with the version it came from. Only the last
+        # of them gives anything back.
+        alike = Counter(self.list.execute("select mtime, size from versions").fetchall())
+        gone, back = [], 0
+        for one, thing, mtime, size in self.list.execute("select id, object, mtime, size from versions where until is not null order by until"):
+            if free + back >= wanted:
+                break
+            gone.append((one, thing))
+            alike[mtime, size] -= 1
+            if not alike[mtime, size] and self.place(thing).exists():
+                back += size
+        self.drop(gone)
+        return free + back >= wanted
+
+    def tidy(self):
+        """After a PC that was switched off in the middle."""
+        known = {one[0] for one in self.list.execute("select object from versions")}
+        for one in (STORE / "data").glob("??/*"):
+            if one.name not in known:
+                one.unlink(missing_ok=True)
+
+
+def files():
+    """(path from the home folder, info) of every file worth keeping."""
+    drive = os.stat(HOME).st_dev
+    folders = [""]
+    while folders:
+        folder = folders.pop()
+        try:
+            inside = list(os.scandir(HOME / folder))
+        except OSError:
+            continue
+        if any(one.name == "steamapps" for one in inside):
+            continue
+        for one in inside:
+            path = os.path.join(folder, one.name)
+            try:
+                if one.is_symlink() or (one.name.startswith(".") and (not folder or one.is_dir())):
+                    continue
+                if one.is_dir():
+                    if one.name not in SKIP and one.stat().st_dev == drive:
+                        folders.append(path)
+                elif one.is_file():
+                    yield path, one.stat()
+            except OSError:
+                continue
+
+
+def save(when=None):
+    when = int(when or time.time())
+    kept = Kept()
+    kept.thin(when)
+    if not kept.make_room():
+        kept.fact("state", "full")
+        kept.list.commit()
+        return 1
+    if not possible():
+        kept.fact("state", "impossible")
+        kept.list.commit()
+        return 1
+    done = seen = missed = 0
+    for path, info in files():
+        seen += 1
+        if seen > MOST:
+            break
+        if info.st_size > LARGEST:
+            continue
+        try:
+            done += kept.keep(path, when)
+        except OSError:   # it went away, or can't be read
+            missed += 1
+        if done % 500 == 499:
+            kept.list.commit()
+    for one, path in kept.list.execute("select id, path from versions where until is null").fetchall():
+        whole = HOME / os.fsdecode(path)
+        if not os.path.lexists(whole) or (whole.is_file() and whole.stat().st_size > LARGEST):
+            kept.list.execute("update versions set until = ? where id = ?", (when, one))
+    kept.fact("state", "many" if seen > MOST else "good")
+    kept.fact("saved", when)
+    kept.list.commit()
+    if not (kept.fact("tidied") or 0) > when - 7 * DAY:
+        kept.tidy()
+        kept.fact("tidied", when)
+        kept.list.commit()
+    print(f"{done} new, {seen} files looked at, {missed} couldn't be read")
+    return 0
+
+
+def line(one):
+    number, path, saved, mtime, size, until = one
+    path = os.fsdecode(path)
+    return {"id": number, "path": path, "name": os.path.basename(path), "folder": os.path.dirname(path), "changed": mtime // 10 ** 9,
+            "saved": saved, "size": size, "until": until}
+
+
+FIELDS = "select id, path, saved, mtime, size, until from versions "
+
+
+def inside(path):
+    """From what Files gives us to a path from the home folder."""
+    whole = Path(os.path.realpath(Path(path).parent)) / Path(path).name
+    try:
+        out = str(whole.relative_to(HOME))
+    except ValueError:
+        return None
+    return "" if out == "." else out
+
+
+def not_just_moved(kept, rows):
+    """A file that only got another name or folder isn't gone: the same one is there."""
+    there = set(kept.list.execute("select mtime, size from versions where until is null"))
+    return [one for one in rows if (one[3], one[4]) not in there and not os.path.lexists(HOME / os.fsdecode(one[1]))]
+
+
+def newest(rows):
+    """The last version of each path, newest loss first."""
+    out = {}
+    for one in rows:
+        if one[1] not in out or one[2] > out[one[1]][2]:
+            out[one[1]] = one
+    return sorted(out.values(), key=lambda one: -one[5])
+
+
+def listed(path):
+    kept, path = Kept(), inside(path)
+    if path is None:
+        return {"kind": "elsewhere", "versions": []}
+    if (HOME / path).is_dir():
+        start = os.fsencode(path + "/") if path else b""
+        rows = [one for one in kept.list.execute(FIELDS + "where until is not null") if one[1].startswith(start)]
+
+        def differs(one):
+            try:
+                now = os.stat(HOME / os.fsdecode(one[1]))
+            except OSError:
+                return False
+            return (now.st_mtime_ns, now.st_size) != (one[3], one[4])
+        changed = newest([one for one in rows if differs(one)])
+        return {"kind": "folder", "name": os.path.basename(path), "gone": [line(one) for one in newest(not_just_moved(kept, rows))][:300],
+                "changed": [line(one) for one in changed][:300]}
+    try:
+        info = os.stat(HOME / path)
+        here = (info.st_mtime_ns, info.st_size)
+    except OSError:
+        here = None
+    rows = kept.list.execute(FIELDS + "where path = ? order by saved desc", (os.fsencode(path),)).fetchall()
+    return {"kind": "file", "name": os.path.basename(path), "there": here is not None,
+            "versions": [line(one) for one in rows if (one[3], one[4]) != here]}
+
+
+def gone():
+    kept = Kept()
+    return [line(one) for one in newest(not_just_moved(kept, kept.list.execute(FIELDS + "where until is not null").fetchall()))][:300]
+
+
+def free_name(whole, when):
+    """Letter (Jan 1, 4.10 PM).odt, and a number when that's taken."""
+    stamp = time.strftime("%b %-d, %-I.%M %p", time.localtime(when))
+    for number in range(1, 1000):
+        out = whole.with_name(f"{whole.stem} ({stamp}{'' if number == 1 else f', {number}'}){whole.suffix}")
+        if not os.path.lexists(out):
+            return out
+    raise OSError("Too many copies with this name")
+
+
+def restore(number, beside=False):
+    """Never loses what's there now: that becomes a version of its own first."""
+    kept = Kept()
+    found = kept.list.execute("select path, mtime, object from versions where id = ?", (number,)).fetchone()
+    if not found:
+        raise OSError("This version isn't there anymore")
+    path, whole = os.fsdecode(found[0]), HOME / os.fsdecode(found[0])
+    if os.path.lexists(whole):
+        if beside:
+            whole = free_name(whole, found[1] // 10 ** 9)
+        elif not whole.is_file():
+            raise OSError("There's a folder with this name now")
+        elif whole.stat().st_size > LARGEST:
+            raise OSError("The file that's there now is too large to keep. Put the older one next to it")
+        else:
+            kept.keep(path, int(time.time()))
+            kept.list.commit()
+    whole.parent.mkdir(parents=True, exist_ok=True)
+    fresh = whole.with_name(f".{uuid.uuid4().hex[:8]}.switchkit")
+    try:
+        clone(kept.place(found[2]), fresh)
+        os.replace(fresh, whole)
+    finally:
+        fresh.unlink(missing_ok=True)
+    return str(whole)
+
+
+def look(number):
+    """A copy to open in an app, so nobody changes the saved one."""
+    kept = Kept()
+    found = kept.list.execute("select path, object from versions where id = ?", (number,)).fetchone()
+    if not found:
+        raise OSError("This version isn't there anymore")
+    folder = STORE / "look"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir()
+    out = folder / os.path.basename(os.fsdecode(found[0]))
+    clone(kept.place(found[1]), out)
+    out.chmod(0o400)
+    return str(out)
+
+
+def status():
+    kept = Kept()
+    older, size = kept.list.execute("select count(*), coalesce(sum(size), 0) from versions where until is not null").fetchone()
+    return {"mode": mode(), "possible": possible(), "state": kept.fact("state") or "new", "saved": kept.fact("saved"),
+            "files": kept.list.execute("select count(*) from versions where until is null").fetchone()[0], "older": older, "size": size}
+
+
+def a_game_runs():
+    there = str(Path(__file__).resolve().parent / "desk")
+    loader = SourceFileLoader("switchkit_desk", there)
+    desk = module_from_spec(spec_from_loader("switchkit_desk", loader))
+    sys.dont_write_bytecode = True
+    loader.exec_module(desk)
+    return desk.running_game() is not None
+
+
+def main(words):
+    what = words[0] if words else ""
+    if what == "save":
+        return save()
+    if what == "wanted":
+        return 0 if mode() == "on" and not a_game_runs() else 1
+    if what in ("on", "off"):
+        MODE.parent.mkdir(parents=True, exist_ok=True)
+        MODE.write_text(what + "\n", encoding="utf-8")
+    elif what == "status":
+        print(json.dumps(status()))
+    elif what == "list" and len(words) == 2:
+        print(json.dumps(listed(words[1])))
+    elif what == "gone":
+        print(json.dumps(gone()))
+    elif what == "restore" and len(words) in (2, 3):
+        print(restore(int(words[1]), words[2:] == ["beside"]))
+    elif what == "look" and len(words) == 2:
+        print(look(int(words[1])))
+    elif what == "forget":
+        kept = Kept()
+        print(kept.drop(kept.list.execute("select id, object from versions where until is not null").fetchall()))
+    else:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except OSError as problem:
+        print(problem.strerror or problem, file=sys.stderr)
+        sys.exit(1)
+    except sqlite3.Error as problem:
+        print(f"The list of saved versions: {problem}", file=sys.stderr)
+        sys.exit(1)

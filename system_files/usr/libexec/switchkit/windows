@@ -238,17 +238,29 @@ def menu(before, found, locked=False):
     return text + BEGIN + "\n".join(lines) + "\n" + END
 
 
-def named(files, name, newer=()):
+def version_of(one, root=Path("/ostree/deploy")):
+    """The version of a system on this PC, like 0.9.6, from its own files. Empty when it has none."""
+    place = root / one.get("osname", "default") / "deploy" / f"{one.get('checksum')}.{one.get('serial', 0)}" / "usr/lib/os-release"
+    try:
+        found = re.search(r'^VERSION="?([0-9][0-9.]*)[ "(]', place.read_text(encoding="utf-8"), re.M)
+    except OSError:
+        return ""
+    return found[1] if found else ""
+
+
+def named(files, name, newer=(), versions=()):
     """The titles of our own lines in the startup menu, for the files that need another one.
     The system writes them with a version, but only when a version brings a new kernel. So
     0.7.4 was still called 0.7.2 there. These are always right. "newer" has the places of
-    versions that are newer than the first one, after someone went back."""
+    versions that are newer than the first one, after someone went back. "versions" has the
+    version of each, read from the system itself. Without them the names have no number."""
     def place(one):
         found = re.search(r"^version\s+(\d+)", files[one], re.M)
         return int(found[1]) if found else 0
     out = {}
     for at, one in enumerate(sorted(files, key=place, reverse=True)):
-        title = name if at == 0 else f"{name}, the {'newer version' if at in newer else 'version before'}"
+        whole = f"{name} {versions[at]}" if len(versions) == len(files) and versions[at] else name
+        title = whole if at == 0 else f"{whole}, the {'newer version' if at in newer else 'version before'}"
         text = re.sub(r"^title\s.*$", lambda _: f"title {title}", files[one], count=1, flags=re.M)
         if text != files[one]:
             out[one] = text
@@ -257,15 +269,15 @@ def named(files, name, newer=()):
 
 def name_our_lines():
     files = {one: one.read_text(encoding="utf-8") for one in LINES.glob("ostree-*.conf")}
-    newer = set()
-    if len(files) > 1:
-        try:
-            made = [one.get("timestamp", 0) for one in json.loads(run("rpm-ostree", "status", "--json", check=True).stdout)["deployments"]
-                    if not one.get("staged")]
-            newer = {at for at, when in enumerate(made) if when > made[0]}
-        except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
-            pass
-    for one, text in named(files, our_name(), newer).items():
+    newer, versions = set(), []
+    try:
+        there = [one for one in json.loads(run("rpm-ostree", "status", "--json", check=True).stdout)["deployments"] if not one.get("staged")]
+        made = [one.get("timestamp", 0) for one in there]
+        newer = {at for at, when in enumerate(made) if when > made[0]}
+        versions = [version_of(one) for one in there]
+    except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
+        pass
+    for one, text in named(files, our_name(), newer, versions).items():
         writable()
         fresh = one.with_name(one.name + ".new")   # not .conf, so the menu never reads half a file
         with open(fresh, "w", encoding="utf-8") as file:

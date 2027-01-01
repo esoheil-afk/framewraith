@@ -1,6 +1,6 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-The Games page gets Epic's launcher, and checks and prepares your PC for Fortnite
-The Mac layout has a Menu button you can see, and the same window buttons everywhere
-The button to go back says which version you get, and asks in our own window
-Two code editors on the Apps page: VSCodium and Visual Studio Code
+Undo a mistake: get back a file you changed or deleted, with a right-click in Files
+Epic's launcher installs with a progress bar, and can start with your PC
+Your lights stay on after you close OpenRGB, and more devices are found
+Restart into the BIOS from the Hub, and the version number in the startup menu

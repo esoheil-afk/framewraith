@@ -6,6 +6,7 @@ live in welcome/pages.json. Signing in opens a page that says hello.
   switchkit-welcome --login   open it, unless the person turned that off
   switchkit-welcome --page X  open it on page X, also when it's open already
   switchkit-welcome --hello   show the first page again
+  switchkit-welcome --versions PATH   earlier versions of a file or folder, in a window of its own
 """
 import fcntl
 import json
@@ -35,6 +36,8 @@ GREETED = CONFIG / "greeted"
 ABOUT = os.environ.get("SWITCHKIT_ABOUT", "/usr/libexec/switchkit/about")
 FORTNITE = os.environ.get("SWITCHKIT_FORTNITE", "/usr/libexec/switchkit/fortnite")
 UPDATES = os.environ.get("SWITCHKIT_UPDATES", "/usr/libexec/switchkit/updates")
+VERSIONS = os.environ.get("SWITCHKIT_VERSIONS", "/usr/libexec/switchkit/versions")
+UNDO = "Undo a mistake"   # the name of its page
 RUNNING = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 SEEN = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "switchkit/updates.json"
 
@@ -1976,6 +1979,293 @@ def commands_page(box, cards):
     box.append(label("Words in CAPITALS are for you to fill in. In the terminal, type commands to see this list, or how and a question in plain English.", "card-text"))
 
 
+# --- undo a mistake: earlier versions of someone's own files. libexec/switchkit/versions keeps them.
+
+def when_words(stamp, now=None):
+    """Today, 4:10 PM. Yesterday, 9:05 AM. Dec 30, 2:00 PM."""
+    then, today = time.localtime(stamp), time.localtime(now or time.time())
+    yesterday = time.localtime(time.mktime((*today[:3], 12, 0, 0, 0, 0, -1)) - 86400)
+    date = ("Today" if then[:3] == today[:3] else "Yesterday" if then[:3] == yesterday[:3] else
+            time.strftime("%b %-d" if then[0] == today[0] else "%b %-d, %Y", then))
+    return f"{date}, {time.strftime('%-I:%M %p' if am_pm() else '%H:%M', then)}"
+
+
+def in_a_sentence(words):
+    return words[0].lower() + words[1:] if words.startswith(("Today", "Yesterday")) else words
+
+
+def short_path(path):
+    """Documents/letter.odt, and not /var/home/sam/Documents/letter.odt"""
+    try:
+        return str(Path(path).relative_to(os.path.realpath(Path.home())))
+    except ValueError:
+        return path
+
+
+def file_size(n):
+    return f"{n} bytes" if n < 1000 else f"{n / 1000:.0f} KB" if n < 1e6 else person_size(n)
+
+
+def saving_words(now):
+    """What the card with the switch says, and if it's a problem."""
+    if not now.get("possible", True):
+        return "This drive can't do it. It needs Btrfs, which our installer uses. Back up your files instead, on the Your PC page.", True
+    if now.get("mode") != "on":
+        return "Off. Turn it on, and this PC looks at your files every hour and keeps what changed.", False
+    if now.get("state") == "full":
+        return "Paused, because this drive is almost full. It goes on by itself when there's room again.", True
+    if not now.get("saved"):
+        return "On. It's looking at your files for the first time.", False
+    words = f"On. Last saved {in_a_sentence(when_words(now['saved']))}. Changed and deleted files stay for 30 days."
+    if now.get("state") == "many":
+        words += " You have more files than it can follow, so some are left out."
+    return words, False
+
+
+def versions_list(rows, buttons, first=None):
+    """One box with a line per version or file. "buttons" makes the buttons of a line."""
+    whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    whole.add_css_class("card")
+    whole.add_css_class("list")
+    for at, (title, text, one) in enumerate(rows):
+        row = Gtk.Box(spacing=12)
+        row.add_css_class("row")
+        if not at:
+            row.add_css_class("first")
+        words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+        name = label(title, "card-title")
+        name.set_ellipsize(3)   # a long file name doesn't push the buttons out
+        name.set_wrap(False)
+        name.set_tooltip_text(title)
+        words.append(name)
+        words.append(label(text, "card-text"))
+        row.append(words)
+        for button_of_it in buttons(one):
+            button_of_it.set_valign(Gtk.Align.CENTER)
+            row.append(button_of_it)
+        whole.append(row)
+    return whole
+
+
+def put_back(number, done, beside=False):
+    ask([VERSIONS, "restore", str(number), *(["beside"] if beside else [])], lambda good, text: done(good, text.strip()))
+
+
+def show_in_files(path):
+    """Opens the folder with the file marked."""
+    subprocess.Popen(["gdbus", "call", "--session", "--dest", "org.freedesktop.FileManager1", "--object-path", "/org/freedesktop/FileManager1",
+                      "--method", "org.freedesktop.FileManager1.ShowItems", str([Path(path).as_uri()]), ""],
+                     start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def deleted_text(one):
+    return f"{one['folder'] or 'Your home folder'}. Gone since about {in_a_sentence(when_words(one['until']))}. {file_size(one['size'])}"
+
+
+def undo_page(box):
+    """The switch, and the files that were deleted."""
+    top = Gtk.Box(spacing=16)
+    top.add_css_class("card")
+    picture = Gtk.Image(pixel_size=26, valign=Gtk.Align.CENTER, width_request=SLOT)
+    picture.set_from_file(str(SHARE / "welcome/icons/history-on.svg"))
+    top.append(picture)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+    words.append(label("Keep earlier versions of my files", "card-title"))
+    said = label("", "card-text")
+    words.append(said)
+    top.append(words)
+    switch = Gtk.Switch(valign=Gtk.Align.CENTER, sensitive=False)
+    switch.update_property([Gtk.AccessibleProperty.LABEL], ["Keep earlier versions of my files"])
+    top.append(switch)
+    box.append(top)
+    PLACES[UNDO, "Keep earlier versions of my files"] = top
+
+    head = Gtk.Box(spacing=12, margin_top=8)
+    title = label("Deleted files", "section")
+    title.set_hexpand(True)
+    head.append(title)
+    field = Gtk.SearchEntry(placeholder_text="Name or folder", valign=Gtk.Align.CENTER)
+    field.update_property([Gtk.AccessibleProperty.LABEL], ["Search deleted files"])
+    head.append(field)
+    box.append(head)
+    PLACES[UNDO, "Deleted files"] = head
+    place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.append(place)
+    now = {"gone": [], "status": {}, "busy": False}
+
+    def show():
+        while place.get_first_child():
+            place.remove(place.get_first_child())
+        wanted = field.get_text().lower().split()
+        rows = [one for one in now["gone"] if all(word in one["path"].lower() for word in wanted)]
+        field.set_visible(len(now["gone"]) > 4)
+        if not rows:
+            place.append(label("Nothing with that name." if wanted else
+                               "Nothing yet. Look in the Trash on your desktop first: a file you just deleted is still there." if now["status"].get("mode") == "on" else
+                               "When it's on, files you delete show up here for 30 days, also after you empty the Trash.", "card-text"))
+            return
+
+        def buttons(one):
+            def back(button_of_it):
+                button_of_it.set_sensitive(False)
+
+                def done(good, text):
+                    if good:
+                        show_in_files(text)
+                    else:
+                        problem.set_label("That didn't work: " + text)
+                        problem.set_visible(True)
+                    look()
+                put_back(one["id"], done)
+            out = Gtk.Button(label="Put back")
+            out.add_css_class("go")
+            out.update_property([Gtk.AccessibleProperty.LABEL], [f"Put back: {one['name']}"])
+            out.connect("clicked", back)
+            return [out]
+        place.append(versions_list([(one["name"], deleted_text(one), one) for one in rows[:25]], buttons))
+        if len(rows) > 25:
+            place.append(label(f"And {len(rows) - 25} more. Type a name or a folder to find one.", "card-text"))
+    problem = label("", "card-text")
+    problem.set_visible(False)
+    box.append(problem)
+    forget = plain_button("Delete the older versions", lambda: question_window(
+        {"question": "Delete all older versions?", "text": "Your files stay as they are now. What they were before, and everything on the list of deleted files, "
+         "is gone for good. This can't be undone.", "button": "Delete"}, lambda _one: ask([VERSIONS, "forget"], lambda _good, _text: look())), "remove")
+    forget.set_halign(Gtk.Align.START)
+    box.append(forget)
+
+    def look(*_):
+        def status(good, text):
+            try:
+                now["status"] = json.loads(text) if good else {}
+            except ValueError:
+                now["status"] = {}
+            if not now["status"]:
+                said.set_label("This can't be read right now: " + (text.strip().splitlines() or ["no reason given"])[-1])
+                return
+            words_now, bad = saving_words(now["status"])
+            said.set_label(words_now)
+            (top.add_css_class if bad else top.remove_css_class)("amber")
+            now["busy"] = True
+            switch.set_active(now["status"].get("mode") == "on")
+            now["busy"] = False
+            switch.set_sensitive(now["status"].get("possible", True))
+            older = now["status"].get("older", 0)
+            forget.set_visible(older > 0)
+            forget.set_label(f"Delete the older versions (up to {person_size(now['status'].get('size', 0))})")
+            show()
+
+        def gone(good, text):
+            try:
+                now["gone"] = json.loads(text) if good else []
+            except ValueError:
+                now["gone"] = []
+            show()
+        ask([VERSIONS, "status"], status)
+        ask([VERSIONS, "gone"], gone)
+
+    def flipped(*_):
+        if now["busy"]:
+            return
+        on = switch.get_active()
+        ask([VERSIONS, "on" if on else "off"], lambda _good, _text: (look(), on and ask([VERSIONS, "save"], lambda _g, _t: look())))
+    switch.connect("notify::active", flipped)
+    field.connect("search-changed", lambda _f: show())
+    box.connect("map", look)
+
+
+def versions_window(path):
+    """Previous versions, from a right-click in Files. For one file, or for what's in a folder."""
+    window, box = small_window("Previous versions", 640, 560)
+    window.set_modal(False)
+    title = label(Path(path).name, "section")
+    title.set_ellipsize(3)
+    title.set_wrap(False)
+    box.append(title)
+    said = label("Looking...", "card-text")
+    said.set_max_width_chars(70)
+    box.append(said)
+    place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.append(Gtk.ScrolledWindow(child=place, vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER))
+    foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+    box.append(foot)
+    more = plain_button("All deleted files", lambda: start({"run": f"switchkit-welcome --page {shlex.quote(UNDO)}"}))
+    foot.append(more)
+    shut = plain_button("Close", window.close)
+    foot.append(shut)
+
+    def done(good, text):
+        said.set_label(f"Done. It's here: {short_path(text)}" if good else f"That didn't work: {text}")
+        look(False)
+
+    def open_it(one):
+        def opened(good, text):
+            if good:
+                subprocess.Popen(["xdg-open", text.strip()], start_new_session=True)
+            else:
+                done(False, text.strip())
+        ask([VERSIONS, "look", str(one["id"])], opened)
+
+    def of_a_file(there):
+        def buttons(one):
+            out = [plain_button("Look", lambda: open_it(one))]
+            if there:
+                out.append(plain_button("Copy", lambda: put_back(one["id"], done, True)))
+                out[-1].set_tooltip_text("Puts this version next to your file, with its date in the name")
+            out.append(plain_button("Put back", lambda: put_back(one["id"], done)))
+            return out
+        return buttons
+
+    def in_a_folder(one):
+        return [plain_button("Put back", lambda: put_back(one["id"], done))]
+
+    def look(words=True):
+        def show(good, text):
+            while place.get_first_child():
+                place.remove(place.get_first_child())
+            try:
+                found = json.loads(text) if good else {"kind": "error"}
+            except ValueError:
+                found = {"kind": "error"}
+            if found["kind"] == "file":
+                rows = [(when_words(one["changed"]), file_size(one["size"]), one) for one in found["versions"]]
+                hint = "Pick an older one. What's there now is kept too, so you can always go back." if rows else ""
+                if rows:
+                    place.append(versions_list(rows, of_a_file(found["there"])))
+            elif found["kind"] == "folder":
+                hint = "Files that were deleted or changed in this folder."
+                for heading, ones, text_of in (("Deleted", found["gone"], deleted_text),
+                                               ("Changed", found["changed"], lambda one: f"{one['folder']}. From {in_a_sentence(when_words(one['changed']))}. {file_size(one['size'])}")):
+                    if ones:
+                        place.append(label(heading, "section"))
+                        place.append(versions_list([(one["name"], text_of(one), one) for one in ones[:50]], in_a_folder))
+                rows = found["gone"] or found["changed"]
+            else:
+                rows, hint = [], ""
+            if rows:
+                if words:
+                    said.set_label(hint)
+                return
+            if not words:
+                return
+
+            def why(_good, answer):
+                try:
+                    now = json.loads(answer)
+                except ValueError:
+                    now = {}
+                said.set_label(
+                    "This only works for files in your own home folder on this PC's main drive." if found["kind"] == "elsewhere" else
+                    f"It can't be read right now: {text.strip()}" if found["kind"] == "error" else
+                    "Nothing older yet. This PC looks every hour and keeps what changed." if now.get("mode") == "on" else
+                    "This PC isn't keeping earlier versions. Turn it on under Undo a mistake, and the next time you need one it's there.")
+            ask([VERSIONS, "status"], why)
+        ask([VERSIONS, "list", path], show)
+    look()
+    window.set_focus(shut)
+    window.present()
+
+
 PLACES = {}   # (page, title) of every card and tile that's on the screen, for the search
 
 
@@ -2021,6 +2311,8 @@ def build_page(data):
         pc_tiles(box)
     if data.get("special") == "about":
         about_page(box)
+    if data.get("special") == "undo":
+        undo_page(box)
     if data.get("special") == "history":
         history_page(box)
     if data.get("special") == "commands":
@@ -2354,6 +2646,24 @@ def own_place(places, home, name):
     done.touch()
 
 
+def our_look(app):
+    app.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+    provider = Gtk.CssProvider()
+    provider.load_from_data(CSS + f'.sky {{ background-image: url("{(SHARE / "welcome/header.jpg").as_uri()}"); }}'.encode())
+    Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+
+
+class Versions(Adw.Application):
+    """Only the window for earlier versions of one file or folder, without the Hub behind it."""
+    def __init__(self, path):
+        super().__init__(application_id="io.github.switchkit.Versions", flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.path = path
+
+    def do_activate(self):
+        our_look(self)
+        versions_window(self.path)
+
+
 class Welcome(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.github.switchkit.Welcome",
@@ -2397,11 +2707,7 @@ class Welcome(Adw.Application):
         if self.props.active_window:
             self.props.active_window.present()
             return
-        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
-        provider = Gtk.CssProvider()
-        provider.load_from_data(CSS + f'.sky {{ background-image: url("{(SHARE / "welcome/header.jpg").as_uri()}"); }}'.encode())
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
-                                                  Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        our_look(self)
         name, version = names()
         # Right after signing in the taskbar isn't there yet, so the desktop can't
         # keep the window above it. It puts the window in the middle, so leave the
@@ -2649,6 +2955,8 @@ class Welcome(Adw.Application):
 
 
 if __name__ == "__main__":
+    if "--versions" in sys.argv[:-1]:
+        sys.exit(Versions(os.path.abspath(sys.argv[sys.argv.index("--versions") + 1])).run([]))
     if "--login" in sys.argv:
         try:
             place = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)

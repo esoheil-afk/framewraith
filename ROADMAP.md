@@ -7,7 +7,7 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
 | 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
 | 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
-| 0.9.6 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | Started on January 2, done by January 10 |
+| 0.9.6 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | First round built on January 1. The rest by January 10 |
 | 0.9.7 | Backup and cloud storage to choose from | January 11 to 15 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
@@ -32,11 +32,11 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 **0.9.6**
 
-- [ ] The lights (Sam's findings): OpenRGB installs like every other app, keeps your lights on after closing it and after a restart, never runs twice, and finds newer devices
-- [ ] Restart into the BIOS from the Hub, without a key to press in time (Sam's idea)
-- [ ] Epic's launcher installs with a progress bar, and can start with the PC (Sam's ideas)
-- [ ] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
-- [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
+- [x] The lights (Sam's findings): OpenRGB installs like every other app, keeps your lights on after closing it and after a restart, never runs twice, and finds newer devices
+- [x] Restart into the BIOS from the Hub, without a key to press in time (Sam's idea)
+- [x] Epic's launcher installs with a progress bar, and can start with the PC (Sam's ideas)
+- [x] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
+- [x] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
 - [ ] An Installed apps page with Uninstall
 - [ ] Show how far an app's download is

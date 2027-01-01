@@ -79,7 +79,7 @@ for w in light map arcade; do
 done
 
 # The privacy shield, and plain words when a password is needed.
-systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path switchkit-desk.service
+systemctl --global enable switchkit-privacy-icon.path switchkit-firewall-icon.service switchkit-update-done.path switchkit-desk.service switchkit-versions.timer
 systemctl enable switchkit-numlock.service
 chmod 0440 /etc/sudoers.d/60-switchkit
 visudo -c

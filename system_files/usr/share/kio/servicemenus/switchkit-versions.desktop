@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+Actions=versions;
+X-KDE-Priority=TopLevel
+X-KDE-RequiredNumberOfUrls=1
+X-KDE-Protocols=file
+
+[Desktop Action versions]
+Name=Previous versions
+Icon=view-history
+Exec=switchkit-welcome --versions %f
