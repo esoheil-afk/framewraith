@@ -578,6 +578,7 @@ What to know about these:
 - Fortnite's shortcut names the launcher's file by its full path. Somebody who moves or deletes that file has a dead icon. Sam's pointed at his first copy in Downloads. Changed to the Hub's copy on January 1, and the game starts. The first copy was still running then. After a restart with only the Hub's copy it starts too (4:50 PM)
 - **For 0.9.6: a switch to start Epic with the PC** (Sam), off at first, and only there when the launcher is installed. It writes the same file as the launcher's own switch, "Run launcher on startup": `~/.config/autostart/epic-games-launcher.desktop`, with `--autostart` (seen on his desktop, 4:41 PM). `--autostart` keeps the window closed, only the icon near the clock is there (after a restart, 4:49 PM)
 - Still with a terminal: PowerShell, WinBoat, the virtual machine setup. They ask for a password or a choice, so each needs its own window
+- **For 0.9.6: "Restart into the BIOS" at the top of Repair** (Sam, January 1). Bazzite's tool for it was there, as "Restart into the PC's own settings" and in a terminal. Now it has the name people look for, asks first in our own window, and searching for BIOS or UEFI finds it. Not seen on a real PC yet
 - The launcher looks for its own updates (Settings, About: Check now). Not seen yet: an update that really changes our file
 - For Help: a black or blank launcher has its own fix, Settings, System, Use CPU rendering
 - Track while it installs isn't measured yet. That needs a real PC

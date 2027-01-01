@@ -181,7 +181,6 @@ PLAIN = {
 PLAIN.update({
     "Manage GRUB menu visibility": ("Show the startup menu", "Choose if it shows when you turn on this PC. With Windows on the PC it always does."),
     "Configure GRUB menu timeout": ("How long the startup menu waits", "The seconds before it starts the first system by itself."),
-    "Reboot to UEFI firmware settings": ("Restart into the PC's own settings", "What people call the BIOS: startup order, Secure Boot and more."),
     "Enable SSH remote access": ("Remote login (SSH)", "Reach this PC's command line from another one. Off unless you turn it on."),
     "Add \u00abinput\u00bb to your user groups": ("Give controllers extra access", "Some controller drivers need it. Leave it off if yours works."),
     "Set Default Deck Login Mode": ("Start in Game Mode or on the desktop", "For a handheld or a PC at the TV."),
@@ -201,6 +200,8 @@ TOOL_ICONS = {"More apps": "grid", "Streaming": "play", "Manage": "gear", "Tweak
 # without a tip that calls it by a name our menu doesn't have.
 # "Go back" is on the Updates page. Two of them for the same thing confuse people.
 HIDDEN_TOOLS = {"update-bazzite", "rollback-bazzite"}
+# The same by name. Our own card for this one is on the Repair page.
+HIDDEN_TITLES = {"Reboot to UEFI firmware settings"}
 # Rarely needed, so at the end of their page.
 EXPERT_TOOLS = {"save-panics", "reisub", "regenerate-grub", "inputplumber", "cec-mode", "intel-i915-sleep-fix", "benchmark"}
 # One of our line icons for each of Bazzite's tools, so a long list is easier to read.
@@ -239,7 +240,7 @@ def tool_pages(name, text=None):
         short, title, lead = TOOL_PAGES[key]
         cards = []
         for action in sorted(screen.get("actions") or [], key=lambda one: one.get("id") in EXPERT_TOOLS):
-            if action.get("id") in HIDDEN_TOOLS:
+            if action.get("id") in HIDDEN_TOOLS or action.get("title") in HIDDEN_TITLES:
                 continue
             def ours(words):
                 return str(words or "").replace("Bazzite", name)
@@ -1025,6 +1026,11 @@ def card(item):
     elif item.get("check"):
         out = plain_button(text, lambda: (fortnite_window if item["check"] == "fortnite" else protection_window)(item))
         out.set_valign(Gtk.Align.CENTER)
+        box.append(out)
+    elif item.get("confirm"):
+        out = plain_button(text, lambda: question_window(item["confirm"], lambda _one: start(item)))
+        out.set_valign(Gtk.Align.CENTER)
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
         box.append(out)
     elif text:
         box.append(button(text, item, item["title"]))
@@ -2105,7 +2111,7 @@ def build_page(data):
 RENAMED = {"Privacy & Security": "Security"}
 # What people from Windows type, and the words our pages use for it.
 OTHER_WORDS = {
-    "control panel": "settings", "bios": "own settings", "uefi": "own settings", "defender": "virus", "antivirus": "virus",
+    "control panel": "settings", "uefi": "bios", "defender": "virus", "antivirus": "virus",
     "windows update": "updates", "device manager": "hardware", "disk management": "storage", "defrag": "drive", "uninstall": "apps",
     "excel": "onlyoffice", "word": "onlyoffice", "powerpoint": "onlyoffice", "outlook": "thunderbird", "teams": "teams",
     "rollback": "go back", "undo": "go back", "vm": "virtual", "vmware": "virtual", "hyper-v": "virtual", "dual boot": "windows on this pc",

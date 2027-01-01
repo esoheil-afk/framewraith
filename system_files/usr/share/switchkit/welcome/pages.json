@@ -1361,6 +1361,20 @@
  "extra": {
   "Repair": [
    {
+    "title": "Restart into the BIOS",
+    "text": "Your PC's own settings: startup order, Secure Boot, memory speed and more. No key to press in time.",
+    "button": "Restart",
+    "confirm": {
+     "question": "Restart into the BIOS?",
+     "text": "Save your work first. Your PC restarts and opens its own settings, once. Leave the BIOS without saving if you don't want to change anything. It may ask for your password.",
+     "button": "Restart",
+     "main": true
+    },
+    "run": "systemctl reboot --firmware-setup || notify-send -a Hub -i dialog-warning \"Can't open the BIOS from here\" \"Press Delete or F2 right after you turn on the PC.\"",
+    "icon": "chip",
+    "words": "bios uefi firmware settings boot order resizable bar above 4g xmp docp expo tpm secure boot own settings reboot"
+   },
+   {
     "title": "Is my drive failing?",
     "text": "Shows the health of your SSDs and hard drives. This PC also warns you by itself when one shows signs of failing.",
     "button": "Open",

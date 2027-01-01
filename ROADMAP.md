@@ -33,6 +33,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 **0.9.6**
 
 - [ ] The lights (Sam's findings): OpenRGB installs like every other app, keeps your lights on after closing it and after a restart, never runs twice, and finds newer devices
+- [ ] Restart into the BIOS from the Hub, without a key to press in time (Sam's idea)
 - [ ] Epic's launcher installs with a progress bar, and can start with the PC (Sam's ideas)
 - [ ] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
 - [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
