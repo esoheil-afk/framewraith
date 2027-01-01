@@ -1103,5 +1103,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 
 - About 3% more. There's no run with it off on 0.9.5, so the update could have a part in it
 - The startup menu has no version on a normal start of 0.9.5, only on the first one after the update. As expected
-- After the game was closed, the panel still said Track (5:10 PM), and a bit later it was back. He tests it again
+- After the game was closed, the panel still said Track (5:10 PM), and a bit later it was back. He tested it again at 5:17 PM: it works right
 - The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
