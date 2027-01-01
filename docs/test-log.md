@@ -1089,3 +1089,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The cooler's lights follow the effect (4:15 PM). Its small screen stands still on the VRM temperature
 - **Epic's launcher from the Hub gets the real file from Epic (4:20 PM)** and shows how far it is, but in a terminal. A bar on the card instead is in the code for 0.9.6
 - **The launcher opened by itself after it, and Fortnite starts with a double-click on its desktop icon (4:31 PM),** without installing anything again. Sam: "as if it was running on windows"
+- With its shortcut on the Hub's copy of the launcher, the game still starts (4:34 PM). Only the game opens, and the launcher waits near the clock. `-silent` by itself opens the launcher's window
+- The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
