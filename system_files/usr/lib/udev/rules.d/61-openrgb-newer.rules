@@ -1,0 +1,297 @@
+# Devices that OpenRGB learned after the version of Fedora's list. Made by tools/openrgb-rules.py
+# AcerNitroHidKeyboardController
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0cf2", ATTRS{idProduct}=="5130", TAG+="uaccess"
+# Airgoo AG-DRGB08
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2486", ATTRS{idProduct}=="3f08", TAG+="uaccess"
+# Airgoo AG-F12-DRGB16
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2486", ATTRS{idProduct}=="3f28", TAG+="uaccess"
+# Airgoo AG-F8-DRGB08
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2486", ATTRS{idProduct}=="3f16", TAG+="uaccess"
+# Akko 3068B Plus
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4003", TAG+="uaccess"
+# ASRock Radeon RX 9060 XT Steel Legend
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1002", ATTRS{idProduct}=="7590", TAG+="uaccess"
+# ASUS Aura Motherboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1bed", TAG+="uaccess"
+# Asus ROG Aura Monitor Light Bar
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ac8", TAG+="uaccess"
+# ASUS ROG Gladius III Core
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1c8d", TAG+="uaccess"
+# ASUS ROG Ryujin AIO
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18ae", TAG+="uaccess"
+# ASUS ROG Strix LC III
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b29", TAG+="uaccess"
+# ASUS ROG Strix Scope II 96 RX Wireless USB
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b78", TAG+="uaccess"
+# Asus ROG STRIX XG27ACDNG
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1bc9", TAG+="uaccess"
+# Asus ROG STRIX XG27AQDMG
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ba3", TAG+="uaccess"
+# Asus ROG STRIX XG27UCG
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1bb4", TAG+="uaccess"
+# Asus ROG SWIFT PG32UCDM
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b2b", TAG+="uaccess"
+# Asus ROG SWIFT PG32UCDMR
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1c9b", TAG+="uaccess"
+# Asus ROG SWIFT PG32UCDP
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1bca", TAG+="uaccess"
+# ASUS TUF Gaming K3 GEN II
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b30", TAG+="uaccess"
+# ASUS TUF Gaming K3 GEN II MIKU EDITION
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1c5e", TAG+="uaccess"
+# Clevo Keyboard (ITE 8291)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="600b", TAG+="uaccess"
+# Clevo Keyboard (ITE 829x)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="8910", TAG+="uaccess"
+# CLEVO Lightbar
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="7001", TAG+="uaccess"
+# Cooler Master GD160 ARGB Gaming Desk
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="01a9", TAG+="uaccess"
+# Cooler Master GM34-CWQ ARGB Monitor
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="01bf", TAG+="uaccess"
+# Corsair Ironclaw Wireless SE
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="2b00", TAG+="uaccess"
+# Corsair Ironclaw Wireless SE (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="2b32", TAG+="uaccess"
+# Corsair K60 RGB PRO SE
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b8d", TAG+="uaccess"
+# Corsair K70 Core RGB TKL
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="2b01", TAG+="uaccess"
+# Corsair K70 RGB PRO Optomechanical
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1bc6", TAG+="uaccess"
+# Corsair M75 Gaming Mouse
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1bf0", TAG+="uaccess"
+# Corsair M75 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1bdc", TAG+="uaccess"
+# Corsair M75 Wireless (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1bf1", TAG+="uaccess"
+# Corsair Sabre RGB Optical
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b32", TAG+="uaccess"
+# Corsair Scimitar Elite RGB
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1be3", TAG+="uaccess"
+# Corsair Slipstream Wireless Receiver HW
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b66", TAG+="uaccess"
+# DeepRGB E16
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2023", ATTRS{idProduct}=="1416", TAG+="uaccess"
+# DeepRGB E8
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2023", ATTRS{idProduct}=="1407", TAG+="uaccess"
+# Edifier Halo Pixelbar
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2d99", ATTRS{idProduct}=="a106", TAG+="uaccess"
+# EVGA X12 Gaming Mouse
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="2422", TAG+="uaccess"
+# Fnatic miniStreak
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0102", TAG+="uaccess"
+# Fnatic Streak
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0101", TAG+="uaccess"
+# Fnatic Streak65
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0105", TAG+="uaccess"
+# GameSir Nova 2 Lite
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3537", ATTRS{idProduct}=="100f", TAG+="uaccess"
+# GameSir Nova 2 Lite (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3537", ATTRS{idProduct}=="1098", TAG+="uaccess"
+# Gigabyte AORUS GeForce RTX 5090 D V2 MASTER ICE
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="10de", ATTRS{idProduct}=="2b8c", TAG+="uaccess"
+# Gigabyte Aorus Waterforce X II 360
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0414", ATTRS{idProduct}=="7a5e", TAG+="uaccess"
+# Gigabyte GeForce RTX 4070 GAMING OC
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="10de", ATTRS{idProduct}=="2709", TAG+="uaccess"
+# Glorious Model I
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="22d4", ATTRS{idProduct}=="1503", TAG+="uaccess"
+# HID LampArray Device
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0059", ATTRS{idProduct}=="0001", TAG+="uaccess"
+# HyperX Eve 1800 (HP)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="08c2", TAG+="uaccess"
+# HyperX Origins 2 65 (HP)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0cc2", TAG+="uaccess"
+# HyperX QuadCast 2 S
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="02b5", TAG+="uaccess"
+# iGame GeForce RTX 5060 Ultra W OC
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="10de", ATTRS{idProduct}=="2d05", TAG+="uaccess"
+# Lenovo Legion 5 Gen 10
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c195", TAG+="uaccess"
+# Lenovo Legion 7 Gen 10
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c197", TAG+="uaccess"
+# Lenovo Legion 7S Gen 8
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c987", TAG+="uaccess"
+# Lenovo Legion K500
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60d5", TAG+="uaccess"
+# Lenovo Legion K510 Mini Pro
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="619a", TAG+="uaccess"
+# Lian Li Uni Hub - SL
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0cf2", ATTRS{idProduct}=="a100", TAG+="uaccess"
+# MNT Pocket Reform Keyboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="6d06", TAG+="uaccess"
+# MNT Reform Keyboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="6d02", TAG+="uaccess"
+# Mountain Everest 60
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3282", ATTRS{idProduct}=="0005", TAG+="uaccess"
+# Mountain Everest 60
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3282", ATTRS{idProduct}=="0006", TAG+="uaccess"
+# MSI GE68HX Keyboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="113a", TAG+="uaccess"
+# MSI GE68HX Lightbar
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="114b", TAG+="uaccess"
+# MSI Laptop Keyboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1122", TAG+="uaccess"
+# MSI Laptop Lightbar
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1161", TAG+="uaccess"
+# MSI Mystic Light MS_7B92
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7b92", TAG+="uaccess"
+# MSI Mystic Light MS_7C02
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7c02", TAG+="uaccess"
+# MSI Mystic Light MS_7D37
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7d37", TAG+="uaccess"
+# MSI Mystic Light MS_7D88
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7d88", TAG+="uaccess"
+# MSI Mystic Light MS_7E09
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e09", TAG+="uaccess"
+# MSI Mystic Light MS_7E20
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e20", TAG+="uaccess"
+# MSI Mystic Light MS_7E30
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e30", TAG+="uaccess"
+# MSI Mystic Light MS_7E32
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e32", TAG+="uaccess"
+# MSI Mystic Light MS_7E34
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e34", TAG+="uaccess"
+# MSI Mystic Light MS_7E59
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e59", TAG+="uaccess"
+# MSI Mystic Light MS_7E66
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e66", TAG+="uaccess"
+# MSI Mystic Light MS_7E70
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e70", TAG+="uaccess"
+# MSI Mystic Light MS_7E76
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e76", TAG+="uaccess"
+# MSI Mystic Light MS_7E80
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e80", TAG+="uaccess"
+# MSI Mystic Light MS_7E81
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e81", TAG+="uaccess"
+# MSI Mystic Light MS_7E86
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e86", TAG+="uaccess"
+# Nollie 16_OS2_1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="16d5", ATTRS{idProduct}=="2a16", TAG+="uaccess"
+# Nollie 1_OS2_1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="16d5", ATTRS{idProduct}=="2a01", TAG+="uaccess"
+# Nollie 32_OS2_1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="16d5", ATTRS{idProduct}=="2a32", TAG+="uaccess"
+# Nollie 8_OS2_1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="16d5", ATTRS{idProduct}=="2a08", TAG+="uaccess"
+# Prism8 8_OS2_1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="16d5", ATTRS{idProduct}=="2c08", TAG+="uaccess"
+# Raspberry Pi 500+
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="0011", TAG+="uaccess"
+# Razer Basilisk V3 Pro 35K Phantom Green (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00d6", TAG+="uaccess"
+# Razer Basilisk V3 Pro 35K Phantom Green (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00d7", TAG+="uaccess"
+# Razer Blackwidow V4 75% (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02a5", TAG+="uaccess"
+# Razer Blackwidow V4 Low Profile TKL (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02d4", TAG+="uaccess"
+# Razer Blackwidow V4 Low Profile TKL (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02d2", TAG+="uaccess"
+# Razer Blackwidow V4 Pro 75% (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02b4", TAG+="uaccess"
+# Razer Blackwidow V4 TKL (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02d7", TAG+="uaccess"
+# Razer Blackwidow V4 TKL (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02d5", TAG+="uaccess"
+# Razer Huntsman V3 HE Magnetic Mini
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="02e4", TAG+="uaccess"
+# Razer Kraken Kitty V2 Pro
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0554", TAG+="uaccess"
+# Razer Kraken Kitty V3 Pro (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0587", TAG+="uaccess"
+# Razer Kraken Kitty V3 Pro (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0588", TAG+="uaccess"
+# Razer Kraken V3
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0549", TAG+="uaccess"
+# Razer Kraken V3 HyperSense
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0533", TAG+="uaccess"
+# Razer Kraken V3 X
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0537", TAG+="uaccess"
+# Razer Kraken V4 (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="056b", TAG+="uaccess"
+# Razer Kraken V4 (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="056c", TAG+="uaccess"
+# Razer Naga Pro V3 (Wired)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e7", TAG+="uaccess"
+# Razer Naga Pro V3 (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e8", TAG+="uaccess"
+# Razer Thunderbolt 5 Dock Chroma
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0f52", TAG+="uaccess"
+# Redragon M711-FPS-1 Cobra FPS
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc62", TAG+="uaccess"
+# Redragon M914 NIX
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa7b", TAG+="uaccess"
+# Redragon M914 NIX (Wireless)
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa7c", TAG+="uaccess"
+# Redragon M921 Azzinoth
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc40", TAG+="uaccess"
+# Redragon M987 Reaping
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc69", TAG+="uaccess"
+# Robobloq Monitor Light Strip
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="fe07", TAG+="uaccess"
+# Roccat Vulcan II Max
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2ee2", TAG+="uaccess"
+# Roccat Vulcan II Mini
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2f09", TAG+="uaccess"
+# Roccat Vulcan TKL Pro
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="311a", TAG+="uaccess"
+# RTL9201
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="9201", TAG+="uaccess"
+# RTL9209
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="9209", TAG+="uaccess"
+# RTL9210
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="9210", TAG+="uaccess"
+# RTL9220
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="9220", TAG+="uaccess"
+# SayoDevice E1
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="8089", ATTRS{idProduct}=="0007", TAG+="uaccess"
+# Sinowealth Keyboard
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="010c", TAG+="uaccess"
+# Skydimo SK0902
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e316", TAG+="uaccess"
+# Skyloong GK68HE Pro
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="5029", TAG+="uaccess"
+# SteelSeries Aerox 3 CS2 Dragon Lore Edition Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1878", TAG+="uaccess"
+# SteelSeries Aerox 3 CS2 Dragon Lore Edition Wireless Wired
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="187a", TAG+="uaccess"
+# SteelSeries Aerox 3 Wireless Gen 2
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1890", TAG+="uaccess"
+# SteelSeries Apex 9 Mini
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1620", TAG+="uaccess"
+# SteelSeries Apex 9 TKL
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1634", TAG+="uaccess"
+# SteelSeries Apex Pro TKL 2023 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1630", TAG+="uaccess"
+# SteelSeries Apex Pro TKL 2023 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1632", TAG+="uaccess"
+# SteelSeries Apex Pro TKL Gen 3 Wired
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1642", TAG+="uaccess"
+# SteelSeries Apex Pro TKL Gen 3 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1644", TAG+="uaccess"
+# SteelSeries Apex Pro TKL Gen 3 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1646", TAG+="uaccess"
+# SteelSeries Arctis Nova 3
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12ec", TAG+="uaccess"
+# SteelSeries QCK Prism Cloth 5XL
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="151a", TAG+="uaccess"
+# SteelSeries QCK Prism Cloth XL Destiny 2 Lightfall Ed.
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1520", TAG+="uaccess"
+# SteelSeries Rival 3 Wireless
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1830", TAG+="uaccess"
+# SteelSeries Rival 5
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="183c", TAG+="uaccess"
+# Turtle Beach Command Series KP7
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="10f5", ATTRS{idProduct}=="503a", TAG+="uaccess"
+# Turtle Beach Vulcan II TKL Pro
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="10f5", ATTRS{idProduct}=="5001", TAG+="uaccess"
+# ViewSonic Monitor XG270QC
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0543", ATTRS{idProduct}=="a002", TAG+="uaccess"
+# YICO 14 LCD
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2023", ATTRS{idProduct}=="1614", TAG+="uaccess"
+# YICO 16 ELITE
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="2486", ATTRS{idProduct}=="1616", TAG+="uaccess"
+# YMDK 84
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="20a0", ATTRS{idProduct}=="422d", TAG+="uaccess"

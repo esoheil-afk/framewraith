@@ -1017,6 +1017,15 @@ class Lights(unittest.TestCase):
                 self.assertEqual((settings.read_text(), entry.exists()), ("broken", False))
 
 
+class NewerLights(unittest.TestCase):
+    def test_the_list_only_gives_access_to_single_devices(self):
+        rules = (SYS / "usr/lib/udev/rules.d/61-openrgb-newer.rules").read_text().splitlines()
+        rules = [line for line in rules if not line.startswith("#")]
+        self.assertTrue(any('"0b05"' in line and '"18ae"' in line for line in rules))
+        for line in rules:
+            self.assertRegex(line, r'^SUBSYSTEMS=="usb\|hidraw", ATTRS\{idVendor\}=="[0-9a-f]{4}", ATTRS\{idProduct\}=="[0-9a-f]{4}", TAG\+="uaccess"$')
+
+
 class OpenLights(unittest.TestCase):
     def test_never_a_second_one(self):
         fake = unittest.mock.MagicMock()
