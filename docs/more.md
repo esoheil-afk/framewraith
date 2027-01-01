@@ -146,4 +146,4 @@ These are all good. Pick the one that fits you:
 
 Sam took these on December 27, 2026, on an installed system in VMware. They're the same pictures as on [framewraith.com](https://framewraith.com).
 
-**New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
+**New in the 0.9.3 beta:** a This PC window with all your drives, full speed by itself while a game runs, a Power button by the clock, a new side panel, and Word, Excel and PowerPoint files that open. [Everything that changed](https://framewraith.com/history).

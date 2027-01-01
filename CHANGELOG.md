@@ -1,7 +1,18 @@
 # Changelog
 
-## 0.8 (test build)
+## 0.9.3 (beta)
 
+Everything since 0.7.4. The test builds 0.8 to 0.9.2 were never published. See [every build](docs/builds.md).
+
+- This PC: a window with your folders and all your drives. Drives inside the PC open when you sign in
+- A new side panel with gauges, on the main monitor, with the speed of your drives
+- Full speed by itself while a game runs, and a Power button by the clock
+- A taskbar on every monitor
+- Window buttons like in Windows, a line, a square and an X
+- Word, Excel and PowerPoint files open in ONLYOFFICE, and a PDF file has an icon that says PDF
+- An easier terminal: `space`, `memory`, `specs`, and Windows commands like `ipconfig`
+- The Updates page says when your PC is already updating by itself
+- Homebrew's statistics are off
 - Every weekly update is installed, started and checked in a virtual machine before PCs get it
 - About this PC, Framewraith Hub and the side panel agree on your memory and free space, and show your graphics card's own name
 - The side panel shows the processor's speed, and says which heat is the processor and which the graphics card
@@ -10,6 +21,8 @@
 - Less to do on the first start
 - The logo on the wallpapers and the sign-in screen isn't cut off on a wide monitor
 - This PC is the first icon on the desktop of a new account
+
+Known: one update from 0.7.4 can take up to an hour. Starting is slow in VMware, and sometimes shows lines of text instead of the logo.
 
 ## 0.7.4 (beta)
 
