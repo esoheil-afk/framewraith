@@ -6,6 +6,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- He picked "Menu" for the start button of the Mac layout, and said yes to building 0.9.5
+- He noticed that the startup menu shows version numbers on the laptop and none on the desktop
 - The buttons at the top of the Security page scroll away when you click one. He asked for something better
 - Framewraith is meant to run on real PCs. How fast it is in VMware Workstation isn't something to spend much time on
 

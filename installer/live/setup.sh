@@ -108,6 +108,7 @@ systemctl disable switchkit-windows.service   # there's no startup menu to chang
 
 # --- Live desktop ------------------------------------------------------------
 echo "$VERSION_TEXT, live" > /etc/switchkit-iso-version
+[[ "$(readlink /usr/libexec/ublue-motd)" == switchkit/greeting ]]   # the terminal greets like an installed one
 # These belong on an installed system. Here they hide the install window.
 rm -f /etc/xdg/autostart/switchkit-welcome.desktop /etc/skel/.config/autostart/bazzite-portal.desktop /etc/xdg/autostart/bazzite-announcement.desktop
 rm /etc/skel/Desktop/{"Get your Windows apps",Welcome,"This PC",Network,"Recycle Bin",Documents,Settings}.desktop

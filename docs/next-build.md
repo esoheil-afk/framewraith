@@ -536,22 +536,31 @@ The Security page by itself, so Sam can try it on January 1. His go-ahead came a
 - [x] The Kali Linux tools open with one button. The first time it gets them, and then a list says what each one does
 - [x] The old page name still opens the new page, and the search finds "antivirus", "defender", "kali" and "nmap"
 
-## Moved to 0.9.5, January 1 to 3: the rest of the plan (Sam's yes, December 31, 4:58 PM)
+## In 0.9.5, January 1: the rest of the plan (Sam's yes, December 31, 4:58 PM, and January 1, 11:32 AM)
 
 It was called 0.9.4 until the evening of December 31. Every build has its own number, so the later ones moved up by one.
 
 - [x] **The six buttons on the Security page stay in place** while the page moves under them, and the part you're at is marked in green (Sam, January 1). In the code, seen in a drawn window only
-- [ ] The first line in the Hub says "A free gaming desktop that feels familiar if you come from Windows". Proposal: "Familiar desktop. Your rules.", like the website. Waits for Sam's answer
+- [x] The first line in the Hub says "A free gaming desktop that feels familiar if you come from Windows". Proposal: "Familiar desktop. Your rules.", like the website. Sam's yes on January 1
 - [x] `nmap` runs in the Kali box without an extra word (Sam, January 1: it stopped with "Operation not permitted"). In the code, not tried in a real box yet
 - [x] Every tool on the Kali list started once in a real box (Sam, January 1). tcpdump can't work there and is out, nmap needed a fix, the other eight start
-- [ ] The Kali window without lines that look like a task ("Done. Open it with" is gone in the code): "To enter, run", "Done. Open it with", and Kali's own message below our list. Don't use `~/.hushlogin` for that message: the box shares the home folder, so it would change the PC's own sign-in too
-- [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
-- [ ] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
-- [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
-- [ ] **Track while it installs** (Sam, December 31): the power mode goes to Track when the install starts, like during a game. Measure it on a real PC with and without: copying is mostly up to the drive, and unpacking up to the processor. A virtual machine can't show the difference, because the PC around it decides the speed
-- [ ] **The first screen of the ISO** (Sam, December 31): the welcome window can't be moved, and on a small screen it covers the side panel. Give it a bar to grab, or keep it off the panel. The panel there says "Version" without a number, and still has the plain look instead of the gauges
-- [ ] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
-- [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
+- [x] The Kali window without lines that look like a task ("Done. Open it with" is gone in the code): "To enter, run", "Done. Open it with", and Kali's own message below our list. Don't use `~/.hushlogin` for that message: the box shares the home folder, so it would change the PC's own sign-in too
+- [x] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
+- [x] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
+- [x] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
+- [x] **Track while it installs** (Sam, December 31): the power mode goes to Track when the install starts, like during a game. Measure it on a real PC with and without: copying is mostly up to the drive, and unpacking up to the processor. A virtual machine can't show the difference, because the PC around it decides the speed
+- [x] **The first screen of the ISO** (Sam, December 31): the welcome window can't be moved, and on a small screen it covers the side panel. Give it a bar to grab, or keep it off the panel. The panel there says "Version" without a number, and still has the plain look instead of the gauges
+- [x] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
+- [x] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
+- [x] The Mac layout's button says "Menu" (Sam picked it over "Apps"), the bar is a little taller, and the date is next to the time
+- [x] The Hub's window buttons move to the other side right away when someone picks another layout
+- [x] The button on the Updates page has the number: "Go back to 0.9.4"
+
+What to know about these:
+
+- Someone who has the Mac layout already keeps it as it is. The new bar and our window frame come when they pick Mac style again
+- The ISO's side panel shows the version now. It has the plain look on a small screen, like in VMware. Look at it again on the next ISO
+- Track while it installs isn't measured yet. That needs a real PC
 
 ## Moved to later: the slow start in VMware
 

@@ -18,10 +18,14 @@ if ! ready; then
 fi
 # A box without administrator rights can't make its own network packets, and nmap
 # stops when it tries. This gives it the way that works here. Also for boxes that
-# were made before this.
+# were made before this. And Kali's message about more tools goes: ours says what
+# there is. Not with ~/.hushlogin, because the box shares the home folder.
 # shellcheck disable=SC2016
 distrobox enter "$BOX" -- sh -c '
     [ -e /usr/local/bin/nmap ] && exit
+    for file in $(grep -ls "Message from Kali developers" /etc/profile.d/* /etc/update-motd.d/* /usr/bin/kali*); do
+        if head -c 2 "$file" | grep -q "#!"; then sudo sed -i "1a exit 0" "$file"; else sudo sed -i "1i return 0" "$file"; fi
+    done
     printf "%s\n" "#!/bin/sh" "exec /usr/bin/nmap --unprivileged \"\$@\"" | sudo tee /usr/local/bin/nmap && sudo chmod 755 /usr/local/bin/nmap
 ' < /dev/null > /dev/null 2>&1 || echo "If nmap stops with \"Operation not permitted\", type nmap --unprivileged."
 cat <<'TEXT'

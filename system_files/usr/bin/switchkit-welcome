@@ -1381,6 +1381,8 @@ def updates_page(box):
             for one in new["notes"]:
                 notes.append(label(f"\u2022  {one}", "card-text"))
         back.set_sensitive(bool(found.get("can_go_back")) and not running and go != "Restart now")
+        older = found.get("before") if found.get("before") != found.get("version") else None
+        back.set_label(f"Go back to {older}" if older else "Go back")
         back_text.set_label(f"{name} {found['before']} is still on this PC." if found.get("before") and found["before"] != found.get("version") else
                             "An earlier build is still on this PC." if found.get("can_go_back") else "There's no earlier version on this PC yet.")
         log = job.get("log") if job.get("state") in ("failed", "ready", "running", "none") else found.get("log")
@@ -2044,7 +2046,7 @@ def hello_page(name, go, show, short=False):
     words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER)
     words.set_hexpand(True)
     words.append(label(f"Welcome to {name}", "name"))
-    lead = label("A free gaming desktop that feels familiar if you come from Windows.", "lead")
+    lead = label("Familiar desktop. Your rules.", "lead")
     lead.set_max_width_chars(80)
     words.append(lead)
     title.append(words)
@@ -2307,7 +2309,13 @@ class Welcome(Adw.Application):
 
         # --- the title bar: back, the name, and the search
         bar = Gtk.HeaderBar()
-        bar.set_decoration_layout("close,minimize,maximize:" if chosen("layout") == "mac" else ":minimize,maximize,close")
+
+        def sides(*_):
+            bar.set_decoration_layout("close,minimize,maximize:" if chosen("layout") == "mac" else ":minimize,maximize,close")
+        sides()
+        # The buttons move right away when someone picks another layout in this window.
+        self.layout_file = Gio.File.new_for_path(str(CONFIG / "layout")).monitor_file(Gio.FileMonitorFlags.NONE, None)
+        self.layout_file.connect("changed", sides)
         back = Gtk.Button(tooltip_text="Back")
         back.add_css_class("flat")
         arrow = Gtk.Image(pixel_size=18)

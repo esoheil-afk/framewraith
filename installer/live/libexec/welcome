@@ -11,6 +11,8 @@ from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
 CSS = b"""
 window { background: #0b1013; color: #d5dfe5; border-radius: 14px; border: 1px solid #26313a; }
+headerbar { background: #0b1013; border: 0; box-shadow: none; min-height: 36px; padding: 4px 8px 0 8px; }
+headerbar button { background: transparent; padding: 4px; min-width: 24px; min-height: 24px; }
 .title { font-size: 27px; font-weight: 800; color: #eef3f5; }
 .text { font-size: 16px; color: #b6c4cc; }
 .small { font-size: 14px; color: #8fa1ab; }
@@ -117,9 +119,13 @@ class First(Adw.Application):
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_USER)
         distro = name()
-        window = Gtk.ApplicationWindow(application=self, title=f"Welcome to {distro}", resizable=False, decorated=False)
+        window = Gtk.ApplicationWindow(application=self, title=f"Welcome to {distro}", resizable=False)
+        # A bar to move it with. On a small screen the window covers the side panel.
+        handle = Gtk.HeaderBar(title_widget=Gtk.Box())
+        handle.set_decoration_layout(":close")
+        window.set_titlebar(handle)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
-                      margin_top=30, margin_bottom=22, margin_start=34, margin_end=34)
+                      margin_top=4, margin_bottom=22, margin_start=34, margin_end=34)
         logo = Gtk.Image.new_from_file(LOGO)
         logo.set_pixel_size(76)
         logo.set_halign(Gtk.Align.START)

@@ -1,13 +1,28 @@
 #!/usr/bin/env bash
-# Goes back to the version before this one, in normal windows.
+# Goes back to the version before this one, in our own windows.
 set -uo pipefail
 title="Go back"
-say() { kdialog --title "$title" "$@"; }
+here="$(dirname "$0")"
+export ASK_TITLE="$title" ASK_PICTURE=art/logo-f.svg
+
+# ask TITLE TEXT YES [NO]. KDE's plain window is only for when ours can't open.
+ask() {
+    "$here/ask-window" io.github.switchkit.Welcome "$1" "$2" "$3" "${4:-}"
+    case $? in 0) return 0 ;; 5) return 1 ;; esac
+    if [[ -z "${4:-}" ]]; then kdialog --title "$title" --msgbox "$1 $2"; else
+        kdialog --title "$title" --yesno "$1 $2" --yes-label "$3" --no-label "$4"
+    fi
+}
+
 count="$(rpm-ostree status --json | jq '[.deployments[] | select(.staged | not)] | length')"
 if [[ "$count" != [2-9]* ]]; then
-    say --msgbox "There's no other version on this PC yet. After the first update, the one before it stays here."
+    ask "There's nothing to go back to yet" "After the first update, the version before it stays on this PC." "OK"
     exit 0
 fi
-say --warningcontinuecancel "This switches to the other version on this PC. Your files and apps stay as they are. It starts with the next restart." --continue-label "Go back" || exit 0
-if ! problem="$(rpm-ostree rollback 2>&1)"; then say --detailederror "Nothing was changed." "$problem"; exit 1; fi
-say --yesno "Done. Restart now? This PC then waits for a newer version than the one you left, and doesn't install the same one again by itself." --yes-label "Restart" --no-label "Later" && systemctl reboot
+version="$("$here/updates" before 2> /dev/null)"
+ask "Go back to ${version:-the version before}?" "Your files and apps stay as they are. It starts with the next restart." "Go back" "Cancel" || exit 0
+if ! problem="$(rpm-ostree rollback 2>&1)"; then
+    ask "Nothing was changed" "This is what the system said: ${problem:0:400}" "Close"
+    exit 1
+fi
+ask "${version:-The version before} starts with the next restart" "This PC then waits for a newer version than the one you left, and doesn't install the same one again by itself." "Restart now" "Later" && systemctl reboot

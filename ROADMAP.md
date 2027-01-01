@@ -5,8 +5,8 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | Version | What it's about | When |
 |---|---|---|
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
-| 0.9.4 | A Security page in the Hub | Built on December 31, Sam tests it |
-| 0.9.5 | What Sam found while testing 0.9.3 | January 1 to 3 |
+| 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
+| 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
 | 0.9.6 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | Started on January 2, done by January 10 |
 | 0.9.7 | Backup and cloud storage to choose from | January 11 to 15 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
@@ -25,9 +25,9 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 **0.9.5**
 
 - [x] The buttons on the Security page stay in place and show where you are (Sam's finding)
-- [ ] The Mac layout: a start menu that looks like a button, and one kind of window buttons
-- [ ] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
-- [ ] The Go back question in our own look, and two code editors on the Apps page
+- [x] The Mac layout: a start menu that looks like a button, and one kind of window buttons
+- [x] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
+- [x] The Go back question in our own look, and two code editors on the Apps page
 
 **0.9.6**
 

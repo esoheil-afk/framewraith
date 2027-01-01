@@ -396,6 +396,20 @@
        "words": "pwsh terminal cmd shell script microsoft powercli"
       },
       {
+       "title": "VSCodium",
+       "text": "A code editor: Visual Studio Code without Microsoft's tracking. Packaged by volunteers.",
+       "install": "vscodium",
+       "icon": "command",
+       "words": "vscode vs code editor programming developer python notepad++"
+      },
+      {
+       "title": "Visual Studio Code",
+       "text": "Microsoft's own version. It sends usage data to Microsoft and comes with an AI assistant, Copilot. You can turn both off in its settings. Packaged by volunteers.",
+       "install": "vscode",
+       "icon": "command",
+       "words": "vscode vs editor programming developer python"
+      },
+      {
        "title": "GitHub Desktop",
        "text": "For programmers. The Linux version is made by volunteers, not by GitHub.",
        "install": "github",

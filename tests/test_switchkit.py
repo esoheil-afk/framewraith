@@ -99,8 +99,8 @@ class Layouts(unittest.TestCase):
                     switchkit.set_frame(name)
                 return said["theme"]
             ours = switchkit.OWN_FRAME["theme"]
-            self.assertEqual([ends_up(*one) for one in (("windows", ""), ("classic", "Breeze"), ("mac", ours), ("mac", ""), ("windows", "Oxygen"), ("windows", ours))],
-                             [ours, ours, "Breeze", "", "Oxygen", ours])
+            self.assertEqual([ends_up(*one) for one in (("windows", ""), ("classic", "Breeze"), ("mac", ours), ("mac", ""), ("mac", "Oxygen"), ("windows", "Oxygen"), ("windows", ours))],
+                             [ours, ours, ours, ours, "Oxygen", "Oxygen", ours])
             # Without this copy, going back to an older version would leave windows without a title bar.
             copy = Path(temp, "aurorae/themes/switchkit")
             self.assertEqual({one.name: one.read_bytes() for one in copy.iterdir()}, {one.name: one.read_bytes() for one in frame.iterdir()})
@@ -867,12 +867,48 @@ class SecurityLab(unittest.TestCase):
             Path(tmp, "sudo").chmod(0o755)
             Path(tmp, "real").write_text('#!/bin/sh\nprintf "[%s]" "$@"\n')
             Path(tmp, "real").chmod(0o755)
+            # Kali's own message, in the two places where such a thing can be.
+            for place, first in (("profile.d", ""), ("bin", "#!/bin/sh\n")):
+                Path(tmp, place).mkdir()
+                Path(tmp, place, "kali-motd.sh").write_text(first + "echo 'Message from Kali developers'\n")
+            inside = inside.replace("/etc/profile.d/", f"{tmp}/profile.d/").replace("/usr/bin/kali", f"{tmp}/bin/kali")
             inside = inside.replace("/usr/local/bin/nmap", f"{tmp}/nmap").replace("/usr/bin/nmap", f"{tmp}/real")
             env = {"PATH": f"{tmp}:{os.environ['PATH']}"}
             for _ in range(2):   # the second time it leaves the file alone
                 self.assertEqual(subprocess.run(["sh", "-c", inside], env=env, capture_output=True).returncode, 0)
+            for command in (f". {tmp}/profile.d/kali-motd.sh; echo on", f"sh {tmp}/bin/kali-motd.sh; echo on"):
+                self.assertEqual(subprocess.run(["bash", "-c", command], capture_output=True, text=True).stdout, "on\n")
             said = subprocess.run([f"{tmp}/nmap", "-p", "1 2"], capture_output=True, text=True).stdout
             self.assertEqual(said, "[--unprivileged][-p][1 2]")
+
+
+class GoBack(unittest.TestCase):
+    """Nothing happens without a clear yes, and the questions have our look."""
+    def run_it(self, versions, answers, works=True):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp, "log")
+            log.touch()
+            Path(tmp, "go-back").write_text((SYS / "usr/libexec/switchkit/go-back").read_text())
+            Path(tmp, "answers").write_text("\n".join(map(str, answers)) + "\n")
+            for name, code in {
+                    "ask-window": f'echo "ask $2|$4|$5" >> {log}; code=$(head -n 1 {tmp}/answers); sed -i 1d {tmp}/answers; exit $code',
+                    "kdialog": f"echo kdialog >> {log}", "updates": "echo 0.9.3", "systemctl": f"echo restart >> {log}",
+                    "rpm-ostree": f"if [ $1 = status ]; then echo '{json.dumps({'deployments': [{'staged': False}] * versions})}'; "
+                                  f"else echo rollback >> {log}; echo problem; {'true' if works else 'false'}; fi"}.items():
+                Path(tmp, name).write_text(f"#!/usr/bin/env bash\n{code}\n")
+                Path(tmp, name).chmod(0o755)
+            subprocess.run(["bash", f"{tmp}/go-back"], env={"PATH": f"{tmp}:{os.environ['PATH']}"}, check=False)
+            return log.read_text().splitlines()
+
+    def test_every_way(self):
+        first = "ask Go back to 0.9.3?|Go back|Cancel"
+        self.assertEqual(self.run_it(1, [0]), ["ask There's nothing to go back to yet|OK|"])
+        self.assertEqual(self.run_it(2, [5]), [first])
+        done = "ask 0.9.3 starts with the next restart|Restart now|Later"
+        self.assertEqual(self.run_it(2, [0, 5]), [first, "rollback", done])
+        self.assertEqual(self.run_it(2, [0, 0]), [first, "rollback", done, "restart"])
+        self.assertEqual(self.run_it(2, [0, 0], works=False), [first, "rollback", "ask Nothing was changed|Close|"])
+        self.assertEqual(self.run_it(2, [3, 5])[:3], [first, "kdialog", "rollback"])   # ours can't open
 
 
 class Steam(unittest.TestCase):
@@ -1421,7 +1457,10 @@ class Uses(unittest.TestCase):
 class NoAi(unittest.TestCase):
     def test_welcome_window_never_offers_ai(self):
         text = (SYS / "usr/share/switchkit/welcome/pages.json").read_text()
-        self.assertNotRegex(text, r"(?i)claude|chatgpt|copilot|\bAI\b")
+        # One card has to say it: Microsoft's editor brings an assistant along (Sam, January 1, 2027).
+        card = next(line for line in text.splitlines() if "Copilot" in line)
+        self.assertIn("You can turn both off", card)
+        self.assertNotRegex(text.replace(card, ""), r"(?i)claude|chatgpt|copilot|\bAI\b")
 
     def test_start_menu_never_mentions_ai(self):
         """The image build checks this too, but only after ten minutes."""

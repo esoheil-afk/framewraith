@@ -4,8 +4,9 @@
   ask-window APP TITLE TEXT YES NO
 
 APP names the program's .desktop file, which gives the window its icon on the
-taskbar. Ends with 0 for yes and 5 for no or a closed window. Anything else means
-the window couldn't open, so the script has to ask another way. Not 1: that's also
+taskbar. An empty NO leaves that button out. ASK_TITLE is the name in the title bar,
+ASK_PICTURE another picture, and ASK_CLOSED another answer for a closed window.
+Ends with 0 for yes and 5 for no or a closed window. Anything else means the window couldn't open, so the script has to ask another way. Not 1: that's also
 what a crash ends with, and a crash isn't an answer.
 """
 import os
@@ -26,7 +27,9 @@ button:hover { background: #26343c; }
 button.yes { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
 button.yes:hover, button.yes:focus-visible { background: #6bf0bb; }
 """
-PICTURE = os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit") + "/welcome/icons/lock-amber.svg"
+SHARE = os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit")
+PICTURE = f"{SHARE}/{os.environ.get('ASK_PICTURE', 'welcome/icons/lock-amber.svg')}"
+CLOSED = int(os.environ.get("ASK_CLOSED", "5"))
 
 
 class Question(Adw.Application):
@@ -40,7 +43,7 @@ class Question(Adw.Application):
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
-        window = Gtk.ApplicationWindow(application=self, title="Lockdown", resizable=False)
+        window = Gtk.ApplicationWindow(application=self, title=os.environ.get("ASK_TITLE", "Lockdown"), resizable=False)
         whole = Gtk.Box(spacing=24, margin_top=26, margin_bottom=24, margin_start=28, margin_end=28)
         # Drawn large from the start. Made bigger afterwards, it would be blurry.
         large = GdkPixbuf.Pixbuf.new_from_file_at_size(PICTURE, 168, 168)
@@ -55,6 +58,8 @@ class Question(Adw.Application):
             side.append(label)
         row = Gtk.Box(spacing=10, halign=Gtk.Align.END, margin_top=12)
         for words, answer in ((no, 5), (yes, 0)):
+            if not words:
+                continue
             button = Gtk.Button(label=words)
             if answer == 0:
                 button.add_css_class("yes")
@@ -65,7 +70,7 @@ class Question(Adw.Application):
         window.set_child(whole)
         window.set_focus(row.get_first_child())   # Enter by accident changes nothing
         window.present()
-        self.answer = 5
+        self.answer = CLOSED
 
     def done(self, _button, answer):
         self.answer = answer

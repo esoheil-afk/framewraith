@@ -35,6 +35,8 @@ declare -A sets=(
     [boxes]="org.gnome.Boxes"
     [scan]="org.kde.skanpage"
     [github]="io.github.shiftey.Desktop"
+    [vscodium]="com.vscodium.codium"
+    [vscode]="com.visualstudio.code"
     [file-transfer]="org.filezillaproject.Filezilla"
 )
 if [[ "${1:-}" == --list ]]; then

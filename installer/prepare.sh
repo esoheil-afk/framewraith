@@ -66,8 +66,8 @@ open(path, "w").write(text)
 PY
 # Replaced by the same info panel as on an installed system.
 rm "$IN/system_files/shared/usr/share/conky/conky.conf"
-# shellcheck disable=SC2016
-replace system_files/overrides/usr/libexec/ublue-motd 'IMAGE_NAME=$(sudo podman' "IMAGE_NAME=${DISTRO_SLUG}"
+# Their greeting in the terminal says "Bazzite Live ISO". Ours is in the system already.
+rm "$IN/system_files/overrides/usr/libexec/ublue-motd"
 
 # Skip loading the image into the live system.
 BUILD="$IN/build.sh"

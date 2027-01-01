@@ -7,6 +7,7 @@
   updates tell   a message when that's done or went wrong
   updates options   if they come by themselves, and if they're paused, as JSON
   updates history   what was installed and when, as JSON
+  updates before    the number of the version you can go back to
   updates boot      writes down a new version after its first start (root)
   updates set X     on, off, pause (one week) or resume (root)
 
@@ -310,6 +311,10 @@ def main(what):
             print(json.dumps(look()))
         except (RuntimeError, ValueError, OSError, KeyError, StopIteration, subprocess.TimeoutExpired) as problem:
             print(json.dumps({"state": "error", "why": "strange", "log": str(problem)[-600:]}))
+        return 0
+    if what == "before":   # the number of the version someone can go back to
+        others = [one for one in answer("rpm-ostree", "status", "--json")["deployments"] if not one.get("booted") and not one.get("staged")]
+        print((version_of(others[0])[0] if others else None) or "")
         return 0
     if what == "apps":
         try:

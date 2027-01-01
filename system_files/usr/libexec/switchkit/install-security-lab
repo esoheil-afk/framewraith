@@ -4,7 +4,8 @@
 set -euo pipefail
 BOX="security-lab"
 if ! podman container exists "$BOX"; then
-    distrobox create --yes --name "$BOX" --image docker.io/kalilinux/kali-rolling
+    distrobox create --yes --name "$BOX" --image docker.io/kalilinux/kali-rolling 2>&1 |
+        sed -u '/^To enter, run:/,$d'   # the window goes in by itself
 fi
 distrobox enter "$BOX" -- bash -s <<'INNER'
 set -euo pipefail

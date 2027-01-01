@@ -13,6 +13,7 @@ from pathlib import Path
 
 DB = Path(os.environ.get("SWITCHKIT_APPS", "/usr/share/switchkit/apps.json"))
 BOTTLES = "com.usebottles.bottles"
+ASK = os.environ.get("SWITCHKIT_ASK", "/usr/libexec/switchkit/ask-window")
 
 
 def find(filename: str, apps: list[dict]) -> dict | None:
@@ -22,6 +23,18 @@ def find(filename: str, apps: list[dict]) -> dict | None:
 
 def dialog(*args: str) -> int:
     return subprocess.run(["kdialog", "--title", "Windows app", *args]).returncode
+
+
+def ask(title: str, text: str, yes: str, no: str) -> int:
+    """Our own window, or KDE's plain one when it can't open. 0 is yes, 1 is no, and 2 a closed window."""
+    env = {**os.environ, "ASK_TITLE": "Windows app", "ASK_PICTURE": "art/logo-f.svg", "ASK_CLOSED": "6"}
+    try:
+        answer = subprocess.run([ASK, "io.github.switchkit.Welcome", title, text, yes, no], env=env).returncode
+    except OSError:
+        answer = None
+    if answer in (0, 5, 6):
+        return {0: 0, 5: 1, 6: 2}[answer]
+    return dialog("--yesnocancel", f"{title}\n\n{text}", "--yes-label", yes, "--no-label", no)
 
 
 def terminal(*cmd: str) -> int:
@@ -46,8 +59,8 @@ def install_native(app: dict) -> int:
 
 def run_in_bottles(path: Path) -> int:
     if not has_flatpak(BOTTLES):
-        if dialog("--yesno", "Windows apps run through a free app called Bottles, "
-                  "which isn't installed yet.\n\nInstall it now?") != 0:
+        if ask("Install Bottles?", "Windows apps run through a free app called Bottles, "
+               "which isn't installed yet.", "Install", "Cancel") != 0:
             return 0
         result = subprocess.run(["konsole", "-e", "flatpak", "install", "-y", "flathub", BOTTLES])
         if result.returncode != 0 or not has_flatpak(BOTTLES):
@@ -70,10 +83,7 @@ def main(argv: list[str]) -> int:
     if app is None:
         return run_in_bottles(path)
 
-    # kdialog returns 0 for Yes, 1 for No, 2 for Cancel or closing the window.
-    answer = dialog("--yesnocancel", f"{app['note']}\n\nUse {app['suggest']} instead?",
-                    "--yes-label", f"Use {app['suggest']}",
-                    "--no-label", "Run the Windows version anyway")
+    answer = ask(f"Use {app['suggest']} instead?", app["note"], f"Use {app['suggest']}", "Run the Windows version")
     if answer == 0:
         return install_native(app)
     if answer == 1:

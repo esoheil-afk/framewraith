@@ -102,16 +102,12 @@ def keep_frame() -> None:
 
 
 def set_frame(name: str) -> None:
-    """The two Windows layouts have our frame, the Mac layout KDE's. Someone who picked
-    another one in the settings keeps that one."""
-    now = frame_now()
-    if name != "mac" and now in ("", "Breeze") and FRAME.is_dir():
-        keep_frame()
-        values = OWN_FRAME
-    elif name == "mac" and now == OWN_FRAME["theme"]:
-        values = {"library": "org.kde.breeze", "theme": "Breeze", "BorderSize": "Normal", "BorderSizeAuto": "true"}
-    else:
+    """Every layout has our frame, with the buttons on the side that fits it. Someone who
+    picked another one in the settings keeps that one."""
+    if frame_now() not in ("", "Breeze") or not FRAME.is_dir():
         return
+    keep_frame()
+    values = OWN_FRAME
     for key, value in values.items():
         subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2", "--key", key, value], check=True)
     call("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
@@ -220,7 +216,8 @@ def settle() -> None:
     if frame_now() == OWN_FRAME["theme"] and FRAME.is_dir():
         keep_frame()   # a newer drawing
     if not (STATE / "settled-0.9.3").exists():
-        set_frame(current())
+        if current() != "mac":   # it got our frame in 0.9.5, for who picks it from then on
+            set_frame(current())
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "settled-0.9.3").touch()
     if not (STATE / "settled-0.8.2").exists():

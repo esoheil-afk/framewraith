@@ -25,7 +25,7 @@ SCREENS.forEach(function (name) {
         return
     }
     bar.location = STYLE == "mac" ? "top" : "bottom"
-    bar.height = 2 * Math.ceil(gridUnit * {windows: 2.6, classic: 2.4, mac: 1.5}[STYLE] / 2)
+    bar.height = 2 * Math.ceil(gridUnit * {windows: 2.6, classic: 2.4, mac: 1.7}[STYLE] / 2)
     bar.lengthMode = "fill"
     bar.floating = false
     bar.hiding = "none"
@@ -34,6 +34,7 @@ SCREENS.forEach(function (name) {
     start.currentConfigGroup = ["General"]
     start.writeConfig("icon", "/usr/share/switchkit/art/logo-f.svg")
     if (STYLE == "mac") {
+        start.writeConfig("menuLabel", "Menu")
         bar.addWidget("org.kde.plasma.appmenu")
     } else {
         var tasks = bar.addWidget(STYLE == "classic" ? "org.kde.plasma.taskmanager" : "org.kde.plasma.icontasks")
@@ -46,6 +47,7 @@ SCREENS.forEach(function (name) {
     // No seconds here: they redraw this monitor every second, also while a game runs on the
     // main one. On a 2019 PC that cost 2 to 3 frames, and it stuttered.
     clock.writeConfig("showSeconds", 0)
+    if (STYLE == "mac") clock.writeConfig("dateDisplayFormat", 1)
     clock.writeConfig("use24hFormat", hours)
     clock.writeConfig("enabledCalendarPlugins", ["holidaysevents"])
     if (/^C$|_US/.test(locale)) {

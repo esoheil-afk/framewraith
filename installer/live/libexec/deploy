@@ -15,6 +15,16 @@ progress=/usr/share/cockpit/anaconda-webui/switchkit-progress.json
 source "$payload/info"   # IMAGE, COMMIT, SYSTEM_BYTES, APPS_BYTES
 [[ "$COMMIT" =~ ^[0-9a-f]{64}$ ]]
 
+# Full speed while it installs, the Track mode (Sam's idea). Nobody waits for it, and a
+# PC without power modes installs the same way. Back to normal only if this fails:
+# when it works, the PC restarts.
+power() {
+    timeout 5 busctl call org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.DBus.Properties \
+        Set ssv org.freedesktop.UPower.PowerProfiles ActiveProfile s "$1" > /dev/null 2>&1 || true
+}
+trap 'power balanced' ERR
+power performance
+
 "$here/fastcopy" "$payload/repo/objects" "$root/ostree/repo/objects" "$SYSTEM_BYTES" "$progress" copy
 "$here/fastcopy" "$payload/repo/refs" "$root/ostree/repo/refs"
 

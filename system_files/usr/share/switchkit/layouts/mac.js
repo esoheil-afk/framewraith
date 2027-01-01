@@ -1,13 +1,14 @@
 // Mac style: menu bar on top, floating dock at the bottom.
 var bar = new Panel
 bar.location = "top"
-bar.height = 2 * Math.ceil(gridUnit * 1.5 / 2)
+bar.height = 2 * Math.ceil(gridUnit * 1.7 / 2)
 bar.lengthMode = "fill"
 bar.floating = false
 bar.hiding = "none"
 var start = bar.addWidget("org.kde.plasma.kickoff")
 start.currentConfigGroup = ["General"]
 start.writeConfig("icon", "/usr/share/switchkit/art/logo-f.svg")
+start.writeConfig("menuLabel", "Menu")   // the logo alone didn't look like a button (Sam)
 bar.addWidget("org.kde.plasma.appmenu")
 bar.addWidget("org.kde.plasma.panelspacer")
 var tray = bar.addWidget("org.kde.plasma.systemtray")
@@ -16,6 +17,7 @@ tray.writeConfig("shownItems", ["org.kde.plasma.battery"])   // the power settin
 var clock = bar.addWidget("org.kde.plasma.digitalclock")
 clock.currentConfigGroup = ["Appearance"]
 clock.writeConfig("showSeconds", 2)
+clock.writeConfig("dateDisplayFormat", 1)   // next to the time. Two lines are too small in this bar
 // In the US: 2:30 PM and 12/24/2026, and so does the ISO's desktop ("C"). Other countries
 // get what's normal there. Someone who changes the layout keeps the hours they had.
 var US = /^C$|_US/.test(locale)
