@@ -6,6 +6,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- He asked for the Fortnite check and its settings in a window, so nobody has to run commands
+- He likes the moving dots while rpm-ostree works, and would like them somewhere in Framewraith
 - He wants the Epic Games Launcher in the Hub, on the Games page
 - He picked "Menu" for the start button of the Mac layout, and said yes to building 0.9.5
 - He noticed that the startup menu shows version numbers on the laptop and none on the desktop
