@@ -363,16 +363,13 @@ def icon(item, size=26):
 
 
 def already_there(item, home=None):
-    """Apps that are one file in the person's Applications folder, like OpenRGB, have "there":
-    what the file is called. Gives the card's item back, with Open for its button if it's there."""
-    found = sorted((home or Path.home()).glob(f"Applications/{item['there']}")) if item.get("there") else []
+    """OpenRGB used to be one file in the person's Applications folder. "there" is what that file
+    is called. Gives the card's item back, with Open for its button if somebody still has it."""
+    found = sorted((home or Path.home()).glob(f"App*/{item['there']}")) if item.get("there") else []
     return {**item, "button": "Open", "run": shlex.quote(str(found[-1]))} if found else item
 
 
 def button(text, item, name=None):
-    opens = already_there(item)
-    if opens is not item:
-        item, text = opens, opens["button"]
     out = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
     out.add_css_class("go")
     out.connect("clicked", lambda _b: start(item))
@@ -970,7 +967,13 @@ def card(item):
         menu.add_css_class("pick")
         box.append(menu)
     elif item.get("install"):
-        box.append(update_button(item) if item["install"] == UPDATE else install_button(item))
+        opens = already_there(item)
+        if item["install"] == UPDATE:
+            box.append(update_button(item))
+        elif opens is not item:   # from before it was a normal app here
+            box.append(button("Open", opens, item["title"]))
+        else:
+            box.append(install_button(item))
     elif item.get("check"):
         out = plain_button(text, lambda: (fortnite_window if item["check"] == "fortnite" else protection_window)(item))
         out.set_valign(Gtk.Align.CENTER)

@@ -514,10 +514,11 @@
       {
        "title": "RGB lights",
        "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Check openrgb.org for yours.",
-       "button": "Install",
-       "run": "/usr/libexec/switchkit/install-window ujust openrgb install",
        "there": "*[Oo]pen[Rr][Gg][Bb]*.[Aa]pp[Ii]mage",
-       "icon": "bulb"
+       "icon": "bulb",
+       "install": "openrgb",
+       "app_name": "OpenRGB",
+       "words": "openrgb led lighting aura"
       }
      ],
      "list": true

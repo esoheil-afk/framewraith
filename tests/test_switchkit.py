@@ -1251,11 +1251,11 @@ class WelcomeWindow(unittest.TestCase):
             self.assertTrue((SYS / f"usr/share/switchkit/welcome/icons/{group['icon']}-on.svg").exists())
         shared = next(group for group in pages["Apps"]["groups"] if group["title"] == "Passwords")
         self.assertEqual(parts["Passwords"]["cards"], shared["cards"])
-        # An app that's one file in your own folder says Open once it's there, not Install.
+        # OpenRGB is a normal app now. Whoever still has it as one file gets Open, not Install.
         lights = next(c for group in pages["Games"]["groups"] for c in group["cards"] if c["title"] == "RGB lights")
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
-            self.assertEqual(window.already_there(lights, home)["button"], "Install")
+            self.assertEqual((lights["install"], window.already_there(lights, home)), ("openrgb", lights))
             (home / "Applications").mkdir()
             for name in ("OpenRGB_1.0rc2_x86_64_0fca93e.AppImage", "openrgb.appimage"):
                 (home / "Applications" / name).touch()
@@ -1369,7 +1369,7 @@ screens:
     def test_every_button_does_something_real(self):
         share = SYS / "usr/share/switchkit/welcome"
         sets = (SYS / "usr/libexec/switchkit/install-flatpaks").read_text()
-        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\nopenrgb\ncheck-anticheat"
+        recipes = (SYS / "usr/share/ublue-os/just/70-switchkit.just").read_text() + "\ncheck-anticheat"
         everything = json.loads((share / "pages.json").read_text())
         for page in everything["pages"] + [{"cards": c} for c in everything["extra"].values()]:
             tiles = [t for s in page.get("sections", []) for t in s["tiles"]]

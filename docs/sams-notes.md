@@ -12,6 +12,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He found Scorpion's Rebar in a video by zackshutt, and asks if it can give more frames here. Idea: write about it on the website, say it isn't tested, and ask people with an Nvidia card to try it
 - He may buy an Nvidia card himself later
 - He likes the version number in the startup menu
+- He found that the Fortnite window can't be resized, and that RGB lights says Install when it's installed
 - He likes the moving dots while rpm-ostree works, and would like them somewhere in Framewraith
 - He wants the Epic Games Launcher in the Hub, on the Games page
 - He picked "Menu" for the start button of the Mac layout, and said yes to building 0.9.5

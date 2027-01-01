@@ -1077,3 +1077,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - Resizable BAR is off on his RX 580: "Detected VRAM RAM=8192M, BAR=256M". Above 4G Decoding in the BIOS comes later, with the Tomb Raider test before and after
 - **The Fortnite window works for real (3:20 PM):** the password, then "This PC is ready for Fortnite" and the checks, in our own window. Sam: looks really good, but the window can't be resized. Fixed in the code for 0.9.6
 - The RGB lights card says Install although OpenRGB is installed. The card never looked. Fixed in the code for 0.9.6
+- Installing OpenRGB again hung on "Installing..." in Gear Lever, and Launch did nothing. The downloaded file was gone, and there was no Applications folder. It's a normal app from Flathub in the code for 0.9.6
