@@ -580,7 +580,7 @@ What to know about these:
 - Still with a terminal: PowerShell, WinBoat, the virtual machine setup. They ask for a password or a choice, so each needs its own window
 - **For 0.9.6: "Restart into the BIOS" at the top of Repair** (Sam, January 1). Bazzite's tool for it was there, as "Restart into the PC's own settings" and in a terminal. Now it has the name people look for, asks first in our own window, and searching for BIOS or UEFI finds it. Not seen on a real PC yet
 - Track went back a little late after one game (Sam, January 1, 5:10 PM). He tried it again at 5:17 PM and it works right. Nothing to change
-- **The mail to Epic goes out when the version with the Fortnite window is public** (Sam, January 1). To linux-gaming@epicgames.com, from sam@framewraith.com, and Sam sends it. It asks about being listed and about Fortnite's icon. The text is written
+- **The mail to Epic goes out when the version with the Fortnite window is public** (Sam, January 1). To linux-gaming@epicgames.com, from sam@framewraith.com, and Sam sends it. It asks about being listed and about Fortnite's icon. The text is written. Aim for Tuesday, January 12, if 0.9.6 is public by then. Sam pays for Workers Paid (his yes, January 1). Correct before sending: the Hub already shows the icons that the launcher puts on the PC, so ask if that's okay, and if they may be on the website
 - The launcher looks for its own updates (Settings, About: Check now). Not seen yet: an update that really changes our file
 - For Help: a black or blank launcher has its own fix, Settings, System, Use CPU rendering
 - Track while it installs isn't measured yet. That needs a real PC
