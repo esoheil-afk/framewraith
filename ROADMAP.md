@@ -28,6 +28,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [x] The Mac layout: a start menu that looks like a button, and one kind of window buttons
 - [x] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
 - [x] The Go back question in our own look, and two code editors on the Apps page
+- [x] Fortnite without commands: a window that checks the PC and sets what's missing, and Epic's launcher on the Games page
 
 **0.9.6**
 
