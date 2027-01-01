@@ -542,7 +542,9 @@ It was called 0.9.4 until the evening of December 31. Every build has its own nu
 
 - [x] **The six buttons on the Security page stay in place** while the page moves under them, and the part you're at is marked in green (Sam, January 1). In the code, seen in a drawn window only
 - [ ] The first line in the Hub says "A free gaming desktop that feels familiar if you come from Windows". Proposal: "Familiar desktop. Your rules.", like the website. Waits for Sam's answer
-- [ ] The Kali window without lines that look like a task: "To enter, run", "Done. Open it with", and Kali's own message below our list. Don't use `~/.hushlogin` for that message: the box shares the home folder, so it would change the PC's own sign-in too
+- [x] `nmap` runs in the Kali box without an extra word (Sam, January 1: it stopped with "Operation not permitted"). In the code, not tried in a real box yet
+- [ ] Run every tool on the Kali list once in a real box. One that can't work there, most likely tcpdump, comes off the list or gets another place
+- [ ] The Kali window without lines that look like a task ("Done. Open it with" is gone in the code): "To enter, run", "Done. Open it with", and Kali's own message below our list. Don't use `~/.hushlogin` for that message: the box shares the home folder, so it would change the PC's own sign-in too
 - [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
 - [ ] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
 - [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal

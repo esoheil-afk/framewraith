@@ -859,6 +859,21 @@ class SecurityLab(unittest.TestCase):
         code, said = self.run_it(False, install_works=False)
         self.assertEqual((code, "did not work" in said, "box enter" in said), (1, True, False))
 
+    def test_nmap_gets_the_way_that_works_in_the_box(self):
+        script = (SYS / "usr/libexec/switchkit/open-security-lab").read_text()
+        inside = re.search(r"-- sh -c '\n(.*?)\n' < /dev/null", script, re.S)[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "sudo").write_text('#!/bin/sh\nexec "$@"\n')
+            Path(tmp, "sudo").chmod(0o755)
+            Path(tmp, "real").write_text('#!/bin/sh\nprintf "[%s]" "$@"\n')
+            Path(tmp, "real").chmod(0o755)
+            inside = inside.replace("/usr/local/bin/nmap", f"{tmp}/nmap").replace("/usr/bin/nmap", f"{tmp}/real")
+            env = {"PATH": f"{tmp}:{os.environ['PATH']}"}
+            for _ in range(2):   # the second time it leaves the file alone
+                self.assertEqual(subprocess.run(["sh", "-c", inside], env=env, capture_output=True).returncode, 0)
+            said = subprocess.run([f"{tmp}/nmap", "-p", "1 2"], capture_output=True, text=True).stdout
+            self.assertEqual(said, "[--unprivileged][-p][1 2]")
+
 
 class Steam(unittest.TestCase):
     def test_turns_on_and_off(self):

@@ -9,13 +9,21 @@ ready() { podman container exists "$BOX" && distrobox enter "$BOX" -- sh -c 'com
 if ! ready; then
     echo "Getting the Kali Linux tools. This happens once, and it can take a while."
     echo
-    if ! "$HERE/install-security-lab"; then
+    if ! FROM_THE_HUB=1 "$HERE/install-security-lab"; then
         echo
         echo "That did not work. The lines above say why."
         read -rp "Press Enter to close this window." _
         exit 1
     fi
 fi
+# A box without administrator rights can't make its own network packets, and nmap
+# stops when it tries. This gives it the way that works here. Also for boxes that
+# were made before this.
+# shellcheck disable=SC2016
+distrobox enter "$BOX" -- sh -c '
+    [ -e /usr/local/bin/nmap ] && exit
+    printf "%s\n" "#!/bin/sh" "exec /usr/bin/nmap --unprivileged \"\$@\"" | sudo tee /usr/local/bin/nmap && sudo chmod 755 /usr/local/bin/nmap
+' < /dev/null > /dev/null 2>&1 || echo "If nmap stops with \"Operation not permitted\", type nmap --unprivileged."
 cat <<'TEXT'
 
   Kali Linux tools. They are apart from your system, but they can see your files.

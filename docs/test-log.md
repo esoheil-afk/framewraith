@@ -1043,3 +1043,11 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - To tidy up: "To enter, run: distrobox enter security-lab" and "Done. Open it with..." look as if you have to do something, and Kali's own message under our list says to install more tools
 - The second time, Open goes straight to the list, without installing anything. Typing exit closes the window (10:59 AM)
 - **0.9.4 passed in the virtual machine,** with one thing to fix: the buttons that scroll away. Next: his desktop
+
+## 0.9.4 on Sam's desktop, January 1
+
+- The update went through, and the startup menu came up at 11:16 AM with "Framewraith", "Framewraith, the version before", "UEFI Firmware Settings" and "Start Windows". The laptop had version numbers in those lines. Most likely that was the one start before our names are written, not seen a second time yet
+- The Security page is there. It knows that 1Password is already installed
+- The Kali Linux tools installed in about 2 minutes (11:18 to 11:20), without an error
+- **nmap didn't run:** "Couldn't open a raw socket. Error: (1) Operation not permitted". It isn't the firewall: a box without administrator rights can't make its own network packets. `nmap --unprivileged localhost` works, in 0.05 seconds. Only one port is open, 631, for printing. Fixed in the code for 0.9.5, not in a build yet
+- Lesson: the test only looked if the tools were there, not if they run. tcpdump most likely has the same problem, to check next
