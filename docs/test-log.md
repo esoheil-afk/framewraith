@@ -1091,4 +1091,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **The launcher opened by itself after it, and Fortnite starts with a double-click on its desktop icon (4:31 PM),** without installing anything again. Sam: "as if it was running on windows"
 - With its shortcut on the Hub's copy of the launcher, the game still starts (4:34 PM). Only the game opens, and the launcher waits near the clock. `-silent` opened the launcher's window, but that says nothing yet: a launcher was most likely still running, and it only came to the front
 - **After a restart with the launcher's own switch on, Epic waits near the clock without opening its window (4:49 PM).** OpenRGB warns about two rule files at that start, as expected with the one made by hand
+- After the same restart: Fortnite starts from its desktop icon with the Hub's copy of the launcher, and the lights come back by themselves, the water cooler too (4:50 PM). The startup menu wasn't looked at
 - The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
