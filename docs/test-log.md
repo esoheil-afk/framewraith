@@ -1051,3 +1051,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The Kali Linux tools installed in about 2 minutes (11:18 to 11:20), without an error
 - **nmap didn't run:** "Couldn't open a raw socket. Error: (1) Operation not permitted". It isn't the firewall: a box without administrator rights can't make its own network packets. `nmap --unprivileged localhost` works, in 0.05 seconds. Only one port is open, 631, for printing. Fixed in the code for 0.9.5, not in a build yet
 - Lesson: the test only looked if the tools were there, not if they run. tcpdump has the same problem, and no other way: "You don't have permission to perform this capture on that device". It comes off the list and out of the install in 0.9.5
+- The other eight tools start in the box: nikto 2.6.1, gobuster 3.8.2, sqlmap 1.10.12, hydra 9.9, john (its own speed test ran), hashcat 8.1.0, whois 5.6.6 and dig 9.20.32. hashcat found a driver (PoCL), which uses the processor. Only started, not used on anything (11:25 AM)
+- **0.9.4 passed on his desktop,** with two things to fix, both in the code for 0.9.5: the buttons that scroll away, and nmap
