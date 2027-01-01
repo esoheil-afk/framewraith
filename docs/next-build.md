@@ -572,6 +572,7 @@ What to know about these:
   - Opened a second time, it ran twice and the lights flickered (Sam, January 1). Now the start menu and the Hub go through `open-lights`: it brings the window back, or clicks Show/Hide in the icon's menu. Tried here with a real icon and menu, not with OpenRGB itself. The start menu gets it when OpenRGB is installed from the Hub, or opened from there once
   - What nobody can do for them yet: saving the profile. OpenRGB's window for that has nothing ticked at first. The Lights page should do it with one button
 - **For 0.9.6: devices that only a newer OpenRGB knows, like Sam's water cooler** (January 1). Fedora's permission list is older than the app on Flathub. `tools/openrgb-rules.py` makes the missing part from OpenRGB's code. With a new OpenRGB, run it again. Once Fedora catches up, delete both
+  - The list works: with OpenRGB's own full one the cooler shows up on his desktop. Ours has another name, because OpenRGB warns when 60-openrgb.rules is there twice. **After he has 0.9.6, he deletes his:** `sudo rm /etc/udev/rules.d/60-openrgb.rules`. Then the cooler has to be found with ours
 - Does the launcher update itself? Look at its version after Epic has a newer one
 - Track while it installs isn't measured yet. That needs a real PC
 

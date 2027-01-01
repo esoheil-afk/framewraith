@@ -1085,3 +1085,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **After a restart the lights come back by themselves (4:03 PM):** the saved profile with the Starry Night effect, without opening anything. The profile window had nothing ticked at first, so he had to select everything
 - **Opening OpenRGB from the start menu while it waits near the clock starts a second one (4:05 PM).** Two rings, the lights flicker, and the second one only found two of the four memory sticks. Fixed in the code for 0.9.6
 - His water cooler, the first ASUS ROG Ryujin (0b05:18ae), isn't in OpenRGB's list. OpenRGB 1.1 knows it, but Fedora's permission list is from 1.0 rc2 and doesn't have it
+- **With OpenRGB's own newer list in /etc, the water cooler shows up (4:13 PM),** as ASUS ROG Ryujin AIO, next to the four memory sticks
