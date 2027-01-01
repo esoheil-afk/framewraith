@@ -1104,6 +1104,6 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - About 3% more. There's no run with it off on 0.9.5, so the update could have a part in it
 - The startup menu has no version on a normal start of 0.9.5, only on the first one after the update. As expected
 - After the game was closed, the panel still said Track (5:10 PM), and a bit later it was back. He tested it again at 5:17 PM: it works right
-- **Internet speed on his desktop, 0.9.5 (6:27 PM):** 365 Mbps down and 366 while the upload ran, ping 18. Over Wi-Fi, in Firefox, with the power mode on Cruise. His plan is 300 down and 300 up
+- **Internet speed on his desktop, 0.9.5 (6:27 PM):** 365 Mbps down and 366 while the upload ran, ping 18. Over Wi-Fi, in Firefox, with the power mode on Cruise. His plan is 300 down and 300 up. A second, finished test at 6:48 PM: 361.79 down, 368.95 up, ping 17, and 23 and 43 under load
 - **The Mac layout on a real PC, 0.9.5 (6:19 PM):** the bar on top with our logo and "Menu", the clock at the right, the dock at the bottom, and round icons on the desktop. The Windows 10 and 11 layouts look right too, and every page of the Hub opens. Window buttons at the left weren't in the pictures
 - The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
