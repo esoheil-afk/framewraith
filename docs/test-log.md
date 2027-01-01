@@ -1059,3 +1059,6 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The check in the Hub asks for the password first, which the card doesn't say
 - 7 of 10 pass: Secure Boot, the keys, TPM 2.0, measured boot, the signed kernel, all 129 modules, BPF
 - 3 fail, and all three are startup settings of the system, not of the BIOS: IOMMU passthrough, kernel lockdown, kexec
+- `ujust check-anticheat --set-kargs` set the four startup settings in about a minute, after a y and the password. The PC started normally after it
+- **10 of 10 after the restart (11:54 AM):** "All 10 checks passed. This system meets the EAC Linux v2 requirements". Nothing had to change in the BIOS
+- Next: Epic's launcher as an AppImage, from launcher.epicgames.com. That's the one Bazzite recommends. The Flatpak needs extra steps for the anti-cheat
