@@ -566,6 +566,7 @@ What to know about these:
 - The frame rate card on the Games page says that Fortnite has its own counter (Sam tried the shortcut on January 1)
 - **For 0.9.6: the version in the startup menu, on every start** (Sam, January 1: with the number it's "working great"). The system's own names have it on the first start after an update, then ours replace them. Ours can read the version of each installed system, like the Go back button does
 - **For 0.9.6: the Fortnite window and "How protected am I?" can be made bigger** (Sam, January 1), and all ten checks fit without scrolling. In the code, seen in a drawn window only
+- **For 0.9.6: RGB lights says Open when OpenRGB is there** (Sam, January 1: it still said Install on his desktop). In the code, with a test. PowerShell's card always says Install too, and clicking it again updates it. Find better words for that one
 - Does the launcher update itself? Look at its version after Epic has a newer one
 - Track while it installs isn't measured yet. That needs a real PC
 

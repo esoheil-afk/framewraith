@@ -362,7 +362,17 @@ def icon(item, size=26):
     return out
 
 
+def already_there(item, home=None):
+    """Apps that are one file in the person's Applications folder, like OpenRGB, have "there":
+    what the file is called. Gives the card's item back, with Open for its button if it's there."""
+    found = sorted((home or Path.home()).glob(f"Applications/{item['there']}")) if item.get("there") else []
+    return {**item, "button": "Open", "run": shlex.quote(str(found[-1]))} if found else item
+
+
 def button(text, item, name=None):
+    opens = already_there(item)
+    if opens is not item:
+        item, text = opens, opens["button"]
     out = Gtk.Button(label=text, valign=Gtk.Align.CENTER)
     out.add_css_class("go")
     out.connect("clicked", lambda _b: start(item))

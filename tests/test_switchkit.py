@@ -1251,6 +1251,17 @@ class WelcomeWindow(unittest.TestCase):
             self.assertTrue((SYS / f"usr/share/switchkit/welcome/icons/{group['icon']}-on.svg").exists())
         shared = next(group for group in pages["Apps"]["groups"] if group["title"] == "Passwords")
         self.assertEqual(parts["Passwords"]["cards"], shared["cards"])
+        # An app that's one file in your own folder says Open once it's there, not Install.
+        lights = next(c for group in pages["Games"]["groups"] for c in group["cards"] if c["title"] == "RGB lights")
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            self.assertEqual(window.already_there(lights, home)["button"], "Install")
+            (home / "Applications").mkdir()
+            for name in ("OpenRGB_1.0rc2_x86_64_0fca93e.AppImage", "openrgb.appimage"):
+                (home / "Applications" / name).touch()
+                there = window.already_there(lights, home)
+                self.assertEqual((there["button"], there["run"]), ("Open", f"{tmp}/Applications/{name}"))
+                (home / "Applications" / name).unlink()
         # The button of the part you're looking at is marked.
         tops = {"Firewall": 100, "VPN": 500, "Passwords": 900, "Security lab": 1200}
         for value, part in ((0, None), (92, "Firewall"), (300, "Firewall"), (492, "VPN"), (1000, "Security lab")):
