@@ -1050,4 +1050,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The Security page is there. It knows that 1Password is already installed
 - The Kali Linux tools installed in about 2 minutes (11:18 to 11:20), without an error
 - **nmap didn't run:** "Couldn't open a raw socket. Error: (1) Operation not permitted". It isn't the firewall: a box without administrator rights can't make its own network packets. `nmap --unprivileged localhost` works, in 0.05 seconds. Only one port is open, 631, for printing. Fixed in the code for 0.9.5, not in a build yet
-- Lesson: the test only looked if the tools were there, not if they run. tcpdump most likely has the same problem, to check next
+- Lesson: the test only looked if the tools were there, not if they run. tcpdump has the same problem, and no other way: "You don't have permission to perform this capture on that device". It comes off the list and out of the install in 0.9.5

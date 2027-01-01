@@ -685,7 +685,7 @@
        "button": "Open",
        "run": "konsole -e /usr/libexec/switchkit/open-security-lab",
        "icon": "flask",
-       "words": "kali linux nmap nikto sqlmap hydra john hashcat gobuster tcpdump hacking pentest network tools"
+       "words": "kali linux nmap nikto sqlmap hydra john hashcat gobuster hacking pentest network tools"
       }
      ]
     }

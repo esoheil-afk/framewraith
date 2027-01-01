@@ -36,7 +36,6 @@ cat <<'TEXT'
     hydra       tests passwords of a login
     john        tests passwords from a file
     hashcat     another one for the same job
-    tcpdump     shows what goes over the network
     whois, dig  who owns a name, and where it points
 
   Type a name with --help to see how it works. Type exit to leave.
