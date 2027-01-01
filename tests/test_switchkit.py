@@ -882,6 +882,85 @@ class SecurityLab(unittest.TestCase):
             self.assertEqual(said, "[--unprivileged][-p][1 2]")
 
 
+class Epic(unittest.TestCase):
+    def test_it_installs_once_and_goes_away(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good, bad = Path(tmp, "good"), Path(tmp, "bad")
+            shutil.copy("/bin/true", good)
+            bad.write_text("<html>moved</html>")
+            app, entry = Path(tmp, "Applications/EpicGamesLauncher.AppImage"), Path(tmp, "data/applications/switchkit-epic.desktop")
+
+            def run(what, url):
+                return subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/open-epic"), what], capture_output=True, text=True,
+                                      env={**os.environ, "HOME": tmp, "XDG_DATA_HOME": f"{tmp}/data", "SWITCHKIT_EPIC": f"file://{url}"})
+            self.assertEqual(run("--install", bad).returncode, 1)
+            self.assertEqual(list(Path(tmp, "Applications").iterdir()), [])
+            done = run("--install", good)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue(os.access(app, os.X_OK))
+            self.assertIn(f'Exec="{app}"', entry.read_text())
+            run("--remove", good)
+            self.assertFalse(app.exists() or entry.exists())
+
+
+class Fortnite(unittest.TestCase):
+    """The real answers of Sam's desktop on January 1, 2027, before and after."""
+    HEAD = "\x1b[1mEasy Anti-Cheat Linux v2 readiness check\x1b(B\x1b[m\nRequirements: https://www.easy.ac/support/articles#linux-setup\n\n"
+    GOOD = ("[PASS] Secure Boot enabled\n[PASS] Only well-known Machine Owner Keys\n[PASS] TPM 2.0\n[PASS] Measured boot\n"
+            "       The boot manager recorded its measurements\n[PASS] Signed kernel\n       Kernel 7.3.9 is signed by 'ublue kernel'\n"
+            "[PASS] Signed kernel modules\n       All 129 loaded modules are signed\n")
+    BEFORE = (HEAD + GOOD + "\x1b[31m\x1b[1m[FAIL]\x1b(B\x1b[m IOMMU enabled, passthrough disabled\n"
+              "       EAC needs iommu.passthrough=0 and intel_iommu=on on the kernel command line\n[FAIL] Kernel lockdown integrity mode\n"
+              "       Lockdown mode is 'none'. EAC needs lockdown=integrity on the kernel command line.\n[FAIL] Kexec disabled\n"
+              "       Kexec is enabled. EAC needs sysctl.kernel.kexec_load_disabled=1 on the kernel command line\n[PASS] BPF LSM active\n\n"
+              "3 of 10 checks failed. Fix the items above, then reboot and run this again.\nKernel argument changes take effect after a reboot.\n")
+    AFTER = (HEAD + GOOD + "[PASS] IOMMU enabled, passthrough disabled\n[PASS] Kernel lockdown integrity mode\n       Lockdown mode is 'integrity'\n"
+             "[PASS] Kexec disabled\n[PASS] BPF LSM active\n\nAll 10 checks passed. This system meets the EAC Linux v2 requirements.\n")
+    OFFER = "\nTo set the kernel arguments EAC needs, run ujust check-anticheat --set-kargs\n"
+
+    def setUp(self):
+        self.tool = load("fortnite", SYS / "usr/libexec/switchkit/fortnite")
+
+    def test_what_it_says(self):
+        before = self.tool.lines(self.BEFORE + self.OFFER)
+        self.assertEqual([kind for kind, *_ in before], ["good"] * 6 + ["look"] * 3 + ["good", "next"])
+        self.assertEqual(before[-1][1], "settings")
+        self.assertEqual({more for kind, _words, more in before if kind == "look"}, {self.tool.OFFERED})
+        after = self.tool.lines(self.AFTER)
+        self.assertEqual([kind for kind, *_ in after], ["good"] * 10 + ["next"])
+        self.assertEqual(after[-1][1], "passed")
+        # A change that waits for a restart, in both ways it says so, also when everything passes now.
+        for text in (self.BEFORE + "\nThis will run: rpm-ostree kargs\nDone. Reboot to apply, then run 'ujust check-anticheat' to check.\n",):
+            self.assertEqual(self.tool.lines(text, "ready")[-1][1], "restart")
+        self.assertEqual(self.tool.what_next(self.BEFORE + "\nEAC's kernel arguments are set for the next boot. Reboot to apply them.\n"), "restart")
+
+    def test_what_only_a_person_can_do(self):
+        text = self.BEFORE.replace("[PASS] TPM 2.0", "[FAIL] TPM 2.0\n       No TPM found. Enable it in your BIOS").replace(
+            "EAC needs iommu.passthrough=0 and intel_iommu=on on the kernel command line", "Enable IOMMU (AMD-Vi) in your BIOS")
+        found = {words: more for _kind, words, more in self.tool.lines(text)}
+        self.assertEqual(found["next" if "next" in found else "stuck"], "")
+        self.assertIn("fTPM", found["No security chip (TPM 2.0) found"])
+        self.assertIn("BIOS", found["Devices could read all of the memory (IOMMU)"])
+        self.assertNotIn(self.tool.OFFERED, found.values())   # there's no button to set them
+        refused = self.tool.lines(self.BEFORE + "\nCan't set EAC's kernel arguments. Secure Boot is off.\n", "ready")[-1]
+        self.assertEqual(refused[1], "failed")
+        self.assertIn("Secure Boot is off", refused[2])
+
+    def test_it_says_yes_for_people_only_when_they_asked_for_a_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "ujust").write_text('#!/bin/sh\nread -r said\necho "$*|$said" >> "$LOG"\nexit ${CODE:-0}\n')
+            Path(tmp, "ujust").chmod(0o755)
+            log = Path(tmp, "log")
+
+            def run(what, code="0"):
+                return subprocess.run([sys.executable, str(SYS / "usr/libexec/switchkit/fortnite"), what], capture_output=True, text=True,
+                                      env={**os.environ, "SWITCHKIT_ANTICHEAT": f"{tmp}/ujust", "LOG": str(log), "CODE": code}).stdout
+            for what in ("check", "ready", "undo"):
+                run(what)
+            self.assertEqual(log.read_text().splitlines(), ["check-anticheat|", "check-anticheat --set-kargs|y", "check-anticheat --unset-kargs|y"])
+            self.assertEqual(run("check", "126"), "next\tpassword\t\n")
+
+
 class GoBack(unittest.TestCase):
     """Nothing happens without a clear yes, and the questions have our look."""
     def run_it(self, versions, answers, works=True):
@@ -1320,7 +1399,8 @@ screens:
                     for unit in re.findall(r"switchkit-[\w-]+\.service", script.read_text()):
                         self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
                 elif "check" in item:
-                    self.assertTrue((SYS / item["check"].split()[0].lstrip("/")).exists(), item["check"])
+                    where = "usr/libexec/switchkit/fortnite" if item["check"] == "fortnite" else item["check"].split()[0].lstrip("/")
+                    self.assertTrue((SYS / where).exists(), item["check"])
                 elif item.get("button") != "":
                     self.assertTrue(item["run"])
                 for name in re.findall(r"ujust ([a-z-]+)", item.get("run", "")):

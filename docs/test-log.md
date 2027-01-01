@@ -1061,4 +1061,7 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - 3 fail, and all three are startup settings of the system, not of the BIOS: IOMMU passthrough, kernel lockdown, kexec
 - `ujust check-anticheat --set-kargs` set the four startup settings in about a minute, after a y and the password. The PC started normally after it
 - **10 of 10 after the restart (11:54 AM):** "All 10 checks passed. This system meets the EAC Linux v2 requirements". Nothing had to change in the BIOS
-- Next: Epic's launcher as an AppImage, from launcher.epicgames.com. That's the one Bazzite recommends. The Flatpak needs extra steps for the anti-cheat
+- Epic's launcher as an AppImage, from launcher.epicgames.com (168 MB). That's the one Bazzite recommends. The Flatpak needs extra steps for the anti-cheat
+- A double-click on it asks two things: if it should launch, and if he trusts it. After that it opens. It says "P 0.139.0 (Framewraith 45)"
+- Signing in works, and his library shows his Steam games too. Ubisoft's games say "Not compatible", because Ubisoft Connect isn't available there
+- Fortnite: 29.2 GB to download, 31.9 GB on the drive. The download started at 11:59 AM

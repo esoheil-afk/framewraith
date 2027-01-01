@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Is this PC ready for Fortnite? For the window in the Hub.
+
+  fortnite check   looks, and changes nothing
+  fortnite ready   sets the startup settings that Epic's anti-cheat asks for
+  fortnite undo    takes them back
+
+Bazzite's own "ujust check-anticheat" does all of the work, so their fixes reach us. This
+puts the answers in plain words, one line each: what kind, the answer, what to do about it.
+The last line says what can happen next: passed, settings, restart, stuck, password or failed.
+"""
+import os
+import re
+import subprocess
+import sys
+
+COLORS = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\([A-Z0-9]")
+BIOS = "Turn it on in the PC's own settings, what people call the BIOS. The Repair page can restart into them."
+OFFERED = "The button below can set this for you."
+# Their name of a check: our words when it passes, when it doesn't, and what to do then. An
+# empty one means that their own words are the best there is.
+WORDS = {
+    "Secure Boot enabled": ("Secure Boot is on", "Secure Boot is off", BIOS),
+    "Only well-known Machine Owner Keys": ("Only startup keys that Epic knows", "There's a startup key that Epic doesn't know", ""),
+    "TPM 2.0": ("The security chip (TPM 2.0) is on", "No security chip (TPM 2.0) found", BIOS + " It's often called fTPM, PTT or Security Device."),
+    "Measured boot": ("The PC keeps a record of how it started", "There's no complete record of how the PC started", ""),
+    "Signed kernel": ("The core of the system has a signature that Epic knows", "Epic doesn't know the signature of this system's core", ""),
+    "Signed kernel modules": ("All drivers are signed", "Not all drivers are signed", ""),
+    "IOMMU enabled, passthrough disabled": ("Devices can't read all of the memory (IOMMU)", "Devices could read all of the memory (IOMMU)", OFFERED),
+    "Kernel lockdown integrity mode": ("The core of the system is locked", "The core of the system isn't locked", OFFERED),
+    "Kexec disabled": ("The core can't be swapped while the PC runs", "The core could be swapped while the PC runs", OFFERED),
+    "BPF LSM active": ("The security rules that Epic needs are active", "The security rules that Epic needs aren't active", ""),
+    "Supported hardware": ("This PC can run it", "This PC can't run it yet", ""),
+}
+
+
+def answers(text):
+    """(kind, name, details) for each check, from what the command printed."""
+    found = []
+    for line in COLORS.sub("", text).splitlines():
+        hit = re.match(r"\[(PASS|FAIL|SKIP)\] (.+)$", line.strip())
+        if hit:
+            found.append((hit[1], hit[2], []))
+        elif found and line.startswith("       ") and line.strip():
+            found[-1][2].append(line.strip())
+        elif not line.strip():
+            continue
+    return found
+
+
+def what_next(text, asked="check"):
+    """What can happen after this answer."""
+    text = COLORS.sub("", text)
+    if "Done. Reboot to apply" in text or "Reboot to apply" in text:
+        return "restart"
+    if asked != "check":
+        return "failed"   # it refused, or someone said no
+    if re.search(r"All \d+ checks passed", text):
+        return "passed"
+    if "--set-kargs" in text:
+        return "settings"
+    return "stuck" if "checks failed" in text or "[FAIL]" in text else "failed"
+
+
+def lines(text, asked="check"):
+    following = what_next(text, asked)
+    out = []
+    for kind, name, details in answers(text):
+        good, bad, help_text = WORDS.get(name, (name, name, ""))
+        if kind == "PASS":
+            out.append(("good", good, ""))
+            continue
+        said = " ".join(details)
+        # Something else is wrong than what we'd say, or the button isn't there.
+        if help_text == OFFERED and (following != "settings" or "BIOS" in said or "turned off with" in said):
+            help_text = BIOS if "BIOS" in said else ""
+        out.append(("look" if kind == "FAIL" else "info", bad, help_text or said))
+    last = ""
+    if following == "failed":
+        last = " ".join(line.strip() for line in COLORS.sub("", text).splitlines()
+                        if line.strip() and not line.startswith(("[", " ", "Requirements", "Easy Anti-Cheat", "This will run")))[-400:]
+    return [*out, ("next", following, last)]
+
+
+def main(asked):
+    option = {"check": [], "ready": ["--set-kargs"], "undo": ["--unset-kargs"]}.get(asked)
+    if option is None:
+        print(__doc__)
+        return 2
+    command = os.environ.get("SWITCHKIT_ANTICHEAT", "ujust").split()
+    # It asks once more, for people at a terminal. Our window has asked already.
+    done = subprocess.run([*command, "check-anticheat", *option], input="y\n" if option else "", capture_output=True, text=True, check=False)
+    text = done.stdout + done.stderr
+    if done.returncode in (126, 127) and "[PASS]" not in text and "[FAIL]" not in text:   # pkexec: closed, or a wrong password
+        print("next\tpassword\t")
+        return 0
+    for one in lines(text, asked):
+        print("\t".join(part.replace("\t", " ") for part in one))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) == 2 else ""))

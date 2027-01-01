@@ -2,5 +2,5 @@
 # short lines, one thing each, in plain words. Change it with every new version.
 The Mac layout has a Menu button you can see, and the same window buttons everywhere
 The button to go back says which version you get, and asks in our own window
-On the Security page the six buttons stay in place while you scroll
+The Games page gets Epic's launcher, and checks and prepares your PC for Fortnite
 Two code editors on the Apps page: VSCodium and Visual Studio Code

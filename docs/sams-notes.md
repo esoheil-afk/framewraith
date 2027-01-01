@@ -7,6 +7,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 ## January 1, 2027
 
 - He asked for the Fortnite check and its settings in a window, so nobody has to run commands
+- Later on the website: a picture of Epic's launcher on Framewraith, and the box that installs Fortnite
+- Epic can hear about Framewraith through the launcher's own feedback button
 - He likes the moving dots while rpm-ostree works, and would like them somewhere in Framewraith
 - He wants the Epic Games Launcher in the Hub, on the Games page
 - He picked "Menu" for the start button of the Mac layout, and said yes to building 0.9.5

@@ -33,6 +33,7 @@ CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "swi
 OFF = CONFIG / "welcome-off"
 GREETED = CONFIG / "greeted"
 ABOUT = os.environ.get("SWITCHKIT_ABOUT", "/usr/libexec/switchkit/about")
+FORTNITE = os.environ.get("SWITCHKIT_FORTNITE", "/usr/libexec/switchkit/fortnite")
 UPDATES = os.environ.get("SWITCHKIT_UPDATES", "/usr/libexec/switchkit/updates")
 RUNNING = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 SEEN = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "switchkit/updates.json"
@@ -510,6 +511,91 @@ def plain_button(text, clicked, css="go"):
     return out
 
 
+ANSWERS = {"good": "check-on", "look": "shield-amber", "info": "bulb"}
+
+
+def answer_row(kind, words, more):
+    """One answer of a check: its picture, what it says, and what to do about it."""
+    row = Gtk.Box(spacing=14)
+    row.add_css_class("card")
+    if kind == "look":
+        row.add_css_class("amber")
+    picture = Gtk.Image(pixel_size=24, valign=Gtk.Align.CENTER)
+    picture.set_from_file(str(SHARE / f"welcome/icons/{ANSWERS[kind]}.svg"))
+    row.append(picture)
+    texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
+    for one, css in ((words, "card-title"), (more, "card-text")):
+        if one:
+            line = label(one, css)
+            line.set_max_width_chars(64)
+            texts.append(line)
+    row.append(texts)
+    return row
+
+
+def fortnite_words(following, missing):
+    """What the Fortnite window says at the top, and which buttons it has."""
+    return {
+        "passed": ("This PC is ready for Fortnite", "Get Fortnite from Epic's own launcher. The first time, the game asks to install its anti-cheat.", ["undo"]),
+        "settings": ("Almost ready" if missing < 4 else f"{missing} things are missing",
+                     "The startup settings can be set for you. Hibernation won't work while they're on, and neither will some tools that "
+                     "undervolt the processor or control fans. You can undo it here at any time.", ["ready"]),
+        "restart": ("One restart to go", "The change starts with the next restart. If the PC doesn't start after that, "
+                    "pick \"the version before\" in the startup menu.", ["restart"]),
+        "stuck": ("This PC isn't ready for Fortnite", "What's missing is in the list. A program can't change that for you.", []),
+        "password": ("Nothing was changed", "Your password is needed, because this reads how your PC starts. Try again when you like.", []),
+    }.get(following, ("That didn't work", "Nothing was changed.", []))
+
+
+def fortnite_window(item):
+    """Checks if Epic's anti-cheat will accept this PC, and sets what's missing when it can."""
+    window, box = small_window(item["title"], 660)
+    summary, more = label("", "section"), label("", "card-text")
+    more.set_max_width_chars(70)
+    rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    box.append(summary)
+    box.append(more)
+    box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                  propagate_natural_height=True, max_content_height=400))
+
+    def show(_good, text):
+        found = [(line.split("\t") + ["", ""])[:3] for line in text.splitlines()]
+        following, why = next(((one[1], one[2]) for one in found if one[0] == "next"), ("failed", ""))
+        found = [one for one in found if one[0] in ANSWERS]
+        while rows.get_first_child():
+            rows.remove(rows.get_first_child())
+        # After a change, the old answers are about the time before it.
+        for kind, words, rest in sorted(found, key=lambda one: ("look", "info", "good").index(one[0])) if following != "restart" else []:
+            rows.append(answer_row(kind, words, rest))
+        title, text, buttons = fortnite_words(following, sum(one[0] == "look" for one in found))
+        summary.set_label(title)
+        more.set_label(f"{text} {why}".strip())
+        for name, one in controls.items():
+            one.set_visible(name in buttons or name == "again" and following != "restart")
+            one.set_sensitive(True)
+        close.set_label("Later" if following == "restart" else "Close")
+
+    def run(what):
+        summary.set_label("Checking this PC..." if what == "check" else "Changing the startup settings...")
+        more.set_label("It asks for your password, because it reads how your PC starts. Only looking, nothing is changed." if what == "check" else
+                       "It asks for your password once more. This can take a minute.")
+        for one in controls.values():
+            one.set_sensitive(False)
+        ask([str(FORTNITE), what], show)
+    foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+    controls = {"undo": plain_button("Undo the settings", lambda: run("undo")), "again": plain_button("Check again", lambda: run("check")),
+                "ready": plain_button("Get this PC ready", lambda: run("ready"), "next"),
+                "restart": plain_button("Restart now", lambda: start({"run": "systemctl reboot"}), "next")}
+    close = plain_button("Close", window.close)
+    for one in (controls["undo"], controls["again"], close, controls["ready"], controls["restart"]):
+        foot.append(one)
+    for name in ("undo", "ready", "restart"):
+        controls[name].set_visible(False)
+    box.append(foot)
+    run("check")
+    window.present()
+
+
 def protection_window(item):
     """The answers of "How protected am I?", one row each."""
     window, box = small_window(item["title"], 640)
@@ -519,32 +605,18 @@ def protection_window(item):
     # As tall as its rows, and it scrolls when that's too much for a small screen.
     box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
                                   propagate_natural_height=True, max_content_height=480))
-    pictures = {"good": "check-on", "look": "shield-amber", "info": "bulb"}
 
     def show(_good, text):
         while rows.get_first_child():
             rows.remove(rows.get_first_child())
-        found = [line.split("\t") for line in text.splitlines() if line.split("\t")[0] in pictures]
+        found = [line.split("\t") for line in text.splitlines() if line.split("\t")[0] in ANSWERS]
         count = sum(kind == "look" for kind, *_ in found)
         summary.set_label("The check didn't work. Try again." if not found else
                           "Everything is as it should be" if not count else
                           "One thing to look at" if count == 1 else f"{count} things to look at")
         # What needs a look comes first.
         for kind, words, *more in sorted(found, key=lambda one: ("look", "info", "good").index(one[0])):
-            row = Gtk.Box(spacing=14)
-            row.add_css_class("card")
-            if kind == "look":
-                row.add_css_class("amber")
-            picture = Gtk.Image(pixel_size=24, valign=Gtk.Align.CENTER)
-            picture.set_from_file(str(SHARE / f"welcome/icons/{pictures[kind]}.svg"))
-            row.append(picture)
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
-            for one, css in ((words, "card-title"), (more[0] if more else "", "card-text")):
-                if one:
-                    line = label(one, css)
-                    line.set_max_width_chars(64)
-                    texts.append(line)
-            row.append(texts)
+            row = answer_row(kind, words, more[0] if more else "")
             rows.append(row)
         again.set_sensitive(True)
 
@@ -886,7 +958,7 @@ def card(item):
     elif item.get("install"):
         box.append(update_button(item) if item["install"] == UPDATE else install_button(item))
     elif item.get("check"):
-        out = plain_button(text, lambda: protection_window(item))
+        out = plain_button(text, lambda: (fortnite_window if item["check"] == "fortnite" else protection_window)(item))
         out.set_valign(Gtk.Align.CENTER)
         box.append(out)
     elif text:

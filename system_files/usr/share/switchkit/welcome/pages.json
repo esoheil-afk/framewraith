@@ -457,6 +457,22 @@
      "app": "steam"
     },
     {
+     "title": "Epic Games Launcher",
+     "text": "Epic's own launcher, a preview for Linux. You need it for Fortnite. The first time, it's downloaded from Epic.",
+     "button": "Open",
+     "run": "/usr/libexec/switchkit/open-epic",
+     "icon": "games",
+     "words": "epic store fortnite launcher install"
+    },
+    {
+     "title": "Fortnite",
+     "text": "In beta on Linux since December 2026. This checks if Epic's anti-cheat accepts this PC, and can set what's missing. It asks for your password, because it reads how your PC starts.",
+     "button": "Check this PC",
+     "icon": "check",
+     "check": "fortnite",
+     "words": "epic games launcher anti-cheat easy eac secure boot tpm iommu battle royale"
+    },
+    {
      "title": "Start Steam with the PC",
      "text": "Off by default, because it uses memory and slows the start a little. Turn it on if you play every day.",
      "toggle": "switchkit steam",
@@ -488,13 +504,6 @@
     {
      "title": "Extras",
      "cards": [
-      {
-       "title": "Fortnite",
-       "text": "In beta on Linux since December 2026. It needs Secure Boot, TPM 2.0 and a few settings. This checks your PC and changes nothing.",
-       "button": "Check this PC",
-       "run": "/usr/libexec/switchkit/install-window ujust check-anticheat",
-       "icon": "check"
-      },
       {
        "title": "Frame rate on screen",
        "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.",

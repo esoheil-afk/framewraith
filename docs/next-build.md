@@ -555,11 +555,15 @@ It was called 0.9.4 until the evening of December 31. Every build has its own nu
 - [x] The Mac layout's button says "Menu" (Sam picked it over "Apps"), the bar is a little taller, and the date is next to the time
 - [x] The Hub's window buttons move to the other side right away when someone picks another layout
 - [x] The button on the Updates page has the number: "Go back to 0.9.4"
+- [x] **Fortnite without commands** (Sam, January 1): the card on the Games page opens our own window. It shows the ten checks in plain words, sets the startup settings with one button, offers the restart, and can undo it. Bazzite's `ujust check-anticheat` does the work. Seen in a drawn window only
+- [x] **Epic Games Launcher on the Games page** (Sam, January 1). The first click gets Epic's own file and puts it in the start menu. Not tried with the real download yet: a session can't reach Epic's server
 
 What to know about these:
 
 - Someone who has the Mac layout already keeps it as it is. The new bar and our window frame come when they pick Mac style again
 - The ISO's side panel shows the version now. It has the plain look on a small screen, like in VMware. Look at it again on the next ISO
+- On Sam's desktop the launcher is in his own folder already. Our button doesn't know that one and gets its own copy. Delete the first one after that
+- Does the launcher update itself? Look at its version after Epic has a newer one
 - Track while it installs isn't measured yet. That needs a real PC
 
 ## Moved to later: the slow start in VMware
