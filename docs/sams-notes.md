@@ -13,6 +13,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He may buy an Nvidia card himself later
 - He likes the version number in the startup menu
 - The lights should go on when OpenRGB is closed, like a service
+- Screens on water coolers: pictures, temperatures and other numbers, like the makers' own programs for Windows
 - He found that the Fortnite window can't be resized, and that RGB lights says Install when it's installed
 - He likes the moving dots while rpm-ostree works, and would like them somewhere in Framewraith
 - He wants the Epic Games Launcher in the Hub, on the Games page

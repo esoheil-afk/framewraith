@@ -952,6 +952,7 @@ Website:
 - [ ] The dual boot guide as its own page, with Shift + Shut down as a step before the install (Sam, December 27). It's step 3 in [dual-boot.md](dual-boot.md) already. Goes live with the first public version that has dual boot
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
+- [ ] **Screens on water coolers** (Sam, January 1). Later, after 1.0. Looked up that day: for ASUS's Ryujin III there are several Linux projects (pictures, GIFs, temperatures), like zaclanzon/ryujin-iii-lcd-linux. For the first Ryujin (0b05:18ae, 160 x 128, Sam's) none was found, and liquidctl only knows II and III. What it would take: record what Armoury Crate sends on his Windows drive, then send the same from Linux. Could become a small project of its own
 - [ ] **A "Lights" page with one-click themes** (Sam, December 28; for later, he hasn't picked a version). OpenRGB stays the engine. Read on December 28:
   - From Sam's test on January 1: fans and light strips on the board's own headers need a number of lights first (it's 0), so the page has to ask for that or set it. And an effect needs one clear On button, because OpenRGB's own page confused him
   - OpenRGB is open source (GPL 2) and can be changed, but we don't have to: it takes commands from other programs, so the Hub can have the buttons
