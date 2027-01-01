@@ -32,6 +32,8 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 **0.9.6**
 
+- [ ] The lights (Sam's findings): OpenRGB installs like every other app, keeps your lights on after closing it and after a restart, never runs twice, and finds newer devices
+- [ ] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
 - [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
 - [ ] An Installed apps page with Uninstall
@@ -224,6 +226,8 @@ One switch on the welcome page, off by default, for people who know Linux.
 ## Later: the gamer's control center
 
 - [ ] One window for graphics card tuning, fans and lights, built on LACT, CoolerControl and OpenRGB
+- [ ] **Screens on water coolers** (Sam's idea): your own picture or GIF, and live temperatures. For ASUS's Ryujin III there are Linux projects to build on. For the first Ryujin, the one Sam has, we'd have to find out how it works ourselves
+- [ ] **A Lights page** (Sam's idea): a few big buttons for colors and effects, and one that saves them
 - [ ] A switch for a sharper picture in games, like FidelityFX CAS in Shadow of the Tomb Raider (Sam, December 30: "There's more details right now than it was before"). vkBasalt can do it for games without that setting, and it's already in the system. On the Tweaks page of the Hub, off at first (Sam), with a line in Help. Picked per game if that's possible: twice sharpened looks bad, and some anti-cheat may not like it. Measure what it costs
 - [ ] A label on each game: runs, needs a tweak, or blocked by anti-cheat, using ProtonDB and Are We Anti-Cheat Yet
 - [ ] Game mode: pauses updates and background work while you play
