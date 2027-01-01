@@ -286,4 +286,3 @@ kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bott
 .t.move,.t.move-off{--p:100% 40%;background-image:url(img/top-switch-2.webp)}.t.move-off{background-image:url(img/top-switch-2-off.webp);opacity:0;animation:blink 3.6s ease-in-out infinite alternate}.top-switch .scene{left:24%}
 @media(min-width:901px){.top-switch .top-text{width:min(500px,38vw)}.doc .top-switch .lead{max-width:430px}}
 @media(max-width:900px){.top-switch .scene{left:0;-webkit-mask:linear-gradient(#000 74%,transparent 90%);mask:linear-gradient(#000 74%,transparent 90%)}.t.move,.t.move-off{background-size:100% auto;background-position:50% 0}}
-figure.next{margin-top:28px}
