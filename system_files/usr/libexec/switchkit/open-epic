@@ -3,7 +3,6 @@
 # Fedora, an AppImage, so it goes in the person's own Applications folder.
 #   open-epic            opens it, or the Hub's Games page when it isn't there
 #   open-epic --install  gets it. The Hub runs this and shows how far it is
-#   open-epic --login    opens it when the PC starts, and does nothing when it isn't there
 #   open-epic --remove   takes the launcher away. Its games stay
 set -euo pipefail
 page="https://launcher.epicgames.com"
@@ -12,7 +11,7 @@ app="$HOME/Applications/EpicGamesLauncher.AppImage"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 entry="$data/applications/switchkit-epic.desktop"
 picture="$data/icons/switchkit-epic.png"
-login="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/switchkit-epic.desktop"
+login="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/epic-games-launcher.desktop"
 
 if [[ "${1:-}" == --remove ]]; then
     rm -f "$app" "$entry" "$picture" "$login"
@@ -51,5 +50,4 @@ DESKTOP
     exit 0
 fi
 [[ -x "$app" ]] && exec "$app"
-[[ "${1:-}" != --login ]] || exit 0
 exec /usr/bin/switchkit-welcome --page Games

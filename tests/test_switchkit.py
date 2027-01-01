@@ -900,17 +900,16 @@ class Epic(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertTrue(os.access(app, os.X_OK))
             self.assertIn(f'Exec="{app}"', entry.read_text())
-            login = Path(tmp, ".config/autostart/switchkit-epic.desktop")
+            login = Path(tmp, ".config/autostart/epic-games-launcher.desktop")
             with unittest.mock.patch.object(switchkit, "CONFIG", Path(tmp, ".config")):
                 switchkit.main(["epic", "on"])
-                self.assertIn("open-epic --login", login.read_text())
+                self.assertIn("/Applications/EpicGamesLauncher.AppImage --autostart\n", login.read_text())
                 switchkit.main(["epic", "off"])
                 self.assertFalse(login.exists())
                 switchkit.main(["epic", "on"])
             self.assertNotIn("install-window", (SYS / "usr/libexec/switchkit/open-epic").read_text())   # no terminal
             run("--remove", good)
             self.assertFalse(app.exists() or entry.exists() or login.exists())
-            self.assertEqual(run("--login", good).returncode, 0)   # nothing there, nothing happens
 
 
 class Fortnite(unittest.TestCase):

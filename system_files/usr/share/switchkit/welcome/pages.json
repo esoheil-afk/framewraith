@@ -484,9 +484,9 @@
     },
     {
      "title": "Start Epic with the PC",
-     "text": "Off by default, like Steam. Its window opens when you sign in.",
+     "text": "Off by default, like Steam. It's the same switch as in the launcher's own settings.",
      "toggle": "switchkit epic",
-     "state": "autostart/switchkit-epic.desktop",
+     "state": "autostart/epic-games-launcher.desktop",
      "only": "Applications/EpicGamesLauncher.AppImage",
      "icon": "play",
      "words": "epic games launcher autostart login"

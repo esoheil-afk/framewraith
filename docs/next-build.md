@@ -575,10 +575,11 @@ What to know about these:
   - The list works: with OpenRGB's own full one the cooler shows up on his desktop. Ours has another name, because OpenRGB warns when 60-openrgb.rules is there twice. **After he has 0.9.6, he deletes his:** `sudo rm /etc/udev/rules.d/60-openrgb.rules`. Then the cooler has to be found with ours
 - **For 0.9.6: Epic's launcher installs without a terminal** (Sam, January 1, 4:20 PM: it opened "that screen", and a window would be more like Windows). The card works like every other app now: Install, a bar with percent, See why when it fails, then Open and Uninstall. Tried here with a made-up file, not with Epic's
 - **For 0.9.6: Epic's own picture on the card** (Sam), from the launcher on the PC, so it comes after installing. Fortnite's too, from the shortcut that Epic's launcher puts on the desktop. We ship neither
-- Fortnite's shortcut names the launcher's file by its full path. Somebody who moves or deletes that file has a dead icon. Sam's pointed at his first copy in Downloads. Changed to the Hub's copy on January 1, and the game starts
-- **For 0.9.6: a switch to start Epic with the PC** (Sam), off at first, and only there when the launcher is installed. Its window opens at sign-in. `-silent` doesn't keep it hidden on Linux (tried on his desktop, 4:35 PM). It does stay hidden when a game's shortcut starts it. Next: see if the launcher's own settings have a switch for starting with the PC, and then use that one, so it never starts twice
+- Fortnite's shortcut names the launcher's file by its full path. Somebody who moves or deletes that file has a dead icon. Sam's pointed at his first copy in Downloads. Changed to the Hub's copy on January 1, and the game starts. But the first copy was most likely still running then, because its own startup file names it too. Try again after really quitting it
+- **For 0.9.6: a switch to start Epic with the PC** (Sam), off at first, and only there when the launcher is installed. It writes the same file as the launcher's own switch, "Run launcher on startup": `~/.config/autostart/epic-games-launcher.desktop`, with `--autostart` (seen on his desktop, 4:41 PM). Still to see: if `--autostart` keeps the window closed
 - Still with a terminal: PowerShell, WinBoat, the virtual machine setup. They ask for a password or a choice, so each needs its own window
-- Does the launcher update itself? Look at its version after Epic has a newer one
+- The launcher looks for its own updates (Settings, About: Check now). Not seen yet: an update that really changes our file
+- For Help: a black or blank launcher has its own fix, Settings, System, Use CPU rendering
 - Track while it installs isn't measured yet. That needs a real PC
 
 ## Moved to later: the slow start in VMware

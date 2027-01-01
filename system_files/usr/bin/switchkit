@@ -514,14 +514,17 @@ def steam(choice: str) -> None:
 
 
 def epic(choice: str) -> None:
-    entry = CONFIG / "autostart/switchkit-epic.desktop"
+    # The same file as the launcher's own switch, Run launcher on startup. So both always
+    # say the same, and it never starts twice.
+    entry = CONFIG / "autostart/epic-games-launcher.desktop"
     if choice == "off":
         entry.unlink(missing_ok=True)
         say("The Epic Games Launcher starts when you open it")
         return
     entry.parent.mkdir(parents=True, exist_ok=True)
-    entry.write_text("[Desktop Entry]\nType=Application\nName=Epic Games Launcher\nIcon=applications-games\n"
-                     "Exec=/usr/libexec/switchkit/open-epic --login\nTerminal=false\n", encoding="utf-8")
+    entry.write_text("[Desktop Entry]\nType=Application\nVersion=1.0\nName=epic-games-launcher\n"
+                     f"Exec={Path.home()}/Applications/EpicGamesLauncher.AppImage --autostart\n"
+                     "StartupNotify=false\nTerminal=false\n", encoding="utf-8")
     say("The Epic Games Launcher starts with the PC")
 
 
