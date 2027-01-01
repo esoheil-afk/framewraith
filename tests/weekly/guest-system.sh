@@ -38,6 +38,7 @@ look() { local words="$1"; shift; if "$@" > /tmp/look.log 2>&1; then echo "LOOK 
 settings=/home/tester/.config
 panels=$settings/plasma-org.kde.plasma.desktop-appletsrc
 app() { person systemd-run --quiet --user --collect "$@"; }
+inside() { app --wait --pipe "$@"; }   # as a program of the person who is signed in, like the Hub
 # KDE locks the screen after 5 minutes, and this takes longer. On 0.9 Print Screen was pressed on a locked screen.
 person kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock --type bool false
 person busctl --user call org.kde.screensaver /ScreenSaver org.kde.screensaver configure || true
@@ -76,7 +77,6 @@ cat /etc/xdg/kcminputrc
 game() { app python3 -c 'import time; time.sleep(45)' SteamLaunch AppId=1; sleep 14; cat /etc/tuned/active_profile; grep throughput-performance-bazzite /etc/tuned/active_profile; }
 look "Full speed while a game runs" game
 sleep 45; look "Balanced after it" grep balanced-bazzite /etc/tuned/active_profile
-inside() { app --wait --pipe "$@"; }   # as a program of the person who is signed in, like the Hub
 look "Power, by hand" inside bash -c 'switchkit power track && sleep 3 && grep throughput /etc/tuned/active_profile && switchkit power auto && sleep 3 && cat /etc/tuned/active_profile && grep balanced /etc/tuned/active_profile'
 for shape in gaming work; do ls -lL "/usr/share/wallpapers/switchkit-$shape/contents/images"; done
 look "The wallpaper in several shapes" person bash -c 'DISPLAY= switchkit use gaming; sleep 5; grep -rE "art/wallpaper-gaming(-wide|-tall)?.jpg" ~/.config/plasma-org.kde.plasma.desktop-appletsrc'

@@ -64,7 +64,7 @@ def main(disk, results):
                               "TEST press-print": lambda: screenshot(machine),
                               "TEST press-print-again": lambda: screenshot(machine)})
     vm.show_pictures(results, "system")
-    for name in ("this-pc", "properties", "swapped", "screenshot"):
+    for name in ("this-pc", "properties", "versions", "undo", "games", "swapped", "screenshot"):
         vm.show_pictures(results, name)
     log = machine.log()
     print(log[-30000:])
