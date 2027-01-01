@@ -16,6 +16,7 @@
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
+  switchkit epic on|off      the same for the Epic Games Launcher
   switchkit lights           OpenRGB keeps your lights on, also after a restart
   switchkit power auto       Track while a game runs, Street the rest of the time
   switchkit power cruise|street|track|status   quiet, for every day, or full speed
@@ -512,6 +513,18 @@ def steam(choice: str) -> None:
     say("Steam starts with the PC", "It signs in and waits near the clock.")
 
 
+def epic(choice: str) -> None:
+    entry = CONFIG / "autostart/switchkit-epic.desktop"
+    if choice == "off":
+        entry.unlink(missing_ok=True)
+        say("The Epic Games Launcher starts when you open it")
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text("[Desktop Entry]\nType=Application\nName=Epic Games Launcher\nIcon=applications-games\n"
+                     "Exec=/usr/libexec/switchkit/open-epic --login\nTerminal=false\n", encoding="utf-8")
+    say("The Epic Games Launcher starts with the PC")
+
+
 def lights() -> None:
     """After OpenRGB is installed. Its effects only run while it does, so it starts with the PC, without
     a window, and closing the window leaves it near the clock. It also loads the profile "My lights" at
@@ -570,6 +583,9 @@ def main(argv: list[str]) -> int:
         return 0
     if argv == ["lights"]:
         lights()
+        return 0
+    if len(argv) == 2 and argv[0] == "epic" and argv[1] in ("on", "off"):
+        epic(argv[1])
         return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])

@@ -1087,3 +1087,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - His water cooler, the first ASUS ROG Ryujin (0b05:18ae), isn't in OpenRGB's list. OpenRGB 1.1 knows it, but Fedora's permission list is from 1.0 rc2 and doesn't have it
 - **With OpenRGB's own newer list in /etc, the water cooler shows up (4:13 PM),** as ASUS ROG Ryujin AIO, next to the four memory sticks
 - The cooler's lights follow the effect (4:15 PM). Its small screen stands still on the VRM temperature
+- **Epic's launcher from the Hub gets the real file from Epic (4:20 PM)** and shows how far it is, but in a terminal. A bar on the card instead is in the code for 0.9.6

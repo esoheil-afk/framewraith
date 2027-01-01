@@ -458,9 +458,11 @@
     },
     {
      "title": "Epic Games Launcher",
-     "text": "Epic's own launcher, a preview for Linux. You need it for Fortnite. The first time, it's downloaded from Epic.",
-     "button": "Open",
-     "run": "/usr/libexec/switchkit/open-epic",
+     "text": "Epic's own launcher, a preview for Linux. You need it for Fortnite. It comes straight from Epic, about 170 MB.",
+     "install": "epic",
+     "own": "/usr/libexec/switchkit/open-epic",
+     "file": "Applications/EpicGamesLauncher.AppImage",
+     "brings": "icons/switchkit-epic.png",
      "icon": "games",
      "words": "epic store fortnite launcher install"
     },
@@ -478,6 +480,15 @@
      "toggle": "switchkit steam",
      "state": "autostart/steam.desktop",
      "icon": "play"
+    },
+    {
+     "title": "Start Epic with the PC",
+     "text": "Off by default, like Steam. Its window opens when you sign in.",
+     "toggle": "switchkit epic",
+     "state": "autostart/switchkit-epic.desktop",
+     "only": "Applications/EpicGamesLauncher.AppImage",
+     "icon": "play",
+     "words": "epic games launcher autostart login"
     }
    ],
    "groups": [

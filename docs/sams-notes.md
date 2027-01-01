@@ -6,6 +6,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- The Epic download should have its own window or bar, like on Windows, and not a terminal
+- Epic's and Fortnite's pictures on the Games page, if we may use them, and a switch to start Epic with the PC
 - He asked for the Fortnite check and its settings in a window, so nobody has to run commands
 - Later on the website: a picture of Epic's launcher on Framewraith, and the box that installs Fortnite
 - Epic can hear about Framewraith through the launcher's own feedback button

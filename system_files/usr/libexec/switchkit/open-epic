@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Opens the Epic Games Launcher, and gets it from Epic the first time. Epic only has
-# one file for Fedora, an AppImage, so it goes in the person's own Applications folder.
-#   open-epic            opens it, and installs it first when it isn't there
+# Gets the Epic Games Launcher from Epic, and opens it. Epic only has one file for
+# Fedora, an AppImage, so it goes in the person's own Applications folder.
+#   open-epic            opens it, or the Hub's Games page when it isn't there
+#   open-epic --install  gets it. The Hub runs this and shows how far it is
+#   open-epic --login    opens it when the PC starts, and does nothing when it isn't there
 #   open-epic --remove   takes the launcher away. Its games stay
 set -euo pipefail
 page="https://launcher.epicgames.com"
@@ -10,9 +12,10 @@ app="$HOME/Applications/EpicGamesLauncher.AppImage"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 entry="$data/applications/switchkit-epic.desktop"
 picture="$data/icons/switchkit-epic.png"
+login="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/switchkit-epic.desktop"
 
 if [[ "${1:-}" == --remove ]]; then
-    rm -f "$app" "$entry" "$picture"
+    rm -f "$app" "$entry" "$picture" "$login"
     echo "The Epic Games Launcher is gone. Games that it installed stay where they are."
     exit 0
 fi
@@ -44,10 +47,9 @@ Exec="$app"
 Icon=$icon
 Categories=Game;
 DESKTOP
-    echo "Done. It opens now, and it's in the start menu."
-    setsid "$app" > /dev/null 2>&1 < /dev/null &
-    sleep 1
+    echo "Done. It's in the start menu."
     exit 0
 fi
 [[ -x "$app" ]] && exec "$app"
-exec /usr/libexec/switchkit/install-window "$0" --install
+[[ "${1:-}" != --login ]] || exit 0
+exec /usr/bin/switchkit-welcome --page Games

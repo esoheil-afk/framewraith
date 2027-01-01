@@ -891,6 +891,7 @@ class Epic(unittest.TestCase):
             app, entry = Path(tmp, "Applications/EpicGamesLauncher.AppImage"), Path(tmp, "data/applications/switchkit-epic.desktop")
 
             def run(what, url):
+                os.environ.pop("XDG_CONFIG_HOME", None)
                 return subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/open-epic"), what], capture_output=True, text=True,
                                       env={**os.environ, "HOME": tmp, "XDG_DATA_HOME": f"{tmp}/data", "SWITCHKIT_EPIC": f"file://{url}"})
             self.assertEqual(run("--install", bad).returncode, 1)
@@ -899,8 +900,17 @@ class Epic(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertTrue(os.access(app, os.X_OK))
             self.assertIn(f'Exec="{app}"', entry.read_text())
+            login = Path(tmp, ".config/autostart/switchkit-epic.desktop")
+            with unittest.mock.patch.object(switchkit, "CONFIG", Path(tmp, ".config")):
+                switchkit.main(["epic", "on"])
+                self.assertIn("open-epic --login", login.read_text())
+                switchkit.main(["epic", "off"])
+                self.assertFalse(login.exists())
+                switchkit.main(["epic", "on"])
+            self.assertNotIn("install-window", (SYS / "usr/libexec/switchkit/open-epic").read_text())   # no terminal
             run("--remove", good)
-            self.assertFalse(app.exists() or entry.exists())
+            self.assertFalse(app.exists() or entry.exists() or login.exists())
+            self.assertEqual(run("--login", good).returncode, 0)   # nothing there, nothing happens
 
 
 class Fortnite(unittest.TestCase):
@@ -1363,6 +1373,12 @@ screens:
         self.assertAlmostEqual(window.progress(table + "\x1b[2K\rInstalling 2/5\u2026 \u2588\u2588 50%  1.2 MB/s"), 0.3)
         self.assertAlmostEqual(window.progress("Installing\u2026 \u2588 40%"), 0.4)
         self.assertEqual(window.readable("\x1b[1merror:\x1b[0m No network\r\nInstalling 1/2\u2026 5%\r\n"), "error: No network")
+        # A download by curl, for what Flathub doesn't have.
+        curl = "Getting it. It's about 170 MB.\r\n\r##                    3.1%\r\n\r" + "#" * 60 + "       80.2%"
+        self.assertAlmostEqual(window.progress(curl), 0.8)
+        self.assertAlmostEqual(window.progress("\r" + "#" * 72 + " 100.0%"), 1)
+        self.assertIsNone(window.progress("It's 12.5% bigger"))
+        self.assertEqual(window.readable(curl + "\r\nThe download didn't work."), "Getting it. It's about 170 MB.\nThe download didn't work.")
         # Icons that came with an update are added once, and not again after someone deletes one.
         with tempfile.TemporaryDirectory() as temp:
             ours, desk, window.CONFIG = Path(temp, "skel"), Path(temp, "desk"), Path(temp, "config")
@@ -1441,6 +1457,11 @@ screens:
                 elif "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or
                                     f"{item['toggle']} on|off" in switchkit.__doc__, item["toggle"])
+                elif "own" in item:   # an app that Flathub doesn't have
+                    script = SYS / item["own"].lstrip("/")
+                    self.assertTrue(os.access(script, os.X_OK), item["own"])
+                    for word in ("--install", "--remove", item["file"].split("/")[-1]):
+                        self.assertIn(word, script.read_text())
                 elif "install" in item:
                     self.assertIn(f'"${{1:-}}" == {item["install"]} ]]' if item["install"] == "--update"
                                   else f"[{item['install']}]=", sets)

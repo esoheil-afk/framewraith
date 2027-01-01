@@ -358,7 +358,17 @@ def icon(item, size=26):
         out.set_pixel_size(40)
         return out
     tone = {"green": "-on", "amber": "-amber"}.get(item.get("tone"), "")
-    out.set_from_file(str(SHARE / f"welcome/icons/{item.get('icon', 'app')}{tone}.svg"))
+    ours = str(SHARE / f"welcome/icons/{item.get('icon', 'app')}{tone}.svg")
+    out.set_from_file(ours)
+    if item.get("brings"):   # the picture inside the app itself, once it's on this PC
+        theirs = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / item["brings"]
+
+        def refresh():
+            there = theirs.is_file()
+            out.set_from_file(str(theirs) if there else ours)
+            out.set_pixel_size(38 if there else size)
+        refresh()
+        WATCHED.append(refresh)
     return out
 
 
@@ -383,13 +393,16 @@ def button(text, item, name=None):
 JOBS = {}
 CODES = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[()][A-Z0-9]|\x1b[=>78]")
 STEP = re.compile(r"(?:Installing|Updating)(?: (\d+)/(\d+))?\D*?(\d+)%")
+BAR = re.compile(r"(?:^|[\r\n#])[# ]*?(\d+)\.\d%")   # curl's own bar, for what isn't on Flathub
 
 
 def progress(text):
-    """How far Flatpak is, 0 to 1, from the last thing it printed. None if it didn't say."""
-    found = STEP.findall(CODES.sub("", text))
+    """How far Flatpak or a download is, 0 to 1, from the last thing it printed. None if it didn't say."""
+    text = CODES.sub("", text)
+    found = STEP.findall(text)
     if not found:
-        return None
+        found = BAR.findall(text)
+        return min(1.0, int(found[-1]) / 100) if found else None
     step, steps, percent = found[-1]
     return min(1.0, (int(step or 1) - 1 + int(percent) / 100) / int(steps or 1))
 
@@ -397,21 +410,21 @@ def progress(text):
 def readable(text):
     """What it printed, without the colors and the bars."""
     lines = [line.rsplit("\r", 1)[-1].strip() for line in CODES.sub("", text).replace("\r\n", "\n").split("\n")]
-    return "\n".join(line for line in lines if line and not STEP.search(line))
+    return "\n".join(line for line in lines if line and not STEP.search(line) and not BAR.search(line))
 
 
 UPDATE = "--update"   # stands in for a set's name: every app already on the PC
 
 
-def install(name, title, changed, after=None):
-    """Installs a set of apps, or updates them all, without a terminal. Flatpak only says how far it is
-    when it thinks it has a screen, so it gets one that nobody sees."""
+def install(name, title, changed, after=None, command=None):
+    """Installs a set of apps, or updates them all, without a terminal. "command" is for an app that
+    Flathub doesn't have. Flatpak only says how far it is when it thinks it has a screen, so it gets one that nobody sees."""
     job = JOBS[name] = {"done": 0.0, "log": "", "failed": False}
     ours, theirs = pty.openpty()
     fcntl.ioctl(theirs, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     app = Gio.Application.get_default()
     app.hold()
-    process = subprocess.Popen([str(SETS), *name.split()], stdin=subprocess.DEVNULL, stdout=theirs, stderr=theirs,
+    process = subprocess.Popen(command or [str(SETS), *name.split()], stdin=subprocess.DEVNULL, stdout=theirs, stderr=theirs,
                                env={**os.environ, "LC_ALL": "C.UTF-8", "TERM": "xterm"}, start_new_session=True)
     os.close(theirs)
 
@@ -643,16 +656,18 @@ def protection_window(item):
     window.present()
 
 
-def uninstall_window(app, title, changed):
-    """Asks before an app goes, and what should happen to its own data."""
+def uninstall_window(app, title, changed, own=None):
+    """Asks before an app goes, and what should happen to its own data. "own" is the program that
+    takes care of an app Flathub doesn't have. That one leaves the data alone."""
     window, box = small_window(f"Uninstall {title}?")
     box.append(label(f"Uninstall {title}?", "section"))
-    said = label("You can install it again any time.", "card-text")
+    said = label("You can install it again any time." + (" Its games and settings stay." if own else ""), "card-text")
     box.append(said)
     keep = Gtk.CheckButton(label="Keep its settings and data, in case you install it again", active=True)
     delete = Gtk.CheckButton(label="Delete its settings and data too. This can't be undone", group=keep)
-    box.append(keep)
-    box.append(delete)
+    if not own:
+        box.append(keep)
+        box.append(delete)
 
     def done(good, text):
         changed()
@@ -667,7 +682,8 @@ def uninstall_window(app, title, changed):
     def go():
         foot.set_sensitive(False)
         said.set_label("Uninstalling...")
-        ask([str(SETS), "--remove", app, *(["--delete-data"] if delete.get_active() else [])], done)
+        ask([own, "--remove"] if own else
+            [str(SETS), "--remove", app, *(["--delete-data"] if delete.get_active() else [])], done)
     foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
     stop = plain_button("Cancel", window.close)
     foot.append(stop)
@@ -760,11 +776,16 @@ def update_button(item):
 
 
 def install_button(item):
-    """Says Install, shows how far it is, and turns into Open once the app is there."""
-    name, ids = item["install"], app_ids(item["install"])
+    """Says Install, shows how far it is, and turns into Open once the app is there. An app that Flathub
+    doesn't have brings its own program, "own", and the file that says it's there, "file"."""
+    own = item.get("own")
+    name, ids = item["install"], [item["install"]] if own else app_ids(item["install"])
+
+    def here():
+        return (Path.home() / item["file"]).exists() if own else installed(ids)
     box, out, show = job_box(name, f"{item['title']} didn't install")
     title = item.get("app_name", item["title"])
-    remove = plain_button("Uninstall", lambda: uninstall_window(ids[0], title, refresh), "remove")
+    remove = plain_button("Uninstall", lambda: uninstall_window(ids[0], title, changed, own), "remove")
     remove.update_property([Gtk.AccessibleProperty.LABEL], [f"Uninstall: {title}"])
     whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER, hexpand=False)
     whole.append(box)
@@ -772,7 +793,7 @@ def install_button(item):
 
     def refresh():
         text = "Try again" if show("Installing") else "Install"
-        there = installed(ids) and name not in JOBS
+        there = here() and name not in JOBS
         if there:
             text = "Open" if len(ids) == 1 else "Installed"
         remove.set_visible(text == "Open")
@@ -783,11 +804,15 @@ def install_button(item):
         (out.add_css_class if there else out.remove_css_class)("open")
         out.update_property([Gtk.AccessibleProperty.LABEL], [f"{text}: {item['title']}"])
 
+    def changed():   # its picture and its other cards follow
+        for one in WATCHED if own else [refresh]:
+            one()
+
     def clicked(_button):
-        if installed(ids) and name not in JOBS:
-            start({"run": item.get("opens", f"flatpak run {ids[0]}")})
+        if here() and name not in JOBS:
+            start({"run": own or item.get("opens", f"flatpak run {ids[0]}")})
         else:
-            install(name, item["title"], refresh)
+            install(name, item["title"], changed, command=[own, "--install"] if own else None)
     refresh()
     out.connect("clicked", clicked)
     WATCHED.append(refresh)
@@ -950,6 +975,14 @@ def card(item):
         switch.connect("notify::active", lambda s, _p: start(
             {"run": f"{item['toggle']} {'on' if s.get_active() else 'off'}"}))
         box.append(switch)
+        if item.get("only"):   # makes no sense before that app is here
+            def refresh():
+                there = (Path.home() / item["only"]).exists()
+                box.set_visible(there)
+                if not there and switch.get_active():
+                    switch.set_active(False)
+            refresh()
+            WATCHED.append(refresh)
     elif item.get("buttons"):
         row = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
         for one in item["buttons"]:
