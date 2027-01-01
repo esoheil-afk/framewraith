@@ -64,6 +64,7 @@ headerbar entry:focus-within { border-color: #2fe39b; outline: none; }
 .page { padding: 4px 28px 24px; }
 .section { font-size: 19px; font-weight: 700; color: #f4f7f9; margin-top: 8px; }
 .card { background: #141b20; border: 1px solid #2a353c; border-radius: 12px; padding: 14px 18px; }
+.card.small { padding: 9px 18px; }
 .card.amber { background: #1c1813; border-color: #8a5530; }
 .card-title { font-size: 16px; font-weight: 700; color: #f4f7f9; }
 .amber .card-title { color: #e88a48; }
@@ -494,8 +495,9 @@ def ask(command, answer):
     process.communicate_utf8_async(None, None, done)
 
 
-def small_window(title, width=560):
-    window = Gtk.Window(title=title, default_width=width, modal=True, resizable=False,
+def small_window(title, width=560, height=-1):
+    """With a height, people can make it bigger. That's for the ones with a list."""
+    window = Gtk.Window(title=title, default_width=width, default_height=height, modal=True, resizable=height > 0,
                         transient_for=Gio.Application.get_default().props.active_window)
     own_bar(window, title)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=14)
@@ -518,6 +520,8 @@ def answer_row(kind, words, more):
     """One answer of a check: its picture, what it says, and what to do about it."""
     row = Gtk.Box(spacing=14)
     row.add_css_class("card")
+    if not more:
+        row.add_css_class("small")
     if kind == "look":
         row.add_css_class("amber")
     picture = Gtk.Image(pixel_size=24, valign=Gtk.Align.CENTER)
@@ -549,14 +553,14 @@ def fortnite_words(following, missing):
 
 def fortnite_window(item):
     """Checks if Epic's anti-cheat will accept this PC, and sets what's missing when it can."""
-    window, box = small_window(item["title"], 660)
+    window, box = small_window(item["title"], 660, 720)
     summary, more = label("", "section"), label("", "card-text")
     more.set_max_width_chars(70)
     rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     box.append(summary)
     box.append(more)
     box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                  propagate_natural_height=True, max_content_height=400))
+                                  propagate_natural_height=True, max_content_height=500, min_content_height=160, vexpand=True))
 
     def show(_good, text):
         found = [(line.split("\t") + ["", ""])[:3] for line in text.splitlines()]
@@ -598,13 +602,13 @@ def fortnite_window(item):
 
 def protection_window(item):
     """The answers of "How protected am I?", one row each."""
-    window, box = small_window(item["title"], 640)
+    window, box = small_window(item["title"], 640, 640)
     summary = label("Checking this PC...", "section")
     rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     box.append(summary)
     # As tall as its rows, and it scrolls when that's too much for a small screen.
     box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                  propagate_natural_height=True, max_content_height=480))
+                                  propagate_natural_height=True, max_content_height=480, min_content_height=160, vexpand=True))
 
     def show(_good, text):
         while rows.get_first_child():

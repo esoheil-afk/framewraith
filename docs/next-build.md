@@ -565,6 +565,7 @@ What to know about these:
 - On Sam's desktop the launcher is in his own folder already. Our button doesn't know that one and gets its own copy. Delete the first one after that
 - The frame rate card on the Games page says that Fortnite has its own counter (Sam tried the shortcut on January 1)
 - **For 0.9.6: the version in the startup menu, on every start** (Sam, January 1: with the number it's "working great"). The system's own names have it on the first start after an update, then ours replace them. Ours can read the version of each installed system, like the Go back button does
+- **For 0.9.6: the Fortnite window and "How protected am I?" can be made bigger** (Sam, January 1), and all ten checks fit without scrolling. In the code, seen in a drawn window only
 - Does the launcher update itself? Look at its version after Epic has a newer one
 - Track while it installs isn't measured yet. That needs a real PC
 

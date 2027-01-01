@@ -1075,3 +1075,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **The six buttons on the Security page stay in place, and the green one follows:** Firewall, Antivirus and VPN each in a picture. Works
 - The startup menu had version numbers on this start. Sam likes that. It's the second time on the first start after an update, so our plain names most likely come back on the next one
 - Resizable BAR is off on his RX 580: "Detected VRAM RAM=8192M, BAR=256M". Above 4G Decoding in the BIOS comes later, with the Tomb Raider test before and after
+- **The Fortnite window works for real (3:20 PM):** the password, then "This PC is ready for Fortnite" and the checks, in our own window. Sam: looks really good, but the window can't be resized. Fixed in the code for 0.9.6
