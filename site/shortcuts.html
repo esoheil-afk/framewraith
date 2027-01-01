@@ -110,6 +110,25 @@
   </ul>
 </section>
 <section>
+  <h2 id="bios">Get into the BIOS without racing for a key</h2>
+  <p>The BIOS, or UEFI, is your PC's own settings, from before any system starts. You don't have to press Delete or F2 at the right moment. Save your work, open Terminal and type this. Your PC restarts and goes straight there, once.</p>
+  <p><code>systemctl reboot --firmware-setup</code></p>
+  <p class="small">A button for it is coming to Framewraith Hub. If Windows on the same PC uses BitLocker, have its recovery key ready before you change anything in the BIOS. Windows can ask for it.</p>
+</section>
+<section>
+  <h2 id="resizable-bar">Turn on Resizable BAR</h2>
+  <p>It lets your processor reach all of your graphics card's memory at once, instead of a small piece at a time. You may also see it as ReBAR, Re-Size BAR or Smart Access Memory. Many PCs can do it, and on some it was never turned on. Mine was one of them.</p>
+  <figure><div class="bracket"><img src="/img/bios-resize-bar.webp" width="1150" height="440" alt="Top right of an ASUS BIOS, with the Resize BAR menu open and the choices OFF and ON" loading="lazy"></div><figcaption>The top right corner of my ASUS BIOS. Yours can look different.</figcaption></figure>
+  <ul>
+    <li><strong>Look if it's on.</strong> With an AMD card, open Terminal and type <code>journalctl -k -b | grep "BAR="</code>. If the number after BAR is as big as the one after RAM, it's on. Mine said 256M of 8192M, so it was off.</li>
+    <li><strong>Turn it on in the BIOS.</strong> On my ASUS board it's a button at the top right, Resize BAR. Pick ON, then press <span class="combo"><kbd>F10</kbd></span> to save. It switches Above 4G Decoding on too. Other boards have both settings under names like PCI or PCI Subsystem.</li>
+    <li><strong>Look again</strong> after the restart. Mine says 8192M now.</li>
+  </ul>
+  <p><strong>What it gave me:</strong> 74 frames a second in Shadow of the Tomb Raider, two times in a row. The day before, without it, it was 72. That's about 3% more, for free, on a card from 2017. The slowest moment went from 55 to 59.</p>
+  <p class="small">One PC and one game. Framewraith got an update between those two days, so a part of it could come from there. Other games can gain more, or nothing. If your screen acts up after it, turn it off again in the same place.</p>
+  <p class="actions"><a class="quiet" href="/gaming#measured">All the numbers</a></p>
+</section>
+<section>
   <h2 id="new-in-0-9-3">New in 0.9.3</h2>
   <p>They're in the beta you can download today.</p>
   <ul>
