@@ -995,22 +995,26 @@ class Lights(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
             settings = home / ".var/app/org.openrgb.OpenRGB/config/OpenRGB/OpenRGB.json"
-            entry = home / "config/autostart/switchkit-lights.desktop"
+            entry = home / "config/autostart/org.openrgb.OpenRGB.desktop"
             with unittest.mock.patch.object(switchkit.Path, "home", return_value=home), \
-                    unittest.mock.patch.object(switchkit, "CONFIG", home / "config"), unittest.mock.patch.object(switchkit, "say"):
-                switchkit.main(["lights", "setup"])
-                self.assertEqual(json.loads(settings.read_text()), {"UserInterface": {"minimize_on_close": True}})
-                self.assertFalse(entry.exists())
-                mine = {"Devices": {"size": 120}, "UserInterface": {"minimize_on_close": False, "language": "de"}}
-                settings.write_text(json.dumps(mine))
-                switchkit.main(["lights", "on"])
-                self.assertEqual(json.loads(settings.read_text()), mine)
+                    unittest.mock.patch.object(switchkit, "CONFIG", home / "config"):
+                switchkit.main(["lights"])
+                new = json.loads(settings.read_text())
+                self.assertTrue(new["UserInterface"]["minimize_on_close"] and new["AutoStart"]["enabled"])
+                self.assertEqual(new["ProfileManager"]["open_profile"], {"enabled": True, "name": "My lights"})
                 self.assertIn("--startminimized", entry.read_text())
+                entry.unlink()
+                mine = {"Devices": {"size": 120}, "UserInterface": {"minimize_on_close": False}, "AutoStart": {"enabled": False},
+                        "ProfileManager": {"open_profile": {"enabled": True, "name": "Daily-Lights"}}}
+                settings.write_text(json.dumps(mine))
+                switchkit.main(["lights"])
+                now = json.loads(settings.read_text())
+                self.assertEqual(now["Devices"], mine["Devices"])
+                self.assertFalse(now["UserInterface"]["minimize_on_close"] or now["AutoStart"]["enabled"] or entry.exists())
+                self.assertEqual(now["ProfileManager"]["open_profile"]["name"], "Daily-Lights")
                 settings.write_text("broken")   # never lost, only left alone
-                switchkit.main(["lights", "on"])
-                self.assertEqual(settings.read_text(), "broken")
-                switchkit.main(["lights", "off"])
-                self.assertFalse(entry.exists())
+                switchkit.main(["lights"])
+                self.assertEqual((settings.read_text(), entry.exists()), ("broken", False))
 
 
 class Steam(unittest.TestCase):

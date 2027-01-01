@@ -513,20 +513,12 @@
       },
       {
        "title": "RGB lights",
-       "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Fans or strips that don't react: pick your board, its RGB header as the zone, click Edit, and set the size to 60.",
+       "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards, and waits near the clock. Save a profile called My lights, with everything selected, and it comes back after a restart. Fans or strips that don't react: pick your board, its RGB header as the zone, click Edit, and set the size to 60.",
        "there": "*[Oo]pen[Rr][Gg][Bb]*.[Aa]pp[Ii]mage",
        "icon": "bulb",
        "install": "openrgb",
        "app_name": "OpenRGB",
        "words": "openrgb led lighting aura"
-      },
-      {
-       "title": "Start my lights with the PC",
-       "text": "OpenRGB starts with the PC and waits near the clock. Save your colors there as a profile first, and pick it under Settings, Load Profile on Open.",
-       "toggle": "switchkit lights",
-       "state": "autostart/switchkit-lights.desktop",
-       "icon": "bulb",
-       "words": "openrgb autostart profile effects"
       }
      ],
      "list": true
