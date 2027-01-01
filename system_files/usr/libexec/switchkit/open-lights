@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Opens OpenRGB, also when it's already there as an icon near the clock.
+
+Started a second time, OpenRGB runs twice. Both talk to the same lights, so they flicker, and the
+second one doesn't find all of them (Sam, January 1, 2027). So this looks for its window and brings it to the front. If there's no
+window, it clicks Show/Hide in the icon's menu, the way a person would.
+
+  open-lights          opens it
+  open-lights --menu   only makes the start menu use this
+"""
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from gi.repository import Gio, GLib
+
+APP = "org.openrgb.OpenRGB"
+WATCHER = "org.kde.StatusNotifierWatcher"
+ITEM = "org.kde.StatusNotifierItem"
+MENU = "com.canonical.dbusmenu"
+
+
+def call(bus, name, path, interface, method, arguments=None):
+    return bus.call_sync(name, path, interface, method, arguments, None, Gio.DBusCallFlags.NONE, 3000, None).unpack()
+
+
+def prop(bus, name, path, interface, which):
+    return call(bus, name, path, "org.freedesktop.DBus.Properties", "Get", GLib.Variant("(ss)", (interface, which)))[0]
+
+
+def icon(bus):
+    """Where OpenRGB's icon near the clock is: its name on the bus and its path."""
+    for one in prop(bus, WATCHER, "/StatusNotifierWatcher", WATCHER, "RegisteredStatusNotifierItems"):
+        name, slash, path = one.partition("/")
+        path = slash + path or "/StatusNotifierItem"
+        try:
+            if prop(bus, name, path, ITEM, "Id").lower() == "openrgb":
+                return name, path
+        except GLib.Error:   # an icon that just went away
+            continue
+    return None
+
+
+def to_front(bus):
+    """Brings its window to the front. False if it has none right now."""
+    found = call(bus, "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1", "Match", GLib.Variant("(s)", ("OpenRGB",)))[0]
+    for match in found:
+        if match[1] == "OpenRGB":
+            call(bus, "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1", "Run", GLib.Variant("(ss)", (match[0], "")))
+            return True
+    return False
+
+
+def show(bus, name, path):
+    """Show/Hide is the first line of its menu, in every language."""
+    menu = prop(bus, name, path, ITEM, "Menu")
+    lines = call(bus, name, menu, MENU, "GetLayout", GLib.Variant("(iias)", (0, 1, [])))[1][2]
+    call(bus, name, menu, MENU, "Event", GLib.Variant("(isvu)", (lines[0][0], "clicked", GLib.Variant("s", ""), 0)))
+
+
+def running():
+    try:
+        found = subprocess.run(["flatpak", "ps", "--columns=application"], capture_output=True, text=True, check=False, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return APP in found.stdout.split()
+
+
+def start_menu():
+    """The same entry as OpenRGB's own, in the person's folder, so it comes first."""
+    entry = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / f"applications/{APP}.desktop"
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text("[Desktop Entry]\nType=Application\nName=OpenRGB\nComment=Control the lights of this PC\n"
+                     f"Icon={APP}\nExec=/usr/libexec/switchkit/open-lights\nStartupWMClass={APP}\n"
+                     "Categories=Utility;\nKeywords=rgb;lights;led;color;\n", encoding="utf-8")
+
+
+def main(argv):
+    try:
+        start_menu()
+    except OSError as problem:
+        print(f"The start menu: {problem}", file=sys.stderr)
+    if argv == ["--menu"]:
+        return 0
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+        where = icon(bus)
+        for _ in range(20 if not where and running() else 0):   # it's just starting, with the PC
+            time.sleep(1)
+            where = icon(bus)
+            if where:
+                break
+        if where:
+            if not to_front(bus):
+                show(bus, *where)
+            return 0
+    except (GLib.Error, IndexError, TypeError) as problem:   # then the normal way
+        print(f"OpenRGB's icon: {problem}", file=sys.stderr)
+    return subprocess.run(["flatpak", "run", APP], check=False).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

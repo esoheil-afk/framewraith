@@ -517,6 +517,7 @@
        "there": "*[Oo]pen[Rr][Gg][Bb]*.[Aa]pp[Ii]mage",
        "icon": "bulb",
        "install": "openrgb",
+       "opens": "/usr/libexec/switchkit/open-lights",
        "app_name": "OpenRGB",
        "words": "openrgb led lighting aura"
       }

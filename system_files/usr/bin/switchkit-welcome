@@ -785,7 +785,7 @@ def install_button(item):
 
     def clicked(_button):
         if installed(ids) and name not in JOBS:
-            start({"run": f"flatpak run {ids[0]}"})
+            start({"run": item.get("opens", f"flatpak run {ids[0]}")})
         else:
             install(name, item["title"], refresh)
     refresh()

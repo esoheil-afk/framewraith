@@ -1017,6 +1017,24 @@ class Lights(unittest.TestCase):
                 self.assertEqual((settings.read_text(), entry.exists()), ("broken", False))
 
 
+class OpenLights(unittest.TestCase):
+    def test_never_a_second_one(self):
+        fake = unittest.mock.MagicMock()
+        fake.repository.GLib.Error = type("Error", (Exception,), {})
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            tool = load("open_lights", SYS / "usr/libexec/switchkit/open-lights")
+        steps = []
+        # (its icons, one look after the other; is it running; has it a window) and what has to happen
+        for icons, there, window, wanted in (([("x", "/y")], True, False, ["show"]), ([("x", "/y")], True, True, []),
+                                             ([None, None, ("x", "/y")], True, False, ["show"]), ([None], False, False, ["start"])):
+            steps.clear()
+            with unittest.mock.patch.multiple(tool, start_menu=lambda: None, icon=unittest.mock.Mock(side_effect=icons), running=lambda there=there: there,
+                                              to_front=lambda _bus, window=window: window, show=lambda *_: steps.append("show"), time=unittest.mock.Mock()), \
+                    unittest.mock.patch.object(tool.subprocess, "run", side_effect=lambda *_a, **_k: steps.append("start") or unittest.mock.Mock(returncode=0)):
+                self.assertEqual(tool.main([]), 0)
+            self.assertEqual(steps, wanted)
+
+
 class Steam(unittest.TestCase):
     def test_turns_on_and_off(self):
         with tempfile.TemporaryDirectory() as tmp:

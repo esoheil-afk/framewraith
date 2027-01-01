@@ -50,7 +50,7 @@ if [[ "${1:-}" == --update ]]; then   # --update [APP], or every app and shared 
 fi
 if [[ "${1:-}" == --remove ]]; then   # --remove APP [--delete-data]
     [[ " ${sets[*]} " == *" ${2:-} "* ]] || { echo "Not one of ours: ${2:-}" >&2; exit 2; }
-    [[ "$2" != org.openrgb.OpenRGB ]] || rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/org.openrgb.OpenRGB.desktop"
+    [[ "$2" != org.openrgb.OpenRGB ]] || rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/org.openrgb.OpenRGB.desktop" "${XDG_DATA_HOME:-$HOME/.local/share}/applications/org.openrgb.OpenRGB.desktop"
     exec flatpak uninstall -y ${3:+--delete-data} "$2"
 fi
 if [[ -z "${1:-}" || -z "${sets[$1]:-}" ]]; then
@@ -60,4 +60,7 @@ fi
 read -ra apps <<< "${sets[$1]}"
 flatpak install -y flathub "${apps[@]}"
 # Closing its window would stop the effects, so it goes on near the clock, and starts with the PC.
-[[ "$1" != openrgb ]] || "${SWITCHKIT_COMMAND:-switchkit}" lights || true
+if [[ "$1" == openrgb ]]; then
+    "${SWITCHKIT_COMMAND:-switchkit}" lights || true
+    "${SWITCHKIT_LIGHTS:-/usr/libexec/switchkit/open-lights}" --menu || true
+fi

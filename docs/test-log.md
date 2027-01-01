@@ -1083,3 +1083,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The Effects tab is hard to understand: each effect has its own small switch, and speed can start at zero. Sam: "I don't know how to apply these effects"
 - **With Minimize on Close on, the effect goes on after OpenRGB's window is closed (3:52 PM).** Without it, the effect was gone, and Sam had to add it again
 - **After a restart the lights come back by themselves (4:03 PM):** the saved profile with the Starry Night effect, without opening anything. The profile window had nothing ticked at first, so he had to select everything
+- **Opening OpenRGB from the start menu while it waits near the clock starts a second one (4:05 PM).** Two rings, the lights flicker, and the second one only found two of the four memory sticks. Fixed in the code for 0.9.6
