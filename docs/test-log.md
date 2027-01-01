@@ -1088,3 +1088,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **With OpenRGB's own newer list in /etc, the water cooler shows up (4:13 PM),** as ASUS ROG Ryujin AIO, next to the four memory sticks
 - The cooler's lights follow the effect (4:15 PM). Its small screen stands still on the VRM temperature
 - **Epic's launcher from the Hub gets the real file from Epic (4:20 PM)** and shows how far it is, but in a terminal. A bar on the card instead is in the code for 0.9.6
+- **The launcher opened by itself after it, and Fortnite starts with a double-click on its desktop icon (4:31 PM),** without installing anything again. Sam: "as if it was running on windows"

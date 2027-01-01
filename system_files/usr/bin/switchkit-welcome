@@ -331,6 +331,23 @@ def site_icon(item, out):
     return slot
 
 
+def brought(item):
+    """A picture that an app or game put on this PC itself: a file it has, or the one that its
+    shortcut names. Epic's launcher makes those shortcuts for games like Fortnite."""
+    data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    if item.get("brings"):
+        return data / item["brings"] if (data / item["brings"]).is_file() else None
+    desktop = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP) or Path.home() / "Desktop"
+    for folder in (Path(desktop), data / "applications"):
+        try:
+            found = re.search(r"^Icon=(/.+)$", (folder / f"{item['shortcut']}.desktop").read_text(errors="replace"), re.M)
+        except OSError:
+            continue
+        if found and Path(found[1]).is_file():
+            return Path(found[1])
+    return None
+
+
 def icon(item, size=26):
     """The app's own icon when the PC knows it, or one of our line icons."""
     out = Gtk.Image(pixel_size=size, valign=Gtk.Align.CENTER, width_request=SLOT)
@@ -360,13 +377,11 @@ def icon(item, size=26):
     tone = {"green": "-on", "amber": "-amber"}.get(item.get("tone"), "")
     ours = str(SHARE / f"welcome/icons/{item.get('icon', 'app')}{tone}.svg")
     out.set_from_file(ours)
-    if item.get("brings"):   # the picture inside the app itself, once it's on this PC
-        theirs = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / item["brings"]
-
+    if item.get("brings") or item.get("shortcut"):   # its own picture, once it's on this PC
         def refresh():
-            there = theirs.is_file()
-            out.set_from_file(str(theirs) if there else ours)
-            out.set_pixel_size(38 if there else size)
+            theirs = brought(item)
+            out.set_from_file(str(theirs or ours))
+            out.set_pixel_size(38 if theirs else size)
         refresh()
         WATCHED.append(refresh)
     return out

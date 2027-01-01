@@ -1373,6 +1373,16 @@ screens:
         self.assertAlmostEqual(window.progress(table + "\x1b[2K\rInstalling 2/5\u2026 \u2588\u2588 50%  1.2 MB/s"), 0.3)
         self.assertAlmostEqual(window.progress("Installing\u2026 \u2588 40%"), 0.4)
         self.assertEqual(window.readable("\x1b[1merror:\x1b[0m No network\r\nInstalling 1/2\u2026 5%\r\n"), "error: No network")
+        # The picture that Epic's launcher gives Fortnite, as it is on Sam's desktop.
+        with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.dict(os.environ, {"XDG_DATA_HOME": temp}), \
+                unittest.mock.patch.object(window, "GLib", unittest.mock.Mock(get_user_special_dir=lambda _which: temp)):
+            self.assertIsNone(window.brought({"shortcut": "Fortnite"}))
+            shortcut, picture = Path(temp, "Fortnite.desktop"), Path(temp, "0d5d.png")
+            shortcut.write_text(f"[Desktop Entry]\nName=Fortnite\nIcon={picture}\n")
+            self.assertIsNone(window.brought({"shortcut": "Fortnite"}))   # the picture is gone
+            picture.touch()
+            self.assertEqual(window.brought({"shortcut": "Fortnite"}), picture)
+            self.assertEqual(window.brought({"brings": "0d5d.png"}), picture)
         # A download by curl, for what Flathub doesn't have.
         curl = "Getting it. It's about 170 MB.\r\n\r##                    3.1%\r\n\r" + "#" * 60 + "       80.2%"
         self.assertAlmostEqual(window.progress(curl), 0.8)
