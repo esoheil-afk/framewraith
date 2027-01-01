@@ -1053,3 +1053,9 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - Lesson: the test only looked if the tools were there, not if they run. tcpdump has the same problem, and no other way: "You don't have permission to perform this capture on that device". It comes off the list and out of the install in 0.9.5
 - The other eight tools start in the box: nikto 2.6.1, gobuster 3.8.2, sqlmap 1.10.12, hydra 9.9, john (its own speed test ran), hashcat 8.1.0, whois 5.6.6 and dig 9.20.32. hashcat found a driver (PoCL), which uses the processor. Only started, not used on anything (11:25 AM)
 - **0.9.4 passed on his desktop,** with two things to fix, both in the code for 0.9.5: the buttons that scroll away, and nmap
+
+## Is Sam's desktop ready for Fortnite? January 1
+
+- The check in the Hub asks for the password first, which the card doesn't say
+- 7 of 10 pass: Secure Boot, the keys, TPM 2.0, measured boot, the signed kernel, all 129 modules, BPF
+- 3 fail, and all three are startup settings of the system, not of the BIOS: IOMMU passthrough, kernel lockdown, kexec
