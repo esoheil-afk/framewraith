@@ -976,3 +976,56 @@ Updated from 0.8.2 and restarted. The side panel says 0.9.
 - `ipconfig` in the new layout on the desktop: Wi-Fi with its name, address, router and DNS, the two cable plugs as not connected, and "The internet works". Seen in a picture from Sam
 - Sam asked for the MAC address in `ipconfig /all`. It was in already, as "Hardware (MAC)". From 0.9.3 on the line is called "MAC address"
 - Clean up: 561 MB of temporary files, picked by hand, and gone after. The second look said the drive is tidy
+
+## Framewraith 0.9.3 on the desktop, December 31
+
+- Updated from 0.9.2 through the Updates page, around 1:15 PM. After the restart it says "You're up to date", and 0.9.2 is there to go back to
+- The new window buttons are in Files, the Hub, This PC and the Claude app. The PDF icon stands next to the office files. Clean up has our own bar. About this PC shows only the PC's own name
+- The update to 0.9.3 said the right thing the whole way, without repeating itself. Windows can still be resized by their edges, and the X turns red. Firefox took over the new buttons by itself
+- Going back from 0.9.3 to 0.9.2 works: Files and the terminal keep their bar and the new buttons (the copy in the personal folder), the PDF shows its first page again, the Hub has its old arrows
+- Coming forward again works too: on 0.9.2 the Updates page offered 0.9.3, it was ready in under a minute because it was still on the PC, and after the restart everything is as before
+- Shadow of the Tomb Raider on High, both monitors on, 0.9.3: 72 average, 11380 frames, GPU 55 / 73 / 63, GPU bound 99%. Same as on 0.9.1 this morning (72, GPU 56 / 73 / 63). It fills the whole screen, without a window bar. The new window frame costs nothing here
+
+## Fresh install of 0.9.3 in VMware on the laptop, December 31
+
+A full clone of the snapshot "Windows only": Windows 11 without BitLocker, and an empty drive.
+
+- The startup menu of the ISO and the live desktop work. The welcome window can't be moved, and covers the side panel when VMware's window is small
+- The page with the drives: "Windows is on this drive" under the 86 GB one, "Empty" under the 107 GB one
+- Install started at 2:14:55 PM
+- The install finished in 12 minutes: 0:24 to prepare the disk, 7:06 to copy 13.0 GB (31 MB a second on average), 1:40 for the startup and the account. The last screen says version 0.9.3 (build 12312026) and explains the blue screen for Secure Boot. The restart comes next
+- The last of the four steps, copying the apps and finishing up, took 2:51
+- The blue screen for Secure Boot came up once, and Enroll MOK worked
+- The startup menu shows "Framewraith 0.9.3", "UEFI Firmware Settings" and "Start Windows", on the very first start after the install
+- Signing in works. The first desktop is complete: the welcome page, the icons, the taskbar, and the side panel with 0.9.3 on it
+- "Start Windows" in the menu starts Windows, and its drive is as before. After a normal restart from Windows, the Framewraith menu comes back by itself. From the second start on, the first line says only "Framewraith"
+- **The fresh install of 0.9.3 passed.** Next: the update from an older version straight to 0.9.3, in the 0.7.1 machine with BitLocker on
+
+## From 0.7.4 straight to 0.9.3, in VMware on the laptop, December 31
+
+The 0.7.1 machine, next to Windows 11 with BitLocker on. It has the Mac layout and the world map as wallpaper, and both have to be there after the update.
+
+- It starts from 0.7.4, seen on the side panel. It follows the `test` image, a downloaded one follows `latest`
+- The Updates page of 0.7.4 finds it: "Framewraith 0.9.3 is available, you have 0.7.4, 1.3 GB to download"
+- What's new shows only the four changes of 0.9.3 itself. Someone who comes from 0.7.4 should see what's new since then
+- The automatic update started by itself at 2:42:55 PM. Sam clicked Update now at 2:51, so his click waits behind it. The button is gray, and the old page doesn't say why. That's the bug from his desktop, fixed in 0.9.2, but everyone on 0.7.4 can see it once more on this update
+- Read from the system's own log: the download of 1.29 GB was done at 3:07:15 (24 minutes), and building the new system from it at 3:22:43 (15 minutes and a half). Nothing gets written during that second step, so it looks as if it stands still
+- The page said "Restart to start using 0.9.3, ready since today at 3:38 PM", after closing the Hub and opening it again. Before that it still offered 0.9.3 with a green Update now button. In all 55 minutes, from 2:43 to 3:38. An older machine with a slower drive or connection can take longer
+- **0.9.3 runs after the jump from 0.7.4,** seen at 3:52 PM. The Mac layout, the dock, the world map and the file on the desktop are still there. The side panel has the new look and the new icons are in. The Hub knows that Windows is still on this PC
+- **The first start showed text instead of the startup screen.** The program that draws it (plymouth, from Fedora) crashed at about 3:47:40. The system went on starting without it, and every line in the pictures says OK. Fedora has an open report of this program crashing after someone presses Escape during startup (bug 2370979). If that's the cause here isn't known yet. Next: one more start without touching a key
+- That first start took more than 3 minutes and 47 seconds. The pictures show jobs that belong to a first start after an update: certificates, the list of system libraries, and the check that the new version is healthy
+- **More about that crash, from the PC's own log.** Sam pressed no key, so Escape isn't the cause. The program stopped itself in the part that sets its timers (`ply_event_loop_watch_for_timeout`), the same place as in Fedora's reports 1836828 and 2458714, where the check "seconds > 0.0" failed. It also ended early once before, at 3:46:45, in the first part of the startup. It's version 26.134.222-6, the same one that was in the public build on December 28, so it isn't new in 0.9.3. What set it off isn't known. Most likely the very slow first start, but that's a guess
+- Sam: the Mac layout has no start menu, so he opened the terminal with a right-click on the desktop. The logo in the top left corner should be the start menu. It does open when you click it. He hadn't seen that it's a button
+- **The second start on 0.9.3:** no wall of text, the logo came up. But the program behind it crashed again at 4:04:56 PM, so it wasn't a one-time thing. The list on this machine has two crashes, both from today on 0.9.3, and none from 0.7.4. That doesn't prove 0.9.3 is the cause: the version of that program is the same, and this machine is very slow today
+- Sam: it's very slow to load in VMware, not like his desktop at all. The menu was there at 4:02:51 and the logo with the bar was still there at 4:04:07. This machine has five snapshots on top of each other, which could be part of it. Not known yet. Next: the fresh 0.9.3 machine, same version and without that chain
+- The startup menu is right for this machine: "Framewraith", "Framewraith, the version before", and "Windows: start it from the Hub", because BitLocker is on there
+- **The same version in the fresh machine: clean.** No crash of the startup screen in its whole history, three starts so far. Startup menu at 4:13:59 PM, sign-in screen there at 4:15:55, so under 2 minutes. After signing in the processor is at 2.4%. The laptop was plugged in
+- So the crashes were only seen in the old machine, with its five snapshots and its very slow starts. Why they happen isn't known. It only takes the logo away, the system starts anyway
+- Still slow in VMware: at 4:15:09, more than a minute after the menu, the bar under the logo had only just begun. On December 26 the logo was there after 16 seconds. To look at after the release
+- **The update from 0.7.4 straight to 0.9.3 passed**
+
+## 0.9.3 goes public, December 31
+
+- The public ISO installed and started in the automatic test. It's on the download server since 6:53 PM, and the checksum there is the same as the one from the build
+- The website says 0.9.3 since 7:07 PM, seen on the live page: the download page with the new file names and checksums, the note for people on 0.7.4, History and the home page
+- Not done: nobody has downloaded the public file from the website and installed it on a PC yet. New screenshots are still to come

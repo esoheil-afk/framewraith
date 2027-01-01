@@ -527,6 +527,84 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
+## Moved to 0.9.4, January 1 to 3 (Sam's yes to the plan, December 31, 4:58 PM)
+
+- [ ] **Security as its own page in the Hub** (Sam, December 31). Today there is "Privacy & Security", but the antivirus, the VPN, the ad blocker and the security lab are hidden behind "More tools" at the bottom, and the password managers are under Apps. Sam didn't find them. One page called Security, with everything in sight: how protected you are, firewall, antivirus, VPN, privacy, passwords, and the security lab with its Kali tools. The password managers stay under Apps as well. The search still has to find the old words
+- [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
+- [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
+- [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
+- [ ] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
+- [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
+- [ ] **Track while it installs** (Sam, December 31): the power mode goes to Track when the install starts, like during a game. Measure it on a real PC with and without: copying is mostly up to the drive, and unpacking up to the processor. A virtual machine can't show the difference, because the PC around it decides the speed
+- [ ] **The first screen of the ISO** (Sam, December 31): the welcome window can't be moved, and on a small screen it covers the side panel. Give it a bar to grab, or keep it off the panel. The panel there says "Version" without a number, and still has the plain look instead of the gauges
+- [ ] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
+- [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
+
+## Moved to 0.9.5: undo a mistake (Sam, December 31)
+
+Sam: people who don't know Linux may change or delete a file they shouldn't, and should be able to go back without a support ticket or a search on the web. Like Linux Mint's snapshots or Time Machine. It's the same wish as "Go back to an older version of a file" from December 29, so this list replaces that line.
+
+What protects people today:
+
+- The system's own files can't be changed, also not with vi. Every version is kept next to the one before, and Go back on the Updates page returns to it
+- Settings of the whole PC (`/etc`) can be changed with the admin password. Each version has its own copy of them, and the untouched originals are in `/usr/etc`
+- A person's own files have nothing yet, unless they set up Pika Backup
+
+What's missing:
+
+- [ ] **Snapshots of the home folder by themselves,** every hour, kept for a few weeks. Bazzite has the parts (snapper, `ujust configure-snapshots`), switched off. Today it's a line in the Hub that opens a tool for experts
+- [ ] Games stay out, or the drive fills up: a deleted 100 GB game would keep its space as long as a snapshot has it. Steam's folder needs a volume of its own. Moving it on a PC that already has games is the risky part, so try that in a virtual machine first
+- [ ] It stops and says so when the drive gets full, and it doesn't run during a game
+- [ ] Right-click a file or folder in Files, "Previous versions". The add-on kio-snapshot does this, but it didn't find the home folder on Bazzite ([issue 5751](https://github.com/ublue-os/bazzite/issues/5751)). See if that's fixed
+- [ ] **One page in the Hub, "Undo a mistake":** a file of mine is gone or broken, the desktop looks wrong, a system setting is broken, an update made trouble. Each leads to the right way back, in plain words
+- [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
+- [ ] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
+- [ ] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
+- [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
+- [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
+
+## Moved to 0.9.6: backup and cloud storage (Sam, December 31: split it up, but have both in place)
+
+- [ ] **The backup strategy, two ways to choose from** (Sam, December 31). The first is the one we recommend: an external drive with Pika Backup, every day while the PC is in use. Cheap, and it stays in your hands. The second is for people who want one more copy somewhere else, or who are used to OneDrive saving their desktop, documents and downloads by itself: a cloud
+- [ ] **Proton Drive as that cloud** (Sam). Its app for Linux is in early access since December 22, 2026, only for Proton's Visionary members so far ([Privacy Guides](https://discuss.privacyguides.net/t/proton-drive-is-coming-to-linux/43189)). Test it when everyone can get it: does it save Desktop, Documents and Downloads by itself, like OneDrive? Until then, only say what works today: the website in a browser, and a command line tool without syncing by itself. The Hub offers it only when the app is out and we tried it
+- [ ] **"Cloud storage" as a group of its own on the Apps page** (Sam, December 31). Nothing is installed or suggested by itself: people pick one if they want it. So nobody has to say "I lost my OneDrive, I can't use this". Read on December 31, nothing tried yet:
+  - Official Linux apps: MEGA (encrypted, 20 GB free), Dropbox (2 GB free), pCloud, Filen (encrypted, has an .rpm and an AppImage). For each: is it on Flathub and who keeps it there, does it sync by itself, can it take Desktop, Documents and Downloads
+  - OneDrive: Microsoft has no app for Linux. There's the free OneDrive Client for Linux by abraunegg, with windows made by others. None of the windows is on Flathub. See if one is good enough for people who don't know Linux
+  - Backup into a cloud people already have: Deja Dup, on Flathub, encrypted, by itself, Google Drive for sure. Check if OneDrive still works with it
+  - iCloud: no app for Linux. The website in a browser, as an entry in the start menu
+  - Proton Drive comes first in the list once its app is out
+- [ ] The website says it for people who come from a Mac: Framewraith runs on Intel and AMD processors, so not on a Mac with an M1 or newer
+- [ ] Test Pika Backup for real: a USB drive, the first backup, the next day by itself, a deleted file back, and what it says when the drive isn't plugged in
+- [ ] **Prices next to each other on the Backup and recovery page** (Sam): what OneDrive gives for free and in its first paid steps, and what the others give. With the date they were read, from each maker's own page, because they change. Read on December 31 on other sites, so check again: OneDrive 5 GB free, 100 GB for $19.99 a year, 1 TB for $99.99 a year together with Office. MEGA 20 GB free, paid plans in euros, and the sites don't agree on them. Dropbox 2 GB free, 2 TB for about $120 a year. Proton Drive 5 GB free, 200 GB for about $48 a year. A USB drive is paid once
+- [ ] **What free means, on the home page or on Switching** (Sam): no license, no activation key, no subscription. And what someone could save: Microsoft 365 Personal is $99.99 a year, and ONLYOFFICE is free and opens the same files. A new Windows 11 Home license is $139 in Microsoft's store, but most PCs come with one, so that only counts for people who build a PC. Say that too
+
+## Moved to January: the website for someone who doesn't know computers
+
+- [ ] The first person without any computer knowledge looked at the website on December 31. They clicked around and didn't understand what it is. Nothing at the top says it in everyday words: a computer needs a system to run, most have Windows, this is another one, and it's free
+- [ ] One short part near the top of the home page, "New to this? Start here": what it is, who it's for, what you can do with it (mail, web, photos, documents), and what it costs. No words like Linux, distro, ISO or kernel before that
+- [ ] Then show it to the same person again. If they can say in one sentence what Framewraith is, it works
+
+## Moved to January: finding people, and Fortnite
+
+- [ ] **Someone with an Nvidia card and a spare drive** (Sam, December 31). He asks in his posts from January 1. If nobody is found by the middle of January, he puts a card in his own PC
+- [ ] What to test with it, on one page: install, start, two monitors, sleep, one game, one update. Ten minutes for the first part
+- [ ] If there's no Nvidia test by February 1: decide with Sam. One way is that 1.0 is final for AMD and Intel, and Nvidia is still called a beta next to the download
+- [ ] **Fortnite:** try it on Sam's desktop first (Secure Boot, TPM 2.0 and IOMMU on, `ujust check-anticheat`). Then he writes to linux-gaming@epicgames.com, the address Epic gives for makers of Linux systems ([Epic, December 2](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta)). It isn't on Steam: it comes from the Epic Games Launcher, which has a Linux version now ([Starry Hope](https://www.starryhope.com/linux/fortnite-linux-easy-anti-cheat/)). The key of Bazzite's kernel is on Epic's list. The mail is a draft in Sam's mailbox, with an empty line for the result. He sends it after the test
+- [ ] Put the Epic Games Launcher for Linux on the Games page, next to the Fortnite check, if the test shows that it works
+- [ ] **sam@framewraith.com** (Sam's idea, December 31: more official for the mail to Epic). It exists since then and forwards to his own mailbox. Still to do: see a mail arrive, and send from it (Gmail's "Send mail as" with Cloudflare's mail server). Then decide with him if it goes on the website, for people without a GitHub account
+- [ ] **DistroWatch:** its form at distrowatch.com/dwres.php?resource=submit. New systems wait on a list first, so early January is better than February. Sam sends it himself
+- [ ] **Framewraith Shield with 1.0** (Sam, December 31: maybe by February 1). Only if it has run in a virtual machine and on his desktop by January 20 without losing the internet. Off until someone turns it on
+
+## Moved to the day 0.9.3 goes public: the pictures on GitHub
+
+- [x] A note on the website for people who have 0.7.4 (Sam, December 31), online together with 0.9.3: "This one update can take up to an hour. The Update now button can stay gray while your PC works by itself, so leave it on. When the button is green again, close the Hub and open it once more. It should say Restart to start using 0.9.3." On the download page and in History. From 0.9.2 on the page says it by itself
+- [x] What's new on the Updates page: everything big since 0.7.4, without ChatGPT's name (Sam, December 31). Written in `whats-new.txt`. It has to go into the public 0.9.3 together with the tested code. Sam reads it first
+Sam, December 31: pictures on GitHub should match the website. README and `docs/more.md` use the website's own files, so a new file has to be named in both.
+
+- [ ] New screenshots of 0.9.3 on the website, README and `docs/more.md`: the three layouts, the Hub, This PC, the side panel, the startup menu
+- [ ] The README's banner still says "Leave Windows. Keep your games." The website says "Familiar desktop. Your rules." Same words in both
+- [x] README leads to the video page
+
 ## In 0.9.3
 
 Meant as the next public beta, if Sam's tests pass (his idea on December 31: 0.7.4 is too old to show with his video).
