@@ -125,8 +125,8 @@
             label: 'Install Tor Browser'
             script: 'ujust install-set tor-browser; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-privacy-tools"
-        title: 'Private messages and passwords'
-        description: 'KeePassXC, Signal, OnionShare and Metadata Cleaner.'
+        title: 'Private messages and files'
+        description: 'Signal, OnionShare and Metadata Cleaner.'
         default: false
         script: 'ujust install-set privacy-tools; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status'
       - id: "switchkit-antivirus"

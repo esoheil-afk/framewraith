@@ -25,7 +25,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Graphene, Gtk  # noqa: E402
 
 SHARE = Path(os.environ.get("SWITCHKIT_SHARE", "/usr/share/switchkit"))
 TOOLS = Path(os.environ.get("SWITCHKIT_TOOLS", "/usr/share/yafti/yafti.yml"))
@@ -91,6 +91,7 @@ progressbar.line trough { background: #2f3b43; border: 0; border-radius: 3px; mi
 progressbar.line progress { background: #2fe39b; border: 0; border-radius: 3px; min-height: 6px; }
 button.sum { background: #141b20; border: 1px solid #2a353c; border-radius: 12px; padding: 16px 18px; font-weight: 400; }
 button.sum:hover, button.sum:focus-visible { border-color: #7d919d; }
+button.sum.jump { padding: 10px 8px; }
 button.quiet { background: transparent; box-shadow: none; color: #d5dfe5; font-size: 14px; font-weight: 500; padding: 6px 8px; }
 button.quiet:hover, button.quiet:focus-visible { background: #141c20; color: #f4f7f9; }
 button.quiet:disabled { color: #7d8a92; }
@@ -141,7 +142,13 @@ USUAL = {"layout": "windows", "desktop": "command"}
 
 
 def pages():
-    return json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8").replace("@DISTRO@", names()[0]))["pages"]
+    out = json.loads((SHARE / "welcome/pages.json").read_text(encoding="utf-8").replace("@DISTRO@", names()[0]))["pages"]
+    # "same" shows a group of another page here too. It's written once, so the two can't differ.
+    groups = {(page["name"], group["title"]): group for page in out for group in page.get("groups", [])}
+    for group in groups.values():
+        if group.get("same"):
+            group["cards"] = groups[tuple(group["same"])]["cards"]
+    return out
 
 
 def extra(name):
@@ -946,6 +953,32 @@ def refit(grid, room):
         place = grid.get_layout_manager().get_layout_child(card)
         place.set_column(at % n)
         place.set_row(at // n)
+
+
+def jump_row(groups, places):
+    """A button for each part of a long page, so all of them are in sight without scrolling."""
+    row = Columns(len(groups))
+    for group in groups:
+        words = Gtk.Box(spacing=10, halign=Gtk.Align.CENTER)
+        picture = Gtk.Image(pixel_size=20)
+        picture.set_from_file(str(SHARE / f"welcome/icons/{group['icon']}-on.svg"))
+        words.append(picture)
+        words.append(label(group["title"], "what", wrap=False))
+        out = Gtk.Button(child=words)
+        out.add_css_class("sum")
+        out.add_css_class("jump")
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"Go to {group['title']}"])
+
+        def go(_button, title=group["title"]):
+            there = places[title]
+            port = there.get_ancestor(Gtk.Viewport)
+            found, at = there.compute_point(port.get_child(), Graphene.Point())
+            if found:
+                down = port.get_vadjustment()
+                down.set_value(min(at.y - 8, down.get_upper() - down.get_page_size()))
+        out.connect("clicked", go)
+        row.add(out)
+    return row
 
 
 class Columns(Gtk.Grid):
@@ -1827,9 +1860,13 @@ def build_page(data):
             row.add(one)
             PLACES[data["name"], item["label"]] = one
         box.append(row)
+    headings = {}
+    if data.get("jump"):
+        box.append(jump_row(data["groups"], headings))
     for group in [data, *data.get("groups", [])]:
         if group is not data:
-            box.append(label(group["title"], "section"))
+            headings[group["title"]] = label(group["title"], "section")
+            box.append(headings[group["title"]])
         if not group.get("cards"):
             continue
         # One box with a line between its rows, one box per card, or two next to each other.
@@ -1890,9 +1927,11 @@ def build_page(data):
     return outer
 
 
+# Names that pages had before. Guides and shortcuts out there still use them.
+RENAMED = {"Privacy & Security": "Security"}
 # What people from Windows type, and the words our pages use for it.
 OTHER_WORDS = {
-    "control panel": "settings", "bios": "own settings", "uefi": "own settings", "defender": "protected virus", "antivirus": "virus",
+    "control panel": "settings", "bios": "own settings", "uefi": "own settings", "defender": "virus", "antivirus": "virus",
     "windows update": "updates", "device manager": "hardware", "disk management": "storage", "defrag": "drive", "uninstall": "apps",
     "excel": "onlyoffice", "word": "onlyoffice", "powerpoint": "onlyoffice", "outlook": "thunderbird", "teams": "teams",
     "rollback": "go back", "undo": "go back", "vm": "virtual", "vmware": "virtual", "hyper-v": "virtual", "dual boot": "windows on this pc",
@@ -1907,7 +1946,7 @@ def index(everything):
         if page.get("special") == "history":
             continue
         items = [(t["label"], t["text"], t) for one in page.get("sections", []) for t in one["tiles"]]
-        items += [(c["title"], c["text"], c) for group in [page, *page.get("groups", [])] for c in group.get("cards", [])]
+        items += [(c["title"], c["text"], c) for group in [page, *page.get("groups", [])] if not group.get("same") for c in group.get("cards", [])]
         if page.get("special") == "commands":
             items += [(one["windows"], f"Here: {one['here']}. {one['what']}", {"words": "command"}) for one in read_json(SHARE / "cheatsheet.json").get("windows", [])]
         if page.get("special") == "updates":
@@ -2147,6 +2186,7 @@ class Welcome(Adw.Application):
         words = line.get_arguments()
         self.activate()
         page = words[words.index("--page") + 1] if "--page" in words[:-1] else os.environ.get("SWITCHKIT_PAGE")
+        page = RENAMED.get(page, page)
         if page in self.names or page in self.under:
             self.go(page)
         elif "--hello" in words or "--login" in words or not GREETED.exists():

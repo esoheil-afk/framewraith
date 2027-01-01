@@ -275,7 +275,7 @@
       },
       {
        "title": "KeePassXC",
-       "text": "Free, with no account and nothing online. Your passwords stay in a file on this PC, so keep a backup of it.",
+       "text": "Free, with no online account. Your passwords stay in a file on this PC, so keep a backup of it.",
        "install": "keepassxc",
        "icon": "key"
       },
@@ -502,9 +502,9 @@
    "list": true
   },
   {
-   "name": "Privacy & Security",
-   "title": "Privacy & Security",
-   "text": "Check your protection and turn on what you want.",
+   "name": "Security",
+   "title": "Security",
+   "text": "Your protection and your privacy, in one place.",
    "icon": "shield",
    "step": true,
    "cards": [
@@ -514,94 +514,112 @@
      "button": "Run check",
      "icon": "check",
      "tone": "green",
-     "check": "/usr/libexec/switchkit/privacy-check --lines"
-    },
-    {
-     "title": "Privacy mode",
-     "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does. While it's on, a green shield shows near the clock.",
-     "toggle": "/usr/libexec/switchkit/privacy",
-     "state": "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf",
-     "icon": "eye"
-    },
-    {
-     "title": "Lockdown",
-     "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files. Shortcut: Ctrl + Shift + F12.",
-     "icon": "lock",
-     "tone": "amber",
-     "buttons": [
-      {
-       "label": "Lock down",
-       "run": "/usr/libexec/switchkit/lockdown"
-      },
-      {
-       "label": "Turn off",
-       "run": "/usr/libexec/switchkit/lockdown shutdown"
-      },
-      {
-       "label": "Internet back on",
-       "run": "/usr/libexec/switchkit/lockdown undo"
-      }
-     ]
-    },
-    {
-     "title": "Firewall is on",
-     "text": "It doesn't limit what you play or open. Tell it which kind of network you're on.",
-     "icon": "wall",
-     "status": "/usr/libexec/switchkit/firewall status",
-     "titles": {
-      "off": "Firewall is off",
-      "off-stay": "Firewall is off"
-     },
-     "choices": [
-      {
-       "value": "closed",
-       "label": "Public network (recommended)",
-       "text": "Other PCs can't connect to this one, except through Steam streaming, KDE Connect or remote login (SSH), if you turned those on. Right for most people, also at home.",
-       "run": "/usr/libexec/switchkit/firewall closed"
-      },
-      {
-       "value": "open",
-       "label": "Private network",
-       "text": "Others on your home network can connect, to join a game you host. Not for Wi-Fi somewhere else.",
-       "run": "/usr/libexec/switchkit/firewall open"
-      }
-     ],
-     "texts": {
-      "off": "Other PCs on your network can reach this one. It comes back on with the next restart.",
-      "off-stay": "Other PCs on your network can reach this one. It stays off until you turn it back on."
-     },
-     "switch": {
-      "off": [
-       "off",
-       "off-stay"
-      ],
-      "on": "/usr/libexec/switchkit/firewall on",
-      "question": "Turn the firewall off?",
-      "text": "Other PCs on your network can then reach this one. You rarely need this: for a game you host, Private network is enough. It asks for your password.",
-      "button": "Turn off",
-      "answers": [
-       {
-        "label": "Until I restart",
-        "run": "/usr/libexec/switchkit/firewall off"
-       },
-       {
-        "label": "Until I turn it back on",
-        "run": "/usr/libexec/switchkit/firewall off-stay"
-       }
-      ]
-     }
+     "check": "/usr/libexec/switchkit/privacy-check --lines",
+     "words": "security check scan safe defender windows security"
     }
    ],
    "groups": [
     {
-     "title": "More tools",
+     "title": "Firewall",
+     "icon": "wall",
+     "cards": [
+      {
+       "title": "Firewall is on",
+       "text": "It doesn't limit what you play or open. Tell it which kind of network you're on.",
+       "icon": "wall",
+       "status": "/usr/libexec/switchkit/firewall status",
+       "titles": {
+        "off": "Firewall is off",
+        "off-stay": "Firewall is off"
+       },
+       "choices": [
+        {
+         "value": "closed",
+         "label": "Public network (recommended)",
+         "text": "Other PCs can't connect to this one, except through Steam streaming, KDE Connect or remote login (SSH), if you turned those on. Right for most people, also at home.",
+         "run": "/usr/libexec/switchkit/firewall closed"
+        },
+        {
+         "value": "open",
+         "label": "Private network",
+         "text": "Others on your home network can connect, to join a game you host. Not for Wi-Fi somewhere else.",
+         "run": "/usr/libexec/switchkit/firewall open"
+        }
+       ],
+       "texts": {
+        "off": "Other PCs on your network can reach this one. It comes back on with the next restart.",
+        "off-stay": "Other PCs on your network can reach this one. It stays off until you turn it back on."
+       },
+       "switch": {
+        "off": [
+         "off",
+         "off-stay"
+        ],
+        "on": "/usr/libexec/switchkit/firewall on",
+        "question": "Turn the firewall off?",
+        "text": "Other PCs on your network can then reach this one. You rarely need this: for a game you host, Private network is enough. It asks for your password.",
+        "button": "Turn off",
+        "answers": [
+         {
+          "label": "Until I restart",
+          "run": "/usr/libexec/switchkit/firewall off"
+         },
+         {
+          "label": "Until I turn it back on",
+          "run": "/usr/libexec/switchkit/firewall off-stay"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Lockdown",
+       "text": "Cuts the network, clears the clipboard and locks the screen, right now. Or turns the PC off instead. It never deletes your files. Shortcut: Ctrl + Shift + F12.",
+       "icon": "lock",
+       "tone": "amber",
+       "buttons": [
+        {
+         "label": "Lock down",
+         "run": "/usr/libexec/switchkit/lockdown"
+        },
+        {
+         "label": "Turn off",
+         "run": "/usr/libexec/switchkit/lockdown shutdown"
+        },
+        {
+         "label": "Internet back on",
+         "run": "/usr/libexec/switchkit/lockdown undo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Antivirus",
+     "icon": "scan",
+     "list": true,
+     "cards": [
+      {
+       "title": "Virus scanner",
+       "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
+       "install": "antivirus",
+       "icon": "scan",
+       "app_name": "ClamTk",
+       "words": "antivirus malware defender clamav clamtk"
+      }
+     ]
+    },
+    {
+     "title": "VPN",
+     "icon": "globe",
+     "list": true,
      "cards": [
       {
        "title": "Free VPN",
        "text": "Proton VPN hides your internet address from websites. The free plan needs an account.",
        "install": "vpn",
        "icon": "globe",
-       "app_name": "Proton VPN"
+       "app_name": "Proton VPN",
+       "words": "proton hide ip address"
       },
       {
        "title": "Show my addresses",
@@ -616,6 +634,20 @@
        "toggle": "switchkit public-address",
        "state": "switchkit/public-address",
        "icon": "globe"
+      }
+     ]
+    },
+    {
+     "title": "Privacy",
+     "icon": "eye",
+     "list": true,
+     "cards": [
+      {
+       "title": "Privacy mode",
+       "text": "Encrypts the site lookups your PC makes when it can, and gives each Wi-Fi network a different hardware address. It doesn't hide your internet address. A VPN does. While it's on, a green shield shows near the clock.",
+       "toggle": "/usr/libexec/switchkit/privacy",
+       "state": "/etc/NetworkManager/conf.d/90-switchkit-privacy.conf",
+       "icon": "eye"
       },
       {
        "title": "Block ads and trackers",
@@ -625,28 +657,40 @@
        "icon": "shield"
       },
       {
-       "title": "Private messages and passwords",
-       "text": "Signal for messages, KeePassXC for passwords, OnionShare to send files, and Metadata Cleaner to remove location and camera details from photos.",
+       "title": "Private messages and files",
+       "text": "Signal for messages, OnionShare to send files, and Metadata Cleaner to remove location and camera details from photos.",
        "install": "privacy-tools",
-       "icon": "key"
-      },
+       "icon": "key",
+       "words": "signal onionshare metadata cleaner chat share photos location"
+      }
+     ]
+    },
+    {
+     "title": "Passwords",
+     "icon": "key",
+     "list": true,
+     "same": [
+      "Apps",
+      "Passwords"
+     ]
+    },
+    {
+     "title": "Security lab",
+     "icon": "flask",
+     "list": true,
+     "cards": [
       {
-       "title": "Virus scanner",
-       "text": "ClamTk checks files when you ask. Handy before you send files to Windows PCs.",
-       "install": "antivirus",
-       "icon": "scan",
-       "app_name": "ClamTk"
-      },
-      {
-       "title": "Security lab",
-       "text": "Kali Linux tools such as nmap, kept in a box apart from your system. For learning, and for networks you own or have permission to test.",
-       "button": "Install",
-       "run": "/usr/libexec/switchkit/install-window ujust install-security-lab",
-       "icon": "flask"
+       "title": "Kali Linux tools",
+       "text": "Nmap, hashcat, sqlmap and more, in a box apart from your system. The first time, it downloads them. For learning, and for networks you own or have permission to test.",
+       "button": "Open",
+       "run": "konsole -e /usr/libexec/switchkit/open-security-lab",
+       "icon": "flask",
+       "words": "kali linux nmap nikto sqlmap hydra john hashcat gobuster tcpdump hacking pentest network tools"
       }
      ]
     }
-   ]
+   ],
+   "jump": true
   },
   {
    "name": "Your PC",
@@ -944,7 +988,7 @@
     },
     {
      "title": "Turn the internet back on after Lockdown",
-     "text": "Privacy & Security page, Internet back on.",
+     "text": "Security page, Internet back on.",
      "icon": "globe",
      "button": "",
      "run": ""
@@ -1036,7 +1080,7 @@
     },
     {
      "title": "Host a game for others at home",
-     "text": "On the Privacy & Security page, set the firewall to Private network. Set it back to Public when you're done.",
+     "text": "On the Security page, set the firewall to Private network. Set it back to Public when you're done.",
      "icon": "wall",
      "button": "",
      "run": ""

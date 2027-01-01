@@ -1,7 +1,7 @@
 [
  {"date": "2026-12-28", "text": "Sam installs 0.7.4 from the public ISO in VMware on his desktop (AMD Ryzen 9 3900X). The steps are in docs/next-build.md under \"0.7.4 on the desktop\"."},
  {"date": "2026-12-29", "text": "The first automatic weekly build runs this morning. Check that it passed, and that a PC with 0.5 gets the update."},
- {"date": "2027-01-03", "text": "Double usage ends at 7 PM Eastern. 0.9.4 should be built before that."},
+ {"date": "2027-01-03", "text": "Double usage ends at 7 PM Eastern. 0.9.5 should be built before that."},
  {"date": "2027-01-15", "text": "Is there someone with an Nvidia card? If not, Sam decides about putting one in his own PC."},
  {"date": "2027-01-18", "text": "Two weeks until the final version. Start the full review from the roadmap: every page, every button, the website and the README."},
  {"date": "2027-01-20", "text": "Framewraith Shield: tested in a virtual machine and on Sam's desktop? If not, it comes after 1.0."},

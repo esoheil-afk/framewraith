@@ -36,7 +36,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 Newer than everything below. Keep this part true at the end of every chat.
 
-- **The plan until February 1 is in ROADMAP.md, with Sam's yes (December 31, 4:58 PM).** Next is 0.9.4: "Moved to 0.9.4" in `docs/next-build.md`, starting with the Security page. Build it before January 3, 7 PM. He finds what's missing by using it every day, so ask him first what he found
+- **The plan until February 1 is in ROADMAP.md, with Sam's yes (December 31, 4:58 PM).** **0.9.4 is the Security page alone, built on the evening of December 31 for the `test` PCs** (`docs/builds.md` says if it passed). Sam tests it first: update, then Hub > Security, each of the six buttons at the top, and Open at the Kali Linux tools. Next is 0.9.5: "Moved to 0.9.5" in `docs/next-build.md`. Build it before January 3, 7 PM. Undo a mistake is 0.9.6 and backup is 0.9.7 since then, because every build has its own number. The slow start in VMware isn't a priority for him. He finds what's missing by using it every day, so ask him first what he found
 - **0.9.3 is public, all of it:** system (4:50 PM), ISO (6:53 PM) and website (7:07 PM) on December 31. His video goes online by itself on January 1 at 11:05 AM on Facebook and Instagram. Still to do: new screenshots, the README's banner
 - He looks for a tester with an Nvidia card. The date for that is January 15 (`docs/reminders.json`)
 - **Where it stands:** 0.8.2 passed on his desktop and in his virtual machine (`docs/test-log.md`, issue #10): the update, This PC, the drives, the Power button, the wallpapers, Num Lock, the game, printing. 0.9 is in its first round on `next`, without an ISO. Public is 0.9.3 since December 31

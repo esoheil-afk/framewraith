@@ -17,9 +17,9 @@ fi
 
 case "$(/usr/libexec/switchkit/firewall status)" in
     closed) good "The firewall is on, and closed to other PCs." ;;
-    open) look "The firewall is set to Private network, so other PCs can connect to this one." "Fine at home. Pick Public network in Privacy & Security before you use Wi-Fi somewhere else." ;;
-    off) look "The firewall is off, until the next restart." "Other PCs on your network can reach this one. Turn it back on in Privacy & Security." ;;
-    off-stay) look "The firewall is off, and stays off." "Other PCs on your network can reach this one. Turn it back on in Privacy & Security." ;;
+    open) look "The firewall is set to Private network, so other PCs can connect to this one." "Fine at home. Pick Public network on the Hub's Security page before you use Wi-Fi somewhere else." ;;
+    off) look "The firewall is off, until the next restart." "Other PCs on your network can reach this one. Turn it back on on the Hub's Security page." ;;
+    off-stay) look "The firewall is off, and stays off." "Other PCs on your network can reach this one. Turn it back on on the Hub's Security page." ;;
     *) good "The firewall is on, with your own settings." ;;
 esac
 
@@ -31,7 +31,7 @@ if lsblk -rno TYPE | grep -x crypt > /dev/null; then good "Your disk is encrypte
 else look "Your disk isn't encrypted. Someone who takes the PC could read your files." "This can only be chosen during install. It matters most on laptops."; fi
 
 if [[ "$(/usr/libexec/switchkit/privacy status)" == on ]]; then good "Privacy mode is on: site lookups go out encrypted when possible."
-else look "Privacy mode is off." "Your internet provider can see which sites you look up. Turn it on in Privacy & Security."; fi
+else look "Privacy mode is off." "Your internet provider can see which sites you look up. Turn it on on the Hub's Security page."; fi
 
 if nmcli -t -f TYPE connection show --active 2> /dev/null | grep -E '^(vpn|wireguard|tun)$' > /dev/null; then good "A VPN is connected."
 else info "No VPN is connected." "Websites can see your internet address. That is normal for most people."; fi

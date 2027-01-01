@@ -44,6 +44,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - Split the big list: undo a mistake first, then backup and cloud storage. Both have to be in place
 - Prices next to each other on the website: OneDrive's free and first paid step, and the other clouds. People who give up a Microsoft subscription save money. Framewraith has no license, no activation key and no subscription, and the website should say how much people can save
 - The benchmark should stay on his older video card. An underdog with an honest frame rate is more realistic for people than a very expensive new card with a huge number
+- In the evening he said yes to building the Security page, and to sending it out to his own PCs
+- The slow start in VMware doesn't worry him. He thinks it's his old virtual machine: updated since 0.7.3, many snapshots, and Hyper-V. He doesn't expect other people to have that many snapshots
 
 ## December 30, 2026
 

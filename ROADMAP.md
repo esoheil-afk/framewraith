@@ -5,9 +5,10 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | Version | What it's about | When |
 |---|---|---|
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
-| 0.9.4 | A Security page in the Hub, and what Sam found while testing 0.9.3 | January 1 to 3 |
-| 0.9.5 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | Started on January 2, done by January 10 |
-| 0.9.6 | Backup and cloud storage to choose from | January 11 to 15 |
+| 0.9.4 | A Security page in the Hub | Built on December 31, Sam tests it |
+| 0.9.5 | What Sam found while testing 0.9.3 | January 1 to 3 |
+| 0.9.6 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | Started on January 2, done by January 10 |
+| 0.9.7 | Backup and cloud storage to choose from | January 11 to 15 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
 
@@ -19,13 +20,15 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 **0.9.4**
 
-- [ ] **Security as its own place in the Hub** (Sam's idea): protection, antivirus, firewall, VPN, passwords and the security lab together, and not spread over other pages
-- [ ] A faster start in VMware, and the startup screen that crashed there
+- [x] **Security as its own place in the Hub** (Sam's idea): protection, antivirus, firewall, VPN, passwords and the security lab together, and not spread over other pages
+
+**0.9.5**
+
 - [ ] The Mac layout: a start menu that looks like a button, and one kind of window buttons
 - [ ] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
 - [ ] The Go back question in our own look, and two code editors on the Apps page
 
-**0.9.5**
+**0.9.6**
 
 - [ ] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 - [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
@@ -36,7 +39,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [ ] A test for the promise that an update never changes a setting you picked
 - [ ] Fortnite on Sam's PC. If it runs, he writes to Epic, which asks the makers of Linux systems to get in touch
 
-**0.9.6**
+**0.9.7**
 
 - [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
 - [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone

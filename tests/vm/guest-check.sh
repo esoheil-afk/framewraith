@@ -55,7 +55,7 @@ sleep 5; tester dolphin; sleep 25
 grep -B3 -A6 'fstab/overlay' /var/home/tester/.local/share/user-places.xbel
 ls -l /run/user/1000/switchkit-changed
 tester switchkit-welcome --page "Your PC"; sleep 25
-tester switchkit-welcome --page "Privacy & Security"; sleep 20
+tester switchkit-welcome --page Security; sleep 20
 tester switchkit-welcome --page Apps; sleep 20
 # New in 0.7.3: the first page, Updates and the search's font
 tester switchkit-welcome --hello; sleep 20

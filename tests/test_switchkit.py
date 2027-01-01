@@ -829,11 +829,35 @@ class FirewallScript(unittest.TestCase):
                           self.status(False), self.status(False, masked=True)], ["closed", "open", "other", "off", "off-stay"])
 
     def test_the_card_knows_every_answer(self):
-        page = next(p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] if p["name"] == "Privacy & Security")
-        card = next(c for c in page["cards"] if "switch" in c)
+        page = next(p for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] if p["name"] == "Security")
+        card = next(c for c in cards(page) if "switch" in c)
         self.assertEqual(set(card["switch"]["off"]), set(card["texts"]))
         states = next(c for p in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"] for c in cards(p) if "states" in c)["states"]
         self.assertEqual(set(states), {"none", "menu", "menu-only", "locked", "locked-only"})
+
+
+class SecurityLab(unittest.TestCase):
+    """The Open button gets the tools only when they aren't there yet."""
+    def run_it(self, there, install_works=True):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp, "open-security-lab")
+            script.write_text((SYS / "usr/libexec/switchkit/open-security-lab").read_text())
+            (Path(tmp, "there").touch() if there else None)
+            for name, code in {"podman": f"[ -e {tmp}/there ]", "distrobox": 'echo "box $*"',
+                               "install-security-lab": f"echo installing; {'true' if install_works else 'false'}"}.items():
+                Path(tmp, name).write_text(f"#!/usr/bin/env bash\n{code}\n")
+                Path(tmp, name).chmod(0o755)
+            done = subprocess.run(["bash", str(script)], capture_output=True, text=True, input="\n",
+                                  env={"PATH": f"{tmp}:{os.environ['PATH']}"})
+            return done.returncode, done.stdout
+
+    def test_every_way(self):
+        code, said = self.run_it(True)
+        self.assertEqual((code, "installing" in said, "box enter security-lab" in said), (0, False, True))
+        code, said = self.run_it(False)
+        self.assertEqual((code, "installing" in said, "box enter security-lab" in said), (0, True, True))
+        code, said = self.run_it(False, install_works=False)
+        self.assertEqual((code, "did not work" in said, "box enter" in said), (1, True, False))
 
 
 class Steam(unittest.TestCase):
@@ -1033,7 +1057,9 @@ class Updates(unittest.TestCase):
         entries = self.window.index(everything)
         for typed, first in (("task manager", "Hardware monitor"), ("bitlocker", "Turn on Windows' encryption (BitLocker) next to this system"),
                              ("printer", "Add a printer"), ("windows update", "Check for updates"), ("outlook", "Email, like Outlook"),
-                             ("firewall", "Firewall is on"), ("rollback", "Go back to the version before"), ("dual boot", "Windows on this PC")):
+                             ("firewall", "Firewall is on"), ("rollback", "Go back to the version before"), ("dual boot", "Windows on this PC"),
+                             ("antivirus", "Virus scanner"), ("defender", "Virus scanner"), ("kali", "Kali Linux tools"),
+                             ("nmap", "Kali Linux tools"), ("lockdown", "Lockdown"), ("privacy", "Privacy mode"), ("keepassxc", "KeePassXC")):
             found = self.window.find(entries, typed)
             self.assertIn(first, [title for _page, title, _text in found[:3]], typed)
         self.assertEqual(self.window.find(entries, "   "), [])
@@ -1078,9 +1104,27 @@ class WelcomeWindow(unittest.TestCase):
     def fake():
         fake = types.ModuleType("gi")
         fake.require_version = lambda *_: None
-        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None, GObject=None,
+        fake.repository = types.SimpleNamespace(Adw=types.SimpleNamespace(Application=object), Gdk=None, Gio=None, GLib=None, GObject=None, Graphene=None,
                                                 Gtk=types.SimpleNamespace(Grid=object))
         return fake
+
+    def test_the_security_page_has_everything(self):
+        fake = self.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window", SYS / "usr/bin/switchkit-welcome")
+        window.SHARE = SYS / "usr/share/switchkit"
+        pages = {page["name"]: page for page in window.pages()}
+        parts = {group["title"]: group for group in pages["Security"]["groups"]}
+        self.assertEqual(list(parts), ["Firewall", "Antivirus", "VPN", "Privacy", "Passwords", "Security lab"])
+        for group in parts.values():   # each has a button at the top, with a picture, and something to jump to
+            self.assertTrue(group["cards"])
+            self.assertTrue((SYS / f"usr/share/switchkit/welcome/icons/{group['icon']}-on.svg").exists())
+        shared = next(group for group in pages["Apps"]["groups"] if group["title"] == "Passwords")
+        self.assertEqual(parts["Passwords"]["cards"], shared["cards"])
+        # A name that a page had before still opens it.
+        for old_name, name in window.RENAMED.items():
+            self.assertNotIn(old_name, pages)
+            self.assertIn(name, pages)
 
     def test_cards_move_under_each_other(self):
         fake = self.fake()
@@ -1160,7 +1204,7 @@ screens:
         for file, page in (("usr/share/applications/switchkit-apps.desktop", "Apps"),
                            ("usr/share/applications/switchkit-help.desktop", "Help"),
                            ("usr/share/switchkit/portal/switching.yml", "Apps"),
-                           ("usr/libexec/switchkit/tray-icon", "Privacy & Security")):
+                           ("usr/libexec/switchkit/tray-icon", "Security")):
             text = (SYS / file).read_text()
             self.assertTrue(f"--page {page}" in text or f'"--page", "{page}"' in text, file)
             self.assertIn(page, pages)

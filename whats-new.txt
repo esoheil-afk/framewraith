@@ -1,7 +1,5 @@
 # What the Updates page shows before someone installs this version. Three or four
 # short lines, one thing each, in plain words. Change it with every new version.
-A new side panel, and This PC with your folders and drives in one window
-Window buttons like you know them, and a Power button by the clock
-Full speed by itself while a game runs, and a taskbar on every monitor
-Word, Excel and PowerPoint files open in ONLYOFFICE, and a PDF has its own icon
-Many bugs fixed, found on real PCs. The whole list is on framewraith.com, under History
+A Security page in the Hub: firewall, antivirus, VPN, privacy and passwords in one place
+The Kali Linux tools open with one button, and a list says what each one does
+The buttons at the top of that page take you to the part you want

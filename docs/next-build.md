@@ -527,11 +527,19 @@ The build itself:
 - [ ] 0.8's installer changed a lot, so it needs one new install on a real PC before it goes public: his second PC, an older workstation with two Xeon processors. First find the exact model. Framewraith needs UEFI, and HP's Z800 from 2009 doesn't have it
 - [ ] The next new install on his desktop is the release candidate, the last 0.9 number
 
-## Moved to 0.9.4, January 1 to 3 (Sam's yes to the plan, December 31, 4:58 PM)
+## In 0.9.4
 
-- [ ] **Security as its own page in the Hub** (Sam, December 31). Today there is "Privacy & Security", but the antivirus, the VPN, the ad blocker and the security lab are hidden behind "More tools" at the bottom, and the password managers are under Apps. Sam didn't find them. One page called Security, with everything in sight: how protected you are, firewall, antivirus, VPN, privacy, passwords, and the security lab with its Kali tools. The password managers stay under Apps as well. The search still has to find the old words
-- [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
-- [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
+The Security page by itself, so Sam can try it on January 1. His go-ahead came at 9:07 PM on December 31.
+
+- [x] **Security as its own page in the Hub** (Sam, December 31). Today there is "Privacy & Security", but the antivirus, the VPN, the ad blocker and the security lab are hidden behind "More tools" at the bottom, and the password managers are under Apps. Sam didn't find them. One page called Security, with everything in sight: how protected you are, firewall, antivirus, VPN, privacy, passwords, and the security lab with its Kali tools. The password managers stay under Apps as well. The search still has to find the old words
+- [x] Six buttons at the top of that page: Firewall, Antivirus, VPN, Privacy, Passwords, Security lab. Each goes to its part
+- [x] The Kali Linux tools open with one button. The first time it gets them, and then a list says what each one does
+- [x] The old page name still opens the new page, and the search finds "antivirus", "defender", "kali" and "nmap"
+
+## Moved to 0.9.5, January 1 to 3: the rest of the plan (Sam's yes, December 31, 4:58 PM)
+
+It was called 0.9.4 until the evening of December 31. Every build has its own number, so the later ones moved up by one.
+
 - [ ] The Mac layout's start menu, the logo in the top left corner, works, but Sam didn't see it (December 31). Make it look like a button: larger, or with the word "Menu" or "Apps" next to it. Try both and show him
 - [ ] In the Mac layout, the Hub has a line and a square for its window buttons, and other windows still have KDE's arrows. One kind for all, with the buttons on the left
 - [ ] **The terminal on the ISO says "Welcome to Bazzite Live ISO"** (Sam, December 31). It should greet people as Framewraith, in our colors and with plain words, like the terminal after the install. The window is called Konsole there, not Terminal
@@ -540,7 +548,14 @@ The build itself:
 - [ ] **The questions of Go back in our own look** (Sam, December 31: the purple question mark should have the Framewraith logo). KDE's own window asks them today, with an orange triangle, a purple question mark and small buttons. Same for every other place that uses `kdialog`. Our small window (`small_window` in the Hub) has the bar and the buttons already
 - [ ] **Two code editors on the Apps page, VSCodium and Visual Studio Code** (Sam, December 31). VSCodium first: the same editor without Microsoft's tracking. The card of Visual Studio Code says in plain words what's different, also that it comes with an AI assistant, because our rule is that nobody gets AI without asking for it. A test keeps that word off our pages, so change the test for this one card on purpose. Look at first: where the "More apps" page gets it from today, and which package of Visual Studio Code is best (Flathub's isn't made by Microsoft)
 
-## Moved to 0.9.5: undo a mistake (Sam, December 31)
+## Moved to later: the slow start in VMware
+
+Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from his old virtual machine, updated since 0.7.3 and running on many snapshots, with Hyper-V underneath. The fresh machine without snapshots was slower than on December 26 as well (test log, December 31), so the snapshots don't explain all of it. It stays under the known problems on the website.
+
+- [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
+- [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
+
+## Moved to 0.9.6: undo a mistake (Sam, December 31)
 
 Sam: people who don't know Linux may change or delete a file they shouldn't, and should be able to go back without a support ticket or a search on the web. Like Linux Mint's snapshots or Time Machine. It's the same wish as "Go back to an older version of a file" from December 29, so this list replaces that line.
 
@@ -563,7 +578,7 @@ What's missing:
 - [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
 - [ ] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
 
-## Moved to 0.9.6: backup and cloud storage (Sam, December 31: split it up, but have both in place)
+## Moved to 0.9.7: backup and cloud storage (Sam, December 31: split it up, but have both in place)
 
 - [ ] **The backup strategy, two ways to choose from** (Sam, December 31). The first is the one we recommend: an external drive with Pika Backup, every day while the PC is in use. Cheap, and it stays in your hands. The second is for people who want one more copy somewhere else, or who are used to OneDrive saving their desktop, documents and downloads by itself: a cloud
 - [ ] **Proton Drive as that cloud** (Sam). Its app for Linux is in early access since December 22, 2026, only for Proton's Visionary members so far ([Privacy Guides](https://discuss.privacyguides.net/t/proton-drive-is-coming-to-linux/43189)). Test it when everyone can get it: does it save Desktop, Documents and Downloads by itself, like OneDrive? Until then, only say what works today: the website in a browser, and a command line tool without syncing by itself. The Hub offers it only when the app is out and we tried it
