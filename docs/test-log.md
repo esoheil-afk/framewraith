@@ -1064,4 +1064,7 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - Epic's launcher as an AppImage, from launcher.epicgames.com (168 MB). That's the one Bazzite recommends. The Flatpak needs extra steps for the anti-cheat
 - A double-click on it asks two things: if it should launch, and if he trusts it. After that it opens. It says "P 0.139.0 (Framewraith 45)"
 - Signing in works, and his library shows his Steam games too. Ubisoft's games say "Not compatible", because Ubisoft Connect isn't available there
-- Fortnite: 29.2 GB to download, 31.9 GB on the drive. The download started at 11:59 AM
+- Fortnite: 29.2 GB to download, 31.9 GB on the drive. The download started at 11:59 AM and was done by 12:12 PM. Fortnite puts its own icon on the desktop
+- The first Launch asks for a one-time setup for Windows games, then to install the Easy Anti-Cheat service
+- **Fortnite runs on Framewraith 0.9.4 (12:15 PM),** with sound, on the main monitor's full width. At 12:18 PM it was in a live match with 99 players, so the anti-cheat let it in. Sam: very smooth. No frame rate measured yet
+- Right Shift and F12 shows nothing in it. MangoHud isn't started with Epic's launcher. Fortnite has its own counter, Show FPS

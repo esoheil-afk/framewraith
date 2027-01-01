@@ -506,7 +506,7 @@
      "cards": [
       {
        "title": "Frame rate on screen",
-       "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it.",
+       "text": "MangoHud is built in. In Steam, open the game's Properties and put  mangohud %command%  under Launch Options. Right Shift and F12 together show or hide it. Fortnite has its own: Show FPS in its video settings.",
        "button": "",
        "run": "",
        "icon": "gauge"

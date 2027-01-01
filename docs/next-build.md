@@ -563,6 +563,7 @@ What to know about these:
 - Someone who has the Mac layout already keeps it as it is. The new bar and our window frame come when they pick Mac style again
 - The ISO's side panel shows the version now. It has the plain look on a small screen, like in VMware. Look at it again on the next ISO
 - On Sam's desktop the launcher is in his own folder already. Our button doesn't know that one and gets its own copy. Delete the first one after that
+- The frame rate card on the Games page only talks about Steam. Say that Fortnite has its own counter (Sam tried the shortcut on January 1)
 - Does the launcher update itself? Look at its version after Epic has a newer one
 - Track while it installs isn't measured yet. That needs a real PC
 
