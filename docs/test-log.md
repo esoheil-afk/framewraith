@@ -1081,3 +1081,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **OpenRGB from Flathub works on the desktop (3:29 PM), with the Fortnite settings on.** It finds the four memory sticks and the ASUS ROG Crosshair VIII Hero. The list goes on below them, mouse and keyboard not seen in the picture yet. The Effects and Visual Map parts come with it
 - **Every light in Sam's PC turns red with OpenRGB (3:43 PM):** memory, board, mouse, keyboard, the LED bars and the front fans. The bars and fans hang on the board's two Addressable RGB Headers, and OpenRGB starts with 0 lights there. 60 on header 1 woke the bars, and the same on header 2 the fans
 - The Effects tab is hard to understand: each effect has its own small switch, and speed can start at zero. Sam: "I don't know how to apply these effects"
+- **With Minimize on Close on, the effect goes on after OpenRGB's window is closed (3:52 PM).** Without it, the effect was gone, and Sam had to add it again
