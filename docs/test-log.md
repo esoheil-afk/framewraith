@@ -1068,3 +1068,10 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The first Launch asks for a one-time setup for Windows games, then to install the Easy Anti-Cheat service
 - **Fortnite runs on Framewraith 0.9.4 (12:15 PM),** with sound, on the main monitor's full width. At 12:18 PM it was in a live match with 99 players, so the anti-cheat let it in. Sam: very smooth. No frame rate measured yet
 - Right Shift and F12 shows nothing in it. MangoHud isn't started with Epic's launcher. Fortnite has its own counter, Show FPS
+
+**0.9.5 on Sam's desktop, January 1, about 3:15 PM**
+
+- The Updates page showed 0.9.5 with four clear lines and 317 MB. The update and the restart worked
+- **The six buttons on the Security page stay in place, and the green one follows:** Firewall, Antivirus and VPN each in a picture. Works
+- The startup menu had version numbers on this start. Sam likes that. It's the second time on the first start after an update, so our plain names most likely come back on the next one
+- Resizable BAR is off on his RX 580: "Detected VRAM RAM=8192M, BAR=256M". Above 4G Decoding in the BIOS comes later, with the Tomb Raider test before and after
