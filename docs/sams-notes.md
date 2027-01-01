@@ -9,6 +9,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He took 20 new pictures on his own PC for the website
 - The window buttons in ONLYOFFICE don't look like ours
 - He'd like the real icons on the Streaming page
+- His idea: show the internet speed on the website, over Wi-Fi and on Cruise on purpose, to show what a PC gets with standard settings
 - The BIOS photo and how to turn on Resizable BAR go on the website, under Shortcuts and tips, so people can find it with the search
 - Track stayed on for a while after he closed the game
 - A button in the Hub that restarts into the BIOS, under Tweaks or Repair
