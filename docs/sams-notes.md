@@ -6,6 +6,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- The BIOS photo and how to turn on Resizable BAR go on the website, under Shortcuts and tips, so people can find it with the search
+- Track stayed on for a while after he closed the game
 - A button in the Hub that restarts into the BIOS, under Tweaks or Repair
 - The Epic download should have its own window or bar, like on Windows, and not a terminal
 - Epic's and Fortnite's pictures on the Games page, if we may use them, and a switch to start Epic with the PC

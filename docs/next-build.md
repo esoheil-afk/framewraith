@@ -579,6 +579,7 @@ What to know about these:
 - **For 0.9.6: a switch to start Epic with the PC** (Sam), off at first, and only there when the launcher is installed. It writes the same file as the launcher's own switch, "Run launcher on startup": `~/.config/autostart/epic-games-launcher.desktop`, with `--autostart` (seen on his desktop, 4:41 PM). `--autostart` keeps the window closed, only the icon near the clock is there (after a restart, 4:49 PM)
 - Still with a terminal: PowerShell, WinBoat, the virtual machine setup. They ask for a password or a choice, so each needs its own window
 - **For 0.9.6: "Restart into the BIOS" at the top of Repair** (Sam, January 1). Bazzite's tool for it was there, as "Restart into the PC's own settings" and in a terminal. Now it has the name people look for, asks first in our own window, and searching for BIOS or UEFI finds it. Not seen on a real PC yet
+- **Track goes back late after a game** (Sam, January 1, 5:10 PM). `desk` lets go as soon as Steam's own helper for the game (`reaper SteamLaunch`) has ended, and looks every 5 seconds. So that helper may live longer than the game's window. Measure how long, before changing anything
 - The launcher looks for its own updates (Settings, About: Check now). Not seen yet: an update that really changes our file
 - For Help: a black or blank launcher has its own fix, Settings, System, Use CPU rendering
 - Track while it installs isn't measured yet. That needs a real PC

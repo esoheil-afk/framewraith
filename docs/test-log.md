@@ -1092,4 +1092,16 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - With its shortcut on the Hub's copy of the launcher, the game still starts (4:34 PM). Only the game opens, and the launcher waits near the clock. `-silent` opened the launcher's window, but that says nothing yet: a launcher was most likely still running, and it only came to the front
 - **After a restart with the launcher's own switch on, Epic waits near the clock without opening its window (4:49 PM).** OpenRGB warns about two rule files at that start, as expected with the one made by hand
 - After the same restart: Fortnite starts from its desktop icon with the Hub's copy of the launcher, and the lights come back by themselves, the water cooler too (4:50 PM). The startup menu wasn't looked at
+- **Resizable BAR on, January 1, 5 PM.** In the BIOS of his ASUS board (5302), the Resize BAR button set to ON changed two things: Above 4G Decoding to Enabled and Resize BAR Support to Auto. After it: "Detected VRAM RAM=8192M, BAR=8192M"
+- **Shadow of the Tomb Raider with it: 74 and 74.** High, 1080p, 0.9.5, same settings as on 0.9.3 the day before (72)
+
+| | Average | Frames | Graphics card, lowest / average / 95% | CPU Render, lowest / average / 95% |
+|---|---|---|---|---|
+| Off, 0.9.3, December 31 | 72 | 11380 | 55 / 73 / 63 | |
+| On, 0.9.5, run 1 | 74 | 11738 | 59 / 76 / 65 | 175 / 273 / 184 |
+| On, 0.9.5, run 2 | 74 | 11732 | 59 / 75 / 65 | 175 / 273 / 186 |
+
+- About 3% more. There's no run with it off on 0.9.5, so the update could have a part in it
+- The startup menu has no version on a normal start of 0.9.5, only on the first one after the update. As expected
+- After the game was closed, the panel still said Track (5:10 PM), and a bit later it was back. He tests it again
 - The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
