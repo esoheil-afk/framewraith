@@ -24,6 +24,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 **0.9.5**
 
+- [x] The buttons on the Security page stay in place and show where you are (Sam's finding)
 - [ ] The Mac layout: a start menu that looks like a button, and one kind of window buttons
 - [ ] The ISO: a welcome window you can move, our own name in its terminal, and the Track power mode while it installs
 - [ ] The Go back question in our own look, and two code editors on the Apps page

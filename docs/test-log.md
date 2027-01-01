@@ -1037,4 +1037,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - The automatic update had already started. The Updates page said so: "Your PC is already updating by itself. It's getting Framewraith 0.9.4". Seen at 10:31:55 AM, and "Restart to start using 0.9.4" at 10:36:36. When it began isn't known
 - The start after it: our loading text at 10:39:19, the logo at 10:41:13, the sign-in screen at 10:42:29, the desktop with 0.9.4 on the side panel at 10:43:10. So about 3 minutes from the loading text to the sign-in screen. It was the first start after an update. The startup screen showed the logo and the bar, no wall of text
 - Sam: it's not snappy, and he doesn't know if that's this machine or the laptop. He doesn't want to focus on it, because Framewraith is meant for real PCs, not for VMware
-- Next: the Security page
+- The Security page opens and looks as drawn: six buttons in one row, the check, the firewall on, Lockdown (10:45 AM)
+- **Sam clicked Firewall: the page moves to the right part, but the six buttons scroll away with it.** You have to scroll back up to use them again. Fixed in the code for 0.9.5, not in a build yet. The other five buttons aren't confirmed yet

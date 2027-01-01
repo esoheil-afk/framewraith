@@ -1121,6 +1121,11 @@ class WelcomeWindow(unittest.TestCase):
             self.assertTrue((SYS / f"usr/share/switchkit/welcome/icons/{group['icon']}-on.svg").exists())
         shared = next(group for group in pages["Apps"]["groups"] if group["title"] == "Passwords")
         self.assertEqual(parts["Passwords"]["cards"], shared["cards"])
+        # The button of the part you're looking at is marked.
+        tops = {"Firewall": 100, "VPN": 500, "Passwords": 900, "Security lab": 1200}
+        for value, part in ((0, None), (92, "Firewall"), (300, "Firewall"), (492, "VPN"), (1000, "Security lab")):
+            self.assertEqual(window.part_at(tops, value, 1000), part)
+        self.assertEqual(window.part_at(tops, 0, 0), None)   # everything fits, nothing to scroll
         # A name that a page had before still opens it.
         for old_name, name in window.RENAMED.items():
             self.assertNotIn(old_name, pages)

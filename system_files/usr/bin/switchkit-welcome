@@ -92,6 +92,8 @@ progressbar.line progress { background: #2fe39b; border: 0; border-radius: 3px; 
 button.sum { background: #141b20; border: 1px solid #2a353c; border-radius: 12px; padding: 16px 18px; font-weight: 400; }
 button.sum:hover, button.sum:focus-visible { border-color: #7d919d; }
 button.sum.jump { padding: 10px 8px; }
+button.sum.jump.here { background: #123227; border-color: #2fe39b; }
+.jumps { padding: 12px 28px 10px 28px; border-bottom: 1px solid #1d262c; }
 button.quiet { background: transparent; box-shadow: none; color: #d5dfe5; font-size: 14px; font-weight: 500; padding: 6px 8px; }
 button.quiet:hover, button.quiet:focus-visible { background: #141c20; color: #f4f7f9; }
 button.quiet:disabled { color: #7d8a92; }
@@ -955,9 +957,33 @@ def refit(grid, room):
         place.set_row(at // n)
 
 
-def jump_row(groups, places):
-    """A button for each part of a long page, so all of them are in sight without scrolling."""
-    row = Columns(len(groups))
+def jump_row(groups, places, port):
+    """A button for each part of a long page. The row stays where it is while the
+    page moves under it, and the part you're at is marked."""
+    row, buttons = Columns(len(groups)), {}
+    down = port.get_vadjustment()
+    going = []   # not empty while a button moves the page
+
+    def height(title):
+        found, at = places[title].compute_point(port.get_child(), Graphene.Point())
+        return at.y if found else None
+
+    def mark(title):
+        for name, button in buttons.items():
+            (button.add_css_class if name == title else button.remove_css_class)("here")
+
+    def moved(_down):
+        if not going:
+            mark(part_at({title: height(title) for title in buttons}, down.get_value(), down.get_upper() - down.get_page_size()))
+
+    def go(_button, title):
+        top = height(title)
+        if top is not None:
+            going.append(title)
+            down.set_value(max(0, min(top - 8, down.get_upper() - down.get_page_size())))
+            going.clear()
+            mark(title)   # also when the page ends before this part can reach the top
+
     for group in groups:
         words = Gtk.Box(spacing=10, halign=Gtk.Align.CENTER)
         picture = Gtk.Image(pixel_size=20)
@@ -968,17 +994,20 @@ def jump_row(groups, places):
         out.add_css_class("sum")
         out.add_css_class("jump")
         out.update_property([Gtk.AccessibleProperty.LABEL], [f"Go to {group['title']}"])
-
-        def go(_button, title=group["title"]):
-            there = places[title]
-            port = there.get_ancestor(Gtk.Viewport)
-            found, at = there.compute_point(port.get_child(), Graphene.Point())
-            if found:
-                down = port.get_vadjustment()
-                down.set_value(min(at.y - 8, down.get_upper() - down.get_page_size()))
-        out.connect("clicked", go)
+        out.connect("clicked", go, group["title"])
+        buttons[group["title"]] = out
         row.add(out)
+    down.connect("value-changed", moved)
     return row
+
+
+def part_at(tops, value, last):
+    """The part of a page someone is looking at, from how far it's scrolled."""
+    tops = {title: top for title, top in tops.items() if top is not None}
+    if tops and last > 0 and value >= last - 1:
+        return list(tops)[-1]
+    passed = [title for title, top in tops.items() if top <= value + 40]
+    return passed[-1] if passed else None
 
 
 class Columns(Gtk.Grid):
@@ -1861,8 +1890,6 @@ def build_page(data):
             PLACES[data["name"], item["label"]] = one
         box.append(row)
     headings = {}
-    if data.get("jump"):
-        box.append(jump_row(data["groups"], headings))
     for group in [data, *data.get("groups", [])]:
         if group is not data:
             headings[group["title"]] = label(group["title"], "section")
@@ -1910,6 +1937,12 @@ def build_page(data):
             find(one)
             one = one.get_next_sibling()
     find(box)
+    jumps = None
+    if data.get("jump"):
+        buttons = jump_row(data["groups"], headings, port)
+        buttons.add_css_class("jumps")
+        grids.append(buttons)
+        jumps = Adw.Clamp(child=buttons, maximum_size=1192, tightening_threshold=1192)
 
     def arrange(across, _property):
         room = min(across.get_page_size(), 1192) - 56   # the edges of .page
@@ -1920,6 +1953,8 @@ def build_page(data):
     outer.append(head)
     if data.get("search"):
         outer.append(field)
+    if jumps:
+        outer.append(jumps)
     outer.append(scroll)
     if foot:
         outer.append(foot)
