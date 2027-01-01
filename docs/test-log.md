@@ -1023,3 +1023,9 @@ The 0.7.1 machine, next to Windows 11 with BitLocker on. It has the Mac layout a
 - So the crashes were only seen in the old machine, with its five snapshots and its very slow starts. Why they happen isn't known. It only takes the logo away, the system starts anyway
 - Still slow in VMware: at 4:15:09, more than a minute after the menu, the bar under the logo had only just begun. On December 26 the logo was there after 16 seconds. To look at after the release
 - **The update from 0.7.4 straight to 0.9.3 passed**
+
+## 0.9.3 goes public, December 31
+
+- The public ISO installed and started in the automatic test. It's on the download server since 6:53 PM, and the checksum there is the same as the one from the build
+- The website says 0.9.3 since 7:07 PM, seen on the live page: the download page with the new file names and checksums, the note for people on 0.7.4, History and the home page
+- Not done: nobody has downloaded the public file from the website and installed it on a PC yet. New screenshots are still to come
