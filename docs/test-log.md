@@ -1039,3 +1039,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - Sam: it's not snappy, and he doesn't know if that's this machine or the laptop. He doesn't want to focus on it, because Framewraith is meant for real PCs, not for VMware
 - The Security page opens and looks as drawn: six buttons in one row, the check, the firewall on, Lockdown (10:45 AM)
 - **Sam clicked Firewall: the page moves to the right part, but the six buttons scroll away with it.** You have to scroll back up to use them again. Fixed in the code for 0.9.5, not in a build yet. The other five buttons aren't confirmed yet
+- **Open at the Kali Linux tools works, with the real download.** The base system was there and the box was being set up at 10:49:51, and the list of tools was on the screen with a line to type in at 10:52:34. Free space went from 90 to 88 GB. No error
+- To tidy up: "To enter, run: distrobox enter security-lab" and "Done. Open it with..." look as if you have to do something, and Kali's own message under our list says to install more tools
