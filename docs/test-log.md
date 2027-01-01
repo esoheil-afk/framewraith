@@ -1078,3 +1078,4 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **The Fortnite window works for real (3:20 PM):** the password, then "This PC is ready for Fortnite" and the checks, in our own window. Sam: looks really good, but the window can't be resized. Fixed in the code for 0.9.6
 - The RGB lights card says Install although OpenRGB is installed. The card never looked. Fixed in the code for 0.9.6
 - Installing OpenRGB again hung on "Installing..." in Gear Lever, and Launch did nothing. The downloaded file was gone, and there was no Applications folder. It's a normal app from Flathub in the code for 0.9.6
+- **OpenRGB from Flathub works on the desktop (3:29 PM), with the Fortnite settings on.** It finds the four memory sticks and the ASUS ROG Crosshair VIII Hero. The list goes on below them, mouse and keyboard not seen in the picture yet. The Effects and Visual Map parts come with it
