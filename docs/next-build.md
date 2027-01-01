@@ -948,6 +948,7 @@ Website:
 - [ ] The time comparison from December 26, same laptop and same virtual machine, one run each: Windows 11 about 27 minutes to the desktop with its updates skipped, Framewraith about 16. Say how it was measured. Better with a second run each
 
 - [ ] **A "Lights" page with one-click themes** (Sam, December 28; for later, he hasn't picked a version). OpenRGB stays the engine. Read on December 28:
+  - From Sam's test on January 1: fans and light strips on the board's own headers need a number of lights first (it's 0), so the page has to ask for that or set it. And an effect needs one clear On button, because OpenRGB's own page confused him
   - OpenRGB is open source (GPL 2) and can be changed, but we don't have to: it takes commands from other programs, so the Hub can have the buttons
   - Its own Effects Plugin has rainbow wave, breathing, color cycling, music and moving pictures. 1.1 is from October 16, 2026, with a file for Linux. The plugin's API number has to match OpenRGB's (1.0 and 1.1 use 5): check which OpenRGB Bazzite's recipe installs
   - First step: install the plugin together with OpenRGB. Second: themes like Christmas and Halloween that we make ourselves, never ASUS's files

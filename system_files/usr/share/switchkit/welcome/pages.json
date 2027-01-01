@@ -513,7 +513,7 @@
       },
       {
        "title": "RGB lights",
-       "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Check openrgb.org for yours.",
+       "text": "OpenRGB controls the lights on many keyboards, mice, fans, memory and graphics cards from one app. Fans or strips that don't react: pick your board, its RGB header as the zone, click Edit, and set the size to 60.",
        "there": "*[Oo]pen[Rr][Gg][Bb]*.[Aa]pp[Ii]mage",
        "icon": "bulb",
        "install": "openrgb",
