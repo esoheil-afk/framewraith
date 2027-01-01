@@ -4,6 +4,10 @@ Framewraith is Sam's project. These are his ideas, decisions and test findings, 
 
 The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#using-ai) says how.
 
+## January 1, 2027
+
+- Framewraith is meant to run on real PCs. How fast it is in VMware Workstation isn't something to spend much time on
+
 ## December 31, 2026
 
 - He brought a new design for the website blocker, with the name Framewraith Shield on it, and a list of other names to pick from. He picked Framewraith Shield and made the repository

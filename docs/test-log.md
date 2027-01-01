@@ -1029,3 +1029,12 @@ The 0.7.1 machine, next to Windows 11 with BitLocker on. It has the Mac layout a
 - The public ISO installed and started in the automatic test. It's on the download server since 6:53 PM, and the checksum there is the same as the one from the build
 - The website says 0.9.3 since 7:07 PM, seen on the live page: the download page with the new file names and checksums, the note for people on 0.7.4, History and the home page
 - Not done: nobody has downloaded the public file from the website and installed it on a PC yet. New screenshots are still to come
+
+## The update from 0.9.3 to 0.9.4 in VMware on the laptop, January 1
+
+The fresh 0.9.3 machine from December 31, next to Windows 11.
+
+- The automatic update had already started. The Updates page said so: "Your PC is already updating by itself. It's getting Framewraith 0.9.4". Seen at 10:31:55 AM, and "Restart to start using 0.9.4" at 10:36:36. When it began isn't known
+- The start after it: our loading text at 10:39:19, the logo at 10:41:13, the sign-in screen at 10:42:29, the desktop with 0.9.4 on the side panel at 10:43:10. So about 3 minutes from the loading text to the sign-in screen. It was the first start after an update. The startup screen showed the logo and the bar, no wall of text
+- Sam: it's not snappy, and he doesn't know if that's this machine or the laptop. He doesn't want to focus on it, because Framewraith is meant for real PCs, not for VMware
+- Next: the Security page
