@@ -1050,6 +1050,23 @@ class Versions(unittest.TestCase):
         self.assertEqual(self.tool.listed("/etc/passwd")["kind"], "elsewhere")
 
 
+class Office(unittest.TestCase):
+    def test_it_gets_our_title_bar_once(self):
+        with tempfile.TemporaryDirectory() as temp:
+            Path(temp, "flatpak").write_text("#!/bin/sh\n")
+            Path(temp, "flatpak").chmod(0o755)
+            there = Path(temp, ".var/app/org.onlyoffice.desktopeditors/config/onlyoffice/DesktopEditors.conf")
+
+            def install():
+                subprocess.run(["bash", str(SYS / "usr/libexec/switchkit/install-flatpaks"), "onlyoffice"], check=True,
+                               env={**os.environ, "HOME": temp, "PATH": f"{temp}:{os.environ['PATH']}"})
+            install()
+            self.assertEqual(there.read_text(), "[General]\ntitlebar=system\n")
+            there.write_text("[General]\ntitlebar=custom\n")
+            install()
+            self.assertIn("custom", there.read_text())
+
+
 class UndoPage(unittest.TestCase):
     def test_words(self):
         fake = WelcomeWindow.fake()

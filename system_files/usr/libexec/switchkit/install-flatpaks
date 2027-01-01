@@ -59,6 +59,15 @@ if [[ -z "${1:-}" || -z "${sets[$1]:-}" ]]; then
 fi
 read -ra apps <<< "${sets[$1]}"
 flatpak install -y flathub "${apps[@]}"
+# ONLYOFFICE draws its own window buttons, and they look like an arrow down and an arrow up. With
+# this it gets the same title bar as every other window. Only the first time: what someone picked stays.
+if [[ "$1" == onlyoffice ]]; then
+    office="$HOME/.var/app/org.onlyoffice.desktopeditors/config/onlyoffice/DesktopEditors.conf"
+    if [[ ! -e "$office" ]]; then
+        mkdir -p "${office%/*}"
+        printf '[General]\ntitlebar=system\n' > "$office"
+    fi
+fi
 # Closing its window would stop the effects, so it goes on near the clock, and starts with the PC.
 if [[ "$1" == openrgb ]]; then
     "${SWITCHKIT_COMMAND:-switchkit}" lights || true
