@@ -74,14 +74,14 @@
 <section id="everyday" class="limits uses">
   <div class="section-head"><h2 id="what-do-you-use-your-pc-for">What do you use your PC for?</h2><p>Pick one and look around. You don't have to be a gamer.</p></div>
   <div class="use-cards six" id="for">
-    <a href="/gaming"><img src="/img/for-gaming-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="games">Games</h3><p>Steam is ready. See two games running on my own PC.</p></a>
+    <a href="/gaming"><img src="/img/for-gaming-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="games">Games</h3><p>Steam is ready. See three games running on my own PC.</p></a>
     <a href="/work"><img src="/img/for-work-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="work-and-school">Work and school</h3><p>Office files, email, meetings, and no ads in the way.</p></a>
     <a href="/apps#photos-and-video"><img src="/img/top-kdenlive.webp" width="800" height="450" alt="" loading="lazy"><h3 id="making-videos">Making videos</h3><p>Record with OBS, edit with Kdenlive, make a thumbnail in Krita. All three are free.</p></a>
     <a href="/privacy"><img src="/img/for-privacy-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="things-nobody-needs-to-know">Things that are nobody's business</h3><p>What gets collected here: nothing. And what your PC still talks to.</p></a>
     <a href="/power"><img src="/img/for-power-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="power-users">Taking things apart</h3><p>Virtual machines, a security lab and the whole command line.</p></a>
     <a href="/switch"><img src="/img/for-switch-small.webp" width="800" height="450" alt="" loading="lazy"><h3 id="not-sure-yet">Not sure yet, I have Windows</h3><p>Try it without changing your PC, or keep both.</p></a>
   </div>
-  <p class="small under">Only here for Fortnite? Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026. I'm testing it on Framewraith next.</p>
+  <p class="small under">Only here for Fortnite? Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and <a href="/gaming#fortnite">it runs on my own PC</a>. See the video.</p>
 </section>
 
 <section class="numbers" aria-label="Framewraith in numbers">
@@ -93,7 +93,7 @@
 
 <section class="facts cards" aria-label="At a glance">
   <div><h2 id="one-download-for-amd-intel-and-nvidia">One download for AMD, Intel and Nvidia</h2><p>The drivers are all inside. Swap cards and the right one is already there. Nvidia cards need to be GTX 16-series or newer.</p></div>
-  <div><h2 id="steam-is-ready">Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in. <a href="/gaming">See two games running</a></p></div>
+  <div><h2 id="steam-is-ready">Steam is ready</h2><p>Proton runs a huge part of the Windows library. A frame rate and temperature overlay is built in. <a href="/gaming">See three games running</a></p></div>
   <div><h2 id="undo-a-bad-update">Undo a bad update</h2><p>The last version stays on your disk. Restart into it if something breaks.</p></div>
 </section>
 
@@ -304,7 +304,7 @@
   <div class="qa">
     <h3 id="questions-games">Games</h3>
     <details><summary id="will-my-games-work">Will my games work?</summary><p>Many Windows games run through Steam's Proton. Some online games block Linux with their anti-cheat, and nothing on my side can change that. Look yours up on <a href="https://www.protondb.com">ProtonDB</a> and <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a>.</p></details>
-    <details><summary id="what-about-fortnite">What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Bazzite, the system Framewraith is built on. I haven't tested it on Framewraith yet. That's one of the next things I'm doing, and the result goes here, good or bad.</p></details>
+    <details><summary id="what-about-fortnite">What about Fortnite?</summary><p>Epic <a href="https://www.omgubuntu.co.uk/2026/12/fortnite-for-linux-is-now-in-beta">opened a Linux beta</a> in December 2026, and it runs on Framewraith. It was in a live match on my own PC on January 1, 2027. <a href="/gaming#fortnite">Here's the video</a>. It needs Secure Boot, TPM 2.0 and a few startup settings, and in today's beta that still takes a command.</p></details>
     <details><summary id="can-i-use-my-games-from-the">Can I use my games from the Windows drive?</summary><p>No. Copy your files from it, but install your games again on the Framewraith drive. Windows drives use a format that Steam on Linux doesn't work well with, and it can damage your files. <a href="/windows-drives">More about your Windows drives</a>.</p></details>
     <details><summary id="are-games-faster-than-on-windows">Are games faster than on Windows?</summary><p>Sometimes. In <a href="https://www.makeuseof.com/i-benchmarked-gpu-performance-on-windows-vs-linux-driver-tax-unbelievable/">one test</a> Bazzite was ahead in most games. In <a href="https://www.tech2geek.net/windows-11-vs-bazzite-43-performance-test-rtx-3060-ryzen-5-5600x-which-os-wins-for-gaming-in-2026/">another</a>, Windows was about 7% faster. It depends on the game and your graphics card. I haven't compared the two myself. <a href="/gaming#measured">What my own PC gets on Framewraith is here</a>.</p></details>
   </div>
@@ -313,7 +313,7 @@
     <details><summary id="will-my-printer-scanner-and-bluetooth-work">Will my printer, scanner and Bluetooth work?</summary><p>Drivers for many of them come with the system, from Fedora. My own printer, a Brother, showed up by itself over the network and prints on both sides. Bluetooth showed up on my desktop, but I haven't connected a device, and I haven't tried a scanner yet. Before you switch, start Framewraith from a USB stick and try yours.</p></details>
     <details><summary id="can-i-open-shared-folders-and-a-nas">Can I open shared folders and a NAS?</summary><p>It's built for it: Files opens Windows shares under Network. I've opened that page, but I haven't connected it to a NAS or another Windows PC yet.</p></details>
     <details><summary id="can-i-use-more-than-one-monitor">Can I use more than one monitor?</summary><p>Yes. I use two, a wide one and a tall one. Each monitor has its own taskbar.</p></details>
-    <details><summary id="what-has-really-been-tested">What has really been tested?</summary><p>One real desktop with an AMD card, one laptop inside VMware, and two games. <a href="/gaming#measured">The games and numbers are here</a>, <a href="/real-pc">the install is here</a>, and every result, good or bad, is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>. Nvidia and Intel cards haven't been tried on a real PC yet. Have one? <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">I'm looking for testers</a>.</p></details>
+    <details><summary id="what-has-really-been-tested">What has really been tested?</summary><p>One real desktop with an AMD card, one laptop inside VMware, and three games. <a href="/gaming#measured">The games and numbers are here</a>, <a href="/real-pc">the install is here</a>, and every result, good or bad, is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>. Nvidia and Intel cards haven't been tried on a real PC yet. Have one? <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">I'm looking for testers</a>.</p></details>
   </div>
   <div class="qa">
     <h3 id="questions-privacy">Privacy</h3>
