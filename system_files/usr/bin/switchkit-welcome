@@ -556,7 +556,7 @@ def fortnite_window(item):
     window, box = small_window(item["title"], 660, 720)
     summary, more = label("", "section"), label("", "card-text")
     more.set_max_width_chars(70)
-    rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
     box.append(summary)
     box.append(more)
     box.append(Gtk.ScrolledWindow(child=rows, hscrollbar_policy=Gtk.PolicyType.NEVER,
