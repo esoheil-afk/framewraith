@@ -990,6 +990,29 @@ class GoBack(unittest.TestCase):
         self.assertEqual(self.run_it(2, [3, 5])[:3], [first, "kdialog", "rollback"])   # ours can't open
 
 
+class Lights(unittest.TestCase):
+    def test_they_go_on_and_what_someone_picked_stays(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            settings = home / ".var/app/org.openrgb.OpenRGB/config/OpenRGB/OpenRGB.json"
+            entry = home / "config/autostart/switchkit-lights.desktop"
+            with unittest.mock.patch.object(switchkit.Path, "home", return_value=home), \
+                    unittest.mock.patch.object(switchkit, "CONFIG", home / "config"), unittest.mock.patch.object(switchkit, "say"):
+                switchkit.main(["lights", "setup"])
+                self.assertEqual(json.loads(settings.read_text()), {"UserInterface": {"minimize_on_close": True}})
+                self.assertFalse(entry.exists())
+                mine = {"Devices": {"size": 120}, "UserInterface": {"minimize_on_close": False, "language": "de"}}
+                settings.write_text(json.dumps(mine))
+                switchkit.main(["lights", "on"])
+                self.assertEqual(json.loads(settings.read_text()), mine)
+                self.assertIn("--startminimized", entry.read_text())
+                settings.write_text("broken")   # never lost, only left alone
+                switchkit.main(["lights", "on"])
+                self.assertEqual(settings.read_text(), "broken")
+                switchkit.main(["lights", "off"])
+                self.assertFalse(entry.exists())
+
+
 class Steam(unittest.TestCase):
     def test_turns_on_and_off(self):
         with tempfile.TemporaryDirectory() as tmp:

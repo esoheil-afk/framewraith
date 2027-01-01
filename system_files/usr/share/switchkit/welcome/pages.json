@@ -519,6 +519,14 @@
        "install": "openrgb",
        "app_name": "OpenRGB",
        "words": "openrgb led lighting aura"
+      },
+      {
+       "title": "Start my lights with the PC",
+       "text": "OpenRGB starts with the PC and waits near the clock. Save your colors there as a profile first, and pick it under Settings, Load Profile on Open.",
+       "toggle": "switchkit lights",
+       "state": "autostart/switchkit-lights.desktop",
+       "icon": "bulb",
+       "words": "openrgb autostart profile effects"
       }
      ],
      "list": true

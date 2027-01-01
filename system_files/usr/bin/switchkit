@@ -16,6 +16,7 @@
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
+  switchkit lights on|off    start OpenRGB with the PC, or only when you open it
   switchkit power auto       Track while a game runs, Street the rest of the time
   switchkit power cruise|street|track|status   quiet, for every day, or full speed
   switchkit drives on|off|status   open the other inside drives when you sign in
@@ -511,6 +512,33 @@ def steam(choice: str) -> None:
     say("Steam starts with the PC", "It signs in and waits near the clock.")
 
 
+def lights(choice: str) -> None:
+    """OpenRGB's effects only run while it does. So its window goes to the icons near the clock when
+    it's closed, and "on" starts it there with the PC. What somebody picked in OpenRGB itself stays."""
+    entry = CONFIG / "autostart/switchkit-lights.desktop"
+    if choice == "off":
+        entry.unlink(missing_ok=True)
+        say("OpenRGB starts when you open it")
+        return
+    settings = Path.home() / ".var/app/org.openrgb.OpenRGB/config/OpenRGB/OpenRGB.json"
+    try:
+        known = json.loads(settings.read_text(encoding="utf-8")) if settings.exists() else {}
+        if "minimize_on_close" not in known.setdefault("UserInterface", {}):
+            known["UserInterface"]["minimize_on_close"] = True
+            settings.parent.mkdir(parents=True, exist_ok=True)
+            new = settings.with_suffix(".new")
+            new.write_text(json.dumps(known, indent=4), encoding="utf-8")
+            new.replace(settings)
+    except (OSError, ValueError, AttributeError) as problem:   # then it's OpenRGB's own way
+        print(f"OpenRGB's settings: {problem}", file=sys.stderr)
+    if choice == "setup":
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text("[Desktop Entry]\nType=Application\nName=OpenRGB\nIcon=org.openrgb.OpenRGB\n"
+                     "Exec=flatpak run org.openrgb.OpenRGB --startminimized\nTerminal=false\n", encoding="utf-8")
+    say("OpenRGB starts with the PC", "It waits near the clock.")
+
+
 def desktop(choice: str) -> None:
     picture = {"command": f"wallpaper-{used_for()}.jpg", "map": "wallpaper-map.jpg"}.get(choice, "wallpaper-plain.jpg")
     subprocess.run(["plasma-apply-wallpaperimage", str(ART / picture)], check=True)
@@ -534,6 +562,9 @@ def main(argv: list[str]) -> int:
         else:
             (STATE / "panel-second").unlink(missing_ok=True)
         panel_follows()
+        return 0
+    if len(argv) == 2 and argv[0] == "lights" and argv[1] in ("on", "off", "setup"):
+        lights(argv[1])
         return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])
