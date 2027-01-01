@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" type="application/rss+xml" title="Framewraith news" href="/feed.xml">
 <link rel="canonical" href="https://framewraith.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Framewraith", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux", "softwareVersion": "0.7.4 beta", "url": "https://framewraith.com/", "downloadUrl": "https://framewraith.com/download", "alternateName": "Framewraith OS", "description": "A free operating system with a familiar desktop, ready for games. Under development.", "image": "https://framewraith.com/img/share-car.jpg", "license": "https://www.apache.org/licenses/LICENSE-2.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Sam"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Framewraith", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux", "softwareVersion": "0.9.3 beta", "url": "https://framewraith.com/", "downloadUrl": "https://framewraith.com/download", "alternateName": "Framewraith OS", "description": "A free operating system with a familiar desktop, ready for games. Under development.", "image": "https://framewraith.com/img/share-car.jpg", "license": "https://www.apache.org/licenses/LICENSE-2.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Sam"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -44,7 +44,7 @@
     <p><strong>A free operating system for your PC.</strong> It reminds you of Windows, but it isn't Windows. It runs your games, your work and everything else, and what you turn off stays off.</p>
     <p>Many Windows games run through Steam. Some online ones, like Call of Duty and Valorant, don't. <a href="/apps">Check yours first</a>.</p>
     <p class="actions"><a class="button" href="#look">See the desktop</a><a class="quiet" href="#mission">Why I made it</a></p>
-    <p class="status">Under development. The final version is planned for February 1, 2027. What you can download today is the 0.7.4 beta, for testing only.</p>
+    <p class="status">Under development. The final version is planned for February 1, 2027. What you can download today is the 0.9.3 beta, for testing only.</p>
   </div>
 </section>
 
@@ -139,7 +139,7 @@
   </div>
   <figure>
     <div id="win" class="bracket" role="tabpanel" aria-labelledby="w-welcome"><img src="/img/hub074-welcome.webp" width="1200" height="754" alt="The welcome page: your games, yours alone, easy to undo, Windows can stay, and a button that opens Framewraith Hub" loading="lazy"></div>
-    <figcaption>Framewraith Hub in version 0.7.4. Real screenshots from my own virtual machine, December 27, 2026. The Updates one is from my desktop, which runs the next test version. Tap one to see it bigger.</figcaption>
+    <figcaption>Framewraith Hub in version 0.7.4. Real screenshots from my own virtual machine, December 27, 2026. The Updates one is from my desktop, which runs a newer version. Tap one to see it bigger.</figcaption>
   </figure>
 </section>
 
@@ -273,8 +273,8 @@
 <section id="plan" class="plan">
   <div class="section-head"><h2 id="where-its-going">Where it's going</h2></div>
   <ol>
-    <li class="now"><h3 id="now-0-7-4">Now: 0.7.4</h3><p>Keep Windows on its own drive and switch with one click. Framewraith Hub in its new look, updates that show what's new and wait for you, and a startup menu with our logo. It's the beta you can download.</p></li>
-    <li><h3 id="testing-0-9">On my own PC: 0.9.3</h3><p>A This PC window with all your drives, full speed by itself while a game runs, a Power button by the clock, a new side panel and an easier terminal. Every build gets started and checked before a PC gets it. I'm testing it now, and it isn't public yet.</p></li>
+    <li class="now"><h3 id="now-0-9-3">Now: 0.9.3</h3><p>A This PC window with all your drives, full speed by itself while a game runs, a Power button by the clock, a new side panel and an easier terminal. Every build gets started and checked before a PC gets it. It's the beta you can download, and the one on my own PC.</p></li>
+    <li><h3 id="next-0-9-4">Next: 0.9.4 to 0.9.6</h3><p>A Security page in the Hub, a way to undo a mistake, and help with backups. Then a faster start in VMware.</p></li>
     <li><h3 id="then-the-last-pieces">Then: the last pieces</h3><p>A few more everyday things, like apps, the start menu and copying in VMware. After that comes a version that only gets fixes, tested on real PCs with real games.</p></li>
     <li><h3 id="february-1-2027-1-0">February 1, 2027: 1.0</h3><p>The planned first final version, then a new download every month. Themes, a privacy dashboard and help moving files from Windows come later.</p></li>
   </ol>
@@ -312,8 +312,8 @@
     <h3 id="questions-hardware">Your hardware</h3>
     <details><summary id="will-my-printer-scanner-and-bluetooth-work">Will my printer, scanner and Bluetooth work?</summary><p>Drivers for many of them come with the system, from Fedora. My own printer, a Brother, showed up by itself over the network and prints on both sides. Bluetooth showed up on my desktop, but I haven't connected a device, and I haven't tried a scanner yet. Before you switch, start Framewraith from a USB stick and try yours.</p></details>
     <details><summary id="can-i-open-shared-folders-and-a-nas">Can I open shared folders and a NAS?</summary><p>It's built for it: Files opens Windows shares under Network. I've opened that page, but I haven't connected it to a NAS or another Windows PC yet.</p></details>
-    <details><summary id="can-i-use-more-than-one-monitor">Can I use more than one monitor?</summary><p>Yes. I use two, a wide one and a tall one. In 0.7.4 the taskbar is only on the main one. In the version I'm testing now, each monitor has its own.</p></details>
-    <details><summary id="what-has-really-been-tested">What has really been tested?</summary><p>One real desktop with an AMD card, one laptop inside VMware, and two games. <a href="/gaming#measured">The games and numbers are here</a>, <a href="/real-pc">the install is here</a>, and every result, good or bad, is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>. Nvidia and Intel cards haven't been tried on a real PC yet.</p></details>
+    <details><summary id="can-i-use-more-than-one-monitor">Can I use more than one monitor?</summary><p>Yes. I use two, a wide one and a tall one. Each monitor has its own taskbar.</p></details>
+    <details><summary id="what-has-really-been-tested">What has really been tested?</summary><p>One real desktop with an AMD card, one laptop inside VMware, and two games. <a href="/gaming#measured">The games and numbers are here</a>, <a href="/real-pc">the install is here</a>, and every result, good or bad, is in the <a href="https://github.com/esoheil-afk/framewraith/blob/next/docs/test-log.md">public test log</a>. Nvidia and Intel cards haven't been tried on a real PC yet. Have one? <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">I'm looking for testers</a>.</p></details>
   </div>
   <div class="qa">
     <h3 id="questions-privacy">Privacy</h3>

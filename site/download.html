@@ -43,28 +43,30 @@
 <section>
   <p class="status">Under development. This is a beta, for testing only, so don't put it on a PC you rely on. The final version is planned for February 1, 2027. A window can't show you how fast games run.</p>
   <div class="bracket files">
-    <h2 id="framewraith-0-7-4-beta">Framewraith 0.7.4 beta</h2>
+    <h2 id="framewraith-0-9-3-beta">Framewraith 0.9.3 beta</h2>
     <p>For testing only. <a href="https://dl.framewraith.com/framewraith.iso">Get the ISO file</a></p>
     <dl class="spec">
-      <div><dt>Built</dt><dd>December 27, 2026</dd></div>
-      <div><dt>Size</dt><dd>8.4 GB (Windows shows 7.8 GB)</dd></div>
-      <div><dt>File name</dt><dd><code>framewraith-0.7.4-12272026.iso</code></dd></div>
-      <div><dt>SHA-256</dt><dd><code>ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7</code></dd></div>
+      <div><dt>Built</dt><dd>December 31, 2026</dd></div>
+      <div><dt>Size</dt><dd>8.2 GB (Windows shows 7.6 GB)</dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-0.9.3-12312026.iso</code></dd></div>
+      <div><dt>SHA-256</dt><dd><code>a3cbafba26bd34098211e7d256a6fd3b001d6103c504108e8172a4dba02c3788</code></dd></div>
       <div><dt>What's in it</dt><dd><a href="https://github.com/esoheil-afk/framewraith/blob/main/CHANGELOG.md">Release notes</a>, <a href="#known">known problems</a> and <a href="/history">history</a></dd></div>
     </dl>
+    <h3 id="coming-from-0-7-4">Do you have 0.7.4 already?</h3>
+    <p>You don't need to download anything. It comes to you as an update, and this one can take up to an hour. The <strong>Update now</strong> button can stay gray while your PC works by itself, so leave it on. When the button is green again, close the Hub and open it once more. It should say <strong>Restart to start using 0.9.3</strong>. After this one, updates show that they're running.</p>
     <h3 id="ready-vmware-folders">Ready VMware folders</h3>
     <p>Optional. The VMware settings are already done. You add the ISO, double-click one file, and it opens in VMware. Pick one:</p>
     <h4>Just Framewraith</h4>
-    <p>One empty drive. The quickest way to look around. <a href="/files/framewraith-vm-0.7.4.zip" download>Get the one-drive folder</a></p>
+    <p>One empty drive. The quickest way to look around. <a href="/files/framewraith-vm-0.9.3.zip" download>Get the one-drive folder</a></p>
     <dl class="spec">
-      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4.zip</code>, 20 KB</dd></div>
-      <div><dt>SHA-256</dt><dd><code>7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.9.3.zip</code>, 20 KB</dd></div>
+      <div><dt>SHA-256</dt><dd><code>dcb78d173f650ca8925c8188e7660f2dfc15f59730be0f332c45e18f20df3648</code></dd></div>
     </dl>
     <h4>Windows 11 and Framewraith together</h4>
-    <p>Two empty drives, to practice having both on one PC. You bring your own Windows 11 ISO. <a href="/files/framewraith-vm-0.7.4-with-windows.zip" download>Get the two-drive folder</a></p>
+    <p>Two empty drives, to practice having both on one PC. You bring your own Windows 11 ISO. <a href="/files/framewraith-vm-0.9.3-with-windows.zip" download>Get the two-drive folder</a></p>
     <dl class="spec">
-      <div><dt>File name</dt><dd><code>framewraith-vm-0.7.4-with-windows.zip</code>, 40 KB</dd></div>
-      <div><dt>SHA-256</dt><dd><code>3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96</code></dd></div>
+      <div><dt>File name</dt><dd><code>framewraith-vm-0.9.3-with-windows.zip</code>, 40 KB</dd></div>
+      <div><dt>SHA-256</dt><dd><code>e5bed25ffc7c672a38c69643d63ed29bacbc73b622e37039beb75fa9fba74a7d</code></dd></div>
     </dl>
   </div>
 </section>
@@ -90,22 +92,22 @@
   <h3 id="windows">Windows</h3>
   <p>Open the folder with your downloads, right-click an empty spot, choose <strong>Open in Terminal</strong>, and paste the line for each file you have.</p>
   <p>The ISO:</p>
-  <pre>(Get-FileHash .\framewraith-0.7.4-12272026.iso).Hash -eq 'ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7'</pre>
+  <pre>(Get-FileHash .\framewraith-0.9.3-12312026.iso).Hash -eq 'a3cbafba26bd34098211e7d256a6fd3b001d6103c504108e8172a4dba02c3788'</pre>
   <p>The one-drive folder:</p>
-  <pre>(Get-FileHash .\framewraith-vm-0.7.4.zip).Hash -eq '7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613'</pre>
+  <pre>(Get-FileHash .\framewraith-vm-0.9.3.zip).Hash -eq 'dcb78d173f650ca8925c8188e7660f2dfc15f59730be0f332c45e18f20df3648'</pre>
   <p>The two-drive folder:</p>
-  <pre>(Get-FileHash .\framewraith-vm-0.7.4-with-windows.zip).Hash -eq '3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96'</pre>
+  <pre>(Get-FileHash .\framewraith-vm-0.9.3-with-windows.zip).Hash -eq 'e5bed25ffc7c672a38c69643d63ed29bacbc73b622e37039beb75fa9fba74a7d'</pre>
   <p><strong>True</strong> means it's good. <strong>False</strong> means delete that file and download it again.</p>
   <h3 id="windows-the-shorter-way">Windows, the shorter way</h3>
   <p>This one also works in Command Prompt. It shows the number, and you compare it yourself.</p>
-  <pre>certutil -hashfile framewraith-0.7.4-12272026.iso SHA256</pre>
+  <pre>certutil -hashfile framewraith-0.9.3-12312026.iso SHA256</pre>
   <p>It has to be the same as the SHA-256 <a href="#main">in the box above</a>, from the first character to the last. For a VMware folder, use its file name in place of the ISO's.</p>
   <h3 id="linux">Linux</h3>
   <p>Run this in the folder with your downloads:</p>
   <pre>sha256sum -c --ignore-missing &lt;&lt;'END'
-ab28d884a778f52077f8d9bc73c4c7c3aad140eef2af1282a105c687504a8bc7  framewraith-0.7.4-12272026.iso
-7bb4e3b98567667033c107067d21ed53a6efecaaff8d409e78bdeeedd1544613  framewraith-vm-0.7.4.zip
-3ecde41b2150d15b0fbcc1e6d17971ba8278ee04b3195f098957e4f6024a6b96  framewraith-vm-0.7.4-with-windows.zip
+a3cbafba26bd34098211e7d256a6fd3b001d6103c504108e8172a4dba02c3788  framewraith-0.9.3-12312026.iso
+dcb78d173f650ca8925c8188e7660f2dfc15f59730be0f332c45e18f20df3648  framewraith-vm-0.9.3.zip
+e5bed25ffc7c672a38c69643d63ed29bacbc73b622e37039beb75fa9fba74a7d  framewraith-vm-0.9.3-with-windows.zip
 END</pre>
   <p>Each file should say <strong>OK</strong>.</p>
 </section>
@@ -122,9 +124,9 @@ END</pre>
   <h2 id="option-1-use-the-ready-folder">Option 1: use the ready folder</h2>
   <p>For VMware Workstation 17 or newer. I used the same settings with version 0.4 on my own laptop, and it installed and ran. If it gives you an error, use option 2 and <a href="https://github.com/esoheil-afk/framewraith/issues">tell me what it said</a>.</p>
   <ol>
-    <li><strong>Download</strong> the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.7.4.zip" download>one-drive folder</a>.</li>
+    <li><strong>Download</strong> the <a href="https://dl.framewraith.com/framewraith.iso">ISO</a> and the <a href="/files/framewraith-vm-0.9.3.zip" download>one-drive folder</a>.</li>
     <li><strong>Unzip the folder.</strong> Right-click the zip, choose <strong>Extract All</strong>, and pick <code>C:\VMs</code>. Stay out of OneDrive, or it tries to upload the whole thing.</li>
-    <li><strong>Move the ISO</strong> into the <strong>framewraith-0.7.4-12272026</strong> folder. Don't rename it.</li>
+    <li><strong>Move the ISO</strong> into the <strong>framewraith-0.9.3-12312026</strong> folder. Don't rename it.</li>
     <li><strong>Double-click Framewraith.vmx.</strong> It opens in VMware. If you don't see <code>.vmx</code>, it's the file called Framewraith with the type "VMware virtual machine configuration".</li>
     <li><strong>Click Power on this virtual machine.</strong> If VMware asks whether you moved or copied it, choose <strong>I copied it</strong>.</li>
   </ol>
@@ -194,18 +196,20 @@ END</pre>
 </section>
 <section id="known">
   <h2 id="known-problems-in-this-beta">Known problems in this beta</h2>
-  <p>This is version 0.7.4. It passed the automatic test, which installs it and starts it. I use it in VMware on my laptop, and it's installed on my real desktop next to Windows, but I haven't gone through every part of it yet. That's what this beta is for.</p>
+  <p>This is version 0.9.3. It passed the automatic test, which installs it and starts it. I use it on my real desktop next to Windows, and in VMware on my laptop, but I haven't gone through every part of it yet. That's what this beta is for.</p>
   <ul>
     <li><strong>Dragging files from Windows into the VMware window</strong> doesn't work. Copy the file in Windows and paste it instead. That worked in my test. If it fails, send the file to yourself through a website or a USB stick.</li>
     <li><strong>Copying a file from Framewraith to Windows</strong> doesn't work in VMware yet. The other way does. To get a file out, send it to yourself through a website or a USB stick.</li>
     <li><strong>Text pasted from Windows</strong> can get one extra character at the end in VMware, shown as a small box. Delete it, above all in a password.</li>
     <li><strong>The clipboard can stop working</strong> after you suspend the virtual machine.</li>
     <li><strong>Windows and Framewraith on one PC</strong> works on my real desktop, but that's one PC. <a href="/dual-boot">Read this first</a>.</li>
+    <li><strong>Starting can be slow in VMware.</strong> On my laptop it took about two minutes from the menu to the sign-in screen. Sometimes the logo is gone and you see lines of text instead. Wait, it still starts. I'm looking into both.</li>
     <li><strong>System Monitor</strong> says some sensors are missing when it runs in VMware.</li>
     <li><strong>A few tools still open a black text window,</strong> like the privacy check. That's normal. A few places still say Bazzite, the project Framewraith is built on.</li>
     <li><strong>GTX 10-series and older Nvidia cards</strong> don't have a driver in it yet.</li>
   </ul>
-  <p>It runs on one real PC so far, my desktop with an AMD Radeon card. <a href="/gaming">Two games are tested on it</a> so far. I haven't tested a PC with an Nvidia card yet.</p>
+  <p>It runs on one real PC so far, my desktop with an AMD Radeon card. <a href="/gaming">Two games are tested on it</a> so far. </p>
+  <p><strong>Do you have an Nvidia card?</strong> I don't, so nobody has tried one yet. If you have a GTX 16, an RTX or newer and a spare drive, <a href="https://github.com/esoheil-afk/framewraith/issues/new/choose">I'd love to hear from you</a>.</p>
 </section>
 <section>
   <h2 id="whats-coming">What's coming</h2>
