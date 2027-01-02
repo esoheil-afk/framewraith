@@ -1126,5 +1126,7 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - [x] The Fortnite window can be made bigger, all ten checks are green and fit without scrolling (9:46 AM)
 - [x] "How protected am I?" opens and reads clean (9:47 AM). Two things to look at, both true: the disk isn't encrypted and privacy mode is off. He didn't say if he made it bigger, it is the same kind of window as the Fortnite one
 - [x] All six website links at the bottom of Help open the right page (9:51 AM)
+- [x] **Shadow of the Tomb Raider with earlier versions of files on: 74** (9:56 AM). High, 1080p, 11646 frames, GPU 59 / 75 / 65 (min, average, 95%), GPU bound 99%. The same as the two runs on 0.9.5 without it, so it costs nothing in the game. Sam: very smooth, no choppiness
+- **0.9.6 passes on his desktop.** Everything on `docs/test-0.9.6.md` is done. Found: Epic's startup switch and the gray Empty Trash, both fixed in the code for 0.9.7
 - **Turned off in the Hub, the launcher's own switch stayed on** while the launcher was open (9:27 AM)
 - **All apps are up to date, says the Hub, and the Claude app has an update.** The Hub doesn't look at apps in a box

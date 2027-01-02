@@ -36,8 +36,9 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 ## Start here (keep this part true and under 25 lines at the end of every chat)
 
 - **The plan to 1.0 and after is in ROADMAP.md, with Sam's yes (January 1, 10:22 PM).** 0.9.7 backup and recovery, plus the security score and Geekbench. 0.9.8 everyday use. 0.9.9 stability. Release candidate January 21 to 31. 1.0 on February 1. 1.1 is looks, 1.2 Windows apps. After 1.0 each version has one topic, and small fixes get numbers like 1.1.1
-- **Public is 0.9.3. 0.9.6 is out as `test`,** his laptop and desktop have it (results in `docs/test-log.md`). He tests 0.9.6 from January 2, one test per message, from `docs/test-0.9.6.md`: first the update and a picture of the startup menu. Done: update, startup menu, cooler, an older version and a deleted file, the Games page, restart into the BIOS, both check windows, the links in Help. Next: Tomb Raider with earlier versions on (74), then what's left from 0.9.5
-- **The next push that builds is 0.9.7.** Next: test Pika Backup to a USB drive, and the security score. In the code already: the Restore page with restore points and system settings (open lines in `docs/next-build.md`), ONLYOFFICE with our window buttons, the license files, the memory tool, the Geekbench card
+- **Public is 0.9.3. 0.9.6 passed on his desktop on January 2** (results in `docs/test-log.md`)
+- **0.9.7 was pushed to build on January 2, about 10 AM.** See `docs/builds.md` and the Tracker for the result. The build's test prints lines with SETTING: what a PC that nobody touched shows there goes on the list `NEVER` in `libexec/switchkit/settings`. He tests from `docs/test-0.9.7.md`, one test per message
+- Not in 0.9.7: the security score (proposed for 0.9.8, ask him) and Pika Backup to a USB drive, tried for real (needs him, his PC and a drive)
 - **The memory tool** (`libexec/switchkit/memory-watch`) runs on his desktop without a new build, after his tests with restarts. Then `report`. A leak in the desktop comes before new features
 - He works weekdays, and tests at night and on weekends. Double usage ends on Sunday, January 3, 7 PM Eastern
 - He looks for a tester with an Nvidia card, by January 15. The mail to Epic is for about January 12, if 0.9.6 or later is public. He sends it himself
