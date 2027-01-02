@@ -199,6 +199,7 @@ Sam's ideas from January 1, 2027. Nothing here is decided or built yet.
 
 ## Smaller things that are still open
 
+- [ ] **A warning before an unknown program gets full rights** (Sam's idea, January 2, 2027). The password question is there already. New: when the program isn't part of Framewraith, the question says so in plain words, with its name and where it is, and that it could install something harmful or damage the system. Programs of the system live in `/usr`, which can't be changed while the PC runs, so that's how to tell them apart. Still to find out: the same for `sudo` in a terminal, and one that starts a known program to do its work. It can't say if a program is good or bad, and the page has to say that
 - [ ] **A website blocker in the Hub** (Sam's idea): block ads, adult sites or any site you type in, for the whole PC. Off until you turn it on
 - [ ] **A speed test in the Hub:** one button, about 5 minutes, plain results for the processor, graphics, memory and drive, saved to compare after an update. Built on free tests that exist
 - [ ] **VMware Workstation and VirtualBox:** both need their own kernel drivers, built again for each new kernel and signed for Secure Boot, on a system whose core files are read-only. See if they can be built and signed with our image without upsetting anti-cheat checks. Until then the Welcome window says plainly that they aren't available
