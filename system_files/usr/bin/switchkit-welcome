@@ -1234,7 +1234,15 @@ def read_json(path):
         return {}
 
 
-def update_words(found, job, name, paused=0, busy=False):
+def installed_words(past, version):
+    """How the version that runs now got here: "Installed automatically today, 8:10 AM". """
+    last = next((one for one in past if one.get("state") != "failed"), None)
+    if not last or last.get("version") != version or last.get("state") != "installed":
+        return ""
+    return f"Installed {'automatically ' if last.get('by') == 'auto' else ''}{in_a_sentence(when_words(last['when']))}"
+
+
+def update_words(found, job, name, paused=0, busy=False, past=()):
     """What the top of the Updates page says: picture, title, text, main button, second button.
     "found" is what the last look brought, "job" is how far an update is. Nothing here
     changes anything, so every state can be checked without a PC to update."""
@@ -1249,6 +1257,8 @@ def update_words(found, job, name, paused=0, busy=False):
     if job.get("state") == "ready" or found.get("state") == "ready":
         version = job.get("version") or new.get("version")
         when = f"Ready since {clock(job['finished'])}. " if job.get("finished") else ""
+        if found.get("by") == "auto":
+            when = f"Your PC got this update by itself {in_a_sentence(when_words(found['got']))}. "
         return "restart-on", f"Restart to start using {version or 'the new version'}", when + "Save your work before you restart.", "Restart now", "Later"
     if found.get("state") == "new" and busy:
         what = f"{name} {new['version']}" if new.get("version") else "the newest version"
@@ -1266,7 +1276,8 @@ def update_words(found, job, name, paused=0, busy=False):
         here = f"{name} {found.get('version') or ''}" + (f"  \u2022  Last checked {clock(found['checked'])}" if found.get("checked") else "")
         return "pause", f"Paused until {time.strftime('%B %-d', time.localtime(paused))}", here, "Resume updates", None
     if found.get("state") == "none":
-        return "done-on", "You're up to date", f"{name} {found.get('version') or ''}  \u2022  Last checked {clock(found['checked'])}", "Check again", None
+        bits = [f"{name} {found.get('version') or ''}", installed_words(past, found.get("version")), f"Last checked {clock(found['checked'])}"]
+        return "done-on", "You're up to date", "  \u2022  ".join(one for one in bits if one), "Check again", None
     if found.get("state") == "error":
         why = {"offline": "No internet connection. Check your Wi-Fi or network cable.",
                "server": "The update server didn't answer. Try again in a while."}.get(found.get("why"), "Show details has the reason.")
@@ -1305,7 +1316,7 @@ def version_words(name, version, build, last, job):
 def updates_page(box):
     """Looks first, says what it found, and changes nothing until someone clicks."""
     name, _version = names()
-    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0,
+    now = {"found": {}, "apps": None, "later": False, "looking": False, "seen": None, "paused": 0, "past": [],
            "busy": False, "ticks": 0, "over": read_json(RUNNING).get("finished")}
     top = Gtk.Box(spacing=18)
     top.add_css_class("card")
@@ -1512,7 +1523,7 @@ def updates_page(box):
     def show():
         job = read_json(RUNNING)
         found = now["found"]
-        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"], now["busy"])
+        image, big, small, go, second = update_words({} if now["looking"] else found, job, name, now["paused"], now["busy"], now["past"])
         picture.set_from_file(str(SHARE / f"welcome/icons/{image}.svg"))
         title.set_label(big)
         text.set_label(small)
@@ -1633,6 +1644,14 @@ def updates_page(box):
     foot.append(shown)
     foot.append(old)
     look()
+
+    def remembered(_good, answer):
+        try:
+            now["past"] = json.loads(answer)
+        except ValueError:
+            return
+        show()
+    ask([UPDATES, "history"], remembered)
     GLib.timeout_add(700, tick)
     return foot
 
@@ -1674,7 +1693,7 @@ def history_page(box):
             found = []
         line("Version", "Date", None, "Status", "card-text", first=True)
         for one in found:
-            picture, state = said.get(one["state"], ("done-on", "Installed"))
+            picture, state = said.get(one["state"], ("done-on", "Installed automatically" if one.get("by") == "auto" else "Installed"))
             line(f"{name} {one.get('version') or ''}".strip(), time.strftime("%B %-d, %Y", time.localtime(one["when"])), picture, state, None)
         if not found:
             line("Nothing yet", "", None, "", "when")

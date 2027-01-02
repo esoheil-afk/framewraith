@@ -9,6 +9,7 @@
   updates history   what was installed and when, as JSON
   updates before    the number of the version you can go back to
   updates boot      writes down a new version after its first start (root)
+  updates noticed   after the automatic update: writes down that it got this one (root)
   updates set X     on, off, pause (one week) or resume (root)
 
 "run" is a service and not a part of the window, so closing the window, locking the
@@ -25,7 +26,7 @@ from pathlib import Path
 NOW = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 FINISHED = NOW.with_name("update-finished")
 KEPT = Path(os.environ.get("SWITCHKIT_KEPT", "/var/lib/switchkit"))
-HISTORY, PAUSED = KEPT / "update-history.json", KEPT / "updates-paused"
+HISTORY, PAUSED, WHO = KEPT / "update-history.json", KEPT / "updates-paused", KEPT / "update-who.json"
 TIMER = "uupd.timer"
 WEEK = 7 * 24 * 3600
 LABEL = "io.github.switchkit."   # written on the image by .github/workflows/build.yml
@@ -92,7 +93,7 @@ def look():
            "before": version_of(before)[0] if before else None, "can_go_back": bool(before)}
     if waiting:
         new, date = version_of(waiting)
-        return {**out, "state": "ready", "new": {"version": new, "build": date, "notes": []}}
+        return {**out, "state": "ready", "new": {"version": new, "build": date, "notes": []}, **who_got(waiting.get("checksum"))}
     image, mine = address(here), here.get("container-image-reference-digest")
     if not image or not mine:
         return {**out, "state": "error", "why": "strange"}
@@ -195,6 +196,23 @@ def add(version, build, state, **more):
     write(HISTORY, ([{"version": version, "build": build, "when": int(time.time()), "state": state, **more}] + history())[:60])
 
 
+def who_got(system):
+    """{"by": "auto" or "you", "got": when} for a system, or nothing when that isn't known."""
+    try:
+        known = json.loads(WHO.read_text(encoding="utf-8"))
+        return {"by": known["by"], "got": known["when"]} if system and known["id"] == system else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def noticed(by):
+    """Who got the system that starts next. The first one to say so is right: the automatic
+    update also runs when a click already brought everything."""
+    waiting = next((one for one in answer("rpm-ostree", "status", "--json")["deployments"] if one.get("staged")), None)
+    if waiting and waiting.get("checksum") and not who_got(waiting["checksum"]):
+        write(WHO, {"id": waiting["checksum"], "by": by, "when": int(time.time())})
+
+
 def booted():
     """Runs at every start. A version that wasn't here at the last start gets a line."""
     here = next(one for one in answer("rpm-ostree", "status", "--json")["deployments"] if one.get("booted"))
@@ -203,7 +221,8 @@ def booted():
     if not version or last and last.get("id") == here.get("checksum"):
         return
     back = last and here.get("timestamp", 0) < last.get("made", 0)
-    add(version, build, "back" if back else "installed", id=here.get("checksum"), made=here.get("timestamp", 0))
+    add(version, build, "back" if back else "installed", id=here.get("checksum"), made=here.get("timestamp", 0),
+        **({} if back else who_got(here.get("checksum"))))
 
 
 def paused_until(now=None):
@@ -262,6 +281,11 @@ def get(command=("rpm-ostree", "upgrade")):
     print(text)
     good = process.returncode == 0
     nothing = good and "No upgrade available" in text
+    if good and not nothing:
+        try:
+            noticed("you")
+        except (RuntimeError, ValueError, OSError, KeyError, subprocess.TimeoutExpired) as problem:
+            print(problem)   # only for the words on the page
     why = "" if good else "busy" if BUSY.search(text) else "offline" if OFFLINE.search(text) else "full" if "No space left" in text else "other"
     say(state="none" if nothing else "ready" if good else "failed", why=why, finished=int(time.time()), log=text[-4000:], **known)
     FINISHED.write_text(str(time.time()), encoding="utf-8")
@@ -331,6 +355,9 @@ def main(what):
         return 0
     if what == "history":
         print(json.dumps(history()))
+        return 0
+    if what == "noticed":
+        noticed("auto")
         return 0
     if what == "boot":
         booted()

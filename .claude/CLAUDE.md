@@ -36,7 +36,7 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 ## Start here (keep this part true and under 25 lines at the end of every chat)
 
 - **The plan to 1.0 and after is in ROADMAP.md, with Sam's yes (January 1, 10:22 PM).** 0.9.7 backup and recovery, plus the security score and Geekbench. 0.9.8 everyday use. 0.9.9 stability. Release candidate January 21 to 31. 1.0 on February 1. 1.1 is looks, 1.2 Windows apps. After 1.0 each version has one topic, and small fixes get numbers like 1.1.1
-- **Public is 0.9.3. 0.9.6 is out as `test`,** his desktop and virtual machine have 0.9.5. He tests 0.9.6 from January 2, one test per message, from `docs/test-0.9.6.md`: first the update and a picture of the startup menu. Bringing a file back was never tried, he's the first
+- **Public is 0.9.3. 0.9.6 is out as `test`,** his laptop has 0.9.6 since January 1, his desktop gets it on January 2. He tests 0.9.6 from January 2, one test per message, from `docs/test-0.9.6.md`: first the update and a picture of the startup menu. Bringing a file back was never tried, he's the first
 - After the update to 0.9.6 he deletes `/etc/udev/rules.d/60-openrgb.rules`, which he made by hand, and the cooler has to be found with our own list
 - **The next push that builds is 0.9.7.** Next: test Pika Backup to a USB drive, and the security score. In the code already: the Restore page with restore points and system settings (open lines in `docs/next-build.md`), ONLYOFFICE with our window buttons, the license files, the memory tool, the Geekbench card
 - **The memory tool** (`libexec/switchkit/memory-watch`) runs on his desktop without a new build, after his tests with restarts. Then `report`. A leak in the desktop comes before new features

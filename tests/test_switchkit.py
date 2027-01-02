@@ -2378,6 +2378,36 @@ class UpdateOptions(unittest.TestCase):
             self.updates.PAUSED.write_text(strange)
             self.assertEqual(self.updates.paused_until(), 0)
 
+    def test_the_page_says_who_updated(self):
+        """Sam's PC was on for a while, and nothing told him if it had updated by itself."""
+        waiting = {"staged": True, "checksum": "new", "booted": False}
+        place = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, place)
+        with unittest.mock.patch.multiple(self.updates, WHO=place / "who.json", answer=lambda *_a, **_k: {"deployments": [waiting]}):
+            self.assertEqual(self.updates.who_got("new"), {})
+            self.updates.main("noticed")
+            self.assertEqual(self.updates.who_got("new")["by"], "auto")
+            self.assertEqual(self.updates.who_got("other"), {})
+            self.updates.noticed("you")   # the first one counts
+            self.assertEqual(self.updates.who_got("new")["by"], "auto")
+            waiting["staged"] = False
+            waiting["checksum"] = "newer"
+            self.updates.main("noticed")   # nothing waits, so nothing is written
+            self.assertEqual(self.updates.who_got("newer"), {})
+        self.assertIn("updates noticed", (SYS / "usr/lib/systemd/system/uupd.service.d/20-switchkit-who.conf").read_text())
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window_who", SYS / "usr/bin/switchkit-welcome")
+        ready = {"state": "ready", "new": {"version": "0.9.6"}, "got": time.time()}
+        self.assertIn("Your PC got this update by itself", window.update_words({**ready, "by": "auto"}, {}, "X")[2])
+        self.assertNotIn("itself", window.update_words({**ready, "by": "you"}, {}, "X")[2])
+        none = {"state": "none", "version": "0.9.6", "checked": time.time()}
+        past = [{"version": "0.9.7", "state": "failed", "when": 9}, {"version": "0.9.6", "state": "installed", "by": "auto", "when": time.time()}]
+        self.assertIn("Installed automatically today", window.update_words(none, {}, "X", past=past)[2])
+        past[1].pop("by")   # from before this was kept
+        self.assertIn("Installed today", window.update_words(none, {}, "X", past=past)[2])
+        self.assertNotIn("Installed", window.update_words({**none, "version": "0.9.5"}, {}, "X", past=past)[2])
+
     def test_history_knows_new_back_and_failed(self):
         here = {"booted": True, "checksum": "a", "timestamp": 10}
         self.updates.answer = lambda *_a, **_k: {"deployments": [here]}
