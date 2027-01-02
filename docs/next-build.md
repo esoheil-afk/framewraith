@@ -611,6 +611,16 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 - [x] ONLYOFFICE with our window buttons, for new installs. In the code, not seen yet
 - The website's page "Backup and recovery" goes with 0.9.8
 
+## Moved to Sam's decision: asked for, and in neither 0.9.7 nor 0.9.8
+
+Found on January 1, 9:40 PM, when he asked if the two lists were checked against all notes. They weren't. The details are in the older parts of this file. Each one needs a version: 0.9.7, 0.9.8 or after 1.0.
+
+- Small, fits 0.9.7: Uninstall in the start menu's right-click menu, how long an update took, no second password manager popping up (KWallet), antivirus on the side panel and by the clock (together with the new antivirus app), Firefox once on the side panel, plain words for the password at the Fortnite card
+- Small, fits 0.9.8: GIMP, Blender, DaVinci Resolve, Sniffnet (like GlassWire), Geekbench and a copy app on the Apps page, Canva as a web app
+- Before 1.0, on the website or GitHub: "New to this? Start here", a way to write to Sam without GitHub, one button that publishes a version, and everything running without Claude
+- Bigger, and the roadmap says no big changes in January: the start menu like Windows, the area by the clock, a Performance page in the task manager, results from OpenSCAP and Lynis, security or features on the Updates page, no terminal for the rest
+- Many lines under "0.8.1", "0.8.2" and "0.9: the map" are built and tested but still open here. Go through them with the test log
+
 ## Moved to 0.9.6 and 0.9.7: undo a mistake (Sam, December 31)
 
 **Written on January 1, 2027, another way than planned.** No snapshots of the whole home folder: those would keep deleted games, and Steam's folder would have to move on PCs that have games already. Instead `libexec/switchkit/versions` gives every file in the folders people see a second name on the drive (a reflink, which takes no room until the file changes). So nothing has to move, no administrator is needed, and it works on a PC that was installed earlier.
