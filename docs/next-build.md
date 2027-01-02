@@ -597,7 +597,21 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 - [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
 - [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
 
-## Moved to 0.9.6: undo a mistake (Sam, December 31)
+## Moved to 0.9.7: everyday use (Sam's yes to the split, January 1, 9:32 PM)
+
+0.9.6 went out with the first half of its list. Every build has its own number, so the rest is 0.9.7 and backup is 0.9.8.
+
+- [ ] What Sam finds while testing 0.9.6 goes first
+- [ ] An Installed apps page with Uninstall
+- [ ] Show how far an app's download is
+- [ ] Something in place of ClamTk, which isn't maintained anymore, and "PDF Reader" as the name of the PDF app
+- [ ] Copy and paste with VMware, both ways
+- [ ] "Put system settings back" (the details are in the next part)
+- [ ] The test that an update never changes a setting someone picked
+- [x] ONLYOFFICE with our window buttons, for new installs. In the code, not seen yet
+- The website's page "Backup and recovery" goes with 0.9.8
+
+## Moved to 0.9.6 and 0.9.7: undo a mistake (Sam, December 31)
 
 **Written on January 1, 2027, another way than planned.** No snapshots of the whole home folder: those would keep deleted games, and Steam's folder would have to move on PCs that have games already. Instead `libexec/switchkit/versions` gives every file in the folders people see a second name on the drive (a reflink, which takes no room until the file changes). So nothing has to move, no administrator is needed, and it works on a PC that was installed earlier.
 
@@ -627,7 +641,7 @@ What's missing:
 - [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form
 - [x] **Links from the Hub to our own pages with information** (Sam, December 31), only those: Security (known vulnerabilities), Shortcuts and tips, Privacy, Under the hood, the Windows drives page, History, and Backup and recovery. In Help, as one group called "On framewraith.com". They open in the browser only when someone clicks
 
-## Moved to 0.9.7: backup and cloud storage (Sam, December 31: split it up, but have both in place)
+## Moved to 0.9.8: backup and cloud storage (0.9.7 until January 1. Sam, December 31: split it up, but have both in place)
 
 - [ ] **The backup strategy, two ways to choose from** (Sam, December 31). The first is the one we recommend: an external drive with Pika Backup, every day while the PC is in use. Cheap, and it stays in your hands. The second is for people who want one more copy somewhere else, or who are used to OneDrive saving their desktop, documents and downloads by itself: a cloud
 - [ ] **Proton Drive as that cloud** (Sam). Its app for Linux is in early access since December 22, 2026, only for Proton's Visionary members so far ([Privacy Guides](https://discuss.privacyguides.net/t/proton-drive-is-coming-to-linux/43189)). Test it when everyone can get it: does it save Desktop, Documents and Downloads by itself, like OneDrive? Until then, only say what works today: the website in a browser, and a command line tool without syncing by itself. The Hub offers it only when the app is out and we tried it

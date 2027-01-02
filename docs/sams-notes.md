@@ -16,6 +16,8 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He looked at how Bazzite shows games, and said yes to three big tiles from his own recordings: Fortnite, Tomb Raider and DOOM. A new game he tests gets a tile there too
 - He asked for the Lord of the Rings games on the list, and if Call of Duty can be asked about Linux
 - His idea: the stars in the pictures above the games shine bright and dim out
+- He had another AI look at the gaming page, and wanted its four ideas in: a search for your game, a note that Fortnite needs extra setup, the star explanation below his own games, and the rating in words
+- His yes to the split: everyday use is 0.9.7, backup and cloud storage is 0.9.8
 - He wondered if the arcade looks like a casino. Maybe later: small game scenes on the screens of the cabinets
 - He saw that the website had no Menu on a big window. It should match the phone, with fewer links at the top
 - The new way pictures open is much better: dark, with an X. Before, it felt like going to another website

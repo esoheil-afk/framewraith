@@ -7,8 +7,9 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
 | 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
 | 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
-| 0.9.6 | Undo a mistake, and everyday use: installed apps, downloads you can follow, copy and paste | First round built on January 1. The rest by January 10 |
-| 0.9.7 | Backup and cloud storage to choose from | January 11 to 15 |
+| 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Built on January 1, Sam tests it |
+| 0.9.7 | Everyday use: installed apps, downloads you can follow, copy and paste | By January 10 |
+| 0.9.8 | Backup and cloud storage to choose from | By January 15 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
 
@@ -37,18 +38,23 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [x] Epic's launcher installs with a progress bar, and can start with the PC (Sam's ideas)
 - [x] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
 - [x] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
-- [ ] A page about backup and recovery on the website, and links from the Hub to our pages with information
+
+**0.9.7: everyday use** (Sam's yes to the split on January 1)
+
+- [ ] What Sam finds while testing 0.9.6 comes first
 - [ ] An Installed apps page with Uninstall
 - [ ] Show how far an app's download is
 - [ ] An antivirus app that's still maintained, in place of ClamTk, and PDF Reader as the name of the PDF app
 - [ ] Copy and paste with VMware, both ways
+- [ ] Put system settings back, with one click
 - [ ] A test for the promise that an update never changes a setting you picked
-- [ ] Fortnite on Sam's PC. If it runs, he writes to Epic, which asks the makers of Linux systems to get in touch
+- [x] ONLYOFFICE with the same window buttons as other apps, for new installs
 
-**0.9.7**
+**0.9.8: backup and cloud storage**
 
-- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
 - [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
+- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
+- [ ] A page about backup and recovery on the website
 - [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
 
 **Wanted: people with an Nvidia card**
