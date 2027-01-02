@@ -622,7 +622,8 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
     - Undo doesn't bring back what could lock someone out: an administrator file with a mistake (checked with `visudo`), a sign-in file that's missing, that every program could change, or that needs a part this PC doesn't have
     - Left out on purpose: the design's "Display settings" in the history was only an example. Screens are set in KDE's own settings, and this page doesn't cover them
     - Other critical files, like the firewall's, aren't checked before Undo
-    - [ ] The test on GitHub prints what a PC that nobody touched shows (lines with SETTING). What's in there by itself has to go on the list `NEVER`, or people see changes they didn't make
+    - [x] The test on GitHub printed what a PC that nobody touched shows: `modprobe.d/tuned.conf`, `tuned/bootcmdline` and `udev/hwdb.bin`. All three are on the list `NEVER` now, for the build after 0.9.7
+  - [x] **Put back, then deleted within the same hour:** the version with the mistake came back (found by the virtual machine on January 2, in 0.9.6 and 0.9.7). Putting a file back now also saves it as the newest version. For the build after 0.9.7
     - [ ] Sam tries it: his `60-openrgb.rules` would be a good one, if it's still there
   - [ ] **Security score** (Sam: definitely before 1.0): OpenSCAP and Lynis, with version, date and the same test on plain Fedora. He sees the numbers before anything goes public
   - [x] Geekbench 7 on the Apps page. In the code, not seen yet. The free version has no offline results, so the card says that they go on Geekbench's website. Say it on the privacy page too when 0.9.7 is public

@@ -6,7 +6,7 @@ One test per message. Desktop first.
 2. **Every page of the Hub opens.** The Restore page has four parts
 3. **A restore point:** make one, change the wallpaper, go back to it, restart. The wallpaper is the old one
 4. One by itself: install a small app from the Hub, then one from the store. Each makes a restore point first
-5. **System settings:** is there anything in the list that he didn't change himself? Then put one back and undo it
+5. **System settings:** is there anything in the list that he didn't change himself? Known: two Power button files and the list of devices, gone in the next build. Then put one back and undo it
 6. **Empty Trash:** delete a file, empty the Trash, delete another one. Empty Trash isn't gray
 7. **Start Epic with the PC,** with the launcher open: it asks, closes the launcher, brings it back near the clock, and both switches say the same. Then the other way
 8. Start Steam with the PC, on and off

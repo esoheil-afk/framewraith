@@ -44,7 +44,8 @@ NEVER = re.compile("|".join(f"(?:{one})" for one in (
     r"NetworkManager/system-connections/", r"ssh/ssh_host_", r"cups/", r"pki/", r"ostree/", r"lvm/", r"iscsi/", r"libvirt/", r"alternatives/",
     r"nvme/(hostnqn|hostid)$", r"X11/xorg\.conf\.d/00-keyboard\.conf$", r"xdg/kcminputrc$",
     r"selinux/(?!config$)",                                   # the rules themselves, made on the PC
-    r"tuned/(active_profile|profile_mode|ppd_base_profile|post_loaded_profile)$",   # the Power button writes these
+    r"tuned/(active_profile|profile_mode|ppd_base_profile|post_loaded_profile|bootcmdline)$", r"modprobe\.d/tuned\.conf$",   # the Power button writes these
+    r"udev/hwdb\.bin$",                                       # a list that the PC makes again by itself
     r"(NetworkManager/conf\.d|systemd/resolved\.conf\.d)/90-switchkit-privacy\.conf$",   # the switch for privacy mode
     r".*(\.rpmnew|\.rpmsave|~)$")))
 

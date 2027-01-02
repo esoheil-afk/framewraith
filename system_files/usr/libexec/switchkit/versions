@@ -336,8 +336,9 @@ def listed(path):
     except OSError:
         here = None
     rows = kept.list.execute(FIELDS + "where path = ? order by saved desc", (os.fsencode(path),)).fetchall()
+    once = {(one[3], one[4]): one for one in reversed(rows)}   # one that was put back is in the list twice
     return {"kind": "file", "name": os.path.basename(path), "there": here is not None,
-            "versions": [line(one) for one in rows if (one[3], one[4]) != here]}
+            "versions": [line(one) for one in rows if (one[3], one[4]) != here and once[(one[3], one[4])] is one]}
 
 
 def gone():
@@ -379,6 +380,14 @@ def restore(number, beside=False):
         os.replace(fresh, whole)
     finally:
         fresh.unlink(missing_ok=True)
+    if not beside:
+        # It's what the file is now. Otherwise one that gets deleted before the next hour comes back with the mistake.
+        try:
+            last = kept.list.execute("select max(saved) from versions where path = ?", (found[0],)).fetchone()[0]
+            kept.keep(path, max(int(time.time()), last + 1))
+            kept.list.commit()
+        except (OSError, sqlite3.Error):   # the file is back, and that's what counts
+            kept.list.rollback()
     return str(whole)
 
 

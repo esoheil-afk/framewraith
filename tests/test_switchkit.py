@@ -952,6 +952,22 @@ class Versions(unittest.TestCase):
         self.assertEqual(self.letter.read_text(), "good")
         self.assertEqual([one["size"] for one in self.tool.listed(str(self.letter))["versions"]], [len("an hour of work")])
 
+    def test_put_back_and_deleted_before_the_next_hour(self):
+        """The test in a virtual machine found it on January 2, 2027: the version with the mistake came back."""
+        self.letter.write_text("good")
+        self.tool.save(5000)
+        self.letter.write_text("a mistake")
+        self.tool.restore(self.tool.listed(str(self.letter))["versions"][0]["id"])
+        self.assertEqual(self.letter.read_text(), "good")
+        self.assertEqual(len(self.tool.listed(str(self.letter))["versions"]), 1)   # the mistake, and nothing twice
+        self.letter.unlink()
+        self.tool.save()
+        self.tool.restore(self.tool.gone()[0]["id"])
+        self.assertEqual(self.letter.read_text(), "good")
+        self.letter.write_text("something new")
+        sizes = [one["size"] for one in self.tool.listed(str(self.letter))["versions"]]
+        self.assertEqual(sizes, [len("good"), len("a mistake")])   # the newest first
+
     def test_a_deleted_file_and_its_folder_come_back(self):
         photo = self.home / "Pictures/Trip/one.jpg"
         self.write("photo", self.now, photo)

@@ -8,7 +8,7 @@ Updated on January 1, 2027. This is the short version. [The checklist](docs/next
 | 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
 | 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
 | 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Passed on January 2, on Sam's desktop |
-| 0.9.7 | Backup and recovery | Building on January 2 |
+| 0.9.7 | Backup and recovery | Built on January 2, Sam tests it |
 | 0.9.8 | The last big gaps: a security score, a maintained antivirus, uninstalling apps, updates for every app | By January 15 |
 | 0.9.9 | Stability: what days of testing find, and no terminal in the Hub | By January 20. What isn't ready then moves to after 1.0 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 21 to 31 |
