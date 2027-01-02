@@ -67,3 +67,24 @@ fire='<path d="M0 0C-16-4-16-20-4-34-3-24 4-26 2-40 16-28 18-6 0 0Z"/>'
 logs='<path d="M-20 6L20-2M-20-2L20 6"/>'
 crops="".join(f'<path d="M{x} {y}V{y-13}M{x} {y-5}C{x-7} {y-7} {x-8} {y-12} {x-8} {y-14}M{x} {y-5}C{x+7} {y-7} {x+8} {y-12} {x+8} {y-14}"/>' for y in(190,212) for x in range(560 if y==190 else 548,730,27))
 save("build",doc(stars(80,7,130)+glow(330,140,210,.8)+'<circle cx="690" cy="52" r="22" fill="#eafff4"/><circle cx="700" cy="46" r="20" fill="#0c3a40"/>'+'<path d="M0 150Q140 104 300 140T620 132 800 146V240H0Z" fill="#0b2b2a"/><path d="M0 180Q200 150 420 176T800 166V240H0Z" fill="#071c1b"/>'+tree(70,190,1.15)+tree(136,182,.85)+tree(196,192,1)+tree(770,172,.8)+f'<g transform="translate(330 186)">{house}{win}</g>'+neon(hl,"#62d8ff",2.2,tr="translate(330 186)")+neon(smoke,"#9fb6c9",1.6,tr="translate(330 186)")+neon(fire,"#ff8a3c",3,"#ffe6a8","translate(470 204)")+neon(logs,"#b8713a",2.4,"#ffd0a0","translate(470 208)")+neon(crops,"#39e6a0",1.9),"#06141f","#0f4a4c","#ffb35a"))
+
+# The stars that twinkle: three layers for each picture, which the website fades in and out one after another.
+# Each scene says where its open sky is, so that no star lands on a moon, a roof or a mountain
+def sky(name,x,y):
+    far=lambda a,b,r:(x-a)**2+(y-b)**2>r*r
+    return {"online":y<84 and not(80<x<212 and y>34) and not(290<x<510 and y>62) and not(590<x<718 and y>62),
+            "stories":y<60 and far(560,82,62) and not(112<x<180),
+            "racing":y<76 and far(400,122,96),
+            "build":y<92 and not(250<x<400 and y>22) and far(690,52,36)}[name]
+for k,name in enumerate(("online","stories","racing","build")):
+    r=random.Random(40+k); spots=[]
+    while len(spots)<42:
+        x,y=r.randint(8,W-8),r.randint(7,92)
+        if sky(name,x,y) and all((x-a)**2+(y-b)**2>26**2 for a,b in spots): spots.append((x,y))
+    for layer in range(3):
+        o=""
+        for i,(x,y) in enumerate(spots[layer::3]):
+            big=i<4; a=(7.5 if big else 0); R=r.uniform(1.5,2.1) if big else r.uniform(1.1,1.7)
+            o+=f'<circle cx="{x}" cy="{y}" r="{13 if big else 6}" fill="url(#h)"/><circle cx="{x}" cy="{y}" r="{R:.1f}" fill="#fff"/>'
+            if big: o+=f'<path d="M{x} {y-a}L{x+.9} {y-.9} {x+a} {y} {x+.9} {y+.9} {x} {y+a} {x-.9} {y+.9} {x-a} {y} {x-.9} {y-.9}Z" fill="#fff"/>'
+        open(f"{out}/games-{name}-stars{layer+1}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs><radialGradient id="h"><stop offset="0" stop-color="#dfe9ff" stop-opacity=".65"/><stop offset=".4" stop-color="#b9ccff" stop-opacity=".2"/><stop offset="1" stop-color="#b9ccff" stop-opacity="0"/></radialGradient></defs>{o}</svg>')
