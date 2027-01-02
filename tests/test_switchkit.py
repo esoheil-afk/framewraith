@@ -1348,6 +1348,32 @@ class SystemSettings(unittest.TestCase):
             self.assertEqual(window.history_words({"when": 1, "action": "removed", "files": [{"title": "Devices", "path": "a"}]})[0], "Removed: Devices")
 
 
+class TrashNoticed(unittest.TestCase):
+    """Files in the Trash and a note that says it's empty: Sam's desktop on January 2."""
+    def test_the_note_gets_right(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home, tools = Path(temp), Path(temp, "tools")
+            tools.mkdir()
+            (tools / "kreadconfig6").write_text('#!/bin/sh\ncat "$HOME/note"\n')
+            (tools / "kwriteconfig6").write_text('#!/bin/sh\nfor last; do :; done; echo "$last" > "$HOME/note"\n')
+            (tools / "busctl").write_text("#!/bin/sh\nexit 1\n")
+            for one in tools.iterdir():
+                one.chmod(0o755)
+            env = {"HOME": temp, "PATH": f"{tools}:{os.environ['PATH']}"}
+
+            def note(before):
+                (home / "note").write_text(before + "\n")
+                subprocess.run([SYS / "usr/libexec/switchkit/trash-noticed"], env=env, check=True)
+                return (home / "note").read_text().strip()
+            self.assertEqual(note("true"), "true")   # no Trash at all
+            (home / ".local/share/Trash/files").mkdir(parents=True)
+            self.assertEqual(note("true"), "true")
+            self.assertEqual(note("false"), "false")   # there can be files on another drive
+            (home / ".local/share/Trash/files/old.py").touch()
+            self.assertEqual(note("true"), "false")
+        self.assertIn("switchkit-trash.path switchkit-trash.service", (ROOT / "build_files/build.sh").read_text())
+
+
 class RestorePoints(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

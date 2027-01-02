@@ -1,0 +1,11 @@
+[Unit]
+Description=Let the Recycle Bin know when it isn't empty
+ConditionUser=!@system
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/trash-noticed
+
+[Install]
+# Once at sign-in too, for what was there before.
+WantedBy=graphical-session.target

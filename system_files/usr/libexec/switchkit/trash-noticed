@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# The Recycle Bin on the desktop goes by a note in ~/.config/trashrc, and only KDE's own programs
+# write it. When another program puts something in the Trash, the icon looks empty and Empty Trash
+# is gray (Sam found this on January 2, 2027). This corrects the note, and only in that direction:
+# a Trash that looks empty here can still have files on another drive.
+set -u
+files="${XDG_DATA_HOME:-$HOME/.local/share}/Trash/files"
+[[ -n "$(ls -A "$files" 2> /dev/null)" ]] || exit 0
+[[ "$(kreadconfig6 --file trashrc --group Status --key Empty --default true)" == true ]] || exit 0
+kwriteconfig6 --file trashrc --group Status --key Empty --type bool false
+# So the icon changes right away.
+busctl --user emit / org.kde.KDirNotify FilesChanged as 1 trash:/ || true

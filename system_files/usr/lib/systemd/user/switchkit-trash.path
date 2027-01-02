@@ -1,0 +1,9 @@
+[Unit]
+Description=Notice when something goes in the Trash
+ConditionUser=!@system
+
+[Path]
+PathChanged=%h/.local/share/Trash/files
+
+[Install]
+WantedBy=default.target
