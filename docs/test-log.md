@@ -1122,5 +1122,6 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
   - It wasn't on the list until the hourly check, which he started by hand. Changed in the code for 0.9.7
 - [x] The Games page has Epic's and Fortnite's own pictures, Open and Uninstall (9:14 AM). The Hub and the launcher both said that Epic starts with the PC, which he had turned on
 - [ ] "Start Epic with the PC" in the Hub didn't change the launcher's own switch, the other way round worked. Fixed in the code for 0.9.7, tried with stand-ins only, not with the real launcher
+- [x] Repair > Restart into the BIOS went straight into the BIOS (about 9:44 AM)
 - **Turned off in the Hub, the launcher's own switch stayed on** while the launcher was open (9:27 AM)
 - **All apps are up to date, says the Hub, and the Claude app has an update.** The Hub doesn't look at apps in a box
