@@ -601,7 +601,12 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 
 **Sam said yes. This order counts.** Where the older lists below say another version, this part is right. New with his yes: the security score moves up to 0.9.7, Geekbench is in 0.9.7, and Framewraith Shield comes after 1.0, in 1.1 or 1.2.
 
-- **0.9.7, backup and recovery, moved to the front,** because it has to be in 1.0 and needs the most days of testing: one Restore page, "put system settings back", Pika Backup to a USB drive tested for real with a file brought back, a reminder for people without a backup, the page on the website
+- **0.9.7, backup and recovery, moved to the front,** because it has to be in 1.0 and needs the most days of testing: one Restore page and "put system settings back" (both written), Pika Backup to a USB drive tested for real with a file brought back, a reminder for people without a backup, the page on the website
+  - [x] **The Restore page.** Written on January 1, not in a build yet, and nobody has tried it on a real system. Undo a mistake is now called Restore and has three parts: your files, settings, the system. The old name still opens it, and the search finds it
+    - Settings: `libexec/switchkit/settings` compares `/etc` with `/usr/etc`, shows what differs in plain words with the newest on top, and puts one back after the password. What was there is kept in `/var/lib/switchkit/settings`, 20 times, with an Undo
+    - Never on the list: accounts, passwords, drives, networks, printers, the PC's name and language, and our own privacy switch. Files that were added only show in the folders where guides tell people to put one, like `udev/rules.d`
+    - [ ] The test on GitHub prints what a PC that nobody touched shows (lines with SETTING). What's in there by itself has to go on the list `NEVER`, or people see changes they didn't make
+    - [ ] Sam tries it: his `60-openrgb.rules` would be a good one, if it's still there
   - [ ] **Security score** (Sam: definitely before 1.0): OpenSCAP and Lynis, with version, date and the same test on plain Fedora. He sees the numbers before anything goes public
   - [x] Geekbench 7 on the Apps page. In the code, not seen yet. The free version has no offline results, so the card says that they go on Geekbench's website. Say it on the privacy page too when 0.9.7 is public
   - [ ] His Geekbench and Tomb Raider numbers on the website, with the age of the PC
@@ -629,7 +634,7 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 - [ ] Show how far an app's download is
 - [ ] Something in place of ClamTk, which isn't maintained anymore, and "PDF Reader" as the name of the PDF app
 - [ ] Copy and paste with VMware, both ways
-- [ ] "Put system settings back" (the details are in the next part)
+- [x] "Put system settings back"
 - [ ] The test that an update never changes a setting someone picked
 - [x] ONLYOFFICE with our window buttons, for new installs. In the code, not seen yet
 - The website's page "Backup and recovery" goes with 0.9.8
@@ -673,7 +678,7 @@ What's missing:
 - [x] It stops and says so when the drive gets full, and it doesn't run during a game
 - [x] Right-click a file or folder in Files, "Previous versions". The add-on kio-snapshot does this, but it didn't find the home folder on Bazzite ([issue 5751](https://github.com/ublue-os/bazzite/issues/5751)). See if that's fixed
 - [x] **One page in the Hub, "Undo a mistake":** a file of mine is gone or broken, the desktop looks wrong, a system setting is broken, an update made trouble. Each leads to the right way back, in plain words
-- [ ] "Put system settings back": shows which files in `/etc` differ from the originals (`ostree admin config-diff`), and puts back the ones you pick. It keeps a copy first
+- [x] "Put system settings back": shows which files in `/etc` differ from the originals, and puts back the ones you pick. It keeps a copy first. Written on January 1, see "the Restore page" above
 - [x] New installs have it on. A PC that updates gets asked, because an update never changes what someone picked
 - [x] Say it plainly: snapshots are on the same drive, so they don't help when the drive dies. That's what Pika Backup is for
 - [ ] **A page "Backup and recovery" on the website** (Sam, December 31), online when this works and not before: bring back a file, go back a version, put a setting back, make a backup on a USB drive, and what each one can't do. The page "Shortcuts and tips" links to it, and Help in the Hub gets the short form

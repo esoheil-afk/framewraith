@@ -1,0 +1,313 @@
+#!/usr/bin/python3 -I
+"""Put system settings back the way they came with this system.
+
+  settings list            what's different from the originals, newest first, and what was put back, as JSON
+  settings diff PATH       the lines that differ, in plain text
+  settings back PATH...    puts the originals back. Needs the administrator
+  settings undo ID         the opposite: what was there before comes back. Needs the administrator
+
+The settings of the whole PC are in /etc. This version's untouched originals are in /usr/etc.
+Whatever this replaces is kept first, in /var/lib/switchkit/settings.
+
+What makes this PC this PC is never on the list: accounts, passwords, drives, networks, printers,
+its name and its language. Files that were added only show up in the folders where a guide on
+the web tells people to put one. They get taken out, and kept like the others.
+"""
+import difflib
+import filecmp
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ETC, ORIGINALS = Path("/etc"), Path("/usr/etc")
+KEPT = Path("/var/lib/switchkit/settings")
+SETS = 20          # how many times back it can be undone
+MOST = 300         # rows on the page
+
+# Never on the list. A name ending in / is a whole folder.
+NEVER = re.compile("|".join(f"(?:{one})" for one in (
+    r"(passwd|group|shadow|gshadow|subuid|subgid)-?$", r"(fstab|crypttab|mtab|hostname|machine-id|machine-info|adjtime|aliases\.db)$",
+    r"(localtime|locale\.conf|vconsole\.conf|resolv\.conf|ld\.so\.cache|brlapi\.key)$", r"\.(updated|pwd\.lock|etc\.lock)$",
+    r"NetworkManager/system-connections/", r"ssh/ssh_host_", r"cups/", r"pki/", r"ostree/", r"lvm/", r"iscsi/", r"libvirt/", r"alternatives/",
+    r"nvme/(hostnqn|hostid)$", r"X11/xorg\.conf\.d/00-keyboard\.conf$", r"xdg/kcminputrc$",
+    r"selinux/(?!config$)",                                   # the rules themselves, made on the PC
+    r"tuned/(active_profile|profile_mode|ppd_base_profile|post_loaded_profile)$",   # the Power button writes these
+    r"(NetworkManager/conf\.d|systemd/resolved\.conf\.d)/90-switchkit-privacy\.conf$",   # the switch for privacy mode
+    r".*(\.rpmnew|\.rpmsave|~)$")))
+
+# Where an added file counts, because it changes how the PC behaves.
+ADDED = ("udev/rules.d", "sysctl.d", "modprobe.d", "modules-load.d", "environment.d", "profile.d", "X11/xorg.conf.d", "security/limits.d",
+         "sudoers.d", "polkit-1/rules.d", "dracut.conf.d", "tmpfiles.d", "NetworkManager/conf.d", "systemd/system.conf.d", "systemd/user.conf.d",
+         "systemd/logind.conf.d", "systemd/sleep.conf.d", "systemd/resolved.conf.d", "systemd/zram-generator.conf.d")
+
+# The start of a path, and what it is in plain words. The first one that fits counts.
+WORDS = (
+    ("sudoers", "Who may act as administrator"), ("polkit-1", "When this PC asks for a password"), ("pam.d", "Signing in"),
+    ("authselect", "Signing in"), ("security", "Limits for accounts"), ("firewalld", "Firewall"), ("selinux", "SELinux, which keeps programs apart"),
+    ("hosts", "Names of other PCs and websites"), ("nsswitch", "Where names are looked up"), ("NetworkManager", "Network"),
+    ("systemd/resolved", "Where website names are looked up"), ("systemd/logind", "Sign-in, lid and power button"), ("systemd/sleep", "Sleep"),
+    ("systemd/zram", "Memory"), ("systemd", "What runs in the background"), ("udev", "Devices"), ("sysctl", "Tuning of the system's core"),
+    ("modprobe", "Drivers"), ("modules-load", "Drivers"), ("dracut", "Startup"), ("default/grub", "Startup menu"), ("grub", "Startup menu"),
+    ("X11", "Display and keyboard"), ("environment", "Settings for all programs"), ("profile", "Terminal"), ("bashrc", "Terminal"),
+    ("skel", "What a new account starts with"), ("xdg", "Desktop, for all accounts"), ("pipewire", "Sound"), ("wireplumber", "Sound"),
+    ("bluetooth", "Bluetooth"), ("ssh", "Remote login"), ("samba", "Sharing with other PCs"), ("yum.repos.d", "Where software comes from"),
+    ("containers", "Containers"), ("flatpak", "Apps from Flathub"), ("tuned", "Power"), ("tmpfiles", "Files made at startup"),
+    ("bazzite-updater", "Updates"), ("uupd", "Updates"), ("rpm-ostreed", "Updates"))
+
+
+def words(path):
+    return next((text for start, text in WORDS if path.startswith(start)), "A system setting")
+
+
+def look(whole):
+    try:
+        return os.lstat(whole)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+
+def differs(path):
+    """How a file is different from its original: "changed", "rights", "deleted", or None."""
+    there, here = look(ORIGINALS / path), look(ETC / path)
+    if here is None:
+        return "deleted"
+    if stat.S_ISLNK(there.st_mode) or stat.S_ISLNK(here.st_mode):
+        both = stat.S_ISLNK(there.st_mode) and stat.S_ISLNK(here.st_mode)
+        return None if both and os.readlink(ORIGINALS / path) == os.readlink(ETC / path) else "changed"
+    if not stat.S_ISREG(here.st_mode):
+        return None   # a folder with that name now. Too strange to touch
+    if there.st_size != here.st_size:
+        return "changed"
+    try:
+        if not filecmp.cmp(ORIGINALS / path, ETC / path, shallow=False):
+            return "changed"
+    except OSError:
+        pass   # only the administrator can read it, and it's as long as it was
+    if (stat.S_IMODE(there.st_mode), there.st_uid, there.st_gid) != (stat.S_IMODE(here.st_mode), here.st_uid, here.st_gid):
+        return "rights"
+    return None
+
+
+def below(top, start=""):
+    """Every file and link below a folder, as a path from the top. A linked folder counts as a link."""
+    for folder, folders, files in os.walk(top / start, onerror=lambda _e: None):
+        here = os.path.relpath(folder, top)
+        for name in files + [one for one in folders if os.path.islink(os.path.join(folder, one))]:
+            yield os.path.normpath(os.path.join(here, name))
+
+
+def readable(path):
+    """If the folder of a file can be seen. Otherwise a file in it would look deleted."""
+    return os.access((ETC / path).parent, os.X_OK) if look((ETC / path).parent) else True
+
+
+def different():
+    """{path: how}"""
+    out = {}
+    for path in below(ORIGINALS):
+        if not NEVER.match(path) and readable(path):
+            how = differs(path)
+            if how:
+                out[path] = how
+    for folder in ADDED:
+        for path in below(ETC, folder):
+            if not NEVER.match(path) and look(ORIGINALS / path) is None:
+                out[path] = "added"
+    return out
+
+
+def row(path, how):
+    info = look(ETC / path)
+    when = int(info.st_mtime) if info and how in ("changed", "added") else 0
+    return {"path": path, "how": how, "title": words(path), "when": when if when > 1_000_000_000 else 0}
+
+
+def sets():
+    """What was put back before, newest first."""
+    out = []
+    for one in KEPT.glob("*/list.json"):
+        try:
+            out.append({"id": one.parent.name, **json.loads(one.read_text(encoding="utf-8"))})
+        except (OSError, ValueError):
+            continue
+    return sorted(out, key=lambda one: -one["when"])
+
+
+def listed():
+    if not ORIGINALS.is_dir():
+        return {"possible": False, "different": [], "more": 0, "kept": []}
+    rows = sorted((row(path, how) for path, how in different().items()), key=lambda one: (-one["when"], one["path"]))
+    return {"possible": True, "different": rows[:MOST], "more": max(0, len(rows) - MOST), "kept": sets()}
+
+
+def text_of(whole):
+    try:
+        if whole.is_symlink():
+            return [f"A link to {os.readlink(whole)}"]
+        if whole.stat().st_size > 1_000_000:
+            return None
+        return whole.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return []
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def diff(path):
+    if path not in different():
+        raise OSError("This setting is the same as the original")
+    before, now = text_of(ORIGINALS / path), text_of(ETC / path)
+    if before is None or now is None:
+        return "This file can't be shown here. Only the administrator can read it, or it isn't text."
+    if before == now:
+        a, b = look(ORIGINALS / path), look(ETC / path)
+        return f"The words are the same. Who may read and change it isn't: {stat.filemode(a.st_mode)} came with the system, {stat.filemode(b.st_mode)} is there now."
+    lines = list(difflib.unified_diff(before, now, n=1, lineterm=""))[2:]
+    out = [("Original:  " if one[0] == "-" else "Now:       " if one[0] == "+" else "           ") + one[1:] for one in lines if not one.startswith("@@")]
+    return "\n".join(out[:400])
+
+
+def sure(path):
+    """Never through a link that leads out of /etc."""
+    parent = (ETC / path).parent
+    if os.path.realpath(parent) != os.path.join(os.path.realpath(ETC), os.path.dirname(path)).rstrip("/"):
+        raise OSError(f"{path} is behind a link, so nothing was changed")
+
+
+def copy(old, new):
+    """A file or a link, with its owner and rights, in one step: there's never half a file."""
+    info = os.lstat(old)
+    fresh = new.with_name(f".{new.name}.switchkit")
+    fresh.unlink(missing_ok=True)
+    try:
+        if stat.S_ISLNK(info.st_mode):
+            os.symlink(os.readlink(old), fresh)
+        else:
+            with open(old, "rb") as there, open(os.open(fresh, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as here:
+                shutil.copyfileobj(there, here)
+                here.flush()
+                os.fsync(here.fileno())
+        os.chown(fresh, info.st_uid, info.st_gid, follow_symlinks=False)
+        if not stat.S_ISLNK(info.st_mode):
+            os.chmod(fresh, stat.S_IMODE(info.st_mode))
+            os.utime(fresh, ns=(info.st_atime_ns, info.st_mtime_ns))
+        os.replace(fresh, new)
+    finally:
+        fresh.unlink(missing_ok=True)
+
+
+def folders_for(path):
+    """A folder that's gone comes back with its original rights."""
+    for one in reversed(Path(path).parents):
+        if str(one) != "." and look(ETC / one) is None:
+            (ETC / one).mkdir()
+            info = look(ORIGINALS / one)
+            if info:
+                os.chown(ETC / one, info.st_uid, info.st_gid)
+                os.chmod(ETC / one, stat.S_IMODE(info.st_mode))
+
+
+def keep(paths):
+    """A copy of how these are right now. The list can be read by everyone, the files only by the administrator."""
+    now = time.time()
+    name = time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
+    place = next(KEPT / (name + more) for more in ["", *(f"-{i}" for i in range(2, 100))] if not (KEPT / (name + more)).exists())
+    place.mkdir(parents=True, mode=0o755)
+    for folder in (KEPT.parent, KEPT, place):
+        folder.chmod(0o755)
+    (place / "files").mkdir(mode=0o700)
+    (place / "files").chmod(0o700)
+    files = []
+    for at, path in enumerate(paths):
+        there = look(ETC / path) is not None
+        if there:
+            copy(ETC / path, place / "files" / str(at))
+        files.append({"path": path, "there": there, "title": words(path)})
+    fresh = place / "list.new"
+    fresh.write_text(json.dumps({"when": now, "files": files}), encoding="utf-8")
+    fresh.chmod(0o644)
+    fresh.rename(place / "list.json")
+    os.sync()
+    for old in sets()[SETS:]:
+        shutil.rmtree(KEPT / old["id"], ignore_errors=True)
+    return place.name
+
+
+def labels(paths):
+    """SELinux wants to know what kind of file each one is."""
+    try:
+        subprocess.run(["/usr/sbin/restorecon", "-F", "--", *(str(ETC / one) for one in paths if look(ETC / one))], check=False, stdout=subprocess.DEVNULL)
+    except OSError:
+        pass
+    os.sync()
+
+
+def back(paths):
+    """Only what's on the list right now, so this can't be used to change anything else."""
+    now = different()
+    for path in paths:
+        if path not in now:
+            raise OSError(f"{path} isn't different from the original")
+        sure(path)
+    name = keep(paths)
+    for path in paths:
+        if now[path] == "added":
+            (ETC / path).unlink()
+        else:
+            folders_for(path)
+            copy(ORIGINALS / path, ETC / path)
+    labels(paths)
+    return name
+
+
+def undo(name):
+    found = next((one for one in sets() if one["id"] == name), None)
+    if not found:
+        raise OSError("This isn't there anymore")
+    paths = [one["path"] for one in found["files"]]
+    for path in paths:
+        sure(path)
+        here = look(ETC / path)
+        if here and not stat.S_ISREG(here.st_mode) and not stat.S_ISLNK(here.st_mode):
+            raise OSError(f"There's a folder called {path} now")
+    new = keep(paths)
+    for at, one in enumerate(found["files"]):
+        if one["there"]:
+            folders_for(one["path"])
+            copy(KEPT / name / "files" / str(at), ETC / one["path"])
+        else:
+            (ETC / one["path"]).unlink(missing_ok=True)
+    labels(paths)
+    shutil.rmtree(KEPT / name, ignore_errors=True)
+    return new
+
+
+def main(given):
+    what, rest = (given[0], given[1:]) if given else ("", [])
+    if what == "list" and not rest:
+        print(json.dumps(listed()))
+    elif what == "diff" and len(rest) == 1:
+        print(diff(rest[0]))
+    elif what in ("back", "undo") and rest:
+        if os.geteuid():
+            raise OSError("This needs the administrator")
+        print(back(rest) if what == "back" else undo(rest[0]))
+    else:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    os.umask(0o022)
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except OSError as problem:
+        print(problem.strerror or problem, file=sys.stderr)
+        sys.exit(1)

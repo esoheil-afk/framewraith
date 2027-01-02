@@ -214,7 +214,7 @@ def shapes() -> None:
 
 
 def earlier_versions() -> None:
-    """Undo a mistake: on for a new account. Who was here before gets told about it once,
+    """Earlier versions of files: on for a new account. Who was here before gets told about it once,
     because an update never turns something on by itself."""
     picked, told = STATE / "versions", STATE / "versions-told"
     if picked.exists() or told.exists():
@@ -225,7 +225,7 @@ def earlier_versions() -> None:
         picked.write_text("on\n", encoding="utf-8")
         return
     told.touch()
-    say("New: undo a mistake", "This PC can keep earlier versions of your files, and the ones you delete. Turn it on in the Hub, under Undo a mistake.")
+    say("New: get a file back", "This PC can keep earlier versions of your files, and the ones you delete. Turn it on in the Hub, under Restore.")
 
 
 def settle() -> None:

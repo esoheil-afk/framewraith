@@ -37,7 +37,8 @@ ABOUT = os.environ.get("SWITCHKIT_ABOUT", "/usr/libexec/switchkit/about")
 FORTNITE = os.environ.get("SWITCHKIT_FORTNITE", "/usr/libexec/switchkit/fortnite")
 UPDATES = os.environ.get("SWITCHKIT_UPDATES", "/usr/libexec/switchkit/updates")
 VERSIONS = os.environ.get("SWITCHKIT_VERSIONS", "/usr/libexec/switchkit/versions")
-UNDO = "Undo a mistake"   # the name of its page
+SETTINGS = os.environ.get("SWITCHKIT_SETTINGS", "/usr/libexec/switchkit/settings")
+UNDO = "Restore"   # the name of its page
 RUNNING = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 SEEN = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "switchkit/updates.json"
 
@@ -1979,7 +1980,7 @@ def commands_page(box, cards):
     box.append(label("Words in CAPITALS are for you to fill in. In the terminal, type commands to see this list, or how and a question in plain English.", "card-text"))
 
 
-# --- undo a mistake: earlier versions of someone's own files. libexec/switchkit/versions keeps them.
+# --- the Restore page: earlier versions of someone's own files. libexec/switchkit/versions keeps them.
 
 def when_words(stamp, now=None):
     """Today, 4:10 PM. Yesterday, 9:05 AM. Dec 30, 2:00 PM."""
@@ -2062,7 +2063,7 @@ def deleted_text(one):
     return f"{one['folder'] or 'Your home folder'}. Gone since about {in_a_sentence(when_words(one['until']))}. {file_size(one['size'])}"
 
 
-def undo_page(box):
+def own_files(box):
     """The switch, and the files that were deleted."""
     top = Gtk.Box(spacing=16)
     top.add_css_class("card")
@@ -2174,6 +2175,150 @@ def undo_page(box):
     box.connect("map", look)
 
 
+HOW = {"changed": "Changed", "rights": "Who may read or change it is different", "deleted": "Deleted", "added": "Added, it didn't come with this system"}
+
+
+def setting_text(one):
+    """What a line says under its title. The path is there for who looks for it on the web."""
+    when = f" {in_a_sentence(when_words(one['when']))}" if one.get("when") and one["how"] == "changed" else ""
+    return f"{HOW.get(one['how'], 'Different')}{when}. /etc/{one['path']}"
+
+
+def put_back_question(one):
+    added = one["how"] == "added"
+    return {"question": "Take this file out?" if added else "Put the original back?",
+            "text": f"{one['title']}: /etc/{one['path']}. " + ("It didn't come with this system, so you or a program put it there. "
+                    if added else "You get the file this version came with. ") +
+            "What's there now is kept, so you can undo this. It asks for your password, and everything uses it after a restart.",
+            "button": "Take out" if added else "Put back"}
+
+
+def settings_words(now):
+    if not now:
+        return "This can't be read right now."
+    if not now.get("possible", True):
+        return "The originals aren't on this PC, so there's nothing to compare with."
+    many = len(now["different"]) + now.get("more", 0)
+    if not many:
+        return "Every setting this page looks at is the way it came."
+    return (f"{many} {'file is' if many == 1 else 'files are'} different from how this version came, newest first. That's normal: programs and the Hub "
+            "change settings too. Only put back what gives you trouble.")
+
+
+def system_settings(box):
+    """What's different in /etc, and the way back. libexec/switchkit/settings does it."""
+    said = label("Looking...", "card-text")
+    box.append(said)
+    PLACES[UNDO, "Put a system setting back"] = said
+    place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.append(place)
+    result = label("", "card-text")
+    result.set_visible(False)
+    box.append(result)
+    now = {"found": {}, "all": False}
+
+    def tell(good, text, words):
+        text = text.strip()
+        closed = "dismissed" in text or "Not authorized" in text
+        result.set_label(words if good else "Nothing was changed." if closed else f"That didn't work: {(text.splitlines() or ['no reason given'])[-1]}")
+        result.set_visible(True)
+        look()
+
+    def differ(one):
+        window, inside = small_window("What's different", 720, 480)
+        inside.append(label(one["title"], "section"))
+        inside.append(label(f"/etc/{one['path']}", "card-text"))
+        words = Gtk.Label(label="Looking...", xalign=0, yalign=0, selectable=True)
+        words.add_css_class("mono")
+        inside.append(Gtk.ScrolledWindow(child=words, vexpand=True))
+        shut = plain_button("Close", window.close)
+        shut.set_halign(Gtk.Align.END)
+        inside.append(shut)
+        ask([SETTINGS, "diff", one["path"]], lambda _good, text: words.set_label(text.strip()))
+        window.set_focus(shut)
+        window.present()
+
+    def of_a_setting(one):
+        def back():
+            question_window(put_back_question(one), lambda _one: ask(
+                ["pkexec", SETTINGS, "back", one["path"]],
+                lambda good, text: tell(good, text, "Done. Restart this PC, so everything uses it. You can undo this below.")))
+        out = [plain_button("Take out" if one["how"] == "added" else "Put back", back)]
+        if one["how"] != "deleted":
+            out.insert(0, plain_button("What's different", lambda: differ(one)))
+        for button_of_it in out:
+            button_of_it.update_property([Gtk.AccessibleProperty.LABEL], [f"{button_of_it.get_label()}: {one['path']}"])
+        return out
+
+    def of_a_set(one):
+        return [plain_button("Undo", lambda: ask(["pkexec", SETTINGS, "undo", one["id"]], lambda good, text: tell(
+            good, text, "Done. It's the way it was before. Restart this PC, so everything uses it.")))]
+
+    def show():
+        while place.get_first_child():
+            place.remove(place.get_first_child())
+        found = now["found"]
+        said.set_label(settings_words(found))
+        rows = found.get("different", [])
+        shown = rows if now["all"] else rows[:5]
+        if shown:
+            place.append(versions_list([(one["title"], setting_text(one), one) for one in shown], of_a_setting))
+        if len(rows) > len(shown):
+            def everything():
+                now["all"] = True
+                show()
+            more = plain_button(f"Show all {len(rows)}", everything)
+            more.set_halign(Gtk.Align.START)
+            place.append(more)
+        if found.get("kept"):
+            place.append(label("What you put back", "card-title"))
+            place.append(versions_list([(", ".join(dict.fromkeys(file["title"] for file in one["files"])),
+                                         f"{when_words(one['when'])}. " + ", ".join(f"/etc/{file['path']}" for file in one["files"]), one)
+                                        for one in found["kept"][:5]], of_a_set))
+
+    def look(*_):
+        def answer(good, text):
+            try:
+                now["found"] = json.loads(text) if good else {}
+            except ValueError:
+                now["found"] = {}
+            show()
+        ask([SETTINGS, "list"], answer)
+    box.connect("map", look)
+
+
+def version_before(box):
+    """The same question as on the Updates page, so there's only one way back to keep up."""
+    row = Gtk.Box(spacing=16)
+    row.add_css_class("card")
+    picture = Gtk.Image(pixel_size=26, valign=Gtk.Align.CENTER, width_request=SLOT)
+    picture.set_from_file(str(SHARE / "welcome/icons/update-on.svg"))
+    row.append(picture)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+    words.append(label("Go back to the version before", "card-title"))
+    said = label("Looking...", "card-text")
+    words.append(said)
+    row.append(words)
+    back = plain_button("Go back", lambda: start({"run": "/usr/libexec/switchkit/go-back"}))
+    back.set_valign(Gtk.Align.CENTER)
+    back.set_sensitive(False)
+    row.append(back)
+    box.append(row)
+    PLACES[UNDO, "Go back to the version before"] = row
+
+    def answer(good, text):
+        older = text.strip() if good else ""
+        back.set_sensitive(good)   # without a number there can still be one, and the question says if there isn't
+        back.set_label(f"Go back to {older}" if older else "Go back")
+        said.set_label(f"{names()[0]} {older} is still on this PC. Your files and apps stay as they are. It asks first, and starts with the next restart." if older else
+                       "After an update, the version before it stays on this PC. Your files and apps stay as they are." if good else
+                       "This can't be read right now. The Updates page has the same button.")
+    row.connect("map", lambda _r: ask([UPDATES, "before"], answer))
+
+
+RESTORE = {"files": own_files, "settings": system_settings, "before": version_before}
+
+
 def versions_window(path):
     """Previous versions, from a right-click in Files. For one file, or for what's in a folder."""
     window, box = small_window("Previous versions", 640, 560)
@@ -2258,7 +2403,7 @@ def versions_window(path):
                     "This only works for files in your own home folder on this PC's main drive." if found["kind"] == "elsewhere" else
                     f"It can't be read right now: {text.strip()}" if found["kind"] == "error" else
                     "Nothing older yet. This PC looks every hour and keeps what changed." if now.get("mode") == "on" else
-                    "This PC isn't keeping earlier versions. Turn it on under Undo a mistake, and the next time you need one it's there.")
+                    "This PC isn't keeping earlier versions. Turn it on in the Hub, under Restore, and the next time you need one it's there.")
             ask([VERSIONS, "status"], why)
         ask([VERSIONS, "list", path], show)
     look()
@@ -2311,8 +2456,6 @@ def build_page(data):
         pc_tiles(box)
     if data.get("special") == "about":
         about_page(box)
-    if data.get("special") == "undo":
-        undo_page(box)
     if data.get("special") == "history":
         history_page(box)
     if data.get("special") == "commands":
@@ -2331,6 +2474,8 @@ def build_page(data):
         if group is not data:
             headings[group["title"]] = label(group["title"], "section")
             box.append(headings[group["title"]])
+        if group.get("special"):
+            RESTORE[group["special"]](box)
         if not group.get("cards"):
             continue
         # One box with a line between its rows, one box per card, or two next to each other.
@@ -2400,7 +2545,7 @@ def build_page(data):
 
 
 # Names that pages had before. Guides and shortcuts out there still use them.
-RENAMED = {"Privacy & Security": "Security"}
+RENAMED = {"Privacy & Security": "Security", "Undo a mistake": "Restore"}
 # What people from Windows type, and the words our pages use for it.
 OTHER_WORDS = {
     "control panel": "settings", "uefi": "bios", "defender": "virus", "antivirus": "virus",
@@ -2427,6 +2572,11 @@ def index(everything):
                       ("Pause updates", "Stop for one week.", {"words": "windows update stop"}),
                       ("Update history", "What was installed and when.", {"words": "windows update list versions log"}),
                       ("Go back to the version before", "For when an update gives you trouble.", {"words": "rollback undo restore downgrade"})]
+        if page["name"] == UNDO:
+            items += [("Keep earlier versions of my files", "Every hour, for 30 days.", {"words": "undo a mistake time machine file history snapshot"}),
+                      ("Deleted files", "Put them back, also after the Trash was emptied.", {"words": "undo a mistake recover undelete recycle bin trash lost"}),
+                      ("Put a system setting back", "See what's different from how this system came.", {"words": "undo a mistake etc config reset repair restore default"}),
+                      ("Go back to the version before", "For when an update gives you trouble.", {"words": "rollback undo system restore downgrade"})]
         if page.get("special") == "about":
             items += [("Processor", "Which one this PC has.", {"words": "cpu intel amd ryzen specs cores"}),
                       ("Graphics", "Which graphics card this PC has.", {"words": "gpu nvidia radeon geforce video card specs"}),

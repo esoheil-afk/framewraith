@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,7 @@ import time
 import unittest
 import unittest.mock
 import xml.dom.minidom
+import xml.etree.ElementTree as ET
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
@@ -896,7 +898,7 @@ class SecurityLab(unittest.TestCase):
 
 
 class Versions(unittest.TestCase):
-    """Undo a mistake, with real files in a made-up home folder."""
+    """The Restore page, with real files in a made-up home folder."""
     HOUR = 3600
 
     def setUp(self):
@@ -1134,6 +1136,121 @@ class Office(unittest.TestCase):
             there.write_text("[General]\ntitlebar=custom\n")
             install()
             self.assertIn("custom", there.read_text())
+
+
+class SystemSettings(unittest.TestCase):
+    """Putting settings back, with a made-up /etc and its originals."""
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        top = Path(os.path.realpath(temp.name))
+        self.tool = load("settings", SYS / "usr/libexec/switchkit/settings")
+        self.etc, self.originals = top / "etc", top / "usr/etc"
+        patch = unittest.mock.patch.multiple(self.tool, ETC=self.etc, ORIGINALS=self.originals, KEPT=top / "var/switchkit/settings", labels=lambda _paths: None)
+        patch.start()
+        self.addCleanup(patch.stop)
+        for path, text in {"hosts": "127.0.0.1 localhost\n", "pam.d/login": "good\n", "passwd": "root\n", "sudoers": "right\n",
+                           "cups/cupsd.conf": "a\n", "selinux/config": "SELINUX=enforcing\n", "selinux/targeted/policy": "1"}.items():
+            for side in (self.etc, self.originals):
+                (side / path).parent.mkdir(parents=True, exist_ok=True)
+                (side / path).write_text(text)
+                (side / path).chmod(0o644)
+            (self.originals / path).touch()
+        for side in (self.etc, self.originals):
+            (side / "link").symlink_to("hosts")
+
+    def put(self, path, text):
+        (self.etc / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.etc / path).write_text(text)
+
+    def test_what_is_on_the_list(self):
+        self.assertEqual(self.tool.different(), {})
+        self.put("hosts", "127.0.0.1 localhost\n0.0.0.0 example.com\n")
+        self.put("selinux/config", "SELINUX=disabled\n")
+        (self.etc / "sudoers").chmod(0o666)
+        shutil.rmtree(self.etc / "pam.d")
+        self.put("udev/rules.d/60-openrgb.rules", "mine")
+        (self.etc / "link").unlink()
+        (self.etc / "link").symlink_to("passwd")
+        # Never: who has an account, printers, networks, what the PC made itself, and our own switches.
+        for path in ("passwd", "cups/cupsd.conf", "selinux/targeted/policy", "NetworkManager/system-connections/Home.nmconnection", "fstab",
+                     "NetworkManager/conf.d/90-switchkit-privacy.conf", "X11/xorg.conf.d/00-keyboard.conf", "something/else.conf"):
+            self.put(path, "other")
+        self.assertEqual(self.tool.different(), {"hosts": "changed", "selinux/config": "changed", "sudoers": "rights", "pam.d/login": "deleted",
+                                                 "udev/rules.d/60-openrgb.rules": "added", "link": "changed"})
+        said = self.tool.diff("hosts")
+        self.assertIn("Now:       0.0.0.0 example.com", said)
+        self.assertIn("-rw-rw-rw-", self.tool.diff("sudoers"))
+        found = self.tool.listed()
+        self.assertEqual({one["path"]: one["title"] for one in found["different"]}["sudoers"], "Who may act as administrator")
+        self.assertGreater(found["different"][0]["when"], 0)   # what just changed is on top
+
+    def test_back_and_undo(self):
+        self.put("hosts", "broken")
+        (self.etc / "sudoers").chmod(0o666)
+        shutil.rmtree(self.etc / "pam.d")
+        self.put("udev/rules.d/60-openrgb.rules", "mine")
+        paths = ["hosts", "sudoers", "pam.d/login", "udev/rules.d/60-openrgb.rules"]
+        name = self.tool.back(paths)
+        self.assertEqual(self.tool.different(), {})
+        self.assertEqual((self.etc / "pam.d/login").read_text(), "good\n")
+        self.assertFalse((self.etc / "udev/rules.d/60-openrgb.rules").exists())
+        self.assertEqual(stat.S_IMODE((self.tool.KEPT / name / "files").stat().st_mode), 0o700)   # can hold secrets
+        self.assertEqual([one["id"] for one in self.tool.sets()], [name])
+        again = self.tool.undo(name)
+        self.assertEqual((self.etc / "hosts").read_text(), "broken")
+        self.assertEqual(stat.S_IMODE((self.etc / "sudoers").stat().st_mode), 0o666)
+        self.assertEqual(self.tool.different(), {"hosts": "changed", "sudoers": "rights", "pam.d/login": "deleted", "udev/rules.d/60-openrgb.rules": "added"})
+        self.tool.undo(again)   # and the other way round
+        self.assertEqual(self.tool.different(), {})
+        self.assertEqual(len(self.tool.sets()), 1)
+        self.assertEqual(list(self.etc.rglob("*.switchkit")), [])
+
+    def test_it_changes_nothing_else(self):
+        self.put("passwd", "other")
+        for path in ("passwd", "hosts", "../secret", "/etc/hosts"):
+            with self.assertRaises(OSError):
+                self.tool.back([path])
+        self.assertEqual(self.tool.sets(), [])
+        with self.assertRaises(OSError):
+            self.tool.undo("../../x")
+        # A folder that became a link to somewhere else is left alone.
+        outside = self.etc.parent / "outside"
+        outside.mkdir()
+        shutil.rmtree(self.etc / "pam.d")
+        (self.etc / "pam.d").symlink_to(outside)
+        with self.assertRaises(OSError):
+            self.tool.back(["pam.d/login"])
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_old_ones_go(self):
+        with unittest.mock.patch.object(self.tool, "SETS", 3):
+            for at in range(5):
+                self.put("hosts", f"broken {at}")
+                self.tool.back(["hosts"])
+        self.assertEqual(len(self.tool.sets()), 3)
+
+    def test_the_password(self):
+        policy = ET.parse(SYS / "usr/share/polkit-1/actions/io.github.switchkit.settings.policy").getroot().find("action")
+        self.assertEqual({one.text for one in policy.find("defaults")}, {"auth_admin"})
+        self.assertEqual(policy.find("annotate").text, "/usr/libexec/switchkit/settings")
+        # -I: nothing from the folder or the surroundings of who started it gets loaded as administrator.
+        self.assertEqual((SYS / "usr/libexec/switchkit/settings").read_text().split("\n")[0], "#!/usr/bin/python3 -I")
+
+    def test_the_page(self):
+        fake = WelcomeWindow.fake()
+        with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
+            window = load("window_restore", SYS / "usr/bin/switchkit-welcome")
+        window.SHARE = SYS / "usr/share/switchkit"
+        page = next(one for one in window.pages() if one["name"] == window.UNDO)
+        self.assertEqual([group["special"] for group in page["groups"]], list(window.RESTORE))
+        entries = window.index({page["name"]: page})
+        for typed in ("undo a mistake", "file history", "system restore", "time machine"):
+            self.assertEqual(window.find(entries, typed)[0][0], "Restore", typed)
+        self.assertIn("the way it came", window.settings_words({"possible": True, "different": []}))
+        self.assertIn("1 file is different", window.settings_words({"different": [{}]}))
+        self.assertEqual(window.setting_text({"how": "deleted", "path": "pam.d/login", "when": 0}), "Deleted. /etc/pam.d/login")
+        self.assertEqual(window.put_back_question({"how": "added", "title": "Devices", "path": "x"})["button"], "Take out")
 
 
 class UndoPage(unittest.TestCase):

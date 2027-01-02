@@ -2,7 +2,7 @@
 Type=Application
 Name=Previous versions
 Comment=Get back an older version of a file
-Exec=switchkit-welcome --page "Undo a mistake"
+Exec=switchkit-welcome --page Restore
 Icon=view-history
 NoDisplay=true
 Terminal=false

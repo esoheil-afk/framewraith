@@ -45,9 +45,9 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 **0.9.7: backup and recovery** (Sam's yes to this order on January 1)
 
 - [ ] What Sam finds while testing 0.9.6 comes first
-- [ ] One Restore page for everything: a file, settings, or the version before
+- [x] One Restore page for everything: a file, settings, or the version before
 - [ ] Restore points (Sam's idea): before an app is installed from the Hub, before an update, and with a button
-- [ ] Put system settings back, with one click
+- [x] Put system settings back, one at a time, with a way to undo it
 - [ ] Backup to a USB drive, tested for real, with a file brought back. Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
 - [ ] A security score on the Security page, from the independent tools OpenSCAP and Lynis, next to the same test on plain Fedora
 - [x] Geekbench on the Apps page (Sam's wish)

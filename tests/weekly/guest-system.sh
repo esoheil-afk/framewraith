@@ -60,8 +60,23 @@ systemctl --user start switchkit-versions.service; systemctl --user show -P Resu
 END
 chmod 755 /tmp/undo.sh; look "A changed and a deleted file come back" inside bash /tmp/undo.sh
 look "The right-click in Files" bash -c 'desktop-file-validate /usr/share/kio/servicemenus/switchkit-versions.desktop; test -x /usr/share/kio/servicemenus/switchkit-versions.desktop'
+# System settings on the Restore page (0.9.7). First what a PC nobody touched shows: all of that is noise for a person.
+tool=/usr/libexec/switchkit/settings
+echo "TEST settings-list"; inside "$tool" list | jq -r '.different[] | "SETTING \(.how) \(.path)"'
+cat > /tmp/settings.sh <<'END'
+set -e
+tool=/usr/libexec/switchkit/settings; has() { $tool list | jq -e --arg p "$1" 'any(.different[]; .path == $p)' > /dev/null; }
+cp -a /etc/hosts /tmp/hosts.before; label="$(stat -c %C /etc/hosts)"; rule=/etc/udev/rules.d/60-test.rules
+$tool list | jq -e .possible
+echo "0.0.0.0 example.com" >> /etc/hosts; echo "# test" > $rule; has hosts; has udev/rules.d/60-test.rules
+id="$($tool back hosts udev/rules.d/60-test.rules)"; cmp /etc/hosts /usr/etc/hosts; test ! -e $rule; stat -c %C /etc/hosts; test "$(stat -c %C /etc/hosts)" = "$label"
+$tool undo "$id"; grep -x "0.0.0.0 example.com" /etc/hosts; test -e $rule
+rm $rule; cp -a /tmp/hosts.before /etc/hosts
+END
+look "System settings go back, and back again" bash /tmp/settings.sh
+look "Its password question is known" bash -c 'pkaction --verbose --action-id io.github.switchkit.settings | grep "implicit active: *auth_admin$"'
 app switchkit-welcome --versions /home/tester/Documents/letter.txt; sleep 8; echo "TEST show-versions"; sleep 6; pkill -f "welcome --versions"
-app switchkit-welcome --page "Undo a mistake"; sleep 10; echo "TEST show-undo"; sleep 6
+app switchkit-welcome --page Restore; sleep 10; echo "TEST show-undo"; sleep 6
 app switchkit-welcome --page Games; sleep 6; echo "TEST show-games"; sleep 6; pkill -f switchkit-welcome
 look "Our own window frame" grep -A9 "org.kde.kdecoration2" "$settings/kwinrc"
 look "KDE could load it" bash -c '! journalctl -b --no-pager -o cat | grep -iE "aurorae|kdecoration" | grep -iE "fail|not|error|could"'

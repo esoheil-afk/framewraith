@@ -885,14 +885,15 @@
    "cards": []
   },
   {
-   "name": "Undo a mistake",
-   "title": "Undo a mistake",
-   "text": "Get back a file you changed or deleted.",
+   "name": "Restore",
+   "title": "Restore",
+   "text": "Get back a file, a setting, or the version before.",
    "icon": "undo",
-   "special": "undo",
    "groups": [
     {
-     "title": "Something else went wrong?",
+     "title": "Your files",
+     "icon": "folder",
+     "special": "files",
      "cards": [
       {
        "title": "I want an older version of a file",
@@ -903,22 +904,6 @@
        "words": "previous versions restore overwritten saved over time machine shadow copy"
       },
       {
-       "title": "My desktop looks wrong",
-       "text": "Pick your layout again. That puts the taskbar back the way it came. Your files and apps stay.",
-       "button": "Open Appearance",
-       "run": "switchkit-welcome --page Appearance",
-       "icon": "look",
-       "words": "taskbar gone panel missing reset"
-      },
-      {
-       "title": "An update gives me trouble",
-       "text": "Go back to the version before. Your files and apps stay as they are.",
-       "button": "Open Updates",
-       "run": "switchkit-welcome --page Updates",
-       "icon": "update",
-       "words": "rollback go back older system"
-      },
-      {
        "title": "This isn't a backup",
        "text": "These versions are on the same drive as your files. If that drive dies or gets lost, they're gone with it. Put a real copy on another drive.",
        "button": "Back up my files",
@@ -927,9 +912,31 @@
        "words": "pika backup usb drive"
       }
      ]
+    },
+    {
+     "title": "Settings",
+     "icon": "sliders",
+     "special": "settings",
+     "cards": [
+      {
+       "title": "My desktop looks wrong",
+       "text": "Pick your layout again. That puts the taskbar back the way it came. Your files and apps stay.",
+       "button": "Open Appearance",
+       "run": "switchkit-welcome --page Appearance",
+       "icon": "look",
+       "words": "taskbar gone panel missing reset"
+      }
+     ]
+    },
+    {
+     "title": "The system",
+     "icon": "update",
+     "special": "before",
+     "cards": []
     }
    ],
-   "cards": []
+   "cards": [],
+   "jump": true
   },
   {
    "name": "Virtual machines",
@@ -995,10 +1002,10 @@
    "cards": [
     {
      "title": "Get back a file I changed or deleted",
-     "text": "Right-click it in Files and pick Previous versions. Deleted files are in the Trash first, and after that under Undo a mistake.",
+     "text": "Right-click it in Files and pick Previous versions. Deleted files are in the Trash first, and after that in the Hub under Restore.",
      "icon": "undo",
      "button": "Show me",
-     "run": "switchkit-welcome --page \"Undo a mistake\"",
+     "run": "switchkit-welcome --page Restore",
      "words": "restore recover undelete lost overwritten version time machine"
     },
     {

@@ -73,7 +73,7 @@ def listed():
          "size": size(CACHE / "thumbnails")},
         {"id": "apps", "title": "Temporary files of your apps", "text": "Only of apps that are closed right now, and never of Steam. Browsers load websites a bit slower the first time after.", "on": False,
          "size": size(*app_folders())},
-        {"id": "versions", "title": "Older versions of your files", "text": "What Undo a mistake keeps: how files were before you changed or deleted them. Your files stay as they are now.", "on": False,
+        {"id": "versions", "title": "Older versions of your files", "text": "What the Restore page keeps: how files were before you changed or deleted them. Your files stay as they are now.", "on": False,
          "size": older()},
     ]
     return [one for one in out if one["size"] >= 1_000_000]
