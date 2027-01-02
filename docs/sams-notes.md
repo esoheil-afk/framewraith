@@ -19,6 +19,13 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He had another AI look at the gaming page, and wanted its four ideas in: a search for your game, a note that Fortnite needs extra setup, the star explanation below his own games, and the rating in words
 - His yes to the split: everyday use is 0.9.7, backup and cloud storage is 0.9.8
 - His idea: a 0.9.9 for the bigger wishes, because problems with them could delay the release: the start menu like in Windows, a calmer area by the clock, a Performance page in the task manager, a security score from a tool people know, updates that say if they're security or features, and no terminal for the rest of the Hub
+- **Backup and recovery has to be in 1.0.** People who come from Windows are used to System Restore and will miss it
+- Things that are only about looks, like a new start menu, taskbar and task manager, can come in 1.1. What takes the most time and testing and is graphical gets pushed back
+- After 1.0 the versions go 1.1, 1.2, 1.3
+- Stability first: burn-in tests, benchmarks and a check for memory leaks, so nothing makes it crash
+- A restore point when someone installs an app, like in Windows, but not for games. It gives people peace of mind
+- Right-click on the taskbar should offer the task manager
+- OneNote and other programs that only exist for Windows, later: with Wine, packed and ready to use, like ThinApp
 - He wondered if the arcade looks like a casino. Maybe later: small game scenes on the screens of the cabinets
 - He saw that the website had no Menu on a big window. It should match the phone, with fewer links at the top
 - The new way pictures open is much better: dark, with an X. Before, it felt like going to another website
