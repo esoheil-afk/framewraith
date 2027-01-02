@@ -1282,6 +1282,8 @@ def update_words(found, job, name, paused=0, busy=False, past=()):
         why = {"offline": "No internet connection. Check your Wi-Fi or network cable.",
                "server": "The update server didn't answer. Try again in a while."}.get(found.get("why"), "Show details has the reason.")
         return "offline-amber", "Couldn't check for updates", why, "Try again", None
+    if busy:   # looking has to wait for it, and that took minutes on Sam's desktop
+        return "download-on", "Your PC is already updating by itself", "It's getting the newest version and your app updates. You can keep using your PC, and close this window.", None, None
     return "update-on", "Looking for updates\u2026", "We'll ask before installing anything.", None, None
 
 

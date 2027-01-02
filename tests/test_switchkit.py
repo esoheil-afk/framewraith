@@ -2401,6 +2401,8 @@ class UpdateOptions(unittest.TestCase):
         ready = {"state": "ready", "new": {"version": "0.9.6"}, "got": time.time()}
         self.assertIn("Your PC got this update by itself", window.update_words({**ready, "by": "auto"}, {}, "X")[2])
         self.assertNotIn("itself", window.update_words({**ready, "by": "you"}, {}, "X")[2])
+        self.assertIn("already updating by itself", window.update_words({}, {}, "X", busy=True)[1])
+        self.assertIn("Looking", window.update_words({}, {}, "X")[1])
         none = {"state": "none", "version": "0.9.6", "checked": time.time()}
         past = [{"version": "0.9.7", "state": "failed", "when": 9}, {"version": "0.9.6", "state": "installed", "by": "auto", "when": time.time()}]
         self.assertIn("Installed automatically today", window.update_words(none, {}, "X", past=past)[2])
