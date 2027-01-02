@@ -111,6 +111,8 @@ button.quiet:disabled { color: #7d8a92; }
 .point-text { font-size: 16px; color: #b3c0c8; }
 button.next.begin { min-width: 170px; min-height: 36px; font-size: 16px; }
 button.go { background: #1c262c; color: #f4f7f9; border: 1px solid #54636d; border-radius: 8px; padding: 6px 16px; font-weight: 600; font-size: 13px; min-height: 24px; min-width: 62px; }
+button.go.restore { background: #0e261d; border-color: #2fe39b; }
+button.go.restore:hover { background: #2fe39b; color: #07120d; }
 button.go:hover, button.go:focus-visible { background: #2fe39b; border-color: #2fe39b; color: #07130e; }
 button.go.open { background: #11392b; border-color: #28624a; color: #2fe39b; }
 .amber button.go:first-child { background: #3a2115; border-color: #d9793a; color: #ffd9bf; }
@@ -2023,7 +2025,14 @@ def saving_words(now):
     return words, False
 
 
-def versions_list(rows, buttons, first=None):
+def restore_button(clicked):
+    """Green around it on every page, so people find the way back."""
+    out = plain_button("Restore", clicked)
+    out.add_css_class("restore")
+    return out
+
+
+def versions_list(rows, buttons, picture=None):
     """One box with a line per version or file. "buttons" makes the buttons of a line."""
     whole = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     whole.add_css_class("card")
@@ -2033,6 +2042,10 @@ def versions_list(rows, buttons, first=None):
         row.add_css_class("row")
         if not at:
             row.add_css_class("first")
+        if picture:
+            image = Gtk.Image(pixel_size=24, valign=Gtk.Align.CENTER)
+            image.set_from_file(str(SHARE / f"welcome/icons/{picture}.svg"))
+            row.append(image)
         words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
         name = label(title, "card-title")
         name.set_ellipsize(3)   # a long file name doesn't push the buttons out
@@ -2118,10 +2131,8 @@ def own_files(box):
                         problem.set_visible(True)
                     look()
                 put_back(one["id"], done)
-            out = Gtk.Button(label="Put back")
-            out.add_css_class("go")
-            out.update_property([Gtk.AccessibleProperty.LABEL], [f"Put back: {one['name']}"])
-            out.connect("clicked", back)
+            out = restore_button(lambda: back(out))
+            out.update_property([Gtk.AccessibleProperty.LABEL], [f"Restore: {one['name']}"])
             return [out]
         place.append(versions_list([(one["name"], deleted_text(one), one) for one in rows[:25]], buttons))
         if len(rows) > 25:
@@ -2176,58 +2187,81 @@ def own_files(box):
 
 
 HOW = {"changed": "Changed", "rights": "Who may read or change it is different", "deleted": "Deleted", "added": "Added, it didn't come with this system"}
+DONE = {"restored": "Restored", "removed": "Removed", "undone": "Undone"}
 
 
 def setting_text(one):
     """What a line says under its title. The path is there for who looks for it on the web."""
     when = f" {in_a_sentence(when_words(one['when']))}" if one.get("when") and one["how"] == "changed" else ""
-    return f"{HOW.get(one['how'], 'Different')}{when}. /etc/{one['path']}"
+    return f"{HOW.get(one['how'], 'Different')}{when}.  /etc/{one['path']}"
 
 
-def put_back_question(one):
+def restore_question(one):
     added = one["how"] == "added"
-    return {"question": "Take this file out?" if added else "Put the original back?",
-            "text": f"{one['title']}: /etc/{one['path']}. " + ("It didn't come with this system, so you or a program put it there. "
-                    if added else "You get the file this version came with. ") +
-            "What's there now is kept, so you can undo this. It asks for your password, and everything uses it after a restart.",
-            "button": "Take out" if added else "Put back"}
+    return {"question": f"{'Remove' if added else 'Restore'} this setting?",
+            "text": f"{one['title']}: {one.get('about', '')}\n\n" + ("This file didn't come with the system. You or a program added it."
+                    if added else "You get the original that came with this version.") +
+            f"\n/etc/{one['path']}\n\nA copy of how it is now is kept, so you can undo this. You need your password, and a restart after it.",
+            "button": "Remove" if added else "Restore"}
 
 
 def settings_words(now):
     if not now:
         return "This can't be read right now."
     if not now.get("possible", True):
-        return "The originals aren't on this PC, so there's nothing to compare with."
+        return "The original settings aren't on this PC, so there's nothing to compare with."
     many = len(now["different"]) + now.get("more", 0)
     if not many:
-        return "Every setting this page looks at is the way it came."
-    return (f"{many} {'file is' if many == 1 else 'files are'} different from how this version came, newest first. That's normal: programs and the Hub "
-            "change settings too. Only put back what gives you trouble.")
+        return "Every setting this page checks is the original."
+    return (f"{many} {'setting differs' if many == 1 else 'settings differ'} from the original system settings. This is normal when you install apps or "
+            "change preferences. Only restore settings if you're having a problem.")
+
+
+def result_words(good, text, words):
+    """What to say after a change: (picture, title, more)"""
+    text = text.strip()
+    if good:
+        return "good", words, "Restart this PC, so everything uses it. You can undo this in the restore history."
+    if "dismissed" in text or "Not authorized" in text:
+        return "info", "Nothing was changed", "The password wasn't given."
+    return "look", "That didn't work", (text.splitlines() or ["No reason given"])[-1].rstrip(".") + "."
+
+
+def history_words(one):
+    names = ", ".join(dict.fromkeys(file["title"] for file in one["files"]))
+    return f"{DONE.get(one.get('action'), 'Restored')}: {names}", f"{when_words(one['when'])}.  " + ", ".join(f"/etc/{file['path']}" for file in one["files"])
 
 
 def system_settings(box):
     """What's different in /etc, and the way back. libexec/switchkit/settings does it."""
     said = label("Looking...", "card-text")
     box.append(said)
-    PLACES[UNDO, "Put a system setting back"] = said
+    PLACES[UNDO, "Restore a system setting"] = said
+    result = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=False)
+    box.append(result)
     place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     box.append(place)
-    result = label("", "card-text")
-    result.set_visible(False)
-    box.append(result)
     now = {"found": {}, "all": False}
 
-    def tell(good, text, words):
-        text = text.strip()
-        closed = "dismissed" in text or "Not authorized" in text
-        result.set_label(words if good else "Nothing was changed." if closed else f"That didn't work: {(text.splitlines() or ['no reason given'])[-1]}")
-        result.set_visible(True)
-        look()
+    def change(what, which, words):
+        """Runs as administrator. The buttons wait, so nothing starts twice."""
+        place.set_sensitive(False)
 
-    def differ(one):
-        window, inside = small_window("What's different", 720, 480)
+        def done(good, text):
+            while result.get_first_child():
+                result.remove(result.get_first_child())
+            result.append(answer_row(*result_words(good, text, words)))
+            result.set_visible(True)
+            place.set_sensitive(True)
+            look()
+        ask(["pkexec", SETTINGS, what, which], done)
+
+    def view(one):
+        window, inside = small_window("View changes", 720, 480)
         inside.append(label(one["title"], "section"))
-        inside.append(label(f"/etc/{one['path']}", "card-text"))
+        about = label(f"{one.get('about', '')}\n/etc/{one['path']}", "card-text")
+        about.set_max_width_chars(80)
+        inside.append(about)
         words = Gtk.Label(label="Looking...", xalign=0, yalign=0, selectable=True)
         words.add_css_class("mono")
         inside.append(Gtk.ScrolledWindow(child=words, vexpand=True))
@@ -2239,20 +2273,21 @@ def system_settings(box):
         window.present()
 
     def of_a_setting(one):
-        def back():
-            question_window(put_back_question(one), lambda _one: ask(
-                ["pkexec", SETTINGS, "back", one["path"]],
-                lambda good, text: tell(good, text, "Done. Restart this PC, so everything uses it. You can undo this below.")))
-        out = [plain_button("Take out" if one["how"] == "added" else "Put back", back)]
+        added = one["how"] == "added"
+
+        def restore():
+            question_window(restore_question(one), lambda _one: change("back", one["path"], f"{one['title']}: {'removed' if added else 'restored'}"))
+        out = [plain_button("Remove", restore) if added else restore_button(restore)]
         if one["how"] != "deleted":
-            out.insert(0, plain_button("What's different", lambda: differ(one)))
+            out.insert(0, plain_button("View changes", lambda: view(one)))
         for button_of_it in out:
             button_of_it.update_property([Gtk.AccessibleProperty.LABEL], [f"{button_of_it.get_label()}: {one['path']}"])
         return out
 
     def of_a_set(one):
-        return [plain_button("Undo", lambda: ask(["pkexec", SETTINGS, "undo", one["id"]], lambda good, text: tell(
-            good, text, "Done. It's the way it was before. Restart this PC, so everything uses it.")))]
+        names = history_words(one)[0].split(": ", 1)[1]
+        again = one.get("action") == "undone"
+        return [plain_button("Redo" if again else "Undo", lambda: change("undo", one["id"], f"{names}: {'done again' if again else 'back to how it was'}"))]
 
     def show():
         while place.get_first_child():
@@ -2267,14 +2302,12 @@ def system_settings(box):
             def everything():
                 now["all"] = True
                 show()
-            more = plain_button(f"Show all {len(rows)}", everything)
+            more = plain_button(f"Show all changes ({len(rows)})", everything)
             more.set_halign(Gtk.Align.START)
             place.append(more)
         if found.get("kept"):
-            place.append(label("What you put back", "card-title"))
-            place.append(versions_list([(", ".join(dict.fromkeys(file["title"] for file in one["files"])),
-                                         f"{when_words(one['when'])}. " + ", ".join(f"/etc/{file['path']}" for file in one["files"]), one)
-                                        for one in found["kept"][:5]], of_a_set))
+            place.append(label("Restore history", "section"))
+            place.append(versions_list([(*history_words(one), one) for one in found["kept"][:5]], of_a_set, "done-on"))
 
     def look(*_):
         def answer(good, text):
@@ -2357,12 +2390,12 @@ def versions_window(path):
             if there:
                 out.append(plain_button("Copy", lambda: put_back(one["id"], done, True)))
                 out[-1].set_tooltip_text("Puts this version next to your file, with its date in the name")
-            out.append(plain_button("Put back", lambda: put_back(one["id"], done)))
+            out.append(restore_button(lambda: put_back(one["id"], done)))
             return out
         return buttons
 
     def in_a_folder(one):
-        return [plain_button("Put back", lambda: put_back(one["id"], done))]
+        return [restore_button(lambda: put_back(one["id"], done))]
 
     def look(words=True):
         def show(good, text):
@@ -2574,8 +2607,8 @@ def index(everything):
                       ("Go back to the version before", "For when an update gives you trouble.", {"words": "rollback undo restore downgrade"})]
         if page["name"] == UNDO:
             items += [("Keep earlier versions of my files", "Every hour, for 30 days.", {"words": "undo a mistake time machine file history snapshot"}),
-                      ("Deleted files", "Put them back, also after the Trash was emptied.", {"words": "undo a mistake recover undelete recycle bin trash lost"}),
-                      ("Put a system setting back", "See what's different from how this system came.", {"words": "undo a mistake etc config reset repair restore default"}),
+                      ("Deleted files", "Get them back, also after the Trash was emptied.", {"words": "undo a mistake recover undelete recycle bin trash lost"}),
+                      ("Restore a system setting", "See what changed since this system came, and get the original.", {"words": "undo a mistake etc config reset repair restore default"}),
                       ("Go back to the version before", "For when an update gives you trouble.", {"words": "rollback undo system restore downgrade"})]
         if page.get("special") == "about":
             items += [("Processor", "Which one this PC has.", {"words": "cpu intel amd ryzen specs cores"}),

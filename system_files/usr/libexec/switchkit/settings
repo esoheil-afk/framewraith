@@ -46,23 +46,47 @@ ADDED = ("udev/rules.d", "sysctl.d", "modprobe.d", "modules-load.d", "environmen
          "sudoers.d", "polkit-1/rules.d", "dracut.conf.d", "tmpfiles.d", "NetworkManager/conf.d", "systemd/system.conf.d", "systemd/user.conf.d",
          "systemd/logind.conf.d", "systemd/sleep.conf.d", "systemd/resolved.conf.d", "systemd/zram-generator.conf.d")
 
-# The start of a path, and what it is in plain words. The first one that fits counts.
+# The start of a path, its name in plain words, and what it affects. The first one that fits counts.
+SIGN_IN = "How this PC checks who you are when you sign in, unlock the screen or type your password."
+STARTUP = "What happens while this PC starts."
 WORDS = (
-    ("sudoers", "Who may act as administrator"), ("polkit-1", "When this PC asks for a password"), ("pam.d", "Signing in"),
-    ("authselect", "Signing in"), ("security", "Limits for accounts"), ("firewalld", "Firewall"), ("selinux", "SELinux, which keeps programs apart"),
-    ("hosts", "Names of other PCs and websites"), ("nsswitch", "Where names are looked up"), ("NetworkManager", "Network"),
-    ("systemd/resolved", "Where website names are looked up"), ("systemd/logind", "Sign-in, lid and power button"), ("systemd/sleep", "Sleep"),
-    ("systemd/zram", "Memory"), ("systemd", "What runs in the background"), ("udev", "Devices"), ("sysctl", "Tuning of the system's core"),
-    ("modprobe", "Drivers"), ("modules-load", "Drivers"), ("dracut", "Startup"), ("default/grub", "Startup menu"), ("grub", "Startup menu"),
-    ("X11", "Display and keyboard"), ("environment", "Settings for all programs"), ("profile", "Terminal"), ("bashrc", "Terminal"),
-    ("skel", "What a new account starts with"), ("xdg", "Desktop, for all accounts"), ("pipewire", "Sound"), ("wireplumber", "Sound"),
-    ("bluetooth", "Bluetooth"), ("ssh", "Remote login"), ("samba", "Sharing with other PCs"), ("yum.repos.d", "Where software comes from"),
-    ("containers", "Containers"), ("flatpak", "Apps from Flathub"), ("tuned", "Power"), ("tmpfiles", "Files made at startup"),
-    ("bazzite-updater", "Updates"), ("uupd", "Updates"), ("rpm-ostreed", "Updates"))
+    ("sudoers", "Administrator permissions", "Who may change the system, and when a password is needed for it."),
+    ("polkit-1", "Password questions", "What this PC asks your password for."),
+    ("pam.d", "Sign-in settings", SIGN_IN), ("authselect", "Sign-in settings", SIGN_IN),
+    ("security", "Account limits", "How much of this PC one account may use."),
+    ("firewalld", "Firewall", "Which connections from other PCs get in."),
+    ("selinux", "Program isolation", "Keeps programs away from files that aren't theirs."),
+    ("hosts", "Computer and website addresses", "A list of names this PC looks at before it asks the internet. A wrong line can block a website."),
+    ("nsswitch", "Name lookup", "Where this PC looks for the names of accounts and other computers."),
+    ("NetworkManager", "Network", "How this PC connects to Wi-Fi and cable networks."),
+    ("systemd/resolved", "Website lookup", "Which server tells this PC where a website is (DNS)."),
+    ("systemd/logind", "Power button and lid", "What happens when you press the power button or close the lid."),
+    ("systemd/sleep", "Sleep", "How this PC goes to sleep."), ("systemd/zram", "Memory", "How this PC saves memory when it gets full."),
+    ("systemd", "Background services", "What runs in the background."), ("udev", "Devices", "How this PC treats the devices you plug in."),
+    ("sysctl", "System tuning", "Settings for the core of the system, like memory and network speed."),
+    ("modprobe", "Drivers", "Which drivers load, and with which options."), ("modules-load", "Drivers", "Which drivers load when this PC starts."),
+    ("dracut", "Startup", STARTUP), ("default/grub", "Startup menu", "The menu where you pick a system."), ("grub", "Startup menu", "The menu where you pick a system."),
+    ("X11", "Display and keyboard", "Older settings for screens, keyboards and mice."),
+    ("environment", "Settings for all programs", "Values that every program gets when it starts."),
+    ("profile", "Terminal", "What happens when a terminal opens."), ("bashrc", "Terminal", "What happens when a terminal opens."),
+    ("skel", "New accounts", "What a new account on this PC starts with. Yours doesn't change."),
+    ("xdg", "Desktop defaults", "How the desktop looks and works for an account that didn't change it."),
+    ("pipewire", "Sound", "How sound is played and recorded."), ("wireplumber", "Sound", "Which speaker and microphone are used."),
+    ("bluetooth", "Bluetooth", "How Bluetooth devices connect."), ("ssh", "Remote access", "Signing in to this PC from another one (SSH)."),
+    ("samba", "File sharing", "Folders you share with other PCs."), ("yum.repos.d", "Software sources", "Where extra system software comes from."),
+    ("containers", "Containers", "The boxes that tools like Kali run in, and where they come from."),
+    ("flatpak", "App sources", "Where your apps come from."), ("tuned", "Power modes", "What Cruise, Street and Track do."),
+    ("tmpfiles", "Startup", STARTUP), ("bazzite-updater", "Updates", "How updates are found and installed."),
+    ("uupd", "Updates", "How updates are found and installed."), ("rpm-ostreed", "Updates", "How updates are found and installed."))
+
+# A mistake in these can lock someone out of their own PC.
+CRITICAL = ("sudoers", "pam.d/", "authselect/", "polkit-1/")
+MODULES = Path("/usr/lib64/security")
 
 
 def words(path):
-    return next((text for start, text in WORDS if path.startswith(start)), "A system setting")
+    return next(((name, about) for start, name, about in WORDS if path.startswith(start)),
+                ("System setting", "We have no plain words for this one. Its file name says more, if you look it up."))
 
 
 def look(whole):
@@ -125,7 +149,7 @@ def different():
 def row(path, how):
     info = look(ETC / path)
     when = int(info.st_mtime) if info and how in ("changed", "added") else 0
-    return {"path": path, "how": how, "title": words(path), "when": when if when > 1_000_000_000 else 0}
+    return {"path": path, "how": how, "title": words(path)[0], "about": words(path)[1], "when": when if when > 1_000_000_000 else 0}
 
 
 def sets():
@@ -213,7 +237,7 @@ def folders_for(path):
                 os.chmod(ETC / one, stat.S_IMODE(info.st_mode))
 
 
-def keep(paths):
+def keep(paths, action):
     """A copy of how these are right now. The list can be read by everyone, the files only by the administrator."""
     now = time.time()
     name = time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
@@ -228,9 +252,9 @@ def keep(paths):
         there = look(ETC / path) is not None
         if there:
             copy(ETC / path, place / "files" / str(at))
-        files.append({"path": path, "there": there, "title": words(path)})
+        files.append({"path": path, "there": there, "title": words(path)[0]})
     fresh = place / "list.new"
-    fresh.write_text(json.dumps({"when": now, "files": files}), encoding="utf-8")
+    fresh.write_text(json.dumps({"when": now, "action": action, "files": files}), encoding="utf-8")
     fresh.chmod(0o644)
     fresh.rename(place / "list.json")
     os.sync()
@@ -248,42 +272,98 @@ def labels(paths):
     os.sync()
 
 
+def check(path, source):
+    """Turns down what could lock someone out. "source" is the file that would go there, None when the file would go away."""
+    if not path.startswith(CRITICAL):
+        return
+    danger = f"/etc/{path} wasn't changed, because "
+    if source is None:
+        if look(ORIGINALS / path):
+            raise OSError(danger + "without this file you could be locked out")
+        return
+    if source.is_symlink():
+        if not (ETC / path).parent.joinpath(os.readlink(source)).exists():
+            raise OSError(danger + "it would point to a file that isn't there")
+        return
+    if source.stat().st_mode & 0o022:
+        raise OSError(danger + "every program could change that version")
+    if path.startswith("sudoers"):
+        try:
+            done = subprocess.run(["/usr/sbin/visudo", "-c", "-f", str(source)], check=False, capture_output=True, text=True, timeout=20)
+        except FileNotFoundError:
+            return
+        if done.returncode:
+            raise OSError(danger + "that version has a mistake in it")
+    if path.startswith(("pam.d/", "authselect/")) and MODULES.is_dir():
+        # A line that starts with - may name something that isn't installed.
+        for line in source.read_text(encoding="utf-8", errors="replace").splitlines():
+            for name in re.findall(r"\S+\.so\b", line) if line.strip() and line.strip()[0] not in "#-" else []:
+                if not (MODULES / name).exists():
+                    raise OSError(danger + f"that version needs {name}, which isn't on this PC")
+
+
+def put(path, source):
+    if source is None:
+        (ETC / path).unlink(missing_ok=True)
+    else:
+        folders_for(path)
+        copy(source, ETC / path)
+
+
+def change(steps, action):
+    """All of it or nothing. steps: (path, the file that goes there or None)"""
+    for path, source in steps:
+        sure(path)
+        here = look(ETC / path)
+        if here and not stat.S_ISREG(here.st_mode) and not stat.S_ISLNK(here.st_mode):
+            raise OSError(f"There's a folder called /etc/{path} now")
+        check(path, source)
+    before = {one.name for one in KEPT.glob("*")}
+    try:
+        name = keep([path for path, _source in steps], action)
+    except OSError:   # no room for the copy, so nothing gets changed either
+        for one in KEPT.glob("*"):
+            if one.name not in before:
+                shutil.rmtree(one, ignore_errors=True)
+        raise
+    saved = json.loads((KEPT / name / "list.json").read_text(encoding="utf-8"))["files"]
+    try:
+        for path, source in steps:
+            put(path, source)
+            if source is None:
+                right = look(ETC / path) is None
+            elif source.is_symlink():
+                right = os.readlink(source) == os.readlink(ETC / path)
+            else:
+                right = filecmp.cmp(source, ETC / path, shallow=False)
+            if not right:
+                raise OSError(f"/etc/{path} didn't come out right")
+    except OSError as problem:
+        for at, one in enumerate(saved):
+            put(one["path"], KEPT / name / "files" / str(at) if one["there"] else None)
+        labels([one["path"] for one in saved])
+        shutil.rmtree(KEPT / name, ignore_errors=True)
+        raise OSError(f"{problem.strerror or problem}. Everything is as it was") from problem
+    labels([path for path, _source in steps])
+    return name
+
+
 def back(paths):
     """Only what's on the list right now, so this can't be used to change anything else."""
     now = different()
     for path in paths:
         if path not in now:
-            raise OSError(f"{path} isn't different from the original")
-        sure(path)
-    name = keep(paths)
-    for path in paths:
-        if now[path] == "added":
-            (ETC / path).unlink()
-        else:
-            folders_for(path)
-            copy(ORIGINALS / path, ETC / path)
-    labels(paths)
-    return name
+            raise OSError(f"/etc/{path} isn't different from the original")
+    return change([(path, None if now[path] == "added" else ORIGINALS / path) for path in paths],
+                  "removed" if all(now[path] == "added" for path in paths) else "restored")
 
 
 def undo(name):
     found = next((one for one in sets() if one["id"] == name), None)
     if not found:
         raise OSError("This isn't there anymore")
-    paths = [one["path"] for one in found["files"]]
-    for path in paths:
-        sure(path)
-        here = look(ETC / path)
-        if here and not stat.S_ISREG(here.st_mode) and not stat.S_ISLNK(here.st_mode):
-            raise OSError(f"There's a folder called {path} now")
-    new = keep(paths)
-    for at, one in enumerate(found["files"]):
-        if one["there"]:
-            folders_for(one["path"])
-            copy(KEPT / name / "files" / str(at), ETC / one["path"])
-        else:
-            (ETC / one["path"]).unlink(missing_ok=True)
-    labels(paths)
+    new = change([(one["path"], KEPT / name / "files" / str(at) if one["there"] else None) for at, one in enumerate(found["files"])],
+                 "undone" if found.get("action") != "undone" else "restored")
     shutil.rmtree(KEPT / name, ignore_errors=True)
     return new
 

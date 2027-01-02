@@ -887,7 +887,7 @@
   {
    "name": "Restore",
    "title": "Restore",
-   "text": "Get back a file, a setting, or the version before.",
+   "text": "Recover your files, restore settings, or return to an earlier system version.",
    "icon": "undo",
    "groups": [
     {

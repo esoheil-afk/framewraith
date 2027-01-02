@@ -72,6 +72,8 @@ echo "0.0.0.0 example.com" >> /etc/hosts; echo "# test" > $rule; has hosts; has 
 id="$($tool back hosts udev/rules.d/60-test.rules)"; cmp /etc/hosts /usr/etc/hosts; test ! -e $rule; stat -c %C /etc/hosts; test "$(stat -c %C /etc/hosts)" = "$label"
 $tool undo "$id"; grep -x "0.0.0.0 example.com" /etc/hosts; test -e $rule
 rm $rule; cp -a /tmp/hosts.before /etc/hosts
+# A broken administrator file gets repaired, and Undo refuses to break it again.
+echo "nonsense here" >> /etc/sudoers; id="$($tool back sudoers)"; visudo -c; if $tool undo "$id"; then exit 1; fi; visudo -c
 END
 look "System settings go back, and back again" bash /tmp/settings.sh
 look "Its password question is known" bash -c 'pkaction --verbose --action-id io.github.switchkit.settings | grep "implicit active: *auth_admin$"'

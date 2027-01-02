@@ -1182,29 +1182,76 @@ class SystemSettings(unittest.TestCase):
         self.assertIn("Now:       0.0.0.0 example.com", said)
         self.assertIn("-rw-rw-rw-", self.tool.diff("sudoers"))
         found = self.tool.listed()
-        self.assertEqual({one["path"]: one["title"] for one in found["different"]}["sudoers"], "Who may act as administrator")
+        self.assertEqual({one["path"]: one["title"] for one in found["different"]}["sudoers"], "Administrator permissions")
         self.assertGreater(found["different"][0]["when"], 0)   # what just changed is on top
 
     def test_back_and_undo(self):
         self.put("hosts", "broken")
-        (self.etc / "sudoers").chmod(0o666)
-        shutil.rmtree(self.etc / "pam.d")
+        (self.etc / "hosts").chmod(0o666)
+        shutil.rmtree(self.etc / "selinux")
         self.put("udev/rules.d/60-openrgb.rules", "mine")
-        paths = ["hosts", "sudoers", "pam.d/login", "udev/rules.d/60-openrgb.rules"]
-        name = self.tool.back(paths)
+        before = {"hosts": "changed", "selinux/config": "deleted", "udev/rules.d/60-openrgb.rules": "added"}
+        self.assertEqual(self.tool.different(), before)
+        name = self.tool.back(list(before))
         self.assertEqual(self.tool.different(), {})
-        self.assertEqual((self.etc / "pam.d/login").read_text(), "good\n")
+        self.assertEqual(stat.S_IMODE((self.etc / "hosts").stat().st_mode), 0o644)
         self.assertFalse((self.etc / "udev/rules.d/60-openrgb.rules").exists())
         self.assertEqual(stat.S_IMODE((self.tool.KEPT / name / "files").stat().st_mode), 0o700)   # can hold secrets
-        self.assertEqual([one["id"] for one in self.tool.sets()], [name])
+        self.assertEqual([(one["id"], one["action"]) for one in self.tool.sets()], [(name, "restored")])
         again = self.tool.undo(name)
         self.assertEqual((self.etc / "hosts").read_text(), "broken")
-        self.assertEqual(stat.S_IMODE((self.etc / "sudoers").stat().st_mode), 0o666)
-        self.assertEqual(self.tool.different(), {"hosts": "changed", "sudoers": "rights", "pam.d/login": "deleted", "udev/rules.d/60-openrgb.rules": "added"})
+        self.assertEqual(stat.S_IMODE((self.etc / "hosts").stat().st_mode), 0o666)
+        self.assertEqual(self.tool.different(), before)
+        self.assertEqual([one["action"] for one in self.tool.sets()], ["undone"])
         self.tool.undo(again)   # and the other way round
         self.assertEqual(self.tool.different(), {})
         self.assertEqual(len(self.tool.sets()), 1)
         self.assertEqual(list(self.etc.rglob("*.switchkit")), [])
+        self.put("udev/rules.d/60-openrgb.rules", "mine")
+        self.tool.back(["udev/rules.d/60-openrgb.rules"])
+        self.assertEqual(self.tool.sets()[0]["action"], "removed")
+
+    def test_half_done_is_taken_back(self):
+        self.put("hosts", "broken")
+        self.put("pam.d/login", "broken too")
+        real = self.tool.copy
+
+        def full(old, new):
+            if new == self.etc / "pam.d/login" and old == self.originals / "pam.d/login":
+                raise OSError(28, "No space left on device")
+            real(old, new)
+        with unittest.mock.patch.object(self.tool, "copy", full), self.assertRaisesRegex(OSError, "No space.*as it was"):
+            self.tool.back(["hosts", "pam.d/login"])
+        self.assertEqual(((self.etc / "hosts").read_text(), (self.etc / "pam.d/login").read_text()), ("broken", "broken too"))
+        self.assertEqual(self.tool.sets(), [])   # nothing happened, so there's nothing to undo
+
+    def test_nobody_gets_locked_out(self):
+        """Getting the original always works. Undo doesn't bring back what would lock someone out."""
+        modules = self.etc.parent / "security"
+        modules.mkdir()
+        (modules / "pam_unix.so").touch()
+        good = types.SimpleNamespace(returncode=0)
+        wrong = types.SimpleNamespace(returncode=1)
+        with unittest.mock.patch.object(self.tool, "MODULES", modules), unittest.mock.patch.object(self.tool.subprocess, "run", return_value=good) as run:
+            (self.etc / "pam.d/login").unlink()
+            with self.assertRaisesRegex(OSError, "locked out"):
+                self.tool.undo(self.tool.back(["pam.d/login"]))
+            (self.etc / "sudoers").chmod(0o666)
+            with self.assertRaisesRegex(OSError, "every program"):
+                self.tool.undo(self.tool.back(["sudoers"]))
+            self.put("sudoers", "nonsense")
+            name = self.tool.back(["sudoers"])
+            self.assertIn("/usr/sbin/visudo", run.call_args[0][0])
+            run.return_value = wrong
+            with self.assertRaisesRegex(OSError, "mistake"):
+                self.tool.undo(name)
+            self.put("pam.d/login", "-auth optional pam_gone.so\nauth required pam_strange.so\n")
+            with self.assertRaisesRegex(OSError, "pam_strange.so"):
+                self.tool.undo(self.tool.back(["pam.d/login"]))
+            self.assertEqual(self.tool.different(), {})
+            self.put("pam.d/login", "# pam_x.so\n-auth optional pam_gone.so\nauth required pam_unix.so\n")   # a good change can come back
+            self.tool.undo(self.tool.back(["pam.d/login"]))
+            self.assertEqual(self.tool.different(), {"pam.d/login": "changed"})
 
     def test_it_changes_nothing_else(self):
         self.put("passwd", "other")
@@ -1247,10 +1294,15 @@ class SystemSettings(unittest.TestCase):
         entries = window.index({page["name"]: page})
         for typed in ("undo a mistake", "file history", "system restore", "time machine"):
             self.assertEqual(window.find(entries, typed)[0][0], "Restore", typed)
-        self.assertIn("the way it came", window.settings_words({"possible": True, "different": []}))
-        self.assertIn("1 file is different", window.settings_words({"different": [{}]}))
-        self.assertEqual(window.setting_text({"how": "deleted", "path": "pam.d/login", "when": 0}), "Deleted. /etc/pam.d/login")
-        self.assertEqual(window.put_back_question({"how": "added", "title": "Devices", "path": "x"})["button"], "Take out")
+        self.assertIn("is the original", window.settings_words({"possible": True, "different": []}))
+        self.assertIn("1 setting differs", window.settings_words({"different": [{}]}))
+        self.assertEqual(window.setting_text({"how": "deleted", "path": "pam.d/login", "when": 0}), "Deleted.  /etc/pam.d/login")
+        self.assertEqual(window.restore_question({"how": "added", "title": "Devices", "path": "x"})["button"], "Remove")
+        self.assertIn("affects", window.restore_question({"how": "changed", "title": "Devices", "about": "What it affects.", "path": "x"})["text"])
+        self.assertEqual([window.result_words(*one, "Sound: restored")[:2] for one in ((True, "id"), (False, "Error: Request dismissed"), (False, "No space left"))],
+                         [("good", "Sound: restored"), ("info", "Nothing was changed"), ("look", "That didn't work")])
+        with unittest.mock.patch.object(window, "am_pm", lambda: True):
+            self.assertEqual(window.history_words({"when": 1, "action": "removed", "files": [{"title": "Devices", "path": "a"}]})[0], "Removed: Devices")
 
 
 class UndoPage(unittest.TestCase):

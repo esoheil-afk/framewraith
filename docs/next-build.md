@@ -605,6 +605,11 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
   - [x] **The Restore page.** Written on January 1, not in a build yet, and nobody has tried it on a real system. Undo a mistake is now called Restore and has three parts: your files, settings, the system. The old name still opens it, and the search finds it
     - Settings: `libexec/switchkit/settings` compares `/etc` with `/usr/etc`, shows what differs in plain words with the newest on top, and puts one back after the password. What was there is kept in `/var/lib/switchkit/settings`, 20 times, with an Undo
     - Never on the list: accounts, passwords, drives, networks, printers, the PC's name and language, and our own privacy switch. Files that were added only show in the folders where guides tell people to put one, like `udev/rules.d`
+    - **Refined the same night, after Sam's [design](design/restore/1.png):** clearer names and buttons (View changes, Restore, Remove), green around Restore, and Restore history. The question before it and View changes say what a setting affects
+    - Restoring is all or nothing: if a step fails, everything goes back to how it was. Each file is compared after it's written
+    - Undo doesn't bring back what could lock someone out: an administrator file with a mistake (checked with `visudo`), a sign-in file that's missing, that every program could change, or that needs a part this PC doesn't have
+    - Left out on purpose: the design's "Display settings" in the history was only an example. Screens are set in KDE's own settings, and this page doesn't cover them
+    - Other critical files, like the firewall's, aren't checked before Undo
     - [ ] The test on GitHub prints what a PC that nobody touched shows (lines with SETTING). What's in there by itself has to go on the list `NEVER`, or people see changes they didn't make
     - [ ] Sam tries it: his `60-openrgb.rules` would be a good one, if it's still there
   - [ ] **Security score** (Sam: definitely before 1.0): OpenSCAP and Lynis, with version, date and the same test on plain Fedora. He sees the numbers before anything goes public
