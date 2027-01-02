@@ -77,7 +77,7 @@ Only if there's time before January 15, and after 1.0 if not:
 - [ ] A burn-in of the processor, graphics card and memory with OCCT
 - [ ] Full memory, and many updates and ways back in a row, in a virtual machine on GitHub
 - [ ] The same benchmarks for every version in one table, on the website too, with how old the PC is
-- [ ] Sleep and wake, Bluetooth and a printer, tried on real PCs
+- [ ] Sleep and wake, and Bluetooth, tried on real PCs (printing works, with a Brother on the network)
 - [ ] Nothing in the Hub opens a terminal anymore
 
 **After 1.0**
