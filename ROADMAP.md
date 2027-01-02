@@ -7,9 +7,9 @@ Updated on January 1, 2027. This is the short version. [The checklist](docs/next
 | 0.9.3 | A new side panel, This PC, games at full speed, and everything since 0.7.4 | **Public beta, from December 31** |
 | 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
 | 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
-| 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Built on January 1, Sam tests it |
-| 0.9.7 | Backup and recovery, and a security score | By January 10 |
-| 0.9.8 | Everyday use: installed apps, downloads you can follow, cloud storage | By January 15 |
+| 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Passed on January 2, on Sam's desktop |
+| 0.9.7 | Backup and recovery | Building on January 2 |
+| 0.9.8 | The last big gaps: a security score, a maintained antivirus, uninstalling apps, updates for every app | By January 15 |
 | 0.9.9 | Stability: what days of testing find, and no terminal in the Hub | By January 20. What isn't ready then moves to after 1.0 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 21 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
@@ -51,23 +51,25 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [ ] Backup to a USB drive, tested for real, with a file brought back. Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
 - [x] The installer and the setup say that earlier versions of files are kept (Sam's decision: on for new installs)
 - [x] The Updates page says when this PC updated by itself (Sam's idea)
-- [ ] A security score on the Security page, from the independent tools OpenSCAP and Lynis, next to the same test on plain Fedora
 - [x] Geekbench on the Apps page (Sam's wish)
 - [x] ONLYOFFICE with the same window buttons as other apps, for new installs
 - [ ] A page about backup and recovery on the website
 
-**0.9.8: everyday use**
+**0.9.8: the last big gaps** (sorted again on January 2: what someone from Windows would miss comes first, looks and extras later)
 
+- [ ] A security score on the Security page, from the independent tools OpenSCAP and Lynis, next to the same test on plain Fedora (Sam: 0.9.8 or 0.9.9)
+- [ ] An antivirus app that's still maintained, in place of ClamTk
 - [ ] An Installed apps page with Uninstall, and Uninstall in the start menu's right-click menu
-- [ ] Show how far an app's download is, and how long an update took
-- [ ] An antivirus app that's still maintained, in place of ClamTk, also on the side panel and by the clock. PDF Reader as the name of the PDF app
-- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
-- [ ] More apps: GIMP, Blender, DaVinci Resolve, Sniffnet, a copy app, and OneNote, Outlook and Canva in a window of their own
-- [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
-- [ ] Security or new features: the Updates page says what an update is for
-- [ ] Task manager when you right-click the taskbar (Sam's idea)
+- [ ] The Updates page covers every app, also the ones in a box like Claude (Sam's finding)
 - [ ] A test for the promise that an update never changes a setting you picked
-- [ ] No second password manager popping up, Firefox only once on the side panel, and why Fortnite's setup asks for your password
+- [ ] No second password manager popping up, and why Fortnite's setup asks for your password
+- [ ] A reminder for people without a backup
+
+Only if there's time before January 15, and after 1.0 if not:
+
+- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
+- [ ] Show how far an app's download is, and how long an update took
+- [ ] More apps: GIMP, Blender, DaVinci Resolve, Sniffnet, a copy app
 
 **0.9.9: stability**
 
@@ -75,17 +77,21 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [ ] A burn-in of the processor, graphics card and memory with OCCT
 - [ ] Full memory, and many updates and ways back in a row, in a virtual machine on GitHub
 - [ ] The same benchmarks for every version in one table, on the website too, with how old the PC is
+- [ ] Sleep and wake, Bluetooth and a printer, tried on real PCs
 - [ ] Nothing in the Hub opens a terminal anymore
 
 **After 1.0**
 
-- [ ] 1.1: a start menu closer to Windows, the taskbar, the area by the clock, a Performance page, and copy and paste with VMware
-- [ ] 1.2: WinBoat with one click, and ready-made Windows apps, Notepad++ first
+One topic for each version, in turns: one closes a gap to Windows, the next is for looks and nice extras (Sam's idea).
+
+- [ ] 1.1: a start menu closer to Windows, the taskbar with Task manager on a right-click, the area by the clock, a Performance page, PDF Reader as the name of the PDF app, antivirus on the side panel, Firefox only once on it, what an update is for (security or features), and copy and paste with VMware
+- [ ] 1.2: WinBoat with one click, ready-made Windows apps, Notepad++ first, and OneNote, Outlook and Canva in a window of their own
 - [ ] Framewraith Shield, the website blocker, as a project of its own
 
 **Before 1.0, outside the builds**
 
 - [ ] "New to this? Start here" on the home page
+- [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
 - [ ] A way to write to Sam without a GitHub account
 - [ ] One button that publishes a version, and everything keeps running without an AI helper
 
@@ -93,7 +99,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 
 The Nvidia driver is in every download, and nobody has tried it yet. Sam looks for someone with an Nvidia card and a spare drive until the middle of January. If nobody is found, he puts one in his own PC.
 
-**Framewraith Shield,** the website blocker, can come with 1.0 if it's tested in time. It would be off until you turn it on. If not, it comes after 1.0.
+**Framewraith Shield,** the website blocker, comes after 1.0 (Sam's decision, January 2). It will be off until you turn it on.
 
 **Being found:** DistroWatch and other places where people look for Linux systems.
 

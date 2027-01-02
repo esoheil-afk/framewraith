@@ -35,10 +35,10 @@ A custom Bazzite (bootc, Fedora, KDE Plasma 6) image. GitHub Actions builds it; 
 
 ## Start here (keep this part true and under 25 lines at the end of every chat)
 
-- **The plan to 1.0 and after is in ROADMAP.md, with Sam's yes (January 1, 10:22 PM).** 0.9.7 backup and recovery, plus the security score and Geekbench. 0.9.8 everyday use. 0.9.9 stability. Release candidate January 21 to 31. 1.0 on February 1. 1.1 is looks, 1.2 Windows apps. After 1.0 each version has one topic, and small fixes get numbers like 1.1.1
+- **The plan to 1.0 and after is in ROADMAP.md, with Sam's yes (January 1, 10:22 PM).** 0.9.7 backup and recovery. 0.9.8 the last big gaps, the security score first (sorted again on January 2, in ROADMAP.md). 0.9.9 stability. Release candidate January 21 to 31. 1.0 on February 1. 1.1 is looks, 1.2 Windows apps. After 1.0 each version has one topic, a gap and looks in turns, and small fixes get numbers like 1.1.1
 - **Public is 0.9.3. 0.9.6 passed on his desktop on January 2** (results in `docs/test-log.md`)
 - **0.9.7 was pushed to build on January 2, about 10 AM.** See `docs/builds.md` and the Tracker for the result. The build's test prints lines with SETTING: what a PC that nobody touched shows there goes on the list `NEVER` in `libexec/switchkit/settings`. He tests from `docs/test-0.9.7.md`, one test per message
-- Not in 0.9.7: the security score (proposed for 0.9.8, ask him) and Pika Backup to a USB drive, tried for real (needs him, his PC and a drive)
+- Not in 0.9.7: the security score (0.9.8, his yes) and Pika Backup to a USB drive, tried for real (needs him, his PC and a drive)
 - **The memory tool** (`libexec/switchkit/memory-watch`) runs on his desktop without a new build, after his tests with restarts. Then `report`. A leak in the desktop comes before new features
 - He works weekdays, and tests at night and on weekends. Double usage ends on Sunday, January 3, 7 PM Eastern
 - He looks for a tester with an Nvidia card, by January 15. The mail to Epic is for about January 12, if 0.9.6 or later is public. He sends it himself

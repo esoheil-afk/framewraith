@@ -599,6 +599,8 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 
 ## Moved to 0.9.7, 0.9.8 and 0.9.9: the order that counts (Sam's yes, January 1, 10:22 PM)
 
+**Sorted again on January 2: the lists for 0.9.8, 0.9.9 and after 1.0 in ROADMAP.md count now.** The security score is the first thing in 0.9.8.
+
 **Sam said yes. This order counts.** Where the older lists below say another version, this part is right. New with his yes: the security score moves up to 0.9.7, Geekbench is in 0.9.7, and Framewraith Shield comes after 1.0, in 1.1 or 1.2.
 
 - **0.9.7, backup and recovery, moved to the front,** because it has to be in 1.0 and needs the most days of testing: one Restore page and "put system settings back" (both written), Pika Backup to a USB drive tested for real with a file brought back, a reminder for people without a backup, the page on the website
