@@ -668,6 +668,7 @@ Found on January 1, 9:40 PM, when he asked if the two lists were checked against
   - Start menu: a preview picture for Sam first
   - The release candidate is 0.9.10 if nothing comes in between. Check before it's built that every place that compares version numbers puts 0.9.10 after 0.9.9
 - The home page still says that 0.9.8 is the last one before the version with only fixes. Change it with the next website push
+  - [ ] For the page about backup and recovery: a picture of the right-click menu with Previous versions, and of its window (Sam, January 2). He has one in the chat "Framewraith 0.9.7". It needs a new one from a PC without extra apps, because theirs show up in that menu, and his drive names are on it
 - Many lines under "0.8.1", "0.8.2" and "0.9: the map" are built and tested but still open here. Go through them with the test log
 
 ## Moved to 0.9.6 and 0.9.7: undo a mistake (Sam, December 31)
