@@ -1,12 +1,12 @@
 [
  {"date": "2026-12-28", "text": "Sam installs 0.7.4 from the public ISO in VMware on his desktop (AMD Ryzen 9 3900X). The steps are in docs/next-build.md under \"0.7.4 on the desktop\"."},
  {"date": "2026-12-29", "text": "The first automatic weekly build runs this morning. Check that it passed, and that a PC with 0.5 gets the update."},
- {"date": "2027-01-03", "text": "Double usage ends at 7 PM Eastern. 0.9.5 should be built before that."},
+ {"date": "2027-01-03", "text": "Double usage ends at 7 PM Eastern. What needs the most code for 0.9.7 should be written before that."},
+ {"date": "2027-01-06", "text": "The memory tool on Sam's desktop should have enough by now: memory-watch report."},
  {"date": "2027-01-11", "text": "Is a version with the Fortnite window public? Then the mail to Epic goes out on January 12. Before that: Workers Paid in Cloudflare, Thunderbird set up, and a test mail from sam@framewraith.com. Sam sends it himself."},
  {"date": "2027-01-15", "text": "Is there someone with an Nvidia card? If not, Sam decides about putting one in his own PC."},
  {"date": "2027-01-18", "text": "Two weeks until the final version. Start the full review from the roadmap: every page, every button, the website and the README."},
  {"date": "2027-01-20", "text": "Cutoff for 0.9.9. What isn't built and tested moves to after 1.0, and the release candidate starts."},
- {"date": "2027-01-20", "text": "Framewraith Shield: tested in a virtual machine and on Sam's desktop? If not, it comes after 1.0."},
  {"date": "2027-02-01", "text": "The planned day for the final version."},
  {"date": "2027-03-10", "text": "GitHub deletes the oldest test ISOs on March 24. Download any you want to keep."}
 ]

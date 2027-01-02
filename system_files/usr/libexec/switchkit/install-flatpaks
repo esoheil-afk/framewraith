@@ -5,6 +5,7 @@ declare -A sets=(
     [hardware]="io.missioncenter.MissionCenter io.github.thetumultuousunicornofdarkness.cpu-x"
     [benchmarks]="com.geeks3d.furmark"
     [disk-speed]="io.github.jonmagon.kdiskmark"
+    [benchmark]="com.geekbench.Geekbench7"
     [onlyoffice]="org.onlyoffice.desktopeditors"
     [libreoffice]="org.libreoffice.LibreOffice"
     [windows-apps]="com.usebottles.bottles"

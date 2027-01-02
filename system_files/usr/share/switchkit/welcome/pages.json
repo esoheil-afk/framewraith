@@ -854,6 +854,15 @@
        "icon": "gauge",
        "app_name": "KDiskMark",
        "words": "crystaldiskmark disk ssd nvme benchmark"
+      },
+      {
+       "title": "How fast is this PC?",
+       "color": "speed",
+       "text": "Get a score for the processor and the graphics card with Geekbench. The free version puts your result on Geekbench's website.",
+       "install": "benchmark",
+       "icon": "gauge",
+       "app_name": "Geekbench",
+       "words": "benchmark geekbench score speed test cinebench 3dmark compare"
       }
      ]
     }

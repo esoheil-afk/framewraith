@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated on December 31, 2026. This is the short version. [The checklist](docs/next-build.md) has every open line, [every build](docs/builds.md) says what worked and what didn't, and the [test log](docs/test-log.md) has the results.
+Updated on January 1, 2027. This is the short version. [The checklist](docs/next-build.md) has every open line, [every build](docs/builds.md) says what worked and what didn't, and the [test log](docs/test-log.md) has the results.
 
 | Version | What it's about | When |
 |---|---|---|
@@ -8,17 +8,19 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | 0.9.4 | A Security page in the Hub | Passed on January 1, on Sam's PCs |
 | 0.9.5 | What Sam found while testing 0.9.3 and 0.9.4 | Built on January 1, Sam tests it |
 | 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Built on January 1, Sam tests it |
-| 0.9.7 | Everyday use: installed apps, downloads you can follow, copy and paste | By January 10 |
-| 0.9.8 | Backup and cloud storage to choose from | By January 15 |
-| 0.9.9 | The bigger wishes: start menu, task manager, security score, clearer updates | By January 20. What isn't ready then moves to after 1.0 |
+| 0.9.7 | Backup and recovery, and a security score | By January 10 |
+| 0.9.8 | Everyday use: installed apps, downloads you can follow, cloud storage | By January 15 |
+| 0.9.9 | Stability: what days of testing find, and no terminal in the Hub | By January 20. What isn't ready then moves to after 1.0 |
 | The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 21 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
+| 1.1 | Looks: start menu, taskbar, the area by the clock | After 1.0 |
+| 1.2 | Windows apps, as easy as we can make them | After 1.1 |
 
 The dates before February 1 are a plan, not a promise. What isn't ready in time moves to after 1.0. The date stays.
 
 ## January: getting to 1.0
 
-Sam uses Framewraith on his own PC for the whole month, and what he misses goes on the list. From here on it's fixes and small improvements. The few bigger ones are in 0.9.9, in a build of their own, so a problem there can't hold up the rest.
+Sam uses Framewraith on his own PC for the whole month, and what he misses goes on the list. What people need comes first, and looks wait for 1.1. Tests for memory leaks, heat and speed run with every version from now on.
 
 **0.9.4**
 
@@ -40,34 +42,44 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [x] The version in the startup menu on every start, and a Fortnite window you can make bigger (Sam's findings)
 - [x] **Undo a mistake** (Sam's idea): your files are saved every hour by themselves, and you can bring back an older version with a right-click, like Time Machine on a Mac
 
-**0.9.7: everyday use** (Sam's yes to the split on January 1)
+**0.9.7: backup and recovery** (Sam's yes to this order on January 1)
 
 - [ ] What Sam finds while testing 0.9.6 comes first
-- [ ] An Installed apps page with Uninstall
-- [ ] Show how far an app's download is
-- [ ] An antivirus app that's still maintained, in place of ClamTk, and PDF Reader as the name of the PDF app
-- [ ] Copy and paste with VMware, both ways
+- [ ] One Restore page for everything: a file, settings, or the version before
+- [ ] Restore points (Sam's idea): before an app is installed from the Hub, before an update, and with a button
 - [ ] Put system settings back, with one click
-- [ ] A test for the promise that an update never changes a setting you picked
+- [ ] Backup to a USB drive, tested for real, with a file brought back. Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
+- [ ] A security score on the Security page, from the independent tools OpenSCAP and Lynis, next to the same test on plain Fedora
+- [x] Geekbench on the Apps page (Sam's wish)
 - [x] ONLYOFFICE with the same window buttons as other apps, for new installs
-- [ ] Uninstall in the start menu's right-click menu, and how long an update took
-- [ ] Antivirus on the side panel and by the clock, no second password manager popping up, Firefox only once on the side panel, and why Fortnite's setup asks for your password
-
-**0.9.8: backup and cloud storage**
-
-- [ ] Two ways to back up, tested: a USB drive every day, and Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
-- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
 - [ ] A page about backup and recovery on the website
+
+**0.9.8: everyday use**
+
+- [ ] An Installed apps page with Uninstall, and Uninstall in the start menu's right-click menu
+- [ ] Show how far an app's download is, and how long an update took
+- [ ] An antivirus app that's still maintained, in place of ClamTk, also on the side panel and by the clock. PDF Reader as the name of the PDF app
+- [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
+- [ ] More apps: GIMP, Blender, DaVinci Resolve, Sniffnet, a copy app, and OneNote, Outlook and Canva in a window of their own
 - [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
-- [ ] More apps in the Hub, each one checked first: GIMP, Blender, DaVinci Resolve, something like GlassWire, Geekbench, a copy app, and Canva in its own window
+- [ ] Security or new features: the Updates page says what an update is for
+- [ ] Task manager when you right-click the taskbar (Sam's idea)
+- [ ] A test for the promise that an update never changes a setting you picked
+- [ ] No second password manager popping up, Firefox only once on the side panel, and why Fortnite's setup asks for your password
 
-**0.9.9: the bigger wishes** (Sam's idea, January 1, so they get a build of their own)
+**0.9.9: stability**
 
-- [ ] Updates that say if they're security or features
-- [ ] A security score from a tool people know
-- [ ] No terminal for the rest of the Hub
-- [ ] A Performance page in the task manager
-- [ ] A start menu like the one in Windows, and a calmer area by the clock
+- [ ] Three days of writing down the memory of every program on Sam's desktop, to find leaks. The tool is ready
+- [ ] A burn-in of the processor, graphics card and memory with OCCT
+- [ ] Full memory, and many updates and ways back in a row, in a virtual machine on GitHub
+- [ ] The same benchmarks for every version in one table, on the website too, with how old the PC is
+- [ ] Nothing in the Hub opens a terminal anymore
+
+**After 1.0**
+
+- [ ] 1.1: a start menu closer to Windows, the taskbar, the area by the clock, a Performance page, and copy and paste with VMware
+- [ ] 1.2: WinBoat with one click, and ready-made Windows apps, Notepad++ first
+- [ ] Framewraith Shield, the website blocker, as a project of its own
 
 **Before 1.0, outside the builds**
 

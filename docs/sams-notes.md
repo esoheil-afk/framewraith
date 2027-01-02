@@ -58,6 +58,11 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - He noticed that the startup menu shows version numbers on the laptop and none on the desktop
 - The buttons at the top of the Security page scroll away when you click one. He asked for something better
 - Framewraith is meant to run on real PCs. How fast it is in VMware Workstation isn't something to spend much time on
+- **10:22 PM: yes to the new order** (backup first, looks after 1.0, one topic per version after that)
+- The security score has to be in before 1.0, and the benchmark app in 0.9.7. The results go on the website, to show what a PC that's almost 7 years old still does
+- Framewraith Shield moves to after 1.0
+- He tests at night and on weekends, and is slower on workdays
+- The website is fine now, no big changes for a while. Maybe someone else does it later, so the builds get the time
 
 ## December 31, 2026
 

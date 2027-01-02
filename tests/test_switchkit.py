@@ -1050,6 +1050,69 @@ class Versions(unittest.TestCase):
         self.assertEqual(self.tool.listed("/etc/passwd")["kind"], "elsewhere")
 
 
+class MemoryWatch(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.folder)
+        self.tool = load("memory_watch", SYS / "usr/libexec/switchkit/memory-watch")
+        self.tool.LOG = self.folder / "state/memory.jsonl"
+        self.tool.HERE = self.folder / "data/memory-watch"
+        self.tool.UNITS = self.folder / "units"
+        self.tool.PROC = self.folder / "proc"
+        self.tool.DRM = self.folder / "drm"
+
+    def a_day(self, hours=24, gap=300):
+        """A panel that leaks 5 MB an hour, a window manager that stays, a browser that goes up and down."""
+        looks = []
+        for number in range(int(hours * 12)):
+            hour = number / 12
+            looks.append({"time": 1000 + number * gap, "boot": "a", "free": 20000, "swap": 0, "programs": {
+                "conky": 40 + 5 * hour, "kwin_wayland": 300 + number % 7, "firefox": 900 + 400 * (number // 30 % 2), "game": 4000 if 5 < hour < 8 else 0}})
+        return looks
+
+    def test_it_finds_what_only_grows_and_nothing_else(self):
+        found = self.tool.growing(self.a_day())
+        self.assertEqual([one["name"] for one in found], ["conky"])
+        self.assertTrue(found[0]["desktop"])
+        self.assertAlmostEqual(found[0]["day"], 120, delta=15)
+
+    def test_time_asleep_does_not_count(self):
+        looks = self.a_day(hours=2)
+        for look in looks[12:]:
+            look["time"] += 36000
+        self.assertLess(self.tool.length(looks), 2.2)
+
+    def test_the_report_says_when_it_is_too_short_to_tell(self):
+        self.tool.LOG.parent.mkdir()
+        for hours, words in ((3, "Too short"), (24, "LOOK AT THIS")):
+            self.tool.LOG.write_text("".join(json.dumps(one) + "\n" for one in self.a_day(hours)) + '{"time": 5')
+            with unittest.mock.patch.object(self.tool, "ask", return_value=""), unittest.mock.patch("sys.stdout", io.StringIO()) as said:
+                self.tool.report()
+            self.assertIn(words, said.getvalue())
+
+    def test_one_look_writes_only_names_and_numbers(self):
+        for number, name, line in (("10", "python3", "python3\0/home/me/secret/tool.py\0--key=abc"), ("11", "welcome", "/usr/bin/python3\0/usr/libexec/switchkit/welcome"), ("12", "gone", "")):
+            (self.tool.PROC / number).mkdir(parents=True)
+            (self.tool.PROC / number / "comm").write_text(name + "\n")
+            (self.tool.PROC / number / "cmdline").write_text(line)
+            if name != "gone":
+                (self.tool.PROC / number / "status").write_text("RssAnon:\t 20480 kB\nVmSwap:\t 10240 kB\n")
+        (self.tool.PROC / "sys/kernel/random").mkdir(parents=True)
+        (self.tool.PROC / "sys/kernel/random/boot_id").write_text("1234567890\n")
+        (self.tool.PROC / "meminfo").write_text("MemAvailable: 1048576 kB\nSwapTotal: 0 kB\nSwapFree: 0 kB\nSUnreclaim: 102400 kB\nShmem: 0 kB\n")
+        self.tool.sample()
+        text = self.tool.LOG.read_text()
+        self.assertEqual(json.loads(text)["programs"], {"tool.py": 30, "switchkit welcome": 30, "memory of the system": 100})
+        self.assertNotIn("secret", text)
+        self.assertNotIn("abc", text)
+
+    def test_nothing_starts_it_by_itself(self):
+        for folder in (SYS, ROOT / "build_files"):
+            for file in folder.rglob("*"):
+                if file.is_file() and file.name != "memory-watch":
+                    self.assertNotIn(b"memory-watch", file.read_bytes(), file)
+
+
 class License(unittest.TestCase):
     def test_every_pc_has_the_same_license_as_the_code(self):
         for name in ("LICENSE", "NOTICE"):

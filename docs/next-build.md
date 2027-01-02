@@ -597,25 +597,28 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 - [ ] Starting in VMware is slow again: more than a minute between the menu and the bar under the logo, on both machines (Sam, December 31). On December 26 it was 16 seconds. See if the faster start still does its work
 - [ ] The startup screen crashed twice in the old virtual machine (`ply_event_loop_watch_for_timeout`). Look at what sets it off, and tell Fedora if it's theirs
 
-## Moved to Sam's yes: a new order for the way to 1.0 (January 1, 10:10 PM)
+## Moved to 0.9.7, 0.9.8 and 0.9.9: the order that counts (Sam's yes, January 1, 10:22 PM)
 
-Sam's wishes of that evening, and a proposal. **He hasn't said yes to the order yet.** Until then, the lists below count.
+**Sam said yes. This order counts.** Where the older lists below say another version, this part is right. New with his yes: the security score moves up to 0.9.7, Geekbench is in 0.9.7, and Framewraith Shield comes after 1.0, in 1.1 or 1.2.
 
 - **0.9.7, backup and recovery, moved to the front,** because it has to be in 1.0 and needs the most days of testing: one Restore page, "put system settings back", Pika Backup to a USB drive tested for real with a file brought back, a reminder for people without a backup, the page on the website
+  - [ ] **Security score** (Sam: definitely before 1.0): OpenSCAP and Lynis, with version, date and the same test on plain Fedora. He sees the numbers before anything goes public
+  - [x] Geekbench 7 on the Apps page. In the code, not seen yet. The free version has no offline results, so the card says that they go on Geekbench's website. Say it on the privacy page too when 0.9.7 is public
+  - [ ] His Geekbench and Tomb Raider numbers on the website, with the age of the PC
   - [ ] **Restore points** (Sam): before an app is installed from the Hub, before an update, and with a button. Not for games. What goes in: system settings, desktop settings, the list of apps. The system itself doesn't need it, because the version before is kept, and an app from Flathub can't change system files. Find out how to do it for apps installed from Bazaar
 - **0.9.8, everyday use:** Installed apps, download progress, the new antivirus app, PDF Reader, cloud storage and more apps on the Apps page, security or features on the Updates page, the test that settings stay
   - [ ] Right-click on the taskbar, "Task manager" (Sam). Ctrl + Shift + Esc opens it already. See if KDE lets us add a line there without patching it
   - [ ] OneNote, Outlook and Canva as web apps with their own window
-- **0.9.9, stability:** what the long tests find, no terminal for the rest, a security score
+- **0.9.9, stability:** what the long tests find, no terminal for the rest
 - **The long tests start now and run with every version,** not only at the end:
-  - [ ] Long run: write down the memory of every program of ours and KDE's every few minutes for 3 days on Sam's desktop, and look for anything that only grows. Plus crashes from the system's log
-  - [ ] Burn-in on his desktop: OCCT has a Linux version. First the hardware, so a bad memory stick doesn't look like our mistake
+  - [ ] Long run (`memory-watch` is written and tested with made-up leaks, not yet on a real desktop): write down the memory of every program of ours and KDE's every few minutes for 3 days on Sam's desktop, and look for anything that only grows. Plus crashes from the system's log
+  - [ ] Burn-in on his desktop: OCCT is free on Steam. First the hardware, so a bad memory stick doesn't look like our mistake
   - [ ] In a virtual machine on GitHub: stress-ng, full memory, many updates and going back, one after another
   - [ ] Sleep and wake, many times, on a real PC
   - [ ] The same benchmarks for every version, in a table: Tomb Raider, Geekbench, drive speed, startup, memory after startup
 - **1.1, looks:** the start menu, the taskbar and the area by the clock, the Performance page, copy and paste with VMware
 - **1.2, Windows apps:** WinBoat with one click, and ready-made Wine apps, Notepad++ first and Acrobat Reader second
-- Would change two rules: "no big additions after 1.0", and the order of 0.9.7 and 0.9.8
+- Two rules changed: after 1.0 each version has one topic (it was "no big additions"), and backup comes before everyday use
 
 ## Moved to 0.9.7: everyday use (Sam's yes to the split, January 1, 9:32 PM)
 

@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Looks for memory leaks: writes down every 5 minutes how much memory each program holds.
+
+  memory-watch start     begins, and goes on after a restart
+  memory-watch stop      ends. What was written down stays
+  memory-watch report    says in plain words what only ever grows
+  memory-watch sample    one look, used by the timer
+
+Only names of programs and numbers are written down, in ~/.local/state/switchkit/memory.jsonl.
+No window titles, no files, no addresses. Nothing leaves this PC.
+It's a tool for testing. Nothing starts it by itself.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+PROC = Path(os.environ.get("SWITCHKIT_PROC", "/proc"))
+DRM = Path(os.environ.get("SWITCHKIT_DRM", "/sys/class/drm"))
+LOG = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "switchkit/memory.jsonl"
+HERE = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "switchkit/memory-watch"
+UNITS = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "systemd/user"
+NAME = "switchkit-memory-watch"
+EVERY = 300
+PARTS = 6           # a run is cut in this many parts, and the lowest point of each is compared
+LEAST_HOURS = 12
+# What belongs to the desktop itself. Everything else is an app, and apps grow when they're used.
+DESKTOP = ("plasma", "kwin", "conky", "switchkit", "kded", "ksmserver", "xdg-desktop-por", "Xwayland", "pipewire",
+           "wireplumber", "dbus", "systemd", "NetworkManager", "kactivity", "baloo", "krunner", "polkit", "sddm",
+           "ksystemstats", "upowerd", "bluetoothd", "memory of the system", "graphics card")
+
+
+def numbers(path):
+    """The lines "Name: 123 kB" of a file, in kB."""
+    found = {}
+    for line in path.read_text(errors="replace").splitlines():
+        name, _, rest = line.partition(":")
+        first = rest.split()
+        if first and first[0].isdigit():
+            found[name] = int(first[0])
+    return found
+
+
+def called(folder):
+    """A program's name. For a script, its own name and not "python3". Ours get "switchkit" in front."""
+    name = (folder / "comm").read_text(errors="replace").strip()
+    words = (folder / "cmdline").read_text(errors="replace").split("\0")[:3]
+    for word in words:
+        if "/switchkit" in word:
+            return f"switchkit {Path(word).name}"[:40]
+    if re.fullmatch(r"python[0-9.]*|bash|sh", name):
+        for word in words[1:]:
+            if word and not word.startswith("-"):
+                return Path(word).name[:40]
+    return name
+
+
+def look():
+    """Memory that only belongs to a program, in MB. Reading it doesn't slow a game down."""
+    programs = defaultdict(float)
+    for folder in PROC.iterdir():
+        if not folder.name.isdigit():
+            continue
+        try:
+            now = numbers(folder / "status")
+            own = now.get("RssAnon", 0) + now.get("VmSwap", 0)
+            if own:
+                programs[called(folder)] += own / 1024
+        except OSError:
+            continue    # it ended while we looked
+    whole = numbers(PROC / "meminfo")
+    programs["memory of the system"] = (whole.get("SUnreclaim", 0) + whole.get("Shmem", 0)) / 1024
+    for card in DRM.glob("card*/device/mem_info_vram_used"):
+        programs["graphics card"] += int(card.read_text()) / 1048576
+    return {"time": int(time.time()), "boot": (PROC / "sys/kernel/random/boot_id").read_text().strip()[:8],
+            "free": round(whole.get("MemAvailable", 0) / 1024), "swap": round((whole.get("SwapTotal", 0) - whole.get("SwapFree", 0)) / 1024),
+            "programs": {name: round(size, 1) for name, size in programs.items() if size >= 5}}
+
+
+def sample():
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with open(LOG, "a") as log:
+        log.write(json.dumps(look()) + "\n")
+
+
+def length(run):
+    """Hours the PC was awake. Time asleep doesn't count."""
+    return sum(min(after["time"] - before["time"], 2 * EVERY) for before, after in zip(run, run[1:])) / 3600
+
+
+def growing(run):
+    """Programs whose lowest point rises from part to part. Something in use goes up and down again, a leak doesn't."""
+    hours = length(run)
+    size = len(run) / PARTS
+    parts = [run[int(i * size):int((i + 1) * size)] for i in range(PARTS)]
+    found = []
+    for name in set.union(*(set(one["programs"]) for one in run)):
+        lows = [min(one["programs"].get(name, 0) for one in part) for part in parts]
+        if not all(lows):
+            continue    # it wasn't there the whole time
+        lows = lows[1:]     # starting up isn't a leak
+        rise = lows[-1] - lows[0]
+        ups = sum(after > before for before, after in zip(lows, lows[1:]))
+        if ups >= len(lows) - 1 and rise >= max(30, lows[0] * .15):
+            found.append({"name": name, "from": lows[0], "to": lows[-1],
+                          "day": rise / (hours * (PARTS - 2) / PARTS) * 24, "desktop": name.startswith(DESKTOP)})
+    return sorted(found, key=lambda one: -one["day"])
+
+
+def runs():
+    """One run per start of the PC."""
+    found = {}
+    if LOG.exists():
+        for line in LOG.read_text().splitlines():
+            try:
+                one = json.loads(line)
+                found.setdefault(one["boot"], []).append(one)
+            except (ValueError, KeyError):
+                continue    # half a line, from a PC that was turned off while writing
+    return list(found.values())
+
+
+def ask(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=60).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def report():
+    every = runs()
+    if not every:
+        print("Nothing written down yet. Start it with: memory-watch start")
+        return
+    for run in every:
+        hours = length(run)
+        print(f"\nFrom {time.strftime('%A %I:%M %p', time.localtime(run[0]['time']))}, {hours:.1f} hours awake, {len(run)} looks")
+        print(f"  Free memory: {run[0]['free'] / 1024:.1f} GB at first, {run[-1]['free'] / 1024:.1f} GB now, {min(o['free'] for o in run) / 1024:.1f} GB at the lowest")
+        last = sorted(run[-1]["programs"].items(), key=lambda one: -one[1])[:6]
+        print("  Largest now: " + ", ".join(f"{name} {size:.0f} MB" for name, size in last))
+        if hours < LEAST_HOURS or len(run) < PARTS * 4:
+            print(f"  Too short to say anything about leaks. It needs {LEAST_HOURS} hours without a restart.")
+            continue
+        found = growing(run)
+        ours = [one for one in found if one["desktop"]]
+        apps = [one for one in found if not one["desktop"]]
+        print("  The desktop: " + ("nothing that only grows." if not ours else "LOOK AT THIS"))
+        for one in ours + apps:
+            kind = "" if one["desktop"] else "  (an app, may be normal while it's used)"
+            print(f"    {one['name']}: {one['from']:.0f} MB to {one['to']:.0f} MB, about {one['day']:.0f} MB more per day{kind}")
+    since = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(every[0][0]["time"]))
+    crashes = [line for line in ask("coredumpctl", "list", "--no-pager", "--no-legend", "--since", since).splitlines() if line]
+    names = defaultdict(int)
+    for line in crashes:
+        names[Path(next((word for word in reversed(line.split()) if word.startswith("/")), "unknown")).name] += 1
+    print("\nCrashed programs: " + (", ".join(f"{name} ({often}x)" for name, often in names.items()) or "none found"))
+    full = ask("journalctl", "-k", "--no-pager", "-q", "--since", since, "-g", "Out of memory|oom-kill|GPU reset|ring .* timeout")
+    print("Memory ran out, or the graphics card hung: " + (f"{len(full.splitlines())} lines in the log" if full else "none found"))
+
+
+def start():
+    HERE.parent.mkdir(parents=True, exist_ok=True)
+    if Path(__file__).resolve() != HERE.resolve():
+        shutil.copyfile(__file__, HERE)
+    UNITS.mkdir(parents=True, exist_ok=True)
+    (UNITS / f"{NAME}.service").write_text(f"[Unit]\nDescription=One look at the memory\n\n[Service]\nType=oneshot\nNice=19\nExecStart=/usr/bin/python3 \"{HERE}\" sample\n")
+    (UNITS / f"{NAME}.timer").write_text(f"[Unit]\nDescription=A look at the memory every 5 minutes\n\n[Timer]\nOnStartupSec=60\nOnUnitActiveSec={EVERY}\nAccuracySec=10\n\n[Install]\nWantedBy=timers.target\n")
+    sample()
+    for command in (["daemon-reload"], ["enable", "--now", f"{NAME}.timer"], ["start", f"{NAME}.service"]):
+        if subprocess.run(["systemctl", "--user", *command]).returncode:
+            sys.exit("It couldn't be started.")
+    print("Started. It looks every 5 minutes, also after a restart.\nUse your PC like always. To see the result:\n  python3 " + str(HERE) + " report")
+
+
+def stop():
+    subprocess.run(["systemctl", "--user", "disable", "--now", f"{NAME}.timer"], stderr=subprocess.DEVNULL)
+    for kind in ("timer", "service"):
+        (UNITS / f"{NAME}.{kind}").unlink(missing_ok=True)
+    subprocess.run(["systemctl", "--user", "daemon-reload"])
+    print("Stopped. The numbers are still there.")
+
+
+if __name__ == "__main__":
+    work = {"start": start, "stop": stop, "report": report, "sample": sample}
+    if len(sys.argv) != 2 or sys.argv[1] not in work:
+        sys.exit(__doc__)
+    work[sys.argv[1]]()
