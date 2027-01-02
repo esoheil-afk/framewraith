@@ -287,3 +287,4 @@ kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bott
 .viewer-shut{position:absolute;top:14px;right:14px;width:48px;height:48px;border:1px solid var(--line);background:var(--night);color:var(--bone);font:400 1.8rem/1 system-ui,sans-serif;cursor:pointer}.viewer-shut:hover{border-color:var(--beam)}
 body:has(.viewer[open]){overflow:hidden}
 @media(min-width:1281px){.menu ul{columns:4}}
+.art i{background:url(img/for-gaming-led.webp) left center/cover no-repeat;opacity:.45;animation:led 3.2s ease-in-out infinite}.over .art i{mix-blend-mode:screen;opacity:.2;animation-name:led-over}@keyframes led-over{0%,100%{opacity:0}50%{opacity:.75}}.art .led-out{background-image:url(img/for-gaming-led-off.webp);opacity:0;animation-name:led-out}@keyframes led{0%,100%{opacity:0}50%{opacity:1}}@keyframes led-out{0%,100%{opacity:.88}42%,58%{opacity:0}}
