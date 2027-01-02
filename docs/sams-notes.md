@@ -6,6 +6,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- His idea: the lights of the car on the gaming page pulse
 - He saw that the website had no Menu on a big window. It should match the phone, with fewer links at the top
 - The new way pictures open is much better: dark, with an X. Before, it felt like going to another website
 - The license becomes the GPL, his decision. He's fine with people building on it, as long as they give credit for what's already there. And there's a lot left on the roadmap, so Framewraith stays ahead
