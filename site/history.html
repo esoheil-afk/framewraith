@@ -47,7 +47,7 @@
   <h2 id="how-its-tested">How it's tested</h2>
   <dl class="spec">
     <div><dt>First version built</dt><dd>December 22, 2026</dd></div>
-    <div><dt>Versions so far</dt><dd>20</dd></div>
+    <div><dt>Versions so far</dt><dd>23</dd></div>
     <div><dt>Good enough to go public</dt><dd>4 (0.2, 0.5, 0.7.4 and 0.9.3)</dd></div>
     <div><dt>Results and notes in the test log</dt><dd>More than 400</dd></div>
   </dl>
@@ -56,7 +56,31 @@
     <li><strong>Then I test it by hand.</strong> I go through a list on my own PCs and write down what works and what doesn't.</li>
     <li><strong>Only then can it go public.</strong> Most versions never do. They show me what to fix. The one exception was 0.5, which went out after the machine's test alone.</li>
   </ol>
-  <p><strong>What's still missing:</strong> it has run on one real PC so far, my AMD desktop, and in virtual machines on that desktop and my Intel laptop. <a href="/gaming">Two real games</a> so far, no Nvidia card, and hardly any testers besides me. Those are next, before the final version.</p>
+  <p><strong>What's still missing:</strong> it has run on one real PC so far, my AMD desktop, and in virtual machines on that desktop and my Intel laptop. <a href="/gaming">Three games</a> so far, no Nvidia card, and hardly any testers besides me. Those are next, before the final version.</p>
+</section>
+<section>
+  <h2 id="n-0-9-6-built-1-1-2027">0.9.6, built 1/1/2027, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> Undo a mistake. Every hour your PC keeps earlier versions of your own files, and a right-click brings one back. The startup menu always shows the version, the Hub can restart into the BIOS, and OpenRGB is a normal app that keeps your lights on.</li>
+    <li><strong>What worked:</strong> it passed the automatic test.</li>
+    <li><strong>Not tested yet:</strong> all of it on a real PC. I start with that on January 2.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="n-0-9-5-built-1-1-2027">0.9.5, built 1/1/2027, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> a window that checks your PC for Fortnite, sets what's missing and can undo it. Epic's launcher is on the Games page. The Mac layout has a Menu button.</li>
+    <li><strong>What worked:</strong> Fortnite starts from its icon on my desktop, and Epic's launcher comes back after a restart. With <a href="/shortcuts#resizable-bar">Resizable BAR</a> on, Shadow of the Tomb Raider went from 72 to 74 frames per second. <a href="/gaming#internet-speed">Full internet speed over Wi-Fi</a>, on the lowest power mode.</li>
+    <li><strong>What didn't:</strong> the startup menu didn't show a version, a few windows couldn't be made bigger, and I had to set up my lights by hand. Changed in 0.9.6.</li>
+  </ul>
+</section>
+<section>
+  <h2 id="n-0-9-4-built-12-31-2026">0.9.4, built 12/31/2026, test only</h2>
+  <ul>
+    <li><strong>What got better:</strong> a Security page in the Hub, with the firewall, antivirus, VPN, privacy, passwords and the Kali Linux tools in one place.</li>
+    <li><strong>What worked:</strong> the page, in a virtual machine and on my desktop. And <a href="/gaming#fortnite">Fortnite ran for the first time</a>, in a live match. I set that up with commands.</li>
+    <li><strong>What didn't:</strong> two of the ten Kali tools. nmap stopped, and has a fix in 0.9.5 that I haven't tried yet. tcpdump can't work in a box of its own, so it's out.</li>
+  </ul>
 </section>
 <section>
   <h2 id="n-0-9-3-built-12-31-2026">0.9.3, built 12/31/2026, the current beta</h2>
@@ -66,7 +90,7 @@
     <li><strong>What worked:</strong> my desktop runs it, and Shadow of the Tomb Raider still gives 72 frames per second. I went back to 0.9.2 and forward again. A fresh install next to Windows 11 took 12 minutes in a virtual machine on my laptop, and both systems start from the menu.</li>
     <li><strong>Coming from 0.7.4:</strong> it worked, with my settings kept, but it took 55 minutes. The <strong>Update now</strong> button can stay gray while your PC works by itself, so leave it on. When the button is green again, close the Hub and open it once more. It should say <strong>Restart to start using 0.9.3</strong>.</li>
     <li><strong>What didn't:</strong> starting is slow in VMware on my laptop, and on one machine the logo was gone and lines of text showed up instead. It started anyway. Next on my list.</li>
-    <li><strong>Not tested yet:</strong> an Nvidia card, and Fortnite.</li>
+    <li><strong>Not tested yet:</strong> an Nvidia card. Fortnite came a day later, on 0.9.4.</li>
   </ul>
 </section>
 <section>
