@@ -11,6 +11,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - After seeing it: the sign shouldn't go dark, the light should just keep going around
 - He saw joints in the light up close: one smooth line, a brighter glow, and the sign doesn't dim
 - His idea: a list of the big games that run on Linux, on the gaming page. The ratings are from ProtonDB and Are We Anti-Cheat Yet, looked up on January 1, 2027. They get old, so look them up again with each public version
+- He wanted graphics for that list. It has our own neon pictures, one for each group. The games' logos and covers belong to their makers, so they aren't used
 - He wondered if the arcade looks like a casino. Maybe later: small game scenes on the screens of the cabinets
 - He saw that the website had no Menu on a big window. It should match the phone, with fewer links at the top
 - The new way pictures open is much better: dark, with an X. Before, it felt like going to another website
