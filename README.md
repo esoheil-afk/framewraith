@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://framewraith.com"><img src="docs/banner.webp" alt="Leave Windows. Keep your games. A silver car with a green light running through its headlights" width="100%"></a>
+<a href="https://framewraith.com"><img src="docs/banner.webp" alt="Familiar desktop. Your rules. A silver car with a green light running through its headlights" width="100%"></a>
 
 # <img src="docs/logo.svg" alt="" width="34"> Framewraith
 
@@ -37,9 +37,9 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 
 | Windows 11 style | Windows 10 style | Mac style |
 |---|---|---|
-| ![Windows 11 style](site/img/windows-074.webp) | ![Windows 10 style](site/img/classic-074.webp) | ![Mac style](site/img/mac-074.webp) |
+| ![Windows 11 style](site/img/windows-095.webp) | ![Windows 10 style](site/img/classic-095.webp) | ![Mac style](site/img/mac-095.webp) |
 
-<div align="center"><sub>Real screenshots of version 0.7.4. Switch any time, your files and apps stay put.</sub></div>
+<div align="center"><sub>Real screenshots from my own PC, January 1, 2027, with the test version 0.9.5. Switch any time, your files and apps stay put.</sub></div>
 
 ## Check it yourself
 
@@ -64,7 +64,7 @@ This is a beta from one person, so you shouldn't have to take my word for it.
 
 | Framewraith Hub | Updates |
 |---|---|
-| ![Framewraith Hub, the welcome page](site/img/hub074-welcome.webp) | ![The Updates page](site/img/hub074-updates.webp) |
+| ![Framewraith Hub, the Apps page](site/img/hub095-apps-media.webp) | ![The Updates page](site/img/hub095-updates.webp) |
 
 **[More details](docs/more.md):** every tool inside, the settings for VMware, how it compares with Bazzite, Zorin OS, Nobara and Kodachi, and all the screenshots.
 

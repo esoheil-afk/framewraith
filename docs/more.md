@@ -116,34 +116,42 @@ These are all good. Pick the one that fits you:
 
 | Windows 11 style | Windows 10 style |
 |---|---|
-| ![Windows 11 style](../site/img/windows-074.webp) | ![Windows 10 style](../site/img/classic-074.webp) |
+| ![Windows 11 style](../site/img/windows-095.webp) | ![Windows 10 style](../site/img/classic-095.webp) |
 
 | Mac style | World map wallpaper |
 |---|---|
-| ![Mac style](../site/img/mac-074.webp) | ![World map wallpaper](../site/img/map-074.webp) |
+| ![Mac style](../site/img/mac-095.webp) | ![World map wallpaper](../site/img/map-095.webp) |
+
+And the clean desktop, without the side panel:
+
+![Clean desktop, with the Appearance page open](../site/img/clean-095.webp)
 
 ### Framewraith Hub
 
 | Welcome | Updates |
 |---|---|
-| ![Welcome](../site/img/hub074-welcome.webp) | ![Updates](../site/img/hub074-updates.webp) |
+| ![Welcome](../site/img/hub074-welcome.webp) | ![Updates](../site/img/hub095-updates.webp) |
 
-| Apps | Privacy & Security |
+| Apps | Security |
 |---|---|
-| ![Apps](../site/img/hub074-apps.webp) | ![Privacy & Security](../site/img/hub074-privacy.webp) |
+| ![Apps](../site/img/hub095-apps-media.webp) | ![Security](../site/img/hub095-security.webp) |
 
 | About this PC | Your PC |
 |---|---|
-| ![About this PC](../site/img/hub074-about.webp) | ![Your PC](../site/img/hub074-pc.webp) |
+| ![About this PC](../site/img/hub095-about.webp) | ![Your PC](../site/img/hub095-pc.webp) |
 
-| Streaming | Repair |
+| Games | Streaming |
 |---|---|
-| ![Streaming](../site/img/hub074-streaming.webp) | ![Repair](../site/img/hub074-repair.webp) |
+| ![Games](../site/img/hub095-games.webp) | ![Streaming](../site/img/hub095-streaming.webp) |
+
+| Repair |
+|---|
+| ![Repair](../site/img/hub095-repair.webp) |
 
 ### The startup menu
 
 <img src="../site/img/startup-074.webp" alt="Startup menu with the Framewraith logo, the version before, and Windows" width="520">
 
-Sam took these on December 27, 2026, on an installed system in VMware. They're the same pictures as on [framewraith.com](https://framewraith.com).
+Sam took these on his own PC on January 1, 2027, with the test version 0.9.5. Some things in them come with the next beta. The welcome page and the startup menu are older, from 0.7.4 in VMware. They're the same pictures as on [framewraith.com](https://framewraith.com).
 
-**New in the 0.7.4 beta:** [keep Windows on its own drive](https://framewraith.com/dual-boot) and switch with one click, Framewraith Hub in its new look, and updates that show what's new and wait for you.
+**New in the 0.9.3 beta:** a This PC window with all your drives, full speed by itself while a game runs, a Power button by the clock, a new side panel, and Word, Excel and PowerPoint files that open. [Everything that changed](https://framewraith.com/history).
