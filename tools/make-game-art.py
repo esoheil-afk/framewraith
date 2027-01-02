@@ -67,12 +67,3 @@ fire='<path d="M0 0C-16-4-16-20-4-34-3-24 4-26 2-40 16-28 18-6 0 0Z"/>'
 logs='<path d="M-20 6L20-2M-20-2L20 6"/>'
 crops="".join(f'<path d="M{x} {y}V{y-13}M{x} {y-5}C{x-7} {y-7} {x-8} {y-12} {x-8} {y-14}M{x} {y-5}C{x+7} {y-7} {x+8} {y-12} {x+8} {y-14}"/>' for y in(190,212) for x in range(560 if y==190 else 548,730,27))
 save("build",doc(stars(80,7,130)+glow(330,140,210,.8)+'<circle cx="690" cy="52" r="22" fill="#eafff4"/><circle cx="700" cy="46" r="20" fill="#0c3a40"/>'+'<path d="M0 150Q140 104 300 140T620 132 800 146V240H0Z" fill="#0b2b2a"/><path d="M0 180Q200 150 420 176T800 166V240H0Z" fill="#071c1b"/>'+tree(70,190,1.15)+tree(136,182,.85)+tree(196,192,1)+tree(770,172,.8)+f'<g transform="translate(330 186)">{house}{win}</g>'+neon(hl,"#62d8ff",2.2,tr="translate(330 186)")+neon(smoke,"#9fb6c9",1.6,tr="translate(330 186)")+neon(fire,"#ff8a3c",3,"#ffe6a8","translate(470 204)")+neon(logs,"#b8713a",2.4,"#ffd0a0","translate(470 208)")+neon(crops,"#39e6a0",1.9),"#06141f","#0f4a4c","#ffb35a"))
-
-# Mine: a desk with a monitor and a PC with three fans
-mon='<rect x="-120" y="-74" width="240" height="134" rx="8"/><path d="M-22 60L-30 88H30L22 60M-50 88H50"/>'
-scr='<rect x="-120" y="-74" width="240" height="134" rx="8" fill="#0a1220"/>'
-bars='<path d="M-98 36V14M-80 36V-2M-62 36V6M-44 36V-20M-26 36V-10M-8 36V-36M10 36V-28M28 36V-44M46 36V-32M64 36V-52M82 36V-46"/>'
-pc='<rect x="-44" y="-84" width="88" height="172" rx="7"/>'
-fan=lambda y,c:neon(f'<circle cx="0" cy="{y}" r="21"/>'+"".join(f'<path d="M0 {y}L{17*math.cos(a):.1f} {y+17*math.sin(a):.1f}"/>' for a in [k*math.pi/3+.3 for k in range(6)]),c,2.2,tr="translate(640 112)")
-keys='<rect x="-96" y="0" width="150" height="16" rx="5"/><rect x="74" y="0" width="20" height="16" rx="8"/>'
-save("mine",doc(glow(400,110,240,.8)+glow(640,110,140,.7)+'<rect y="200" width="800" height="40" fill="#0a0f18"/>'+f'<g transform="translate(400 102)">{scr}</g>'+neon(mon,"#39e6a0",3,tr="translate(400 102)")+neon(bars,"#39e6a0",5,tr="translate(400 102)")+'<rect x="596" y="28" width="88" height="172" rx="7" fill="#0a1220"/>'+neon(pc,"#62d8ff",2.6,tr="translate(640 112)")+fan(-54,"#ff4fe6")+fan(0,"#62d8ff")+fan(54,"#39e6a0")+neon(keys,"#62d8ff",2,tr="translate(400 206)")+neon('<path d="M0 200H800"/>',"#1f8f68",1.4),"#0a101c","#0f2a2a","#39e6a0"))
