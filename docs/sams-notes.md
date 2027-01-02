@@ -10,6 +10,7 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 - His idea: a light starts at one point of the sign's border, runs all the way around it and leaves it lit
 - After seeing it: the sign shouldn't go dark, the light should just keep going around
 - He saw joints in the light up close: one smooth line, a brighter glow, and the sign doesn't dim
+- His idea: a list of the big games that run on Linux, on the gaming page. The ratings are from ProtonDB and Are We Anti-Cheat Yet, looked up on January 1, 2027. They get old, so look them up again with each public version
 - He wondered if the arcade looks like a casino. Maybe later: small game scenes on the screens of the cabinets
 - He saw that the website had no Menu on a big window. It should match the phone, with fewer links at the top
 - The new way pictures open is much better: dark, with an X. Before, it felt like going to another website
