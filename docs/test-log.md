@@ -1118,3 +1118,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - After Put back, the Look button is green because the keyboard is on it. Close should have that. Changed in the code for 0.9.7
 - **Found by Sam: Empty Trash on the desktop's Recycle Bin is gray, with a folder and two files in it** (9:01 AM). Fixed in the code for 0.9.7
   - The menu on Trash in the Files window was gray too, the button at the top of it worked. The cause is confirmed: he deleted one more file in Files, and Empty Trash could be clicked right away (9:04 AM)
+- [x] **A deleted file comes back, also after the Trash was emptied.** test-powerpoint.pptx deleted in Files, Trash emptied, on the list of deleted files at 9:07 AM, Put back at 9:08. Files opened with it selected, and all three slides are there. First time on a real PC
+  - It wasn't on the list until the hourly check, which he started by hand. Changed in the code for 0.9.7
