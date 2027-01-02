@@ -6,6 +6,10 @@ The code is written with Claude from these notes. [Using AI](../CONTRIBUTING.md#
 
 ## January 1, 2027
 
+- The new way pictures open is much better: dark, with an X. Before, it felt like going to another website
+- He wants a backup of the website that he can restore from
+- Ideas for after 1.0: a website that reads less like a beta, reviews with stars from real people, a feedback page, a shop with stickers and mugs
+- The code stays public. He'd like people to help with Framewraith instead of making their own copy, and he thinks it's unfair if someone charges money for one
 - He took 20 new pictures on his own PC for the website
 - The window buttons in ONLYOFFICE don't look like ours
 - He'd like the real icons on the Streaming page
