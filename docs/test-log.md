@@ -1107,3 +1107,9 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - **Internet speed on his desktop, 0.9.5 (6:27 PM):** 365 Mbps down and 366 while the upload ran, ping 18. Over Wi-Fi, in Firefox, with the power mode on Cruise. His plan is 300 down and 300 up. A second, finished test at 6:48 PM: 361.79 down, 368.95 up, ping 17, and 23 and 43 under load
 - **The Mac layout on a real PC, 0.9.5 (6:19 PM):** the bar on top with our logo and "Menu", the clock at the right, the dock at the bottom, and round icons on the desktop. The Windows 10 and 11 layouts look right too, and every page of the Hub opens. Window buttons at the left weren't in the pictures
 - The launcher's Library also lists his Steam games, and it calls the system "Framewraith 45"
+
+## 0.9.6 on Sam's desktop, January 2, 2027
+
+- [x] **The update came by itself** and was ready when he opened the Updates page. 0.9.5 to 0.9.6, one restart, no command
+- [x] **The startup menu has the version numbers,** on the second start after the update: "Framewraith 0.9.6", "Framewraith 0.9.5, the version before", UEFI Firmware Settings, Start Windows
+- The page said "Looking for updates" for a few minutes before that. Changed in the code for 0.9.7
