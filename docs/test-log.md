@@ -1121,5 +1121,6 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - [x] **A deleted file comes back, also after the Trash was emptied.** test-powerpoint.pptx deleted in Files, Trash emptied, on the list of deleted files at 9:07 AM, Put back at 9:08. Files opened with it selected, and all three slides are there. First time on a real PC
   - It wasn't on the list until the hourly check, which he started by hand. Changed in the code for 0.9.7
 - [x] The Games page has Epic's and Fortnite's own pictures, Open and Uninstall (9:14 AM). The Hub and the launcher both said that Epic starts with the PC, which he had turned on
+- [ ] "Start Epic with the PC" in the Hub didn't change the launcher's own switch, the other way round worked. Fixed in the code for 0.9.7, tried with stand-ins only, not with the real launcher
 - **Turned off in the Hub, the launcher's own switch stayed on** while the launcher was open (9:27 AM)
 - **All apps are up to date, says the Hub, and the Claude app has an update.** The Hub doesn't look at apps in a box

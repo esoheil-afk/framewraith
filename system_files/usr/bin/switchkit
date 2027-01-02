@@ -16,7 +16,8 @@
   switchkit addresses on|off show this PC's own addresses in the info panel
   switchkit public-address on|off   also the one websites see (asks icanhazip.com)
   switchkit steam on|off     start Steam with the PC, or only when you open it
-  switchkit epic on|off      the same for the Epic Games Launcher
+  switchkit epic on|off      the same for the Epic Games Launcher. It closes and opens again when it's running
+  switchkit epic status      open, game (one is running) or closed
   switchkit lights           OpenRGB keeps your lights on, also after a restart
   switchkit power auto       Track while a game runs, Street the rest of the time
   switchkit power cruise|street|track|status   quiet, for every day, or full speed
@@ -26,8 +27,10 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 LAYOUT_DIR = Path(os.environ.get("SWITCHKIT_LAYOUTS", "/usr/share/switchkit/layouts"))
@@ -529,19 +532,96 @@ def steam(choice: str) -> None:
     say("Steam starts with the PC", "It signs in and waits near the clock.")
 
 
-def epic(choice: str) -> None:
-    # The same file as the launcher's own switch, Run launcher on startup. So both always
-    # say the same, and it never starts twice.
-    entry = CONFIG / "autostart/epic-games-launcher.desktop"
+EPIC = Path.home() / "Applications/EpicGamesLauncher.AppImage"
+EPIC_SETTINGS = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "com.epicgames.eglv2/settings/app-settings.json"
+
+
+def epic_runs() -> dict:
+    """{pid: its parent} for the launcher's own programs. It unpacks itself to /tmp/.mount_EpicGa..., and
+    games that it started aren't in there."""
+    found = {}
+    for one in Path("/proc").glob("[0-9]*"):
+        try:
+            if one.stat().st_uid != os.getuid():
+                continue
+            words = [os.readlink(one / "exe"), *(one / "cmdline").read_bytes().decode("utf-8", "replace").split("\0")[:2]]
+            if any(word.startswith("/tmp/.mount_EpicGa") for word in words):
+                found[int(one.name)] = int((one / "stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):   # it ended while we looked
+            continue
+    return found
+
+
+def epic_game() -> bool:
+    """A game that Epic started. Its Windows part lives in Epic's folder, and every program of the game knows that."""
+    for one in Path("/proc").glob("[0-9]*"):
+        try:
+            if one.stat().st_uid == os.getuid() and b"com.epicgames.eglv2/compat/compatdata/" in (one / "environ").read_bytes():
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def epic_status() -> str:
+    return "closed" if not epic_runs() else "game" if epic_game() else "open"
+
+
+def epic_closes() -> bool:
+    """Asks the launcher to end, the way signing out does, and waits for it. Never by force."""
+    now = epic_runs()
+    for pid, parent in now.items():
+        if parent not in now:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+    for _ in range(60):
+        if not epic_runs():
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def epic_setting(on: bool) -> None:
+    """Epic's own switch, Run launcher on startup. Only when it's there and looks the way we know it
+    (January 2, 2027, launcher P 0.139.0). Everything else in the file stays as it is."""
+    try:
+        found = json.loads(EPIC_SETTINGS.read_text(encoding="utf-8"))
+        if not isinstance(found.get("startOnBoot"), bool) or found["startOnBoot"] == on:
+            return
+        found["startOnBoot"] = on
+        fresh = EPIC_SETTINGS.with_name(EPIC_SETTINGS.name + ".switchkit")
+        fresh.write_text(json.dumps(found, indent=2, ensure_ascii=False), encoding="utf-8")
+        fresh.chmod(EPIC_SETTINGS.stat().st_mode & 0o777)
+        fresh.replace(EPIC_SETTINGS)
+    except (OSError, ValueError, AttributeError):
+        pass
+
+
+def epic(choice: str) -> bool:
+    """Epic goes by a setting of its own and only reads it when it starts, so the startup file alone isn't
+    enough (Sam found this). While it runs it would write its old settings back, so it closes first."""
+    entry, state = CONFIG / "autostart/epic-games-launcher.desktop", epic_status()
+    if state == "game":
+        say("Not while a game is running", "Close the game first, then change it again.")
+        return False
+    if state == "open" and not epic_closes():
+        say("Epic didn't close", "Nothing was changed. Right-click its icon near the clock, quit it, and try again.")
+        return False
     if choice == "off":
         entry.unlink(missing_ok=True)
-        say("The Epic Games Launcher starts when you open it")
-        return
-    entry.parent.mkdir(parents=True, exist_ok=True)
-    entry.write_text("[Desktop Entry]\nType=Application\nVersion=1.0\nName=epic-games-launcher\n"
-                     f"Exec={Path.home()}/Applications/EpicGamesLauncher.AppImage --autostart\n"
-                     "StartupNotify=false\nTerminal=false\n", encoding="utf-8")
-    say("The Epic Games Launcher starts with the PC")
+    else:
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        entry.write_text("[Desktop Entry]\nType=Application\nVersion=1.0\nName=epic-games-launcher\n"
+                         f"Exec={EPIC} --autostart\n"
+                         "StartupNotify=false\nTerminal=false\n", encoding="utf-8")
+    epic_setting(choice == "on")
+    if state == "open":   # only its icon near the clock, no window in front of what someone is doing
+        subprocess.Popen(["systemd-run", "--user", "--quiet", "--collect", str(EPIC), "--autostart"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    say("The Epic Games Launcher starts " + ("with the PC" if choice == "on" else "when you open it"))
+    return True
 
 
 def lights() -> None:
@@ -604,7 +684,9 @@ def main(argv: list[str]) -> int:
         lights()
         return 0
     if len(argv) == 2 and argv[0] == "epic" and argv[1] in ("on", "off"):
-        epic(argv[1])
+        return 0 if epic(argv[1]) else 1
+    if argv == ["epic", "status"]:
+        print(epic_status())
         return 0
     if len(argv) == 2 and argv[0] == "steam" and argv[1] in ("on", "off"):
         steam(argv[1])

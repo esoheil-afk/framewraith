@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import types
 import time
@@ -1566,6 +1567,41 @@ class Epic(unittest.TestCase):
                 switchkit.main(["epic", "off"])
                 self.assertFalse(login.exists())
                 switchkit.main(["epic", "on"])
+            # Found and closed like the real one: a program in the folder that an AppImage unpacks itself to.
+            with tempfile.TemporaryDirectory(prefix=".mount_EpicGa", dir="/tmp") as unpacked:
+                shutil.copy(shutil.which("sleep"), Path(unpacked, "launcher"))
+                launcher = subprocess.Popen([Path(unpacked, "launcher"), "60"])
+                threading.Thread(target=launcher.wait, daemon=True).start()
+                time.sleep(0.3)
+                self.assertEqual(switchkit.epic_status(), "open")
+                game = subprocess.Popen(["sleep", "60"], env={**os.environ, "WINEPREFIX": "/x/com.epicgames.eglv2/compat/compatdata/Fortnite/pfx"})
+                time.sleep(0.3)
+                self.assertEqual(switchkit.epic_status(), "game")
+                game.kill()
+                game.wait()
+                self.assertTrue(switchkit.epic_closes())
+                self.assertEqual(switchkit.epic_status(), "closed")
+            # Epic's own switch says the same, and nothing else in its file changes.
+            settings = Path(tmp, "app-settings.json")
+            settings.write_text('{"locale": null, "startOnBoot": true, "proxyAddress": "secret"}')
+            settings.chmod(0o600)
+            with unittest.mock.patch.multiple(switchkit, CONFIG=Path(tmp, ".config"), EPIC_SETTINGS=settings, say=lambda *_: None):
+                with unittest.mock.patch.object(switchkit, "epic_status", lambda: "game"):
+                    self.assertEqual(switchkit.main(["epic", "off"]), 1)
+                with unittest.mock.patch.multiple(switchkit, epic_status=lambda: "open", epic_closes=lambda: False):
+                    self.assertEqual(switchkit.main(["epic", "off"]), 1)   # it didn't close, so nothing changes
+                self.assertTrue(login.exists() and json.loads(settings.read_text())["startOnBoot"])
+                with unittest.mock.patch.multiple(switchkit, epic_status=lambda: "open", epic_closes=lambda: True), \
+                        unittest.mock.patch.object(switchkit.subprocess, "Popen") as again:
+                    self.assertEqual(switchkit.main(["epic", "off"]), 0)
+                self.assertEqual(again.call_args[0][0][-1], "--autostart")
+                self.assertEqual(json.loads(settings.read_text()), {"locale": None, "startOnBoot": False, "proxyAddress": "secret"})
+                self.assertEqual(stat.S_IMODE(settings.stat().st_mode), 0o600)
+                self.assertFalse(login.exists())
+                for strange in ("[]", "nonsense", '{"startOnBoot": "maybe"}'):
+                    settings.write_text(strange)
+                    switchkit.main(["epic", "on"])
+                    self.assertEqual(settings.read_text(), strange)
             self.assertNotIn("install-window", (SYS / "usr/libexec/switchkit/open-epic").read_text())   # no terminal
             run("--remove", good)
             self.assertFalse(app.exists() or entry.exists() or login.exists())

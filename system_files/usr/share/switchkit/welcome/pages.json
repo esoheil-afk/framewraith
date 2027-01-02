@@ -489,7 +489,13 @@
      "state": "autostart/epic-games-launcher.desktop",
      "only": "Applications/EpicGamesLauncher.AppImage",
      "icon": "play",
-     "words": "epic games launcher autostart login"
+     "words": "epic games launcher autostart login",
+     "first": {
+      "question": "Epic has to close for this",
+      "text": "The launcher only notices this when it starts. It closes now and comes back by itself, as an icon near the clock. Downloads stop for a moment.",
+      "button": "Change it",
+      "main": true
+     }
     }
    ],
    "groups": [

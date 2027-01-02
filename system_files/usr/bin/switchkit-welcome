@@ -1005,8 +1005,30 @@ def card(item):
     if "toggle" in item:
         switch = Gtk.Switch(active=(CONFIG.parent / item["state"]).exists(), valign=Gtk.Align.CENTER)
         switch.update_property([Gtk.AccessibleProperty.LABEL], [item["title"]])
-        switch.connect("notify::active", lambda s, _p: start(
-            {"run": f"{item['toggle']} {'on' if s.get_active() else 'off'}"}))
+        known = {"on": switch.get_active()}
+
+        def look(*_):
+            """What's true, also when another program changed it."""
+            known["on"] = (CONFIG.parent / item["state"]).exists()
+            switch.set_sensitive(True)
+            switch.set_active(known["on"])
+
+        def flipped(*_):
+            if switch.get_active() == known["on"]:
+                return
+            known["on"] = switch.get_active()
+
+            def change(*_):
+                switch.set_sensitive(False)
+                ask([*item["toggle"].split(), "on" if known["on"] else "off"], look)
+            if not item.get("first"):
+                change()
+                return
+            # Something that has to happen before, like closing the launcher. People get asked.
+            switch.set_sensitive(False)
+            ask([*item["toggle"].split(), "status"], lambda _good, text: question_window(item["first"], change, look) if text.strip() == "open" else change())
+        switch.connect("notify::active", flipped)
+        box.connect("map", look)
         box.append(switch)
         if item.get("only"):   # makes no sense before that app is here
             def refresh():
