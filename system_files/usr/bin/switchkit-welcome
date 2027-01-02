@@ -38,6 +38,7 @@ FORTNITE = os.environ.get("SWITCHKIT_FORTNITE", "/usr/libexec/switchkit/fortnite
 UPDATES = os.environ.get("SWITCHKIT_UPDATES", "/usr/libexec/switchkit/updates")
 VERSIONS = os.environ.get("SWITCHKIT_VERSIONS", "/usr/libexec/switchkit/versions")
 SETTINGS = os.environ.get("SWITCHKIT_SETTINGS", "/usr/libexec/switchkit/settings")
+POINTS = os.environ.get("SWITCHKIT_POINTS", "/usr/libexec/switchkit/points")
 UNDO = "Restore"   # the name of its page
 RUNNING = Path(os.environ.get("SWITCHKIT_UPDATE", "/run/switchkit/update.json"))
 SEEN = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "switchkit/updates.json"
@@ -272,9 +273,15 @@ def tool_pages(name, text=None):
     return out
 
 
+def first_a_point(kind, name, command):
+    """The same command, with a restore point made before it. Without our tool it's just the command."""
+    return [POINTS, "before", kind, name, "--", *command] if os.access(POINTS, os.X_OK) else command
+
+
 def start(item):
     if item.get("tool"):
-        subprocess.Popen(["/usr/libexec/switchkit/install-window", "bash", "-c", item["tool"]],
+        subprocess.Popen(first_a_point("tool", item.get("title") or item.get("label") or "a tool",
+                                       ["/usr/libexec/switchkit/install-window", "bash", "-c", item["tool"]]),
                          start_new_session=True)
         return
     subprocess.Popen(["bash", "-c", item.get("run", "")], start_new_session=True)
@@ -446,7 +453,10 @@ def install(name, title, changed, after=None, command=None):
     fcntl.ioctl(theirs, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     app = Gio.Application.get_default()
     app.hold()
-    process = subprocess.Popen(command or [str(SETS), *name.split()], stdin=subprocess.DEVNULL, stdout=theirs, stderr=theirs,
+    command = command or [str(SETS), *name.split()]
+    if not name.startswith(UPDATE):
+        command = first_a_point("app", title, command)
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=theirs, stderr=theirs,
                                env={**os.environ, "LC_ALL": "C.UTF-8", "TERM": "xterm"}, start_new_session=True)
     os.close(theirs)
 
@@ -1601,7 +1611,7 @@ def updates_page(box):
                     now["found"] = {**now["found"], "log": answer}
                     title.set_label("The update didn't start")
                     text.set_label("Nothing was changed. Show details has the reason.")
-            ask(["systemctl", "start", "switchkit-update.service"], started)
+            ask(first_a_point("update", "", ["systemctl", "start", "switchkit-update.service"]), started)
         elif does == "Resume updates":
             choose("resume", look)
         elif does == "Restart now":
@@ -2232,6 +2242,9 @@ def history_words(one):
     return f"{DONE.get(one.get('action'), 'Restored')}: {names}", f"{when_words(one['when'])}.  " + ", ".join(f"/etc/{file['path']}" for file in one["files"])
 
 
+SETTINGS_LISTS = []   # looks again after going back to a restore point
+
+
 def system_settings(box):
     """What's different in /etc, and the way back. libexec/switchkit/settings does it."""
     said = label("Looking...", "card-text")
@@ -2317,6 +2330,187 @@ def system_settings(box):
                 now["found"] = {}
             show()
         ask([SETTINGS, "list"], answer)
+    SETTINGS_LISTS.append(look)
+    box.connect("map", look)
+
+
+def point_text(one):
+    return when_words(one["when"]) + ("" if one.get("system") else ". Desktop and apps only")
+
+
+def point_result(good, text):
+    """What to say after going back: (picture, title, more)"""
+    if not good:
+        return result_words(False, text, "")
+    return "good", "Almost done. Restart this PC", "Everything is the way it was once you sign in again. To undo it, pick the restore point called Before going back."
+
+
+def points_part(box):
+    """Restore points: make one, see them, go back to one. libexec/switchkit/points does it."""
+    top = Gtk.Box(spacing=16)
+    top.add_css_class("card")
+    picture = Gtk.Image(pixel_size=26, valign=Gtk.Align.CENTER, width_request=SLOT)
+    picture.set_from_file(str(SHARE / "welcome/icons/history-on.svg"))
+    top.append(picture)
+    words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+    words.append(label("Create a restore point", "card-title"))
+    words.append(label("It remembers your system settings, your desktop, and which apps you have. This PC also makes one before you install an app or an "
+                       "update here, or install an app from the store. Your own files and games aren't in it.", "card-text"))
+    top.append(words)
+    result = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=False)
+    place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    now = {"points": [], "all": False}
+
+    def tell(*what):
+        while result.get_first_child():
+            result.remove(result.get_first_child())
+        result.append(answer_row(*what))
+        result.set_visible(True)
+
+    def create():
+        new.set_sensitive(False)
+
+        def made(good, text):
+            new.set_sensitive(True)
+            tell(*(("good", "Restore point created", "You can go back to how things are now.") if good else result_words(False, text, "")))
+            look()
+        ask([POINTS, "make", "hand"], made)
+    new = plain_button("Create", create)
+    new.set_valign(Gtk.Align.CENTER)
+    new.update_property([Gtk.AccessibleProperty.LABEL], ["Create a restore point"])
+    top.append(new)
+    box.append(top)
+    PLACES[UNDO, "Create a restore point"] = top
+    box.append(result)
+    box.append(place)
+
+    def go_back(one, system, rest):
+        """A point of right now first. Then the password, and when that's cancelled nothing has changed yet."""
+        place.set_sensitive(False)
+        left = []
+
+        def end(good, text):
+            place.set_sensitive(True)
+            picture_of_it, title, more = point_result(good, text)
+            tell(picture_of_it, title, more + (" Kept as it is now, so you can't be locked out: " + ", ".join(f"/etc/{path}" for path in left) + "." if good and left else ""))
+            for again in (look, *SETTINGS_LISTS):
+                again()
+
+        def others(good, text):
+            if not good:
+                end(good, text)
+                return
+            try:
+                left.extend(json.loads(text).get("left", []) if system else [])
+            except ValueError:
+                pass
+            ask([POINTS, "back", one["id"], *rest], end)
+
+        def made(good, text):
+            if not good:
+                end(good, text)
+            elif system:
+                ask(["pkexec", SETTINGS, "point-back", one["id"]], others)
+            else:
+                others(True, "{}")
+        ask([POINTS, "make", "back"], made)
+
+    def choose(one):
+        window, inside = small_window("Go back to this restore point?")
+        inside.append(label(one["title"], "section"))
+        inside.append(label(f"{when_words(one['when'])}. How things are now is kept as a restore point too, so you can undo this.", "card-text"))
+        lines = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        lines.append(label("Looking at what changed since then...", "card-text"))
+        inside.append(lines)
+        picks = {}
+
+        def line(key, text, more, on):
+            pick = Gtk.CheckButton(active=on)
+            both = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, margin_start=8)
+            both.append(label(text, "card-title"))
+            both.append(label(more, "card-text"))
+            pick.set_child(both)
+            pick.connect("toggled", lambda _p: ready())
+            picks[key] = pick
+            lines.append(pick)
+
+        def ready():
+            yes.set_sensitive(any(pick.get_active() for pick in picks.values()))
+
+        def restore():
+            chosen_ones = [key for key, pick in picks.items() if pick.get_active()]
+            window.close()
+            go_back(one, "system" in chosen_ones, [key for key in chosen_ones if key != "system"])
+
+        def show(changed, found):
+            while lines.get_first_child():
+                lines.remove(lines.get_first_child())
+            if changed:
+                names = list(dict.fromkeys(part["title"] for part in changed))
+                line("system", "System settings", f"{len(changed)} changed: {', '.join(names[:4])}{' and more' if len(names) > 4 else ''}. Asks for your password.", True)
+            line("desktop", "My desktop", "Taskbar, wallpaper, colors, shortcuts, and which apps open which files.", True)
+            for app in found.get("added", []):
+                line(app["id"], f"Remove {app['name']}", "It was installed after this point. Its own data stays.", False)
+            if found.get("gone"):
+                lines.append(label(f"Removed since then: {', '.join(found['gone'])}. Get them again from the Apps page or the store.", "card-text"))
+            ready()
+
+        def compared(good, text):
+            try:
+                found = json.loads(text) if good else {}
+            except ValueError:
+                found = {}
+
+            def checked(fine, answer):
+                try:
+                    show(json.loads(answer) if fine else [], found)
+                except ValueError:
+                    show([], found)
+            if found.get("system"):
+                ask([SETTINGS, "since", one["id"]], checked)
+            else:
+                checked(True, "[]")
+        foot = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        stop = plain_button("Cancel", window.close)
+        foot.append(stop)
+        yes = restore_button(restore)
+        yes.set_sensitive(False)
+        foot.append(yes)
+        inside.append(foot)
+        ask([POINTS, "compare", one["id"]], compared)
+        window.set_focus(stop)
+        window.present()
+
+    def buttons(one):
+        out = restore_button(lambda: choose(one))
+        out.update_property([Gtk.AccessibleProperty.LABEL], [f"Restore: {one['title']}, {when_words(one['when'])}"])
+        return [out]
+
+    def show_points():
+        while place.get_first_child():
+            place.remove(place.get_first_child())
+        rows = now["points"]
+        shown = rows if now["all"] else rows[:3]
+        if not rows:
+            place.append(label("No restore points yet.", "card-text"))
+            return
+        place.append(versions_list([(one["title"], point_text(one), one) for one in shown], buttons))
+        if len(rows) > len(shown):
+            def everything():
+                now["all"] = True
+                show_points()
+            more = plain_button(f"Show all restore points ({len(rows)})", everything)
+            more.set_halign(Gtk.Align.START)
+            place.append(more)
+
+    def look(*_):
+        def answer(good, text):
+            try:
+                now["points"] = json.loads(text) if good else []
+            except ValueError:
+                now["points"] = []
+            show_points()
+        ask([POINTS, "list"], answer)
     box.connect("map", look)
 
 
@@ -2349,7 +2543,7 @@ def version_before(box):
     row.connect("map", lambda _r: ask([UPDATES, "before"], answer))
 
 
-RESTORE = {"files": own_files, "settings": system_settings, "before": version_before}
+RESTORE = {"files": own_files, "points": points_part, "settings": system_settings, "before": version_before}
 
 
 def versions_window(path):
@@ -2608,6 +2802,7 @@ def index(everything):
         if page["name"] == UNDO:
             items += [("Keep earlier versions of my files", "Every hour, for 30 days.", {"words": "undo a mistake time machine file history snapshot"}),
                       ("Deleted files", "Get them back, also after the Trash was emptied.", {"words": "undo a mistake recover undelete recycle bin trash lost"}),
+                      ("Create a restore point", "Remembers your settings, your desktop and your apps.", {"words": "undo a mistake system restore snapshot create checkpoint"}),
                       ("Restore a system setting", "See what changed since this system came, and get the original.", {"words": "undo a mistake etc config reset repair restore default"}),
                       ("Go back to the version before", "For when an update gives you trouble.", {"words": "rollback undo system restore downgrade"})]
         if page.get("special") == "about":

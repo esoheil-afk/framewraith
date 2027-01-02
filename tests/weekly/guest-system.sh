@@ -76,6 +76,20 @@ rm $rule; cp -a /tmp/hosts.before /etc/hosts
 echo "nonsense here" >> /etc/sudoers; id="$($tool back sudoers)"; visudo -c; if $tool undo "$id"; then exit 1; fi; visudo -c
 END
 look "System settings go back, and back again" bash /tmp/settings.sh
+# Restore points (0.9.7): made by the person who is signed in, and the system's part without a password.
+cat > /tmp/point.sh <<'END'
+set -e
+id="$(/usr/libexec/switchkit/points make hand)"; echo "$id"; /usr/libexec/switchkit/points compare "$id"
+/usr/libexec/switchkit/points list | jq -e '.[0].system'
+END
+chmod 755 /tmp/point.sh; look "A restore point, with the system's settings" inside bash /tmp/point.sh
+cat > /tmp/point-back.sh <<'END'
+set -e
+tool=/usr/libexec/switchkit/settings; id=20270101-000000; cp -a /etc/hosts /tmp/hosts.before
+$tool point $id; echo "0.0.0.0 example.com" >> /etc/hosts; $tool point-back $id; cmp /etc/hosts /tmp/hosts.before; $tool since $id | jq -e 'length == 0'
+END
+look "Back to a restore point" bash /tmp/point-back.sh
+look "The store asks us first" python3 -c 'import yaml; one = yaml.safe_load(open("/usr/share/ublue-os/bazaar/main.yaml"))["hooks"][0]; print(one); assert one["id"] == "switchkit-restore-point"'
 look "Its password question is known" bash -c 'pkaction --verbose --action-id io.github.switchkit.settings | grep "implicit active: *auth_admin$"'
 app switchkit-welcome --versions /home/tester/Documents/letter.txt; sleep 8; echo "TEST show-versions"; sleep 6; pkill -f "welcome --versions"
 app switchkit-welcome --page Restore; sleep 10; echo "TEST show-undo"; sleep 6

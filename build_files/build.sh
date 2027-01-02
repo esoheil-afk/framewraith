@@ -274,6 +274,15 @@ for folder in /usr/share/icons/breeze{,-dark}/apps/48; do
     fi
 done
 (( store > 0 )) || { echo "The icon folders moved. Upstream changed." >&2; ls /usr/share/icons/breeze* >&2; exit 1; }
+# The store makes a restore point before it installs something. Its own list of things to do
+# before an install comes from Bazzite, and ours goes first. See libexec/switchkit/points.
+hooks=/usr/share/ublue-os/bazaar/main.yaml
+[[ "$(grep -c '^hooks:$' "$hooks")" == 1 ]] || { echo "The store's settings look different. Upstream changed." >&2; exit 1; }
+sed -i '/^hooks:$/a\
+  - id: switchkit-restore-point\
+    when: before-transaction\
+    shell: exec /usr/libexec/switchkit/points bazaar' "$hooks"
+python3 -c 'import sys, yaml; hooks = yaml.safe_load(open(sys.argv[1]))["hooks"]; assert hooks[0]["id"] == "switchkit-restore-point" and len(hooks) > 1' "$hooks"
 # The Desktop folder had a pink picture between green ones.
 for folder in /usr/share/icons/breeze{,-dark}/places/*/folder.svg; do
     desk="${folder%folder.svg}user-desktop.svg"

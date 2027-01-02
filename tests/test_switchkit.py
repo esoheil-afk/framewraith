@@ -1,5 +1,6 @@
 import configparser
 import gzip
+import hashlib
 import importlib.util
 import io
 import json
@@ -1241,10 +1242,10 @@ class SystemSettings(unittest.TestCase):
                 self.tool.undo(self.tool.back(["sudoers"]))
             self.put("sudoers", "nonsense")
             name = self.tool.back(["sudoers"])
-            self.assertIn("/usr/sbin/visudo", run.call_args[0][0])
             run.return_value = wrong
             with self.assertRaisesRegex(OSError, "mistake"):
                 self.tool.undo(name)
+            self.assertIn("/usr/sbin/visudo", run.call_args[0][0])
             self.put("pam.d/login", "-auth optional pam_gone.so\nauth required pam_strange.so\n")
             with self.assertRaisesRegex(OSError, "pam_strange.so"):
                 self.tool.undo(self.tool.back(["pam.d/login"]))
@@ -1277,6 +1278,48 @@ class SystemSettings(unittest.TestCase):
                 self.tool.back(["hosts"])
         self.assertEqual(len(self.tool.sets()), 3)
 
+    def test_restore_points(self):
+        self.put("hosts", "mine")
+        self.put("udev/rules.d/60-mine.rules", "mine")
+        self.put("sudoers", "secret")
+        (self.etc / "sudoers").chmod(0o440)
+        (self.etc / "selinux/config").unlink()
+        before = self.tool.different()
+        with unittest.mock.patch.object(self.tool, "POINTS", self.etc.parent / "points"):
+            self.tool.point("20270102-101500")
+            self.assertEqual(self.tool.since("20270102-101500"), [])
+            said = (self.tool.POINTS / "20270102-101500/list.json").read_text()
+            self.assertIn(hashlib.sha256(b"mine").hexdigest(), said)
+            self.assertNotIn(hashlib.sha256(b"secret").hexdigest(), said)   # everyone can read the list
+            with self.assertRaises(OSError):   # a point never changes
+                self.tool.point("20270102-101500")
+            for wrong in ("../x", "20270102", ""):
+                with self.assertRaises(OSError):
+                    self.tool.point(wrong)
+            # Then everything changes: back to the original, something else, gone, new, and one that wasn't touched then.
+            (self.etc / "hosts").write_text("127.0.0.1 localhost\n")
+            (self.etc / "udev/rules.d/60-mine.rules").unlink()
+            (self.etc / "selinux/config").write_text("SELINUX=disabled\n")
+            self.put("sysctl.d/new.conf", "new")
+            self.put("pam.d/login", "changed")
+            self.assertEqual({path for path, _source in self.tool.since("20270102-101500")},
+                             {"hosts", "udev/rules.d/60-mine.rules", "selinux/config", "sysctl.d/new.conf", "pam.d/login"})
+            self.assertEqual(self.tool.point_back("20270102-101500"), {"changed": 5, "left": []})
+            self.assertEqual(self.tool.different(), before)
+            self.assertEqual((self.etc / "hosts").read_text(), "mine")
+            self.assertEqual(self.tool.since("20270102-101500"), [])
+            # What could lock someone out stays, and the rest still goes back.
+            self.put("hosts", "other")
+            (self.etc / "pam.d/login").unlink()
+            self.tool.point("20270102-111500")
+            self.put("hosts", "third")
+            self.put("pam.d/login", "good\n")
+            self.assertEqual(self.tool.point_back("20270102-111500"), {"changed": 1, "left": ["pam.d/login"]})
+            self.assertEqual(((self.etc / "hosts").read_text(), (self.etc / "pam.d/login").read_text()), ("other", "good\n"))
+            with unittest.mock.patch.object(self.tool, "MOST_POINTS", 1):
+                self.tool.point("20270103-111500")
+            self.assertEqual([one.name for one in self.tool.POINTS.iterdir()], ["20270103-111500"])
+
     def test_the_password(self):
         policy = ET.parse(SYS / "usr/share/polkit-1/actions/io.github.switchkit.settings.policy").getroot().find("action")
         self.assertEqual({one.text for one in policy.find("defaults")}, {"auth_admin"})
@@ -1303,6 +1346,108 @@ class SystemSettings(unittest.TestCase):
                          [("good", "Sound: restored"), ("info", "Nothing was changed"), ("look", "That didn't work")])
         with unittest.mock.patch.object(window, "am_pm", lambda: True):
             self.assertEqual(window.history_words({"when": 1, "action": "removed", "files": [{"title": "Devices", "path": "a"}]})[0], "Removed: Devices")
+
+
+class RestorePoints(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name)
+        self.tool = load("points", SYS / "usr/libexec/switchkit/points")
+        self.config, self.flatpak = self.home / ".config", self.home / "flatpak"
+        self.tool.subprocess = types.SimpleNamespace(run=unittest.mock.Mock(), DEVNULL=subprocess.DEVNULL, TimeoutExpired=subprocess.TimeoutExpired)
+        patch = unittest.mock.patch.multiple(self.tool, CONFIG=self.config, STORE=self.home / "points", SYSTEM=self.home / "system", FLATPAKS=(self.flatpak,))
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.write("kwinrc", "one")
+        self.write("autostart/steam.desktop", "x")
+        self.write("switchkit/layout", "windows")
+        self.write("switchkit/settled-0.9.3", "")
+        self.write("switchkit/versions", "on")
+        self.app("org.gimp.GIMP", "GIMP")
+
+    def write(self, path, text):
+        (self.config / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.config / path).write_text(text)
+
+    def app(self, one, name):
+        (self.flatpak / "app" / one).mkdir(parents=True)
+        entry = self.flatpak / f"exports/share/applications/{one}.desktop"
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        entry.write_text(f"[Desktop Entry]\nName={name}\n")
+
+    def test_there_and_back(self):
+        now = 1_800_000_000
+        name = self.tool.make("hand", [], now)
+        self.assertEqual(self.tool.subprocess.run.call_args[0][0], ["systemctl", "start", "--no-ask-password", f"switchkit-settings-point@{name}.service"])
+        self.write("kwinrc", "two")
+        self.write("krunnerrc", "new")
+        self.write("somethingelserc", "stays")
+        self.write("switchkit/layout", "mac")
+        self.write("switchkit/versions", "off")
+        (self.config / "autostart/steam.desktop").unlink()
+        self.app("org.videolan.VLC", "VLC")
+        shutil.rmtree(self.flatpak / "app/org.gimp.GIMP")
+        found = self.tool.compare(name)
+        self.assertEqual((found["added"], found["gone"]), ([{"id": "org.videolan.VLC", "name": "VLC"}], ["org.gimp.GIMP"]))
+        self.tool.back(name, ["desktop"])
+        self.assertEqual((self.config / "kwinrc").read_text(), "two")   # not while the desktop runs
+        self.tool.apply()
+        self.assertEqual([(self.config / one).read_text() for one in ("kwinrc", "switchkit/layout", "autostart/steam.desktop", "somethingelserc", "switchkit/versions")],
+                         ["one", "windows", "x", "stays", "off"])
+        self.assertFalse((self.config / "krunnerrc").exists())
+        self.assertTrue((self.config / "switchkit/settled-0.9.3").exists())
+        self.write("kwinrc", "three")
+        self.tool.apply()   # only once
+        self.assertEqual((self.config / "kwinrc").read_text(), "three")
+
+    def test_only_newer_apps_go(self):
+        name = self.tool.make("hand", [])
+        self.app("org.videolan.VLC", "VLC")
+        self.tool.subprocess.run.reset_mock()
+        self.tool.subprocess.run.return_value = types.SimpleNamespace(returncode=0)
+        self.tool.back(name, ["org.videolan.VLC", "org.gimp.GIMP", "--all"])
+        self.assertEqual([one[0][0][1:] for one in self.tool.subprocess.run.call_args_list], [["--remove", "org.videolan.VLC"]])
+        for wrong in ("../points", "20270102-000000"):
+            with self.assertRaises(OSError):
+                self.tool.back(wrong, ["desktop"])
+
+    def test_several_apps_share_one(self):
+        now = 1_800_000_000
+        first = self.tool.make("app", ["GIMP"], now)
+        self.assertEqual(self.tool.make("app", ["VLC"], now + 60), first)
+        self.assertEqual(self.tool.listed()[0]["title"], "Before installing GIMP, VLC")
+        self.assertNotEqual(self.tool.make("app", ["Krita"], now + 3600), first)
+        by_hand = self.tool.make("hand", [], now + 3601)
+        for at in range(20):
+            self.tool.make("update", [], now + 4000 + at)
+        kept = self.tool.listed()
+        self.assertEqual(len(kept), 11)
+        self.assertIn(by_hand, [one["id"] for one in kept])
+
+    def test_the_store_always_goes_on(self):
+        self.tool.make = unittest.mock.Mock(side_effect=OSError("full"))
+        for stage, kind, answer in (("setup", "install", ["ok"]), ("setup", "update", ["pass"]), ("action", "install", []), ("teardown", "install", ["continue"])):
+            said = []
+            with unittest.mock.patch.dict(os.environ, {"BAZAAR_HOOK_STAGE": stage, "BAZAAR_TS_TYPE": kind, "BAZAAR_TS_APPID": "org.gimp.GIMP"}), \
+                    unittest.mock.patch("sys.stderr"):
+                self.tool.bazaar(said.append)
+            self.assertEqual(said, answer)
+        self.tool.make.assert_called_once_with("app", ["GIMP"])
+
+    def test_the_command_still_runs(self):
+        home = self.home / "nothing"
+        home.write_text("in the way")   # so no point can be made
+        done = subprocess.Popen([str(SYS / "usr/libexec/switchkit/points"), "before", "app", "GIMP", "--", "sh", "-c", "echo installed; exit 3"],
+                                env={**os.environ, "HOME": str(self.home), "XDG_DATA_HOME": str(home)}, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        self.assertEqual((done.communicate()[0], done.returncode), ("installed\n", 3))
+
+    def test_it_is_in_place(self):
+        rule = (SYS / "usr/share/polkit-1/rules.d/60-switchkit-points.rules").read_text()
+        self.assertIn("switchkit-settings-point@[0-9]{8}-[0-9]{6}", rule)
+        self.assertIn("settings point %i", (SYS / "usr/lib/systemd/system/switchkit-settings-point@.service").read_text())
+        self.assertIn("points apply", (SYS / "etc/xdg/plasma-workspace/env/switchkit-point.sh").read_text())
+        self.assertIn("points bazaar", (ROOT / "build_files/build.sh").read_text())
 
 
 class UndoPage(unittest.TestCase):

@@ -615,7 +615,14 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
   - [ ] **Security score** (Sam: definitely before 1.0): OpenSCAP and Lynis, with version, date and the same test on plain Fedora. He sees the numbers before anything goes public
   - [x] Geekbench 7 on the Apps page. In the code, not seen yet. The free version has no offline results, so the card says that they go on Geekbench's website. Say it on the privacy page too when 0.9.7 is public
   - [ ] His Geekbench and Tomb Raider numbers on the website, with the age of the PC
-  - [ ] **Restore points** (Sam): before an app is installed from the Hub, before an update, and with a button. Not for games. What goes in: system settings, desktop settings, the list of apps. The system itself doesn't need it, because the version before is kept, and an app from Flathub can't change system files. Find out how to do it for apps installed from Bazaar
+  - [x] **Restore points, written on January 1,** not in a build yet and not tried on a real system. `libexec/switchkit/points`, a part of its own on the Restore page
+    - Made by themselves before an app from the Hub, an app from Bazaar (its official hook, `before-transaction`), one of Bazzite's tools, and an update started on the Updates page. Apps within 10 minutes share one
+    - Going back: system settings with the password, the desktop at the next sign-in (by `env/switchkit-point.sh`, because the desktop writes its settings again when it closes), and newer apps only when someone ticks them. How it was before that is a point too
+    - Keeps 10 made by hand and 10 others. The system's part is in `/var/lib/switchkit/points`, where programs of the person can't change it
+    - Not in it: a person's own files (the first part of the page), games, and accounts, networks and printers
+    - Limits: an update that installs by itself in the background makes none, but the version before keeps its own system settings. An app that was removed isn't installed again, the page only names it. Apps installed with a typed command make none
+    - [ ] Sam tries it: make one, change the wallpaper, go back, restart
+  - **The idea behind it** (Sam): before an app is installed from the Hub, before an update, and with a button. Not for games. What goes in: system settings, desktop settings, the list of apps. The system itself doesn't need it, because the version before is kept, and an app from Flathub can't change system files. Find out how to do it for apps installed from Bazaar
 - **0.9.8, everyday use:** Installed apps, download progress, the new antivirus app, PDF Reader, cloud storage and more apps on the Apps page, security or features on the Updates page, the test that settings stay
   - [ ] Right-click on the taskbar, "Task manager" (Sam). Ctrl + Shift + Esc opens it already. See if KDE lets us add a line there without patching it
   - [ ] OneNote, Outlook and Canva as web apps with their own window

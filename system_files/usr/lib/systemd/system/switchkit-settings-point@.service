@@ -1,0 +1,9 @@
+[Unit]
+Description=Remember the system settings for a restore point
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/switchkit/settings point %i
+# It copies a few small files, and a game goes first.
+Nice=10
+IOSchedulingClass=idle

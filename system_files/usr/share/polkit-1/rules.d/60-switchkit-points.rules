@@ -1,0 +1,8 @@
+// Making a restore point works without a password for the PC's own administrator, sitting
+// at the PC. It only copies settings to a safe place. Going back to one always asks.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && action.lookup("verb") == "start" &&
+        /^switchkit-settings-point@[0-9]{8}-[0-9]{6}\.service$/.test(action.lookup("unit")) &&
+        subject.local && subject.active && subject.isInGroup("wheel"))
+        return polkit.Result.YES;
+});

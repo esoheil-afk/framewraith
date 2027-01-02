@@ -914,6 +914,12 @@
      ]
     },
     {
+     "title": "Restore points",
+     "icon": "history",
+     "special": "points",
+     "cards": []
+    },
+    {
      "title": "Settings",
      "icon": "sliders",
      "special": "settings",

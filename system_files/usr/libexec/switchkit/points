@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Restore points: how the settings of this PC and the desktop were, and which apps were there.
+
+  points make KIND WORDS...      KIND is hand, app, tool, update or back. Prints its ID
+  points before KIND WORDS -- COMMAND...   makes one, then becomes the command. Never stops it
+  points list                    as JSON, newest first
+  points compare ID              what's different since then, as JSON
+  points back ID [desktop] [APP...]   the desktop at the next sign-in, and these apps go
+  points apply                   at sign-in, before the desktop starts
+  points bazaar                  the app store asks this before it installs something
+
+The system's settings are kept by libexec/switchkit/settings, as administrator, where no program
+of this person can change them. Everything else is in this person's own folder. Files, games and
+the system itself aren't in it: the Restore page and the version before take care of those.
+"""
+import configparser
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HOME = Path.home()
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
+STORE = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "switchkit-points"
+SYSTEM = Path("/var/lib/switchkit/points")
+FLATPAKS = (Path("/var/lib/flatpak"), HOME / ".local/share/flatpak")
+SETS = Path(__file__).resolve().parent / "install-flatpaks"
+ID = re.compile(r"\d{8}-\d{6}")
+KEEP = {"hand": 10}       # the ones people made themselves don't get pushed out by the others
+OTHERS = 10
+SOON = 600                # apps installed within this many seconds share one
+
+# What makes the desktop look and work the way it does. Files and folders in ~/.config.
+DESKTOP = (
+    "plasma-org.kde.plasma.desktop-appletsrc", "plasmashellrc", "plasmarc", "kdeglobals", "kwinrc", "kwinrulesrc", "kdedefaults", "kcminputrc", "kxkbrc",
+    "kglobalshortcutsrc", "khotkeysrc", "kscreenlockerrc", "ksmserverrc", "ksplashrc", "krunnerrc", "powerdevilrc", "plasmanotifyrc", "plasma-localerc",
+    "breezerc", "auroraerc", "kcmfonts", "gtk-3.0/settings.ini", "gtk-4.0/settings.ini", "xsettingsd", "mimeapps.list", "autostart", "dolphinrc",
+    "konsolerc", "spectaclerc", "plasma_calendar_holiday_regions",
+    *(f"switchkit/{one}" for one in ("layout", "use", "power", "panel-off", "panel-second", "plain-panel", "addresses", "public-address",
+                                     "previous", "icons-before", "taskbars", "drives-closed")))
+
+
+def parts(top):
+    """Every file of the desktop's settings that's there, as a path from the top."""
+    out = []
+    for one in DESKTOP:
+        whole = top / one
+        if whole.is_dir() and not whole.is_symlink():
+            out += [str(file.relative_to(top)) for file in sorted(whole.rglob("*")) if file.is_file() and not file.is_symlink()]
+        elif whole.is_file() and not whole.is_symlink():
+            out.append(one)
+    return out
+
+
+def apps():
+    return sorted({one.name for root in FLATPAKS if (root / "app").is_dir() for one in (root / "app").iterdir()})
+
+
+def app_name(app):
+    for root in FLATPAKS:
+        entry = configparser.ConfigParser(interpolation=None, strict=False)
+        try:
+            entry.read(root / f"exports/share/applications/{app}.desktop", encoding="utf-8")
+            return entry["Desktop Entry"]["Name"]
+        except (KeyError, configparser.Error, UnicodeDecodeError):
+            continue
+    return app
+
+
+def read(one):
+    try:
+        return {"id": one.name, **json.loads((one / "point.json").read_text(encoding="utf-8"))}
+    except (OSError, ValueError):
+        return None
+
+
+def points():
+    found = [read(one) for one in STORE.glob("*") if ID.fullmatch(one.name)] if STORE.is_dir() else []
+    return sorted([one for one in found if one], key=lambda one: -one["when"])
+
+
+def write(place, what):
+    fresh = place / "point.new"
+    fresh.write_text(json.dumps(what), encoding="utf-8")
+    fresh.replace(place / "point.json")
+
+
+def title(kind, names):
+    some = ", ".join(names[:3]) + (f" and {len(names) - 3} more" if len(names) > 3 else "")
+    return {"hand": "Made by you", "app": f"Before installing {some}", "tool": f"Before using {some}", "update": "Before an update",
+            "back": "Before going back"}[kind]
+
+
+def make(kind, names, now=None):
+    now = int(now or time.time())
+    last = next(iter(points()), None)
+    if kind in ("app", "tool") and last and last["kind"] == kind and 0 <= now - last["when"] < SOON:
+        if not set(names) <= set(last["names"]):
+            last["names"] += [one for one in names if one not in last["names"]]
+            write(STORE / last["id"], {key: value for key, value in last.items() if key != "id"})
+        return last["id"]
+    STORE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    while (STORE / time.strftime("%Y%m%d-%H%M%S", time.localtime(now))).exists():
+        now += 1
+    name = time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
+    place = STORE / name
+    (place / "desktop").mkdir(parents=True)
+    for one in parts(CONFIG):
+        there = place / "desktop" / one
+        there.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            shutil.copy2(CONFIG / one, there)
+        except FileNotFoundError:   # gone since a moment ago
+            pass
+    # Without a question for a password: someone who isn't the administrator gets one without the system's part.
+    try:
+        subprocess.run(["systemctl", "start", "--no-ask-password", f"switchkit-settings-point@{name}.service"], check=False, timeout=30,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    write(place, {"when": now, "kind": kind, "names": names, "apps": apps()})
+    for group in ([one for one in points() if one["kind"] == "hand"][KEEP["hand"]:], [one for one in points() if one["kind"] != "hand"][OTHERS:]):
+        for old in group:
+            shutil.rmtree(STORE / old["id"], ignore_errors=True)
+    return name
+
+
+def system_part(name):
+    return (SYSTEM / name / "list.json").is_file()
+
+
+def listed():
+    return [{"id": one["id"], "when": one["when"], "kind": one["kind"], "title": title(one["kind"], one["names"]), "system": system_part(one["id"])}
+            for one in points()]
+
+
+def find(name):
+    found = read(STORE / name) if ID.fullmatch(name) else None
+    if not found:
+        raise OSError("This restore point isn't there anymore")
+    return found
+
+
+def compare(name):
+    found = find(name)
+    now, before = set(apps()), set(found["apps"])
+    return {"id": name, "title": title(found["kind"], found["names"]), "when": found["when"], "system": system_part(name),
+            "added": [{"id": one, "name": app_name(one)} for one in sorted(now - before)], "gone": sorted(before - now)}
+
+
+def back(name, what):
+    found = find(name)
+    if "desktop" in what:
+        # Now would be too early: the desktop writes its own settings once more when it closes.
+        (STORE / "next").write_text(name, encoding="utf-8")
+    failed = []
+    for app in [one for one in what if one != "desktop"]:
+        if app in found["apps"] or app not in apps():
+            continue   # only what came after
+        if subprocess.run([str(SETS), "--remove", app], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+            failed.append(app_name(app))
+    if failed:
+        raise OSError("These apps couldn't be removed: " + ", ".join(failed))
+
+
+def apply():
+    """Runs once. The mark goes first, so a problem here can't come back at every sign-in."""
+    mark = STORE / "next"
+    try:
+        name = mark.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return
+    mark.unlink()
+    find(name)
+    top = STORE / name / "desktop"
+    wanted = parts(top)
+    if not wanted:
+        return
+    for one in parts(CONFIG):
+        if one not in wanted:
+            (CONFIG / one).unlink(missing_ok=True)
+    for one in wanted:
+        there = CONFIG / one
+        there.parent.mkdir(parents=True, exist_ok=True)
+        fresh = there.with_name(f".{there.name}.switchkit")
+        shutil.copy2(top / one, fresh)
+        fresh.replace(there)
+
+
+def bazaar(say=print):
+    """See https://github.com/bazaar-org/bazaar/blob/main/docs/overview.md#hooks. Whatever happens, the store goes on."""
+    stage = os.environ.get("BAZAAR_HOOK_STAGE")
+    if stage == "setup":
+        say("ok" if os.environ.get("BAZAAR_TS_TYPE") == "install" else "pass")
+    elif stage == "action":
+        quietly("app", [os.environ.get("BAZAAR_TS_APPID", "an app").split(".")[-1]])
+    elif stage == "teardown":
+        say("continue")
+
+
+def quietly(kind, names):
+    try:
+        make(kind, names)
+    except Exception as problem:   # a restore point is never a reason not to install something
+        print(f"No restore point: {problem}", file=sys.stderr)
+
+
+def main(words):
+    what, rest = (words[0], words[1:]) if words else ("", [])
+    kinds = ("hand", "app", "tool", "update", "back")
+    if what == "make" and rest and rest[0] in kinds:
+        print(make(rest[0], rest[1:]))
+    elif what == "before" and "--" in rest and rest[0] in kinds:
+        cut = rest.index("--")
+        quietly(rest[0], rest[1:cut])
+        os.execvp(rest[cut + 1], rest[cut + 1:])
+    elif what == "list":
+        print(json.dumps(listed()))
+    elif what == "compare" and len(rest) == 1:
+        print(json.dumps(compare(rest[0])))
+    elif what == "back" and rest:
+        back(rest[0], rest[1:])
+    elif what == "apply":
+        apply()
+    elif what == "bazaar":
+        bazaar()
+    else:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except OSError as problem:
+        print(problem.strerror or problem, file=sys.stderr)
+        sys.exit(1)

@@ -5,6 +5,9 @@
   settings diff PATH       the lines that differ, in plain text
   settings back PATH...    puts the originals back. Needs the administrator
   settings undo ID         the opposite: what was there before comes back. Needs the administrator
+  settings point ID        remembers everything that's different, for a restore point. Needs the administrator
+  settings since ID        what changed since that point, as JSON
+  settings point-back ID   makes it the way it was at that point. Needs the administrator
 
 The settings of the whole PC are in /etc. This version's untouched originals are in /usr/etc.
 Whatever this replaces is kept first, in /var/lib/switchkit/settings.
@@ -15,6 +18,7 @@ the web tells people to put one. They get taken out, and kept like the others.
 """
 import difflib
 import filecmp
+import hashlib
 import json
 import os
 import re
@@ -27,6 +31,9 @@ from pathlib import Path
 
 ETC, ORIGINALS = Path("/etc"), Path("/usr/etc")
 KEPT = Path("/var/lib/switchkit/settings")
+POINTS = Path("/var/lib/switchkit/points")
+POINT = re.compile(r"\d{8}-\d{6}")
+MOST_POINTS = 30
 SETS = 20          # how many times back it can be undone
 MOST = 300         # rows on the page
 
@@ -274,7 +281,7 @@ def labels(paths):
 
 def check(path, source):
     """Turns down what could lock someone out. "source" is the file that would go there, None when the file would go away."""
-    if not path.startswith(CRITICAL):
+    if not path.startswith(CRITICAL) or source == ORIGINALS / path:   # the original is always the safe way
         return
     danger = f"/etc/{path} wasn't changed, because "
     if source is None:
@@ -368,12 +375,87 @@ def undo(name):
     return new
 
 
+def mark(path):
+    """To tell if a file is still the same. Everyone can read the list, so what only the administrator
+    can read gets its size and date there, and nothing that says what's in it."""
+    info = look(ETC / path)
+    if info is None or not (stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)):
+        return None
+    if stat.S_ISLNK(info.st_mode):
+        return f"link {os.readlink(ETC / path)}"
+    rights = f"{stat.S_IMODE(info.st_mode):o} {info.st_uid} {info.st_gid}"
+    if info.st_mode & stat.S_IROTH:
+        return f"{rights} {hashlib.sha256((ETC / path).read_bytes()).hexdigest()}"
+    return f"{rights} {info.st_size} {info.st_mtime_ns}"
+
+
+def point(name):
+    if not POINT.fullmatch(name):
+        raise OSError("This isn't a restore point")
+    for folder in (POINTS.parent, POINTS):
+        folder.mkdir(parents=True, exist_ok=True)
+        folder.chmod(0o755)
+    place = POINTS / name
+    place.mkdir(mode=0o755)   # fails when it's there: nothing changes one afterwards
+    (place / "files").mkdir(mode=0o700)
+    files = []
+    for at, path in enumerate(sorted(different())):
+        there = mark(path)
+        if there is not None:
+            copy(ETC / path, place / "files" / str(at))
+        files.append({"path": path, "mark": there, "title": words(path)[0]})
+    fresh = place / "list.new"
+    fresh.write_text(json.dumps({"when": time.time(), "files": files}), encoding="utf-8")
+    fresh.chmod(0o644)
+    fresh.rename(place / "list.json")
+    for old in sorted((one for one in POINTS.iterdir() if POINT.fullmatch(one.name)), key=lambda one: one.name, reverse=True)[MOST_POINTS:]:
+        shutil.rmtree(old, ignore_errors=True)
+
+
+def since(name):
+    """(path, the file that was there then, or None) for everything that isn't the way it was."""
+    try:
+        if not POINT.fullmatch(name):
+            raise ValueError
+        then = json.loads((POINTS / name / "list.json").read_text(encoding="utf-8"))["files"]
+    except (OSError, ValueError) as problem:
+        raise OSError("This restore point has no system settings") from problem
+    steps = [(one["path"], POINTS / name / "files" / str(at) if one["mark"] is not None else None)
+             for at, one in enumerate(then) if readable(one["path"]) and mark(one["path"]) != one["mark"]]
+    known = {one["path"] for one in then}
+    # Different now and not then, so it was the original.
+    return steps + [(path, None if how == "added" else ORIGINALS / path) for path, how in different().items() if path not in known]
+
+
+def point_back(name):
+    """What could lock someone out stays as it is now. Everything else goes back together."""
+    steps, left = [], []
+    for path, source in since(name):
+        try:
+            check(path, source)
+            steps.append((path, source))
+        except OSError:
+            left.append(path)
+    if steps:
+        change(steps, "restored")
+    return {"changed": len(steps), "left": left}
+
+
 def main(given):
     what, rest = (given[0], given[1:]) if given else ("", [])
     if what == "list" and not rest:
         print(json.dumps(listed()))
     elif what == "diff" and len(rest) == 1:
         print(diff(rest[0]))
+    elif what == "since" and len(rest) == 1:
+        print(json.dumps([{"path": path, "title": words(path)[0]} for path, _source in since(rest[0])]))
+    elif what in ("point", "point-back") and len(rest) == 1:
+        if os.geteuid():
+            raise OSError("This needs the administrator")
+        if what == "point":
+            point(rest[0])
+        else:
+            print(json.dumps(point_back(rest[0])))
     elif what in ("back", "undo") and rest:
         if os.geteuid():
             raise OSError("This needs the administrator")
