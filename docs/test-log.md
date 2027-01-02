@@ -1125,5 +1125,6 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - [x] Repair > Restart into the BIOS went straight into the BIOS (about 9:44 AM)
 - [x] The Fortnite window can be made bigger, all ten checks are green and fit without scrolling (9:46 AM)
 - [x] "How protected am I?" opens and reads clean (9:47 AM). Two things to look at, both true: the disk isn't encrypted and privacy mode is off. He didn't say if he made it bigger, it is the same kind of window as the Fortnite one
+- [x] All six website links at the bottom of Help open the right page (9:51 AM)
 - **Turned off in the Hub, the launcher's own switch stayed on** while the launcher was open (9:27 AM)
 - **All apps are up to date, says the Hub, and the Claude app has an update.** The Hub doesn't look at apps in a box
