@@ -1114,3 +1114,5 @@ The fresh 0.9.3 machine from December 31, next to Windows 11.
 - [x] **The startup menu has the version numbers,** on the second start after the update: "Framewraith 0.9.6", "Framewraith 0.9.5, the version before", UEFI Firmware Settings, Start Windows
 - The page said "Looking for updates" for a few minutes before that. Changed in the code for 0.9.7
 - [x] **The water cooler is found with our own list.** He deleted his `60-openrgb.rules`, restarted, and OpenRGB lists the ASUS ROG Ryujin AIO with everything else. The folder `/etc/udev/rules.d` is empty. His own profile, Daily-Lights, is the active one
+- [x] **An older version of a file comes back.** The switch on, saved at 08:47. Then he changed test-word.docx in ONLYOFFICE and saved it at 08:50. Previous versions showed the one from before, Put back said "Done", and the text he had added was gone. The changed one is in the list too, so both ways work. First time on a real PC
+- After Put back, the Look button is green because the keyboard is on it. Close should have that. Changed in the code for 0.9.7

@@ -2589,6 +2589,7 @@ def versions_window(path):
 
     def done(good, text):
         said.set_label(f"Done. It's here: {short_path(text)}" if good else f"That didn't work: {text}")
+        window.set_focus(shut)   # the button that was clicked goes away, and the next one would turn green
         look(False)
 
     def open_it(one):
