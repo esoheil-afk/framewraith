@@ -292,6 +292,6 @@ body:has(.viewer[open]){overflow:hidden}
 @keyframes pad{0%,8%{opacity:.25}9%,11%{opacity:0}12%,15%{opacity:.4}16%,20%{opacity:0}22%{opacity:.5}60%{opacity:.3}100%{opacity:.25}}@keyframes pad-off{0%,8.5%{opacity:0}9%,11%{opacity:.95}11.5%,15.5%{opacity:0}16%,20%{opacity:.95}21%,100%{opacity:0}}
 @keyframes pad-keys{0%,30%,46%,62%,78%,100%{opacity:0}38%,54%,70%,86%{opacity:.65}}
 /* The light that runs around the sign on the gaming page. Many thin lines on top of each other make one smooth tail */
-.edge{position:absolute;inset:0;width:100%;height:100%}.edge-head{opacity:0;fill:none;stroke-linejoin:round;stroke-linecap:round;animation:edge-run 6s linear infinite}.spark{animation:spark 6s linear infinite}
+.edge{position:absolute;inset:0;width:100%;height:100%}.edge-head{opacity:0;fill:none;stroke-linejoin:round;stroke-linecap:round;animation:edge-run 10s linear infinite}.spark{animation:spark 10s linear infinite}
 @keyframes edge-run{0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-100px}}
 @keyframes spark{0%,100%{transform:translate(254px,320px)}40.57%{transform:translate(936px,320px)}49.94%{transform:translate(935.5px,477.5px)}90.63%{transform:translate(251.5px,477.5px)}}
