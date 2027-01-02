@@ -2136,7 +2136,7 @@ def own_files(box):
     PLACES[UNDO, "Deleted files"] = head
     place = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     box.append(place)
-    now = {"gone": [], "status": {}, "busy": False}
+    now = {"gone": [], "status": {}, "busy": False, "checking": False, "checked": 0}
 
     def show():
         while place.get_first_child():
@@ -2146,6 +2146,7 @@ def own_files(box):
         field.set_visible(len(now["gone"]) > 4)
         if not rows:
             place.append(label("Nothing with that name." if wanted else
+                               "Looking for files you just deleted..." if now["checking"] else
                                "Nothing yet. Look in the Trash on your desktop first: a file you just deleted is still there." if now["status"].get("mode") == "on" else
                                "When it's on, files you delete show up here for 30 days, also after you empty the Trash.", "card-text"))
             return
@@ -2212,9 +2213,22 @@ def own_files(box):
             return
         on = switch.get_active()
         ask([VERSIONS, "on" if on else "off"], lambda _good, _text: (look(), on and ask([VERSIONS, "save"], lambda _g, _t: look())))
+
+    def check(*_):
+        """Whoever opens this just lost a file, so they don't wait for the next hour."""
+        look()
+        if now["checking"] or time.monotonic() - now["checked"] < 30:
+            return
+        now["checking"] = True
+
+        def checked(_good, _text):
+            now.update(checking=False, checked=time.monotonic())
+            look()
+        # "wanted" says no when it's off, or while a game runs.
+        ask(["sh", "-c", '"$0" wanted && exec nice "$0" save', VERSIONS], checked)
     switch.connect("notify::active", flipped)
     field.connect("search-changed", lambda _f: show())
-    box.connect("map", look)
+    box.connect("map", check)
 
 
 HOW = {"changed": "Changed", "rights": "Who may read or change it is different", "deleted": "Deleted", "added": "Added, it didn't come with this system"}

@@ -1327,6 +1327,12 @@ class SystemSettings(unittest.TestCase):
         # -I: nothing from the folder or the surroundings of who started it gets loaded as administrator.
         self.assertEqual((SYS / "usr/libexec/switchkit/settings").read_text().split("\n")[0], "#!/usr/bin/python3 -I")
 
+    def test_the_page_looks_for_deleted_files_itself(self):
+        text = (SYS / "usr/bin/switchkit-welcome").read_text()
+        part = text[text.index("def own_files(box):"):text.index("def system_settings(box):")]
+        self.assertIn('box.connect("map", check)', part)
+        self.assertIn('"$0" wanted && exec nice "$0" save', part)
+
     def test_the_page(self):
         fake = WelcomeWindow.fake()
         with unittest.mock.patch.dict(sys.modules, {"gi": fake, "gi.repository": fake.repository}):
