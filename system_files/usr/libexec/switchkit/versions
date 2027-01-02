@@ -5,6 +5,7 @@
   versions wanted            exit 0 when that should happen now (on, and no game is running)
   versions on | off          off keeps what was saved
   versions status            as JSON
+  versions gate              on or off, and nothing on a drive that can't do it
   versions list PATH         the versions of a file, or what's different in a folder, as JSON
   versions gone              files that were deleted, newest first, as JSON
   versions restore ID [beside]   puts a version back, or next to the file
@@ -421,6 +422,8 @@ def main(words):
     if what in ("on", "off"):
         MODE.parent.mkdir(parents=True, exist_ok=True)
         MODE.write_text(what + "\n", encoding="utf-8")
+    elif what == "gate":   # for the switch on the last page of the setup. Nothing on a drive that can't do it
+        print(mode() if possible() else "")
     elif what == "status":
         print(json.dumps(status()))
     elif what == "list" and len(words) == 2:

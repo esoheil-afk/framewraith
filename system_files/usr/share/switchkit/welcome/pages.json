@@ -742,6 +742,14 @@
      "title": "PC tools",
      "cards": [
       {
+       "title": "Keep earlier versions of my files",
+       "text": "Bring back a file you changed or deleted, for up to 30 days. Right-click it in Files, or open Restore. It waits while you play, and nothing leaves this PC.",
+       "icon": "history",
+       "gate": "/usr/libexec/switchkit/versions gate",
+       "turn": "/usr/libexec/switchkit/versions {}",
+       "words": "undo a mistake history deleted recover"
+      },
+      {
        "title": "Power",
        "text": "How hard your PC works. The rev counter near the clock changes it too.",
        "icon": "bolt",

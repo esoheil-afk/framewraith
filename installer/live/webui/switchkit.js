@@ -23,6 +23,7 @@
     const SLIDES = [
         ["Free, and it stays free", "No ads, no bloatware, no subscription. Your name and password stay on this PC."],
         ["Your Windows habits still work", "Start menu, taskbar, Ctrl+Shift+Esc for the task manager, Windows+Shift+S for a screenshot."],
+        ["Changed or deleted the wrong file?", NAME + " can bring it back, even after you empty the Recycle Bin. It keeps earlier versions of your files for up to 30 days, and it's already on."],
         ["Games", "Steam is installed and runs many Windows games. Some online games block Linux, so check yours at areweanticheatyet.com."],
         ["Your apps", "Double-click \"Get your Windows apps\" on your desktop. Discord, Zoom, Spotify and more, one click each."],
         ["Lockdown", "Ctrl+Shift+F12 cuts the network, clears the clipboard and locks the screen. It never deletes your files."],

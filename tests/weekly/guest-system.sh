@@ -20,6 +20,11 @@ check() { # words, command...
 person() { runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus "$@"; }
 internet() { for _ in 1 2 3 4 5 6; do curl -fsSI --max-time 10 https://flathub.org && return; sleep 5; done; return 1; }
 hub() { person systemd-run --quiet --user --collect switchkit-welcome --page Updates; sleep 25; pgrep -u tester -f switchkit-welcome; }
+# One mistake in the code of a page, and it stays empty. This happened to Your PC on January 1, 2027, before a build.
+pages() {
+    while read -r page; do person systemd-run --quiet --user --collect switchkit-welcome --page "$page"; sleep 4; done < <(jq -r '.pages[].name' /usr/share/switchkit/welcome/pages.json)
+    ! person journalctl --user -b --no-pager -o cat | grep 'switchkit-welcome", line'
+}
 grep PRETTY_NAME /etc/os-release; uname -r
 check "Signed in, with a desktop" pgrep -u tester plasmashell
 check "Windows can be drawn" pgrep -u tester kwin_wayland
@@ -29,6 +34,7 @@ check "SELinux is on" bash -c '[[ "$(getenforce)" == Enforcing ]]'
 check "The firewall keeps others out" bash -c '[[ "$(/usr/libexec/switchkit/firewall status)" == closed ]]'
 check "It knows where updates come from" bash -c 'bootc status --format=json | jq -e .status.booted.image'
 check "Framewraith Hub opens" hub
+check "Every page of it opens" pages
 check "Sound" person pactl info
 check "Graphics drivers are there" bash -c 'find /usr/lib/modules -name "nvidia.ko*" | grep . && find /usr/lib/modules -name "amdgpu.ko*" | grep .'
 # What decides is above. Nothing after this line can hold an update back.

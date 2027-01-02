@@ -49,6 +49,7 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [x] Restore points (Sam's idea): before an app is installed from the Hub or the store, before an update, and with a button
 - [x] Put system settings back, one at a time, with a way to undo it
 - [ ] Backup to a USB drive, tested for real, with a file brought back. Proton Drive for one more copy in the cloud, when its Linux app is out for everyone
+- [x] The installer and the setup say that earlier versions of files are kept (Sam's decision: on for new installs)
 - [x] The Updates page says when this PC updated by itself (Sam's idea)
 - [ ] A security score on the Security page, from the independent tools OpenSCAP and Lynis, next to the same test on plain Fedora
 - [x] Geekbench on the Apps page (Sam's wish)

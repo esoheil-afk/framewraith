@@ -1327,6 +1327,28 @@ class SystemSettings(unittest.TestCase):
         # -I: nothing from the folder or the surroundings of who started it gets loaded as administrator.
         self.assertEqual((SYS / "usr/libexec/switchkit/settings").read_text().split("\n")[0], "#!/usr/bin/python3 -I")
 
+    def test_every_special_part_is_known(self):
+        """Parts of the Restore page have names, and so has one of Your PC. Mixing them up broke that page on January 1."""
+        text = (SYS / "usr/bin/switchkit-welcome").read_text()
+        self.assertIn('if group.get("special") in RESTORE:', text)
+        ours = set(re.findall(r'"(\w+)": \w+', re.search(r"^RESTORE = \{(.*)\}$", text, re.M)[1]))
+        for page in json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]:
+            for group in page.get("groups", []):
+                if "special" in group:
+                    self.assertIn(group["special"], ours if page["name"] == "Restore" else {"pc"}, page["name"])
+
+    def test_people_get_told_about_earlier_versions(self):
+        slides = (ROOT / "installer/live/webui/switchkit.js").read_text()
+        self.assertIn("It keeps earlier versions of your files for up to 30 days, and it's already on.", slides)
+        pages = json.loads((SYS / "usr/share/switchkit/welcome/pages.json").read_text())["pages"]
+        last = [one for one in pages if one.get("step")][-1]
+        self.assertEqual(last["groups"][0]["cards"][0]["turn"], "/usr/libexec/switchkit/versions {}")
+        tool = load("versions_gate", SYS / "usr/libexec/switchkit/versions")
+        for can, mode, said in ((True, "on", "on"), (True, "off", "off"), (False, "on", "")):
+            with unittest.mock.patch.multiple(tool, possible=lambda can=can: can, mode=lambda mode=mode: mode), unittest.mock.patch("builtins.print") as out:
+                tool.main(["gate"])
+            out.assert_called_once_with(said)
+
     def test_the_page_looks_for_deleted_files_itself(self):
         text = (SYS / "usr/bin/switchkit-welcome").read_text()
         part = text[text.index("def own_files(box):"):text.index("def system_settings(box):")]
@@ -2099,6 +2121,9 @@ screens:
                     self.assertTrue(os.access(SYS / item["gate"].split()[0].lstrip("/"), os.X_OK))
                     for way in ("on", "off"):
                         unit = item["turn"].format(way).split()[-1]
+                        if unit == way:   # a program of ours that takes on and off
+                            self.assertTrue(os.access(SYS / item["turn"].split()[0].lstrip("/"), os.X_OK))
+                            continue
                         self.assertTrue((SYS / "usr/lib/systemd/system" / unit).exists(), unit)
                 elif "toggle" in item:
                     self.assertTrue((SYS / item["toggle"].split()[0].lstrip("/")).exists() or

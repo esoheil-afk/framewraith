@@ -980,6 +980,7 @@ def gate_card(item):
     def look(*_):
         ask(item["gate"].split(), show)
     switch.connect("notify::active", flipped)
+    box.connect("map", look)   # it can be changed on another page too
     look()
     return box
 
@@ -2737,7 +2738,7 @@ def build_page(data):
         if group is not data:
             headings[group["title"]] = label(group["title"], "section")
             box.append(headings[group["title"]])
-        if group.get("special"):
+        if group.get("special") in RESTORE:
             RESTORE[group["special"]](box)
         if not group.get("cards"):
             continue
