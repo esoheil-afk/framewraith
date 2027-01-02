@@ -1,8 +1,8 @@
 # The Framewraith name and logo
 
-You're welcome to use Framewraith's code. It's under the [Apache License 2.0](LICENSE), and nothing on this page takes away any right that license gives you.
+You're welcome to use Framewraith's code. It's under the [GNU General Public License 3.0 or later](LICENSE), and nothing on this page takes away any right that license gives you.
 
-The **name and the logo** are different. They tell people who made something and who stands behind it. The Apache License doesn't give permission to use them (section 6), and this page explains what's fine and what isn't.
+The **name and the logo** are different. They tell people who made something and who stands behind it. The license doesn't give permission to use them (see [NOTICE](NOTICE)), and this page explains what's fine and what isn't.
 
 "Framewraith" (™), the Framewraith logo and framewraith.com belong to Sam, the person who started and maintains this project.
 
@@ -23,18 +23,19 @@ The **name and the logo** are different. They tell people who made something and
 
 ## If you make your own version
 
-You may, and that's how open source works. Framewraith itself is built on Bazzite and Fedora. Please:
+You may, and that's how open source works. Framewraith itself is built on Bazzite and Fedora. The license asks for 2, 3 and 4, the rest is about the name and about being fair:
 
 1. Give it your own name and logo. The name is set in `distro.env`. The logo files need to be replaced too
 2. Keep the [LICENSE](LICENSE) and [NOTICE](NOTICE) files, and the copyright notices in the code
-3. Say in the files you change that you changed them
-4. Point your users to you for help, not here
+3. Say in the files you change that you changed them, and when
+4. Share your code under the same license with everyone you give your version to
+5. Point your users to you for help, not here
 
 A good way to say it: *"MyDistro is based on Framewraith. It isn't made or supported by the Framewraith project."*
 
 ## The car photos
 
-The photos of Sam's own car are his work. From December 26, 2026, new versions of them aren't under the Apache License. You can share them as part of an unchanged Framewraith. For anything else, please ask first.
+The photos of Sam's own car are his work. From December 26, 2026, new versions of them aren't under the license of the code. You can share them as part of an unchanged Framewraith. For anything else, please ask first.
 
 ## Other people's names
 

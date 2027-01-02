@@ -13,6 +13,7 @@ You don't need to write code. These all help:
 - Run `bash tests/run.sh` first.
 - Say what you tested and on what hardware.
 - Prefer a Flatpak or a container over adding system packages.
+- What you send comes in under the same license as the project, the [GNU GPL 3.0 or later](LICENSE). Only send what you're allowed to share that way.
 
 ## Using AI
 

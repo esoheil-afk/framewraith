@@ -124,7 +124,7 @@ PaddingBottom={SHADOW}
 Name=@DISTRO@
 Comment=Window buttons like people know them from Windows. Our own design
 X-KDE-PluginInfo-Name=switchkit
-X-KDE-PluginInfo-License=Apache-2.0
+X-KDE-PluginInfo-License=GPL-3.0-or-later
 """, encoding="utf-8")
 
 

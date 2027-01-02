@@ -1,0 +1,40 @@
+Framewraith
+Copyright 2026 Sam (github.com/esoheil-afk)
+
+Created and maintained by Sam. https://framewraith.com
+Source: https://github.com/esoheil-afk/framewraith
+
+Framewraith's own code is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It comes without any warranty. The full text is in LICENSE.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Everything that was published here under the Apache License 2.0 before this
+change, up to version 0.9.6, stays available under that license too.
+
+Additional terms under section 7 of the GNU General Public License version 3:
+
+- Keep the copyright notice and the two web addresses at the top of this file,
+  in the code and in the legal notices that your version shows, if it shows any
+  (7b).
+- Don't misrepresent where this work comes from. Mark a changed version as
+  changed, in a reasonable way (7c).
+- This license gives no right to use the Framewraith name or logo (7e). See
+  TRADEMARKS.md.
+
+Parts of the code and text were written with AI tools, working from the
+maintainer's decisions.
+
+Framewraith is built on Bazzite by Universal Blue, Fedora and KDE Plasma.
+Those projects have their own copyright holders and licenses.
+
+The uBlock Origin icon (welcome/pictures/ublock-origin.png) is from
+https://github.com/gorhill/uBlock, by Raymond Hill and contributors, under the
+GNU General Public License version 3. That project isn't connected to this one.
+
+The website uses the fonts Chakra Petch and IBM Plex, under the SIL Open Font
+License 1.1. Its text and their copyright notices are in site/fonts/OFL.txt.
+
+The photos of Sam's car from December 26, 2026 on are not covered by the GNU
+General Public License. See TRADEMARKS.md.

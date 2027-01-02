@@ -157,7 +157,7 @@ Sam's ideas from January 1, 2027. Nothing here is decided or built yet.
 - **Reviews from real people,** with stars, and without names or email addresses. Only once enough people use it. The page has to say how reviews are picked, and the privacy page has to change with it
 - **A place for feedback** that doesn't need a GitHub account
 - **A shop** with stickers and mugs. Framewraith itself stays free
-- **Invite people to help here** instead of starting over with a copy. What the license asks from copies is still open
+- **Invite people to help here** instead of starting over with a copy. The license asks everyone who gives out a changed version to share their code too
 
 ## Smaller things that are still open
 
