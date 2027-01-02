@@ -10,14 +10,15 @@ Updated on December 31, 2026. This is the short version. [The checklist](docs/ne
 | 0.9.6 | Undo a mistake, and what Sam found in 0.9.5 | Built on January 1, Sam tests it |
 | 0.9.7 | Everyday use: installed apps, downloads you can follow, copy and paste | By January 10 |
 | 0.9.8 | Backup and cloud storage to choose from | By January 15 |
-| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 16 to 31 |
+| 0.9.9 | The bigger wishes: start menu, task manager, security score, clearer updates | By January 20. What isn't ready then moves to after 1.0 |
+| The last 0.9 number | Release candidate: only fixes, tested on real PCs with real games | January 21 to 31 |
 | 1.0 | The first final version | **February 1, 2027** |
 
 The dates before February 1 are a plan, not a promise. What isn't ready in time moves to after 1.0. The date stays.
 
 ## January: getting to 1.0
 
-Sam uses Framewraith on his own PC for the whole month, and what he misses goes on the list. From here on it's fixes and small improvements, no big changes.
+Sam uses Framewraith on his own PC for the whole month, and what he misses goes on the list. From here on it's fixes and small improvements. The few bigger ones are in 0.9.9, in a build of their own, so a problem there can't hold up the rest.
 
 **0.9.4**
 
@@ -49,6 +50,8 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [ ] Put system settings back, with one click
 - [ ] A test for the promise that an update never changes a setting you picked
 - [x] ONLYOFFICE with the same window buttons as other apps, for new installs
+- [ ] Uninstall in the start menu's right-click menu, and how long an update took
+- [ ] Antivirus on the side panel and by the clock, no second password manager popping up, Firefox only once on the side panel, and why Fortnite's setup asks for your password
 
 **0.9.8: backup and cloud storage**
 
@@ -56,6 +59,21 @@ Sam uses Framewraith on his own PC for the whole month, and what he misses goes 
 - [ ] Cloud storage as a group on the Apps page, for people who are used to OneDrive. Never installed by itself
 - [ ] A page about backup and recovery on the website
 - [ ] Prices next to each other on the website, and what free means: no license, no key, no subscription
+- [ ] More apps in the Hub, each one checked first: GIMP, Blender, DaVinci Resolve, something like GlassWire, Geekbench, a copy app, and Canva in its own window
+
+**0.9.9: the bigger wishes** (Sam's idea, January 1, so they get a build of their own)
+
+- [ ] Updates that say if they're security or features
+- [ ] A security score from a tool people know
+- [ ] No terminal for the rest of the Hub
+- [ ] A Performance page in the task manager
+- [ ] A start menu like the one in Windows, and a calmer area by the clock
+
+**Before 1.0, outside the builds**
+
+- [ ] "New to this? Start here" on the home page
+- [ ] A way to write to Sam without a GitHub account
+- [ ] One button that publishes a version, and everything keeps running without an AI helper
 
 **Wanted: people with an Nvidia card**
 

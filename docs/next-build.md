@@ -611,14 +611,19 @@ Sam, December 31, 9:07 PM: he isn't worried about it. He thinks it comes from hi
 - [x] ONLYOFFICE with our window buttons, for new installs. In the code, not seen yet
 - The website's page "Backup and recovery" goes with 0.9.8
 
-## Moved to Sam's decision: asked for, and in neither 0.9.7 nor 0.9.8
+## Moved to 0.9.7, 0.9.8 and 0.9.9: what the two lists had missed (Sam's yes, January 1, 9:46 PM)
 
-Found on January 1, 9:40 PM, when he asked if the two lists were checked against all notes. They weren't. The details are in the older parts of this file. Each one needs a version: 0.9.7, 0.9.8 or after 1.0.
+Found on January 1, 9:40 PM, when he asked if the two lists were checked against all notes. They weren't. The details are in the older parts of this file. He said yes to this split, and put the bigger ones in a 0.9.9 of their own.
 
-- Small, fits 0.9.7: Uninstall in the start menu's right-click menu, how long an update took, no second password manager popping up (KWallet), antivirus on the side panel and by the clock (together with the new antivirus app), Firefox once on the side panel, plain words for the password at the Fortnite card
-- Small, fits 0.9.8: GIMP, Blender, DaVinci Resolve, Sniffnet (like GlassWire), Geekbench and a copy app on the Apps page, Canva as a web app
+- In 0.9.7: Uninstall in the start menu's right-click menu, how long an update took, no second password manager popping up (KWallet), antivirus on the side panel and by the clock (together with the new antivirus app), Firefox once on the side panel, plain words for the password at the Fortnite card
+- In 0.9.8: GIMP, Blender, DaVinci Resolve, Sniffnet (like GlassWire), Geekbench and a copy app on the Apps page, Canva as a web app
 - Before 1.0, on the website or GitHub: "New to this? Start here", a way to write to Sam without GitHub, one button that publishes a version, and everything running without Claude
-- Bigger, and the roadmap says no big changes in January: the start menu like Windows, the area by the clock, a Performance page in the task manager, results from OpenSCAP and Lynis, security or features on the Updates page, no terminal for the rest
+- **In 0.9.9, in this order:** security or features on the Updates page, results from OpenSCAP and Lynis, no terminal for the rest, a Performance page in the task manager, then the start menu like Windows and the area by the clock. The last two are the riskiest, so they come last
+  - Cutoff is January 20. What isn't built and tested by then moves to after 1.0, and the release candidate starts without it. February 1 stays the plan
+  - The new start menu and the area by the clock only come by themselves on new installs. A PC that updates keeps what it has and can pick the new one, because an update never changes a setting someone picked
+  - Start menu: a preview picture for Sam first
+  - The release candidate is 0.9.10 if nothing comes in between. Check before it's built that every place that compares version numbers puts 0.9.10 after 0.9.9
+- The home page still says that 0.9.8 is the last one before the version with only fixes. Change it with the next website push
 - Many lines under "0.8.1", "0.8.2" and "0.9: the map" are built and tested but still open here. Go through them with the test log
 
 ## Moved to 0.9.6 and 0.9.7: undo a mistake (Sam, December 31)
