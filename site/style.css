@@ -288,3 +288,6 @@ kbd{display:inline-block;padding:.12em .5em;border:1px solid #39435a;border-bott
 body:has(.viewer[open]){overflow:hidden}
 @media(min-width:1281px){.menu ul{columns:4}}
 .art i{background:url(img/for-gaming-led.webp) left center/cover no-repeat;opacity:.45;animation:led 3.2s ease-in-out infinite}.over .art i{mix-blend-mode:screen;opacity:.2;animation-name:led-over}@keyframes led-over{0%,100%{opacity:0}50%{opacity:.75}}.art .led-out{background-image:url(img/for-gaming-led-off.webp);opacity:0;animation-name:led-out}@keyframes led{0%,100%{opacity:0}50%{opacity:1}}@keyframes led-out{0%,100%{opacity:.88}42%,58%{opacity:0}}
+.over .art .pad,.over .art .pad-keys{background-image:url(img/for-gaming-pad.webp);opacity:.25;animation:pad 7s linear infinite}.over .art .pad-keys{background-image:url(img/for-gaming-pad-keys.webp);opacity:0;animation:pad-keys 7s ease-in-out infinite}.art .pad-off{background-image:url(img/for-gaming-pad-off.webp);opacity:0;animation:pad-off 7s linear infinite}
+@keyframes pad{0%,8%{opacity:.25}9%,11%{opacity:0}12%,15%{opacity:.4}16%,20%{opacity:0}22%{opacity:.5}60%{opacity:.3}100%{opacity:.25}}@keyframes pad-off{0%,8.5%{opacity:0}9%,11%{opacity:.95}11.5%,15.5%{opacity:0}16%,20%{opacity:.95}21%,100%{opacity:0}}
+@keyframes pad-keys{0%,30%,46%,62%,78%,100%{opacity:0}38%,54%,70%,86%{opacity:.65}}
