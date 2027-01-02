@@ -5,7 +5,7 @@
         "Name": "Properties of This PC",
         "Description": "Properties on the This PC icon shows the drive, not the icon's file",
         "EnabledByDefault": true,
-        "License": "Apache-2.0"
+        "License": "GPL-3.0-or-later"
     },
     "X-Plasma-API": "javascript",
     "X-Plasma-MainScript": "code/main.js"

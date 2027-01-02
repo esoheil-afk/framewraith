@@ -9,7 +9,7 @@ It looks the way you're used to, runs many Windows games through Steam, and need
 
 [![Build image](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml/badge.svg)](https://github.com/esoheil-afk/framewraith/actions/workflows/build.yml)
 [![Latest build](https://img.shields.io/github/v/release/esoheil-afk/framewraith?include_prereleases&label=beta)](https://github.com/esoheil-afk/framewraith/releases)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![License: GPL 3.0 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 [Website](https://framewraith.com) · [Try the beta](https://framewraith.com/download) · [Roadmap](ROADMAP.md) · [Ask a question](https://github.com/esoheil-afk/framewraith/issues/new/choose)
 
@@ -84,7 +84,7 @@ I didn't reinvent the hard parts. The kernel, drivers and desktop come from Bazz
 
 All of it is public, and nothing gets called final until I've run it on real hardware.
 
-The code is free to use under the [Apache License 2.0](LICENSE). The name and logo have [their own page](TRADEMARKS.md).
+The code is under the [GNU GPL 3.0 or later](LICENSE). Use it and change it. If you give out your own version, share its code under the same terms. Up to 0.9.6 it was Apache 2.0. The name and logo have [their own page](TRADEMARKS.md).
 
 ## Have an idea, or found a problem?
 

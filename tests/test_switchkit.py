@@ -1050,6 +1050,12 @@ class Versions(unittest.TestCase):
         self.assertEqual(self.tool.listed("/etc/passwd")["kind"], "elsewhere")
 
 
+class License(unittest.TestCase):
+    def test_every_pc_has_the_same_license_as_the_code(self):
+        for name in ("LICENSE", "NOTICE"):
+            self.assertEqual((ROOT / name).read_bytes(), (SYS / "usr/share/licenses/switchkit" / name).read_bytes())
+
+
 class Office(unittest.TestCase):
     def test_it_gets_our_title_bar_once(self):
         with tempfile.TemporaryDirectory() as temp:
